@@ -1,3 +1,9 @@
 package Entidades.Proyectiles;
-public abstract class Proyectil implements Entidad{  
+
+import Entidades.Entidad;
+
+public abstract class Proyectil extends Entidad{  
+    protected float velocidad;
+
+    public abstract void moverse(float velocidad);
 }
