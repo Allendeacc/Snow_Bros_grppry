@@ -1,15 +1,15 @@
 package Entidades.Proyectiles;
 
+import Entidades.Skin;
+import Juego.Nivel;
+
 public class Llamarada extends Proyectil {
     
-    public LLamarada(int x, int y, Skin skin, Nivel nivel){
-        int[] position= {x,y};
-        setPosition(position);
-        this.skin= skin;
-        hitbox= //TODO;
-        this.nivel= nivel;
+    public Llamarada(int x, int y, Skin skin, Nivel nivel) {
+        super(x, y, skin, nivel);
     }
-
+    
+    @Override
     public void moverse(float velocidad){
         this.velocidad= velocidad;
     }

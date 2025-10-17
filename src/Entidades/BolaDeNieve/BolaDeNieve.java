@@ -1,6 +1,7 @@
-public package Entidades.BolaDeNieve;
+package Entidades.BolaDeNieve;
 
 import Entidades.Entidad;
+import Entidades.Skin;
 
 class BolaDeNieve extends Entidad {
     protected int dano;
@@ -8,13 +9,9 @@ class BolaDeNieve extends Entidad {
     protected boolean direccion;//true=dere, false=izq
 
     public BolaDeNieve(int x, int y, Skin skin, Nivel nivel, boolean direccion){
-        int[] position= {x,y};
-        setPosition(position);
-        this.skin= skin;
-        hitbox= //TODO;
-        this.nivel= nivel;
-        velocidad=//TODO
-        this.direccion=direccion;
+        super(x, y, skin, nivel);
+        //velocidad=//TODO
+        this.direccion = direccion;
         dano=2;
     }
 
@@ -33,8 +30,9 @@ class BolaDeNieve extends Entidad {
     public void setVelocidad(float velocidad){
         this.velocidad= velocidad;
     }
-    //todo
 
+    
+    /* TODO
     public void visitPowerUp(PowerUp powerUp){
         
     }
@@ -66,12 +64,5 @@ class BolaDeNieve extends Entidad {
     public void moverse(velocidad : float){
         
     }
-
-
-
-
-
-
-    
-
+    */
 }

@@ -1,7 +1,13 @@
-public package Entidades.Obstaculos;
+package Entidades.Obstaculos;
 
 import Entidades.Entidad;
+import Entidades.Skin;
+import Juego.Nivel;
 
 public abstract class Obstaculo extends Entidad{
+
+    public Obstaculo(int x, int y, Skin skin, Nivel nivel) {
+        super(x, y, skin, nivel);
+    }
     
 }

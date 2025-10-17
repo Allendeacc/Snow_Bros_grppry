@@ -1,7 +1,14 @@
 package Entidades.PowerUps;
 
+import Entidades.Skin;
+import Juego.Nivel;
+
 public class PocionRoja extends PowerUp {
 
+    public PocionRoja(int x, int y, Skin skin, Nivel nivel){
+        super(x,y,skin,nivel);
+    }
+    
     @Override
     public void aplicarEfecto() {
         // TODO Auto-generated method stub

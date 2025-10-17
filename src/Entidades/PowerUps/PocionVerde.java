@@ -1,14 +1,15 @@
 package Entidades.PowerUps;
 
+import Entidades.Skin;
+import Juego.Nivel;
+
 public class PocionVerde extends PowerUp {
+    
     public PocionVerde(int x, int y, Skin skin, Nivel nivel){
-        int[] position= {x,y};
-        setPosition(position);
-        this.skin= skin;
-        hitbox= //TODO;
-        this.nivel= nivel;
+        super(x,y,skin,nivel);
     }
     
+    @Override
     public void aplicarEfecto() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'aplicarEfecto'");

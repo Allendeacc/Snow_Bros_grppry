@@ -1,20 +1,30 @@
 package Entidades;
 
-import java.util.Observer;
+import Colisiones.Colisionable;
+import Juego.Nivel;
+import Observers.Observer;
+import Utilities.Pair;
 
 public abstract class Entidad implements Colisionable {
-    protected int[] position;
+    protected Pair<Integer,Integer> xyposition;
     protected int[] hitbox;
     protected Nivel nivel;
     protected Skin skin;
     protected Observer Observer;
 
-    public int[] getPosition() {
-        return position;
+    public Entidad(int x, int y, Skin skin, Nivel nivel){
+        xyposition = new Pair<>(x,y);
+        this.skin = skin;
+        //hitbox= //TODO;
+        this.nivel= nivel;
     }
 
-    public void setPosition(int[] position) {
-        this.position= position;
+    public Pair<Integer,Integer> getPosition() {
+        return xyposition;
+    }
+
+    public void setPosition(Pair<Integer,Integer> position) {
+        this.xyposition = position;
     }
 
     public void setHitBox(int[] hitbox) {
@@ -30,7 +40,7 @@ public abstract class Entidad implements Colisionable {
     }
 
     public void eliminarse() {
-        nivel.EliminarEntidad(this);
+        nivel.eliminarEntidad(this);
     }
 
 }

@@ -1,33 +1,28 @@
 package Entidades.Bro;
 
-import Juego.Jugador;
-
+import Colisiones.MovibleColisionante;
 import Entidades.Entidad;
 import Entidades.Skin;
-import Juego.Nivel;
-
 import Grafica.ConstantesTeclado;
+import Juego.Jugador;
+import Juego.Nivel;
 
 public class Bro extends Entidad implements MovibleColisionante {
 
     protected Jugador jugador;
 
     public static final int DANIO_BASE = 1;
-    public static final float VELOCIDAD_BASE = ;//to do xD
+    public static final float VELOCIDAD_BASE = 5;
 
     protected int danio;
     protected char direccion;
     protected float velocidadActual;
     protected int[] checkpoint;
 
-    public Bro (int x, int y, Skin s, Nivel n){
-        super.position = new int[2];
-        super.position [0] = x;
-        super.position [1] = y;
-        super.skin = s;
-        super.nivel = n;
+    public Bro (int x, int y, Skin skin, Nivel nivel){
+        super(x,y,skin,nivel);
         danio = DANIO_BASE;
-        direccion = ConstanteTeclado.DERECHA;
+        direccion = ConstantesTeclado.DERECHA;
         velocidadActual = VELOCIDAD_BASE;
 
     }

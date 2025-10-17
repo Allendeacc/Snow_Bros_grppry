@@ -1,13 +1,14 @@
 package Entidades.Plataformas;
 
-import Entidades.Proyectiles.Plataforma;
+import Entidades.Skin;
+import Juego.Nivel;
 
-public class plataformaQuebradiza extends Plataforma{
-    protected static int puntaje= 300;
+public class PlataformaQuebradiza extends Plataforma{
     
-    public plataformaQuebradiza(int x,int y ){
-        int[] position = {x,y};
-        setPosition(position);
+    protected static int puntaje = 300;
+
+    public PlataformaQuebradiza(int x, int y, Skin skin, Nivel nivel) {
+        super(x, y, skin, nivel);
     }
     
 }
