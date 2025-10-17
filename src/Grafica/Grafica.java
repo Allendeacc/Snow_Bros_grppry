@@ -7,24 +7,26 @@ import java.awt.event.KeyEvent;
 
 import Grafica.ConstantesVista;
 
-import Juego.ControladorJuego;
+import Entidades.Entidad;
+import Observers.Observer;
 import Juego.Jugador;
-import Juego.Entidad
+import Juego.ControladorJuego;
 
 public class Grafica implements ControladorVistas, ControladorGrafica{
     
     private JFrame ventana;
-    private PanelPuntaje panelPuntaje;
-    private PanelPrincipal panelPrincipal;
-    private PanelNivel panelNivel;
+    private PanelPantallaPuntaje panelPuntaje;
+    private PanelPantallaPrincipal panelPrincipal;
+    private PanelPantallaNivel panelNivel;
     private PanelPantallaGameOver panelPantallaGameOver;
+    private PanelPantallaElegirNivelYModoJuego panelElegirNivelYModoJuego;
 
     private ControladorJuego juego;
 
     public Grafica(){
-        panelPuntaje = new PanelPuntaje(this);
-        panelPrincipal = new PanelPrincipal(this);
-        panelNivel = new PanelNivel(this);
+        panelPuntaje = new PanelPantallaPuntaje(this);
+        panelPrincipal = new PanelPantallaPrincipal(this);
+        panelNivel = new PanelPantallalNivel(this);
         configurarVentana();
         registrarOyenteVentana();
     }
@@ -60,11 +62,15 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
         juego.iniciar();
     }
 
+    public void accionarPantallaPrincipal(){
+        juego.iniciar();
+    }
+
     public void accionarPantallaPuntaje(){
         //TODO
     }
 
-    public void accionarPantallaModoJuego(){
+    public void accionarPantallaElegirNivel(){
         //TODO
     }
 
@@ -72,12 +78,16 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
         juego.cambiarModoJuego(modo);
     }
 
+    public void cambiarDominio(String dominio){
+        juego.cambiarDominio(dominio);
+    }
+
     public void registrarControladorJuego(ControladorJuego controladorJuego){
         juego = controladorJuego;
     }
 
     public void mostrarPantallaInicial(){
-        ventana.setContetPane(panelPrincipal);
+        ventana.setContentPane(panelPrincipal);
         refrescar();
     }
 
@@ -87,12 +97,12 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
     }
 
     public void mostrarPantallaNivel(){
-        ventana.setContetPane(panelNivel);
+        ventana.setContentPane(panelNivel);
         refrescar();
     }
 
     public void mostrarPantallaGameOver(){
-        ventana.setContetPane(panelPantallaGameOver);
+        ventana.setContentPane(panelPantallaGameOver);
         refrescar();
     }
 

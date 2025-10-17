@@ -1,5 +1,10 @@
 package Grafica;
 
+import Entidades.Entidad;
+import Observers.Observer;
+import Juego.Jugador;
+import Juego.ControladorJuego;
+
 public interface ControladorGrafica {
 
     public void registrarControladorJuego(ControladorJuego controladorJuego);
