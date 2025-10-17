@@ -1,14 +1,22 @@
 package Entidades.Plataformas;
 
+import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
 
 public class PlataformaMovil extends Plataforma {
     protected float Velocidad;
+    protected char direccion;
 
-    public PlataformaMovil(int x, int y, boolean direccion){
-        int[] position ={x,y};
+    public PlataformaMovil(int x, int y, Skin skin, Nivel nivel){
+        int[] position= {x,y};
         setPosition(position);
+        this.skin= skin;
+        hitbox= //TODO;
+        this.nivel= nivel;
+        velocidad=//TODO;
+        //TODO direccion
     }
+
     //TODO
     public void visitPowerUp(PowerUp powerUp){
 

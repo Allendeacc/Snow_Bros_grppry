@@ -13,16 +13,16 @@ public abstract class Entidad implements Colisionable {
         return position;
     }
 
-    public int[] getHitBox() {
-        return hitbox;
-    }
-
     public void setPosition(int[] position) {
         this.position= position;
     }
 
     public void setHitBox(int[] hitbox) {
         this.hitbox= hitbox;
+    }
+
+    public int[] getHitBox() {
+        return hitbox;
     }
 
     public Skin getSkin() {
