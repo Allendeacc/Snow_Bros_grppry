@@ -2,6 +2,10 @@ package Entidades.Bro;
 
 import Juego.Jugador;
 
+import Entidades.Entidad;
+import Entidades.Skin;
+import Juego.Nivel;
+
 import Grafica.ConstantesTeclado;
 
 public class Bro extends Entidad implements MovibleColisionante {

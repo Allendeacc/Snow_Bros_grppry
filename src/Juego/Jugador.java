@@ -36,7 +36,7 @@ public class Jugador{
     }
 
     public String getNombre(){
-        return nobmre;
+        return nombre;
     }
 
     public int getVidas(){
@@ -48,11 +48,11 @@ public class Jugador{
     }
 
     public void sumarVida(){
-        vida++;
+        vidas++;
     }
 
     public void restarVida(){
-        vida--;
+        vidas--;
     }
 
     public void cambiarDireccion(char direccion){
