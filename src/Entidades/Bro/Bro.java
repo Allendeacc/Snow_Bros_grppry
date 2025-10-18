@@ -26,4 +26,8 @@ public class Bro extends Entidad implements MovibleColisionante {
         velocidadActual = VELOCIDAD_BASE;
 
     }
+
+    public void setDireccion(char direccion) {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
 }

@@ -1,14 +1,12 @@
 package Juego;
 
-import Entidades.Bros;
-
+import Entidades.Bro.Bro;
 import Observers.ObserverJugador;
 import Observers.ObserverVida;
 
-protected static int MIN_VIDAS = 0;
-
 public class Jugador{
 
+    protected static int MIN_VIDAS = 0;
     private Bro bro;
     private int vidas;
     private int puntaje;
@@ -21,8 +19,8 @@ public class Jugador{
         this.bro = bro;
         vidas = 3;
         puntaje = 0;
-        observerVida = new ObserverVida();
-        observerJugador = new ObserverJugador();
+        observerVida = new ObserverVida(this);
+        //observerJugador = new ObserverJugador(); TODO
     }
     /*cuando se crea el jugador, el bro se lo tengo que pedir a nivel
     el nivel sabe donde ubicarlo*/

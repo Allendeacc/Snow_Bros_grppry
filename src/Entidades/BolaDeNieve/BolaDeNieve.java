@@ -2,6 +2,7 @@ package Entidades.BolaDeNieve;
 
 import Entidades.Entidad;
 import Entidades.Skin;
+import Juego.Nivel;
 
 class BolaDeNieve extends Entidad {
     protected int dano;
