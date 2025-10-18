@@ -15,12 +15,14 @@ public class Juego implements ControladorJuego{
 
     }
 
-
-
     @Override
     public void iniciar() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'iniciar'");
+    }
+
+    public void configurar(){
+        
     }
 
     @Override
@@ -29,10 +31,12 @@ public class Juego implements ControladorJuego{
         throw new UnsupportedOperationException("Unimplemented method 'reiniciar'");
     }
 
-    @Override
     public void cambiarModoDeJuego(int modo) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'cambiarModoDeJuego'");
+        switch (modo) {
+            case 0: {modoDeJuegoActual = new ModoClasico(this); break;}
+            case 1: {modoDeJuegoActual = new ModoContrarreloj(this); break;}
+            case 2: {modoDeJuegoActual = new ModoSupervivencia(this); break;}
+        }
     }
 
     @Override
@@ -51,6 +55,22 @@ public class Juego implements ControladorJuego{
     public void cambiarDominio() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'cambiarDominio'");
+    }
+
+
+
+    @Override
+    public void cambiarDominio(String dominio) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'cambiarDominio'");
+    }
+
+
+
+    @Override
+    public void seleccionarNivel(int nivel) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'seleccionarNivel'");
     }
 
 }

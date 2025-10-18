@@ -5,8 +5,6 @@ import javax.swing.JFrame;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 
-import Grafica.ConstantesVista;
-
 import Entidades.Entidad;
 import Observers.Observer;
 import Juego.Jugador;
@@ -20,15 +18,20 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
     private PanelPantallaNivel panelNivel;
     private PanelPantallaGameOver panelPantallaGameOver;
     private PanelPantallaElegirNivelYModoJuego panelElegirNivelYModoJuego;
+    private PanelVista panelActual;
 
     private ControladorJuego juego;
 
     public Grafica(){
         panelPuntaje = new PanelPantallaPuntaje(this);
         panelPrincipal = new PanelPantallaPrincipal(this);
-        panelNivel = new PanelPantallalNivel(this);
+        panelNivel = new PanelPantallaNivel(this);
+        panelPantallaGameOver = new PanelPantallaGameOver(this);
+        panelElegirNivelYModoJuego = new PanelPantallaElegirNivelYModoJuego(this);
+        panelActual = panelPrincipal;
         configurarVentana();
         registrarOyenteVentana();
+        accionarPantallaPrincipal();
     }
     
     protected void configurarVentana(){
@@ -44,11 +47,13 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
     protected void registrarOyenteVentana(){
         ventana.addKeyListener(new KeyAdapter(){
             public void keyPressed(KeyEvent e){
-                if (e.getKeyCode() == KeyEvent.VK_A || e.getKeyCode() == KeyEvent.VK_LEFT) juego.cambiarDireccionJugador(ConstantesTeclado.IZQUIERDA);
-                if (e.getKeyCode() == KeyEvent.VK_S || e.getKeyCode() == KeyEvent.VK_DOWN) juego.cambiarDireccionJugador(ConstantesTeclado.ABAJO);
-                if (e.getKeyCode() == KeyEvent.VK_D || e.getKeyCode() == KeyEvent.VK_RIGHT) juego.cambiarDireccionJugador(ConstantesTeclado.DERECHA);
-                if (e.getKeyCode() == KeyEvent.VK_W || e.getKeyCode() == KeyEvent.VK_UP) juego.cambiarDireccionJugador(ConstantesTeclado.ARRIBA);
-                if (e.getKeyCode() == KeyEvent.VK_SPACE) juego.atacar();
+                    if (panelActual == panelNivel){
+                    if (e.getKeyCode() == KeyEvent.VK_A || e.getKeyCode() == KeyEvent.VK_LEFT) juego.cambiarDireccionJugador(ConstantesTeclado.IZQUIERDA);
+                    if (e.getKeyCode() == KeyEvent.VK_S || e.getKeyCode() == KeyEvent.VK_DOWN) juego.cambiarDireccionJugador(ConstantesTeclado.ABAJO);
+                    if (e.getKeyCode() == KeyEvent.VK_D || e.getKeyCode() == KeyEvent.VK_RIGHT) juego.cambiarDireccionJugador(ConstantesTeclado.DERECHA);
+                    if (e.getKeyCode() == KeyEvent.VK_W || e.getKeyCode() == KeyEvent.VK_UP) juego.cambiarDireccionJugador(ConstantesTeclado.ARRIBA);
+                    if (e.getKeyCode() == KeyEvent.VK_SPACE) juego.atacar();
+                }
             }
         });
     }
@@ -59,23 +64,29 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
     }
 
     public void accionarInicioJuego(){
+        mostrarPantallaNivel();
         juego.iniciar();
     }
 
     public void accionarPantallaPrincipal(){
-        juego.iniciar();
+        mostrarPantallaPrincipal();
     }
 
     public void accionarPantallaPuntaje(){
-        //TODO
+        mostrarPantallaPuntaje();
     }
 
     public void accionarPantallaElegirNivel(){
-        //TODO
+        mostrarPantallaElegirNivelYModoJuego();
+    }
+
+    public void seleccionarNivel(int nivel){
+        panelNivel.setNivelActual(nivel);
+        juego.seleccionarNivel(nivel);
     }
 
     public void cambiarModoJuego(int modo){
-        juego.cambiarModoJuego(modo);
+        juego.cambiarModoDeJuego(modo);
     }
 
     public void cambiarDominio(String dominio){
@@ -86,22 +97,32 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
         juego = controladorJuego;
     }
 
-    public void mostrarPantallaInicial(){
+    public void mostrarPantallaElegirNivelYModoJuego(){
+        panelActual = panelElegirNivelYModoJuego;
+        ventana.setContentPane(panelElegirNivelYModoJuego);
+        refrescar();
+    }
+    
+    public void mostrarPantallaPrincipal(){
+        panelActual = panelPrincipal;
         ventana.setContentPane(panelPrincipal);
         refrescar();
     }
 
     public void mostrarPantallaPuntaje(){
-        ventana.setContetPane(panelPuntaje);
+        panelActual = panelPuntaje;
+        ventana.setContentPane(panelPuntaje);
         refrescar();
     }
 
     public void mostrarPantallaNivel(){
+        panelActual = panelNivel;
         ventana.setContentPane(panelNivel);
         refrescar();
     }
 
     public void mostrarPantallaGameOver(){
+        panelActual = panelPantallaGameOver;
         ventana.setContentPane(panelPantallaGameOver);
         refrescar();
     }
@@ -118,4 +139,7 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
         return observerJugador;
     }
 
+    public void reintentarNivel(){
+        juego.reiniciar();
+    }
 }

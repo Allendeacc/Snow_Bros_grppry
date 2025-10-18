@@ -9,11 +9,11 @@ public interface ControladorGrafica {
 
     public void registrarControladorJuego(ControladorJuego controladorJuego);
     
-    public void mostrarPantallaInicial();
+    public void mostrarPantallaPrincipal();  // tiene sentido que juego acceda a esto?
 
-    public void mostrarPantallaPuntaje();
+    public void mostrarPantallaPuntaje(); // tiene sentido que juego acceda a esto?
 
-    public void mostrarPantallaNivel();
+    public void mostrarPantallaNivel();  // tiene sentido que juego acceda a esto?
 
     public void mostrarPantallaGameOver();
 

@@ -1,5 +1,11 @@
 package Grafica;
 
+import java.awt.event.ActionListener;
+import java.awt.Image;
+import java.awt.event.ActionEvent;
+
+import javax.swing.Icon;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 
@@ -17,10 +23,11 @@ public class PanelPantallaPuntaje extends PanelVista{
         setSize(ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO);
         setLayout(null);
         agregarImagenFondo();
+        agregarBotonVolverAlInicio();
         cargarRanking();    
     }
 
-    private void cargarRanking(){
+    protected void cargarRanking(){
         ranking = new Ranking[]; 
         ranking[0] = new Ranking("Assets/rankings/clasico.json");
         ranking[1] = new Ranking("Assets/rankings/supervivencia.json");
@@ -46,6 +53,46 @@ public class PanelPantallaPuntaje extends PanelVista{
                             rankingContrarreloj[2].getFirst()+" - "+rankingContrarreloj[2].getSecond()+"\n"+
                             rankingContrarreloj[3].getFirst()+" - "+rankingContrarreloj[3].getSecond()+"\n"+
                             rankingContrarreloj[4].getFirst()+" - "+rankingContrarreloj[4].getSecond()+"\n");
+    }
+
+    public void actualizarRanking(){
+        cargarRanking();
+    }
+
+    protected void agregarImagenFondo(){
+        fondo = new JLabel();
+        ImageIcon iconoImagen = new ImageIcon(getClass().getResource("/Assets/img/fondo_pantalla_puntaje.png"));
+        Image imagenEscalada = iconoImagen.getImage().getScaledInstance(ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO, Image.SCALE_SMOOTH);
+        Icon iconoImagenEscalada = new ImageIcon(imagenEscalada);
+        fondo.setIcon(iconoImagenEscalada);
+        fondo.setBounds(0, 0, ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO);
+        add(fondo);
+    }
+
+    protected void agregarBotonVolverAlInicio(){
+        botonVolverAlInicio = new JButton();
+        decorarBotonVolverAlInicio();
+        registrarOyenteBotonVolverAlInicio();
+        add(botonVolverAlInicio);
+    }
+
+    protected void decorarBotonVolverAlInicio(){
+        transparentarBoton(botonVolverAlInicio);
+        botonVolverAlInicio.setBounds((ConstantesVista.PANEL_ANCHO / 2) - 130 ,ConstantesVista.PANEL_ALTO - 90, 260 , 50);
+    }
+
+    protected void registrarOyenteBotonVolverAlInicio(){
+        botonVolverAlInicio.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				controladorVista.accionarPantallaPrincipal();
+			}
+		});
+    }
+
+    protected void transparentarBoton(JButton boton){
+        boton.setOpaque(false);
+		boton.setContentAreaFilled(false);
+		boton.setBorderPainted(false);
     }
 
 }

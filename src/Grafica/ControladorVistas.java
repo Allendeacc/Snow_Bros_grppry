@@ -9,7 +9,11 @@ public interface ControladorVistas {
 
     public void accionarPantallaElegirNivel();
 
+    public void seleccionarNivel(int nivel);
+
     public void cambiarDominio(String dominio);
 
     public void cambiarModoJuego(int modo);
+
+    public void reintentarNivel();
 }

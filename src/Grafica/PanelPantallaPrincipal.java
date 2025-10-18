@@ -57,6 +57,7 @@ public class PanelPantallaPrincipal extends PanelVista {
         registrarOyenteBotonCambiarDominio();
         add(botonCambiarDominio);
     }
+    
     protected void decorarBotonElegirNivel(){
         transparentarBoton(botonElegirNivel);
         botonElegirNivel.setBounds((ConstantesVista.PANEL_ANCHO / 4) - 130 ,ConstantesVista.PANEL_ALTO - 90, 260 , 50);

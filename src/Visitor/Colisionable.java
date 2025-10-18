@@ -1,4 +1,4 @@
-package Colisiones;
+package Visitor;
 
 public interface Colisionable {
 
