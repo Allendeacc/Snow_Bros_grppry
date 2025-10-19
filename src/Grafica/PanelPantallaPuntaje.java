@@ -27,9 +27,9 @@ public class PanelPantallaPuntaje extends PanelVista{
         agregarImagenFondo();
         agregarBotonVolverAlInicio();
         ranking = new Ranking[3]; 
-        ranking[0] = new Ranking("Assets/rankings/clasico.json");
-        ranking[1] = new Ranking("Assets/rankings/supervivencia.json");
-        ranking[2] = new Ranking("Assets/rankings/contrarreloj.json");
+        ranking[0] = new Ranking("Assets/rankings/clasico.txt");
+        ranking[1] = new Ranking("Assets/rankings/supervivencia.txt");
+        ranking[2] = new Ranking("Assets/rankings/contrarreloj.txt");
         cargarRankingActual();    
     }
 
