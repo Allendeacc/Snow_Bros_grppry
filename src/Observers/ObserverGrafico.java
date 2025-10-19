@@ -1,10 +1,9 @@
 package Observers;
 
-import javax.swing.ImageIcon;
-import javax.swing.JLabel;
-
 import Entidades.Entidad;
 import Grafica.AdaptadorPosicionPixel;
+import javax.swing.ImageIcon;
+import javax.swing.JLabel;
 
 public class ObserverGrafico extends JLabel implements Observer{
 
@@ -23,8 +22,8 @@ public class ObserverGrafico extends JLabel implements Observer{
 		setIcon(icono);
 
         // Actualiza la posicion y el tamaño
-        int x = AdaptadorPosicionPixel.transformarX(entidadObservada.getPosition()[0]);
-		int y = AdaptadorPosicionPixel.transformarY(entidadObservada.getPosition()[1]);
+        int x = AdaptadorPosicionPixel.transformarX(entidadObservada.getPosition().getFirst());
+		int y = AdaptadorPosicionPixel.transformarY(entidadObservada.getPosition().getSecond());
 		int ancho = this.getIcon().getIconWidth();
 		int alto = this.getIcon().getIconHeight();
 		setBounds(x, y, ancho, alto); // acomodar posiciones

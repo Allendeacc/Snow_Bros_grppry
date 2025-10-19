@@ -16,5 +16,7 @@ public abstract class ModoDeJuego{
         return nivelActual;
     }
 
-
+    public abstract boolean seGano();
+    public abstract boolean sePerdio();
+    public abstract boolean quedanEnemigosVivos();
 }
