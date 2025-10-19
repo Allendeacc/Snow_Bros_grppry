@@ -3,7 +3,7 @@ package Grafica;
 import Entidades.Entidad;
 import Juego.Jugador;
 import Observers.Observer;
-import Observers.ObserverGrafico;
+import Observers.ObserverEntidad;
 import Observers.ObserverJugador;
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -36,7 +36,7 @@ public class PanelPantallaNivel extends PanelVista {
 	}
 	
     public Observer incorporarEntidad(Entidad entidad){
-        ObserverGrafico observerGrafico = new ObserverGrafico(entidad);
+        ObserverEntidad observerGrafico = new ObserverEntidad(entidad);
         add(observerGrafico);
         return observerGrafico;
     }

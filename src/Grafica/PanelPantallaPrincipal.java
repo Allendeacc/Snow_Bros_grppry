@@ -59,17 +59,17 @@ public class PanelPantallaPrincipal extends PanelVista {
     }
     
     protected void decorarBotonElegirNivel(){
-        transparentarBoton(botonElegirNivel);
+        //transparentarBoton(botonElegirNivel); SACAR LOS COMENTARIOS ESTOS ES UNA PRUEBA
         botonElegirNivel.setBounds((ConstantesVista.PANEL_ANCHO / 4) - 130 ,ConstantesVista.PANEL_ALTO - 90, 260 , 50);
     }
 
     protected void decorarBotonPuntajes(){
-        transparentarBoton(botonPuntajes);
+        //transparentarBoton(botonPuntajes);
         botonPuntajes.setBounds(2*(ConstantesVista.PANEL_ANCHO / 4) - 130 ,ConstantesVista.PANEL_ALTO - 90, 260 , 50);
     }
 
     protected void decorarBotonCambiarDominio(){
-        transparentarBoton(botonCambiarDominio);
+        //transparentarBoton(botonCambiarDominio);
         botonCambiarDominio.setBounds(3*(ConstantesVista.PANEL_ANCHO / 4) - 130 ,ConstantesVista.PANEL_ALTO - 90, 260 , 50);
     }
 
