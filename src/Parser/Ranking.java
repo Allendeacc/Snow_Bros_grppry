@@ -22,7 +22,7 @@ public class Ranking {
             for (String linea : lineas) {
                 String nombre = linea.split(" - ")[0].split(": ")[1]; // rescata el nombre
                 int puntaje = Integer.parseInt(linea.split(" - ")[1].split(": ")[1]); //rescata el puntaje y lo parsea a int
-                topHighScore[indiceActual] = new Pair<String,Integer>(nombre, puntaje);
+                topHighScore[indiceActual] = new Pair<>(nombre, puntaje);
                 indiceActual++;
             }
         }catch(IOException e){
