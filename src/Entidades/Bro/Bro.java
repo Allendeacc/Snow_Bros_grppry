@@ -7,7 +7,9 @@ import Entidades.PowerUps.PowerUp;
 import Entidades.BolaDeNieve.BolaDeNieve;
 import Entidades.Obstaculos.Escalera;
 import Entidades.Obstaculos.Obstaculo;
+import Entidades.Obstaculos.Pared;
 import Entidades.Obstaculos.ParedDestructible;
+import Entidades.Obstaculos.Trampa;
 import Grafica.ConstantesTeclado;
 
 import Juego.Jugador;
@@ -38,6 +40,11 @@ public class Bro extends Entidad implements Visitor.MovibleColisionante {
         jugador.sumarVida();
     }
 
+    public void restarVida(){
+        jugador.restarVida();
+        xyposition = checkpoint;
+    }
+
     public void moverse(){
         
     }
@@ -65,8 +72,8 @@ public class Bro extends Entidad implements Visitor.MovibleColisionante {
 
     public void invocar(){
         switch (direccion){
-            case 'r':nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()+6,xyposition.getSecond()+6);
-            case 'l':nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()-6,xyposition.getSecond()+6);
+            case 'r': {nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()+6,xyposition.getSecond()+6); break;}
+            case 'l': {nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()-6,xyposition.getSecond()+6); break;}
         }
     }//lo apropiado seria trabajar la invocacion de la bola de nieve usando la hitbox de bro?
 
