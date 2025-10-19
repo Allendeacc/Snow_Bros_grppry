@@ -1,14 +1,12 @@
 package Grafica;
 
-import javax.swing.JFrame;
-
+import Entidades.Entidad;
+import Juego.ControladorJuego;
+import Juego.Jugador;
+import Observers.Observer;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
-
-import Entidades.Entidad;
-import Observers.Observer;
-import Juego.Jugador;
-import Juego.ControladorJuego;
+import javax.swing.JFrame;
 
 public class Grafica implements ControladorVistas, ControladorGrafica{
     
@@ -29,6 +27,7 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
         panelPantallaGameOver = new PanelPantallaGameOver(this);
         panelElegirNivelYModoJuego = new PanelPantallaElegirNivelYModoJuego(this);
         panelActual = panelPrincipal;
+        
         configurarVentana();
         registrarOyenteVentana();
         accionarPantallaPrincipal();

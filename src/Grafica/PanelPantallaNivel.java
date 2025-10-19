@@ -1,22 +1,20 @@
 package Grafica;
 
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.Font;
-import java.awt.Image;
-
-import javax.swing.Icon;
-import javax.swing.ImageIcon;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-
 import Entidades.Entidad;
 import Juego.Jugador;
 import Observers.Observer;
 import Observers.ObserverGrafico;
 import Observers.ObserverJugador;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.Image;
+import javax.swing.Icon;
+import javax.swing.ImageIcon;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 
 public class PanelPantallaNivel extends PanelVista {
 
@@ -33,6 +31,7 @@ public class PanelPantallaNivel extends PanelVista {
 		setPreferredSize(new Dimension(ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO));
 		setLayout(new BorderLayout());
 		setDoubleBuffered(true);
+		nivelActual=1; //HARDCODEO TODO
 		agregarPanelNivelConFondoYScroll();
 	}
 	

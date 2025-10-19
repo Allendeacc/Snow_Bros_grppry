@@ -30,7 +30,8 @@ public class PanelPantallaPuntaje extends PanelVista{
         ranking[0] = new Ranking("src/Assets/rankings/clasico.txt");
         ranking[1] = new Ranking("src/Assets/rankings/supervivencia.txt");
         ranking[2] = new Ranking("src/Assets/rankings/contrarreloj.txt");
-        cargarRankingActual();    
+        informacion = new JLabel(); 
+        cargarRankingActual();   
     }
 
     protected void cargarRankingActual(){

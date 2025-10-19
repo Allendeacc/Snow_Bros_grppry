@@ -1,7 +1,9 @@
 package Juego;
 
+import Factories.SkinFactory;
 import Grafica.ControladorGrafica;
 import Hilos.HiloJugador;
+import Juego.ModosDeJuego.*;
 
 public class Juego implements ControladorJuego{
     private ControladorGrafica controladorGrafica;

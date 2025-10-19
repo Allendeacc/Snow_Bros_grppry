@@ -62,7 +62,7 @@ public class PanelPantallaElegirNivelYModoJuego extends PanelVista{
         transparentarBoton(botonesModoJuego[1]);
         botonesModoJuego[1].setBounds(3*(ConstantesVista.PANEL_ANCHO / 5),ConstantesVista.PANEL_ALTO - 500, 260 , 50);
         transparentarBoton(botonesModoJuego[2]);
-        botonesModoJuego[3].setBounds(4*(ConstantesVista.PANEL_ANCHO / 5),ConstantesVista.PANEL_ALTO - 500, 260 , 50);
+        botonesModoJuego[2].setBounds(4*(ConstantesVista.PANEL_ANCHO / 5),ConstantesVista.PANEL_ALTO - 500, 260 , 50);
     }
 
     protected void decorarBotonVolverAlInicio(){
