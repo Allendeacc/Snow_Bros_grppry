@@ -1,6 +1,6 @@
 package Entidades;
 
-import Colisiones.Colisionable;
+import Visitor.Colisionable;
 import Juego.Nivel;
 import Observers.Observer;
 import Utilities.Pair;
@@ -12,10 +12,10 @@ public abstract class Entidad implements Colisionable {
     protected Skin skin;
     protected Observer Observer;
 
-    public Entidad(int x, int y, Skin skin, Nivel nivel){
+    public Entidad(int x, int y, Skin skin, Nivel nivel, int[] hitbox){
         xyposition = new Pair<>(x,y);
         this.skin = skin;
-        //hitbox= //TODO;
+        this.hitbox = hitbox;
         this.nivel= nivel;
     }
 

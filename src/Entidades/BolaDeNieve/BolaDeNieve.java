@@ -2,26 +2,32 @@ package Entidades.BolaDeNieve;
 
 import Entidades.Entidad;
 import Entidades.Skin;
+import Entidades.Bro.Bro;
+import Entidades.Enemigos.Enemigo;
+import Entidades.Obstaculos.Obstaculo;
+import Entidades.Plataformas.Plataforma;
+import Entidades.PowerUps.PowerUp;
+import Entidades.Proyectiles.Proyectil;
 import Juego.Nivel;
 
-class BolaDeNieve extends Entidad {
-    protected int dano;
+public class BolaDeNieve extends Entidad {
+    protected int danio;
     protected float velocidad;
-    protected boolean direccion;//true=dere, false=izq
+    protected boolean direccion; //true=dere, false=izq
 
     public BolaDeNieve(int x, int y, Skin skin, Nivel nivel, boolean direccion){
         super(x, y, skin, nivel);
-        //velocidad=//TODO
+        velocidad = 1.5f;
         this.direccion = direccion;
-        dano=2;
+        danio = 1;
     }
 
-    public int getDano(){
-        return dano;
+    public int getDanio(){
+        return danio;
     }
 
-    public void setDano(int i){
-        dano=i;
+    public void setDanio(int danio){
+        this.danio=danio;
     }
 
     public float getVelocidad(){
@@ -32,38 +38,30 @@ class BolaDeNieve extends Entidad {
         this.velocidad= velocidad;
     }
 
-    
-    /* TODO
-    public void visitPowerUp(PowerUp powerUp){
-        
-    }
+    public void visitPowerUp(PowerUp powerUp){}
 
     public void visitEnemigo(Enemigo enemigo){
-    
+        enemigo.golpear(danio);
+        eliminarse();
     }
 
-    public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){
+    public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){}
 
-    }
-
-    public void visitBro(Bro bro){
-        
-    }
+    public void visitBro(Bro bro){}
 
     public void visitObstaculo(Obstaculo obstaculo){
-        
+        obstaculo.golpear();
+        eliminarse();
     }
 
-    public void visitPlataforma(plataforma: Plataforma){
-        
+    public void visitPlataforma(Plataforma plataforma){
+        eliminarse();
     }
     
-    public void visitProyectil(proyectil: Proyectil){
-        
+    public void visitProyectil(Proyectil proyectil){
     }
 
-    public void moverse(velocidad : float){
+    public void moverse(float velocidad){
         
     }
-    */
 }

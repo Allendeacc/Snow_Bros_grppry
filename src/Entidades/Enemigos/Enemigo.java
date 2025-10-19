@@ -1,5 +1,7 @@
 package Entidades.Enemigos;
 
-public abstract class Enemigo {
+import Visitor.Colisionable;
+
+public abstract class Enemigo implements Colisionable{
     
 }
