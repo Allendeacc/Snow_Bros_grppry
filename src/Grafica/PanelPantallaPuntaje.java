@@ -9,6 +9,8 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 
+import Juego.Jugador;
+import Parser.Ranking;
 import Utilities.Pair;
 
 public class PanelPantallaPuntaje extends PanelVista{
@@ -24,14 +26,14 @@ public class PanelPantallaPuntaje extends PanelVista{
         setLayout(null);
         agregarImagenFondo();
         agregarBotonVolverAlInicio();
-        cargarRanking();    
-    }
-
-    protected void cargarRanking(){
-        ranking = new Ranking[]; 
+        ranking = new Ranking[3]; 
         ranking[0] = new Ranking("Assets/rankings/clasico.json");
         ranking[1] = new Ranking("Assets/rankings/supervivencia.json");
         ranking[2] = new Ranking("Assets/rankings/contrarreloj.json");
+        cargarRankingActual();    
+    }
+
+    protected void cargarRankingActual(){
         Pair<String, Integer>[] rankingClasico = ranking[0].getTopHighScore();
         Pair<String, Integer>[] rankingSupervivencia = ranking[0].getTopHighScore();
         Pair<String, Integer>[] rankingContrarreloj = ranking[0].getTopHighScore();
@@ -55,8 +57,9 @@ public class PanelPantallaPuntaje extends PanelVista{
                             rankingContrarreloj[4].getFirst()+" - "+rankingContrarreloj[4].getSecond()+"\n");
     }
 
-    public void actualizarRanking(){
-        cargarRanking();
+    public void actualizarRanking(int modo, Jugador jugador){
+        ranking[modo].cargarHighScore(jugador.getNombre(), jugador.getPuntaje());
+        cargarRankingActual();
     }
 
     protected void agregarImagenFondo(){

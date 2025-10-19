@@ -1,7 +1,7 @@
 package Juego;
 
 import Grafica.ControladorGrafica;
-import Hilos.hiloJugador; //todavia falta poner esa clase en Hilos
+import Hilos.HiloJugador;
 
 public class Juego implements ControladorJuego{
     private ControladorGrafica controladorGrafica;

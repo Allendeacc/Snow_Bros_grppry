@@ -1,18 +1,17 @@
 package Entidades.Bro;
 
-import Colisiones.MovibleColisionante;
 import Entidades.Entidad;
 import Entidades.Skin;
 import Grafica.ConstantesTeclado;
 import Juego.Jugador;
 import Juego.Nivel;
 
-public class Bro extends Entidad implements MovibleColisionante {
+public class Bro extends Entidad implements Visitor.MovibleColisionante {
 
     protected Jugador jugador;
 
-    public static final int DANIO_BASE = 1;
-    public static final float VELOCIDAD_BASE = 5;
+    private static final int DANIO_BASE = 1;
+    private static final float VELOCIDAD_BASE = 5;
 
     protected int danio;
     protected char direccion;
@@ -28,6 +27,10 @@ public class Bro extends Entidad implements MovibleColisionante {
     }
 
     public void setDireccion(char direccion) {
-        throw new UnsupportedOperationException("Not supported yet.");
+
+    }
+
+    public void accionar(){
+        //TODO
     }
 }

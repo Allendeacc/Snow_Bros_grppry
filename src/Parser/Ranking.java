@@ -1,10 +1,10 @@
 package Parser;
 
-import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.util.Collection;
-import java.util.LinkedList;
+import java.nio.file.Files; 
+import java.nio.file.Paths;
+import java.util.List;
 
 import Utilities.Pair;
 
@@ -15,11 +15,17 @@ public class Ranking {
     @SuppressWarnings("unchecked") // suprime la warning de new Pair[5]
     public Ranking(String pathToFile){
         topHighScore = new Pair[5];
-        try {
-            FileReader reader = new FileReader(pathToFile);
-            //TODO: cargar datos del ranking;
-            reader.close();
-        } catch (IOException e) {
+        archivo = pathToFile;
+        try{
+            List<String> lineas = Files.readAllLines(Paths.get(archivo));
+            int indiceActual = 0;
+            for (String linea : lineas) {
+                String nombre = linea.split(" - ")[0].split(": ")[1]; // rescata el nombre
+                int puntaje = Integer.parseInt(linea.split(" - ")[1].split(": ")[1]); //rescata el puntaje y lo parsea a int
+                topHighScore[indiceActual] = new Pair<String,Integer>(nombre, puntaje);
+                indiceActual++;
+            }
+        }catch(IOException e){
             e.printStackTrace();
         }
     }
@@ -28,7 +34,20 @@ public class Ranking {
         return topHighScore;
     }
 
-    public void cargarHighScore(){
-        
+    public void cargarHighScore(String nombre, int puntaje){
+        if (puntaje>topHighScore[4].getSecond()){
+            try{
+                Pair<String, Integer> nuevoHighScore = new Pair<String,Integer>(nombre, puntaje);
+                int posicionNuevoHighScore;
+                for (posicionNuevoHighScore = 0; 0<topHighScore.length && puntaje<topHighScore[posicionNuevoHighScore].getSecond(); posicionNuevoHighScore++);
+                for (int index = topHighScore.length - 1; index>posicionNuevoHighScore;) topHighScore[index+1] = topHighScore[index];
+                topHighScore[posicionNuevoHighScore] = nuevoHighScore;
+                FileWriter writer = new FileWriter(archivo, false);
+                for (Pair<String,Integer> highScore : topHighScore) writer.write("Nombre: "+highScore.getFirst()+" - "+"Puntaje: "+highScore.getSecond()+"\n");
+                writer.close();
+            }catch(IOException e){
+              e.printStackTrace();
+            }
+        }
     }
 }

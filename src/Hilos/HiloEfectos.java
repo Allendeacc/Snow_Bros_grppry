@@ -1,0 +1,45 @@
+package Hilos;
+
+import java.util.Collection;
+import java.util.LinkedList;
+
+import Efectos.Efecto;
+import Juego.Nivel;
+
+public class HiloEfectos extends Thread{
+
+    private static final long sleepTimeInMilliSeconds = 1000;
+
+    private Nivel nivel;
+    private Collection<Efecto> efectos;
+    private boolean durmiendo;
+
+    HiloEfectos(Nivel nivel){
+        durmiendo = true;
+        this.nivel = nivel;
+        efectos = new LinkedList<Efecto>();
+    }
+
+    public void run(){
+        try {
+        if (efectos.isEmpty()) {durmiendo = true; wait();} // pausar si no hay efectos
+        for (Efecto efecto : efectos) {
+            efecto.decrementarTiempo();
+        }
+        sleep(sleepTimeInMilliSeconds);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void agregarEfecto(Efecto efecto){
+        efectos.add(efecto);
+        efecto.aplicarEfecto();
+        if (durmiendo) {durmiendo = false; this.notify();}//despertar hilo en caso de estar durmiendo
+    }
+
+    public void eliminarEfecto(Efecto efecto){
+        efectos.remove(efecto);
+        efecto.eliminarEfecto();
+    }
+}
