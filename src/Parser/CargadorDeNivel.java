@@ -5,6 +5,8 @@ import java.nio.file.Paths;
 import java.util.LinkedList;
 import java.util.List;
 
+import Juego.Nivel.CreadorEntidades;
+
 import Factories.SkinFactory;
 import Juego.Nivel.Nivel;
 
@@ -17,7 +19,7 @@ public class CargadorDeNivel {
     }
 
     public Nivel cargarNivel(int nroDeNivel){
-        CreadorDeEntidades creadorEntidades = new CreadorDeEntidades(skinFactory);
+        CreadorEntidades creadorEntidades = new CreadorEntidades(skinFactory);
         LinkedList<Piso> pisos = new LinkedList<>();
         LinkedList<char[]> mapaConLista;
         List<String> lineas = Files.readAllLines(Paths.get("src/Assets/niveles/nivel"+nroDeNivel+".txt")); // rescata todas las lineas del archivo de nivel correspondiente
