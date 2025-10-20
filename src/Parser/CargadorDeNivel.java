@@ -44,5 +44,6 @@ public class CargadorDeNivel {
             }
         }
         Nivel nivelCargado = new Nivel(pisos, creadorEntidades);
+        return nivelCargado;
     }
 }
