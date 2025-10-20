@@ -1,5 +1,6 @@
 package Juego;
 
+import Entidades.Bro.Bro;
 import Factories.Alternative1SkinFactory;
 import Factories.BaseSkinFactory;
 import Factories.SkinFactory;
@@ -24,12 +25,18 @@ public class Juego implements ControladorJuego{
         modoDeJuegoActual.getCargadorDeNivel().setSkinFactory(dominioTexturas);
 
         hiloJugador = new HiloJugador();
+        jugadorActual = new Jugador();
+
         reproductorDeSonido = new ReproductorDeSonido();
     }
 
     @Override
     public void iniciar() {
         modoDeJuegoActual.getNivelActual().iniciarNivel();
+
+        jugadorActual.setBro(new Bro(0, 0, null, modoDeJuegoActual.getNivelActual())); //TODO HARDCODEO MAL MAL MAL!!!!!!''''1!!!
+
+        hiloJugador.setBro(jugadorActual.getBro());
         hiloJugador.start();
     }
 

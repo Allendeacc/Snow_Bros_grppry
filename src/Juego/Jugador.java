@@ -15,8 +15,7 @@ public class Jugador{
     private ObserverJugador observerJugador;
     private ObserverVida observerVida;
 
-    public Jugador(Bro bro) {
-        this.bro = bro;
+    public Jugador() {
         vidas = 3;
         puntaje = 0;
         observerVida = new ObserverVida(this);
@@ -55,5 +54,9 @@ public class Jugador{
 
     public void cambiarDireccion(char direccion){
         bro.setDireccion(direccion);
+    }
+
+    public void setBro(Bro bro){
+        this.bro = bro;
     }
 }

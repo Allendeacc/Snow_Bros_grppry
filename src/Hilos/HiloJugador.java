@@ -7,7 +7,6 @@ public class HiloJugador extends Thread{
 
     public HiloJugador(){
         bro = null;
-        
     }
 
     public void setBro(Bro bro){
