@@ -30,8 +30,9 @@ public class SistemaDeColisiones {
     }
 
     private boolean seSuperponen(Entidad colisionable, Entidad colisionante){
-        boolean superposicion = true;
+        boolean superposicion = false;
         if (colisionable!=colisionante){
+            superposicion = true;
             int[] hitboxColisionable = colisionable.getHitBox();
             int[] hitboxColisionante = colisionante.getHitBox();
             int[] posicionColisionable = {colisionable.getPosition().getFirst(), colisionable.getPosition().getFirst()};
