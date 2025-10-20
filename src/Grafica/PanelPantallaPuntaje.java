@@ -20,18 +20,23 @@ public class PanelPantallaPuntaje extends PanelVista{
     private JButton botonVolverAlInicio;
     private JLabel informacion;
 
+    // TODO: revisar como arreglar las posiciones del ranking
     public PanelPantallaPuntaje(ControladorVistas controladorVista) {
         super(controladorVista);
         setSize(ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO);
         setLayout(null);
-        agregarImagenFondo();
-        agregarBotonVolverAlInicio();
-        ranking = new Ranking[3]; 
+        ranking = new Ranking[3];
         ranking[0] = new Ranking("src/Assets/rankings/clasico.txt");
         ranking[1] = new Ranking("src/Assets/rankings/supervivencia.txt");
         ranking[2] = new Ranking("src/Assets/rankings/contrarreloj.txt");
         informacion = new JLabel(); 
-        cargarRankingActual();   
+        cargarRankingActual();
+        informacion.setVisible(true);
+        informacion.setBounds(0, 0, ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO);
+        add(informacion);
+        agregarBotonVolverAlInicio();
+        agregarImagenFondo();
+ 
     }
 
     protected void cargarRankingActual(){
@@ -94,9 +99,9 @@ public class PanelPantallaPuntaje extends PanelVista{
     }
 
     protected void transparentarBoton(JButton boton){
-        boton.setOpaque(false);
-		boton.setContentAreaFilled(false);
-		boton.setBorderPainted(false);
+        //boton.setOpaque(false);
+		//boton.setContentAreaFilled(false);
+		//boton.setBorderPainted(false);
     }
 
 }

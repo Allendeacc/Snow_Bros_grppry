@@ -19,10 +19,10 @@ public class PanelPantallaElegirNivelYModoJuego extends PanelVista{
         super(controladorVista);
         setSize(ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO);
         setLayout(null);
-        agregarImagenFondo();
         agregarBotonVolverAlInicio();
         agregarBotonesModoJuego();
         agregarBotonesNiveles();
+        agregarImagenFondo();
     }
 
     protected void agregarImagenFondo(){
@@ -111,9 +111,9 @@ public class PanelPantallaElegirNivelYModoJuego extends PanelVista{
     }
 
     protected void transparentarBoton(JButton boton){
-        boton.setOpaque(false);
-		boton.setContentAreaFilled(false);
-		boton.setBorderPainted(false);
+        //boton.setOpaque(false);
+		//boton.setContentAreaFilled(false);
+		//boton.setBorderPainted(false);
     }
 
 }

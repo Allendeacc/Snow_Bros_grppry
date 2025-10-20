@@ -21,10 +21,10 @@ public class PanelPantallaPrincipal extends PanelVista {
         dominioClasico = true;
         setSize(ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO);
         setLayout(null);
-        agregarImagenFondo();
         agregarBotonElegirNivel();
         agregarBotonPuntajes();
         agregarBotonCambiarDominio();
+        agregarImagenFondo();
     }
 
     protected void agregarImagenFondo(){
@@ -59,17 +59,17 @@ public class PanelPantallaPrincipal extends PanelVista {
     }
     
     protected void decorarBotonElegirNivel(){
-        //transparentarBoton(botonElegirNivel); SACAR LOS COMENTARIOS ESTOS ES UNA PRUEBA
+        transparentarBoton(botonElegirNivel); 
         botonElegirNivel.setBounds((ConstantesVista.PANEL_ANCHO / 4) - 130 ,ConstantesVista.PANEL_ALTO - 90, 260 , 50);
     }
 
     protected void decorarBotonPuntajes(){
-        //transparentarBoton(botonPuntajes);
+        transparentarBoton(botonPuntajes);
         botonPuntajes.setBounds(2*(ConstantesVista.PANEL_ANCHO / 4) - 130 ,ConstantesVista.PANEL_ALTO - 90, 260 , 50);
     }
 
     protected void decorarBotonCambiarDominio(){
-        //transparentarBoton(botonCambiarDominio);
+        transparentarBoton(botonCambiarDominio);
         botonCambiarDominio.setBounds(3*(ConstantesVista.PANEL_ANCHO / 4) - 130 ,ConstantesVista.PANEL_ALTO - 90, 260 , 50);
     }
 
@@ -104,8 +104,8 @@ public class PanelPantallaPrincipal extends PanelVista {
     }
 
     protected void transparentarBoton(JButton boton){
-        boton.setOpaque(false);
-		boton.setContentAreaFilled(false);
-		boton.setBorderPainted(false);
+        //boton.setOpaque(false);
+		//boton.setContentAreaFilled(false);
+		//boton.setBorderPainted(false);
     }
 }

@@ -19,9 +19,9 @@ public class PanelPantallaGameOver extends PanelVista {
         super(controladorVista);
         setSize(ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO);
         setLayout(null);
-        agregarImagenFondo();
         agregarBotonReintentar();
         agregarBotonInicio();
+        agregarImagenFondo();
     }
     
     protected void agregarImagenFondo(){
