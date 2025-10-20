@@ -52,10 +52,10 @@ public class Bro extends Entidad implements Visitor.MovibleColisionante {
     public void moverse(float velocidad){
        velocidadActual = velocidad;
        switch (direccion){
-            case 'r':{moverADere();}
-            case 'l':{moverAIzq();}
-            case 'u':{saltar();}
-            case 'd':{bajar();}
+            case 'r':{moverADere(); break;}
+            case 'l':{moverAIzq(); break;}
+            case 'u':{saltar(); break;}
+            case 'd':{bajar(); break;}
        }
        Observer.actualizar();
     }
@@ -172,7 +172,7 @@ public class Bro extends Entidad implements Visitor.MovibleColisionante {
     }
 
     public void accept(MovibleColisionante colisionante){
-        nivel.actualizarEntidades();
+        colisionante.visitBro(this);
     }
 
     public void accionar(){
