@@ -81,8 +81,8 @@ public class Bro extends Entidad implements Visitor.MovibleColisionante {
 
     public void invocar(){
         switch (direccion){
-            case 'r': {nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()+6,xyposition.getSecond()+6); break;}
-            case 'l': {nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()-6,xyposition.getSecond()+6); break;}
+            case 'r': {nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()+6,xyposition.getSecond()+6,true); break;}
+            case 'l': {nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()-6,xyposition.getSecond()+6,false); break;}
         }
     }//lo apropiado seria trabajar la invocacion de la bola de nieve usando la hitbox de bro?
 

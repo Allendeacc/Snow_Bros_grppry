@@ -14,7 +14,7 @@ import States.*;
 import Visitor.Colisionable;
 import Visitor.MovibleColisionante;
 
-public abstract class Enemigo implements Colisionable, MovibleColisionante{
+public abstract class Enemigo implements Colisionable, MovibleColisionante{ //Por que enemigo no extiende a Entidad?
     protected static final float VELOCIDAD_BASE = 1; // a chequear
 
     protected float velocidad;

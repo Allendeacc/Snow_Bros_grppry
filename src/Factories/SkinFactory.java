@@ -5,6 +5,7 @@ import Entidades.Skin;
 public interface SkinFactory{
     
     public Skin crearSkinDemonioRojo();
+    public Skin crearSkinTrollAmarillo();
     public Skin crearSkinRanaDeFuego();
     public Skin crearSkinFantasma();
     public Skin crearSkinCalabaza();

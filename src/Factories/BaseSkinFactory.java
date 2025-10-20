@@ -10,6 +10,11 @@ public class BaseSkinFactory implements SkinFactory{
         throw new UnsupportedOperationException("Unimplemented method 'crearSkinDemonioRojo'");
     }
 
+    public Skin crearSkinTrollAmarillo(){
+        //TODO
+        throw new UnsupportedOperationException("Unimplemented method 'crearSkinDemonioRojo'");
+    }
+
     @Override
     public Skin crearSkinRanaDeFuego() {
         // TODO Auto-generated method stub
