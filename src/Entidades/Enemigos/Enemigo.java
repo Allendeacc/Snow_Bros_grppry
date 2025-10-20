@@ -4,6 +4,9 @@ import Entidades.Entidad;
 import Entidades.Skin;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigo;
+import Entidades.BolaDeNieve.BolaDeNieve;
+import Entidades.Obstaculos.Obstaculo;
+import Entidades.Proyectiles.Proyectil;
 
 public abstract class Enemigo extends Entidad implements {
     protected float velocidad;
@@ -60,9 +63,13 @@ public abstract class Enemigo extends Entidad implements {
 
     }
     
-    public void abstract moverse(float velocidad);
+    public abstract void moverse(float velocidad);
 
-    public void abstract updateEstado();
+    public abstract void updateEstado();
 
-    public void abstract recibirAtaque(int danio);
+    public abstract void recibirAtaque(int danio);
+
+    public void accionar(){
+
+    }
 }
