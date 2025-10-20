@@ -16,7 +16,7 @@ public class SistemaDeColisiones {
     }
 
     public Collection<Pair<Colisionable, MovibleColisionante>> detectCollisions(List<Entidad> entidades){
-        Collection<Pair<Colisionable, MovibleColisionante>> colisiones = new LinkedList<Pair<Colisionable, MovibleColisionante>>();
+        Collection<Pair<Colisionable, MovibleColisionante>> colisiones = new LinkedList<>();
         List<Entidad> chequeados = new LinkedList<>();
         for (MovibleColisionante colisionante : colisionantes) {
             if (!chequeados.contains(colisionante)){

@@ -105,6 +105,7 @@ public class PanelPantallaElegirNivelYModoJuego extends PanelVista{
                 botonesNiveles[nivel].addActionListener(new ActionListener() {
                 public void actionPerformed(ActionEvent e) {
                     controladorVista.seleccionarNivel(indiceNivel);
+                    controladorVista.accionarInicioJuego();
                 }
             });
         }
