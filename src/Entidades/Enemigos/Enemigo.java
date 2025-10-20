@@ -32,43 +32,37 @@ public abstract class Enemigo extends Entidad implements {
     }
 
     //TODO
-    public visitPowerUp(PowerUp powerUp){
+    public void visitPowerUp(PowerUp powerUp){
 
     }
 
-    public visitEnemigo(Enemigo enemigo){
+    public void visitEnemigo(Enemigo enemigo){
 
     }
 
-    public visitBolaDeNieve(BolaDeNieve bolaDeNieve){
+    public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){
 
     }
 
-    public visitBro(Bro bro){
+    public void visitBro(Bro bro){
 
     }
 
-    public visitObstaculo(Obstaculo obstaculo){
+    public void visitObstaculo(Obstaculo obstaculo){
         
     }
 
-    public visitPlataforma(Plataforma plataforma){
+    public void visitPlataforma(Plataforma plataforma){
 
     }
 
-    public visitProyectil(Proyectil proyectil){
+    public void visitProyectil(Proyectil proyectil){
 
     }
     
-    public moverse(float velocidad){
-        
-    }
+    public void abstract moverse(float velocidad);
 
-    public updateEstado(){
-        
-    }
+    public void abstract updateEstado();
 
-    public recibirAtaque(int danio){
-
-    }
+    public void abstract recibirAtaque(int danio);
 }
