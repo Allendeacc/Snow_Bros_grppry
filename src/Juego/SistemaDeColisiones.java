@@ -9,20 +9,22 @@ import Utilities.Pair;
 import Visitor.*;
 
 public class SistemaDeColisiones {
-    private LinkedList<MovibleColisionante> colisionantes;
+    private Collection<MovibleColisionante> colisionantes;
 
-    public SistemaDeColisiones(LinkedList<MovibleColisionante> colisionantes){
+    public SistemaDeColisiones(Collection<MovibleColisionante> colisionantes){
         this.colisionantes = colisionantes;
     }
 
     public Collection<Pair<Colisionable, MovibleColisionante>> detectCollisions(List<Entidad> entidades){
         Collection<Pair<Colisionable, MovibleColisionante>> colisiones = new LinkedList<Pair<Colisionable, MovibleColisionante>>();
-        List<MovibleColisionante> chequeados = new LinkedList<>();
+        List<Entidad> chequeados = new LinkedList<>();
         for (MovibleColisionante colisionante : colisionantes) {
-            chequeados.add(colisionante);
-            Entidad entidadColisionante = entidades.get(entidades.indexOf(colisionante));
-            for (Entidad entidad : entidades) {
-                if (seSuperponen(entidad, entidadColisionante)) colisiones.add(new Pair<Colisionable,MovibleColisionante>((Colisionable) entidad, colisionante));
+            if (!chequeados.contains(colisionante)){
+                Entidad entidadColisionante = entidades.get(entidades.indexOf(colisionante));
+                chequeados.add(entidadColisionante);
+                for (Entidad entidad : entidades) {
+                    if (!chequeados.contains(entidad) && seSuperponen(entidad, entidadColisionante)) colisiones.add(new Pair<Colisionable,MovibleColisionante>((Colisionable) entidad, colisionante));
+                }
             }
         }
         solveCollisions(colisiones);

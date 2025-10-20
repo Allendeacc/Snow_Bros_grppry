@@ -15,6 +15,7 @@ public class HiloEnemigos extends Thread{
         for (Enemigo enemigo : nivel.getEnemigos()) {
             enemigo.accionar();
         }
+        sleep(500); // TODO: ver valores
     }
     
 }

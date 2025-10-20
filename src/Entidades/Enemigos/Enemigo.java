@@ -83,5 +83,5 @@ public abstract class Enemigo implements Colisionable, MovibleColisionante{
         colisionante.visitEnemigo(this);
     }
 
-    
+    public abstract void accionar();
 }

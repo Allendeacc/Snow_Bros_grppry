@@ -14,7 +14,7 @@ public class HiloEfectos extends Thread{
     private Collection<Efecto> efectos;
     private boolean durmiendo;
 
-    HiloEfectos(Nivel nivel){
+    public HiloEfectos(Nivel nivel){
         durmiendo = true;
         this.nivel = nivel;
         efectos = new LinkedList<Efecto>();

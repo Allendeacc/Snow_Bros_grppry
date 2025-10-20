@@ -1,21 +1,136 @@
 package Juego.Nivel;
 
+import java.util.Collection;
+import java.util.LinkedList;
+import java.util.List;
+
+import Efectos.Efecto;
 import Entidades.Entidad;
+import Entidades.Bro.Bro;
+import Entidades.Enemigos.Enemigo;
+import Hilos.HiloEfectos;
+import Hilos.HiloEnemigos;
+import Juego.Jugador;
+import Juego.SistemaDeColisiones;
+import Observers.ObserverEnemigos;
+import Utilities.Pair;
+import Visitor.MovibleColisionante;
 
 public class Nivel {
 
+    private Bro bro;
+    private Piso[] pisos;
+    private List<Entidad> entidadesActivas;
+    private SistemaDeColisiones sisColisiones;
+    private Collection<MovibleColisionante> moviblesColisionantes;
+    private Collection<Enemigo> enemigos;
+    private Collection<Enemigo> enemigosMatables;
     private CreadorEntidades creadorEntidades;
+    private HiloEnemigos hiloEnemigos;
+    private HiloEfectos hiloEfectos;
+    private ObserverEnemigos observerEnemigos;
+    private Jugador jugador;
+    private int pisoActual;
 
     public final static float GRAVEDAD = 1.5f;
 
+    public Nivel(Piso[] pisos, CreadorEntidades creadorEntidades){
+        pisoActual = 0;
+        this.pisos = pisos;
+        this.creadorEntidades = creadorEntidades;
+        entidadesActivas = new LinkedList<>(); // TODO: podriamos usar un hashmap + ids
+        moviblesColisionantes = new LinkedList<>(); // TODO: podriamos usar un hashmap + ids
+        enemigos = new LinkedList<>(); // TODO: podriamos usar un hashmap + ids
+        enemigosMatables = new LinkedList<>(); // TODO: podriamos usar un hashmap + ids
+        hiloEfectos = new HiloEfectos(this);
+        hiloEnemigos = new HiloEnemigos(this);
+        sisColisiones = new SistemaDeColisiones(moviblesColisionantes);
+        // quizas se deberia registrar aca el observer (no me acuerdo)
+    }
+
     public void eliminarEntidad(Entidad entidad) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'eliminarEntidad'");
+        entidadesActivas.remove(entidad);
+    }
+
+    public void eliminarMovibleColisionante(MovibleColisionante movibleColisionante){
+        moviblesColisionantes.remove(movibleColisionante);
+    }
+
+    public void eliminarEnemigo(Enemigo enemigo){
+        enemigos.remove(enemigo);
+        enemigosMatables.remove(enemigo);
+        if (enemigos.size() == 0) // si la coleccion se vacio, duerme al hiloEnemigos
+            try{
+                hiloEnemigos.wait();
+            }catch(InterruptedException e){
+                e.printStackTrace();
+            } 
+    }
+
+    public void agregarEntidad(Entidad entidad){
+        entidadesActivas.add(entidad);
+    }
+
+    public void agregarEnemigo(Enemigo enemigo){
+        enemigos.add(enemigo);
+        if (!hiloEnemigos.isAlive()) hiloEnemigos.start(); // si no fue iniciado previamente, inica el hiloEnemigos
+        else if (enemigos.size() == 1) hiloEnemigos.notify(); // si la coleccion poseia 0 elementos (antes añadimos uno) despierta al hilo;
+    }
+
+    public void agregarEnemigoMatable(Enemigo enemigo){
+        enemigosMatables.add(enemigo);
+    }
+
+    public void agregarEfecto(Efecto efecto){
+        hiloEfectos.agregarEfecto(efecto);
+    }
+
+    public void agregarPuntaje(int puntaje){
+        jugador.sumarPuntaje(puntaje);
+    }
+
+    public void siguientePiso(){
+        if (pisoActual<pisos.length){
+            cargarPiso(pisoActual);
+            enemigos = new LinkedList<>();
+            entidadesActivas = new LinkedList<>();
+            moviblesColisionantes = new LinkedList<>();
+        } else {
+            //ganaste
+        }
+    }
+
+    private void cargarPiso(int indicePiso){
+        // TODO: cargar piso
+        indicePiso++;
+    }
+
+    public Collection<Enemigo> getEnemigos(){
+        return enemigos;
+    }
+
+    public Collection<Entidad> getEntidades(){
+        return entidadesActivas;
     }
 
     public CreadorEntidades getCreadorDeEntidad(){
         return creadorEntidades;
     }
 
-    public void actualizarEntidades(){}    
+    public Pair<Integer, Integer> calcularSpawn(){
+        // no se si es necesario esto igual
+        // TODO: armar o bien un algoritmo de spawn random o que lo releve de piso
+        int spawnX = 0;
+        int spawnY = 0;
+        Pair<Integer, Integer> spawn = new Pair<Integer,Integer>(spawnX, spawnY);
+        return spawn;
+    }
+
+    public void chequearColisiones(){
+        sisColisiones.detectCollisions(entidadesActivas);
+    }
+
+    public void actualizarEntidades(){
+        // creo que esto ya no va pero lo dejo por si acaso
+    }    
 }
