@@ -1,7 +1,7 @@
 package Entidades;
 
 import Visitor.Colisionable;
-import Juego.Nivel;
+import Juego.Nivel.Nivel;
 import Observers.Observer;
 import Utilities.Pair;
 

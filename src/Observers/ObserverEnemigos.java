@@ -1,7 +1,7 @@
 package Observers;
 
-import Juego.Nivel;
 import Juego.ModosDeJuego.ModoDeJuego;
+import Juego.Nivel.Nivel;
 public class ObserverEnemigos implements Observer{ // Observer Logico
 
     protected Nivel nivelObservado;

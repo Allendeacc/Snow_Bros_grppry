@@ -4,7 +4,7 @@ import java.util.Collection;
 import java.util.LinkedList;
 
 import Efectos.Efecto;
-import Juego.Nivel;
+import Juego.Nivel.Nivel;
 
 public class HiloEfectos extends Thread{
 

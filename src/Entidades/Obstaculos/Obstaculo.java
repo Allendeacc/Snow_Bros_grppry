@@ -2,7 +2,7 @@ package Entidades.Obstaculos;
 
 import Entidades.Entidad;
 import Entidades.Skin;
-import Juego.Nivel;
+import Juego.Nivel.Nivel;
 
 public abstract class Obstaculo extends Entidad{
 

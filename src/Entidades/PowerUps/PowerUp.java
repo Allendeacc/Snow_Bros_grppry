@@ -2,7 +2,7 @@ package Entidades.PowerUps;
 
 import Entidades.Entidad;
 import Entidades.Skin;
-import Juego.Nivel;
+import Juego.Nivel.Nivel;
 
 public abstract class PowerUp extends Entidad{  
     protected static int puntajeObtenido= 300;

@@ -4,18 +4,22 @@ import Entidades.Entidad;
 import Entidades.Enemigos.Enemigo;
 import Entidades.Skin;
 import Entidades.PowerUps.PowerUp;
+import Entidades.Proyectiles.Proyectil;
 import Entidades.BolaDeNieve.BolaDeNieve;
 import Entidades.Obstaculos.Escalera;
-import Entidades.Obstaculos.Obstaculo;
 import Entidades.Obstaculos.Pared;
 import Entidades.Obstaculos.ParedDestructible;
+import Entidades.Obstaculos.SueloResbaladizo;
 import Entidades.Obstaculos.Trampa;
+import Entidades.Plataformas.Plataforma;
+
 import Grafica.ConstantesTeclado;
 
 import Juego.Jugador;
-import Juego.Nivel;
+import Juego.Nivel.Nivel;
 
 import Utilities.Pair;
+import Visitor.MovibleColisionante;
 
 public class Bro extends Entidad implements Visitor.MovibleColisionante {
 
@@ -45,25 +49,30 @@ public class Bro extends Entidad implements Visitor.MovibleColisionante {
         xyposition = checkpoint;
     }
 
-    public void moverse(){
-        
+    public void moverse(float velocidad){
+       velocidadActual = velocidad;
+       switch (direccion){
+            case 'r':{moverADere();}
+            case 'l':{moverAIzq();}
+            case 'u':{saltar();}
+            case 'd':{bajar();}
+       }
+       Observer.actualizar();
     }
 
     private void moverAIzq(){
         direccion = ConstantesTeclado.IZQUIERDA;
         xyposition.setFirst(xyposition.getFirst()-(int)velocidadActual);
-        Observer.actualizar();
     }
 
     private void moverADere(){
         direccion = ConstantesTeclado.DERECHA;
         xyposition.setFirst(xyposition.getFirst()+(int)velocidadActual);
-        Observer.actualizar();
     }
 
     private void saltar(){
+        direccion = ConstantesTeclado.ARRIBA;
         xyposition.setSecond(xyposition.getSecond()+(int)VELOCIDAD_BASE);
-        Observer.actualizar();
     }
 
     private void bajar(){
@@ -91,8 +100,8 @@ public class Bro extends Entidad implements Visitor.MovibleColisionante {
 
     public void setDireccion(char direccion) {
         switch (direccion){
-            case 'r':this.direccion = ConstantesTeclado.DERECHA;
-            case 'l':this.direccion = ConstantesTeclado.IZQUIERDA;
+            case 'r':{this.direccion = ConstantesTeclado.DERECHA; break;}
+            case 'l':{this.direccion = ConstantesTeclado.IZQUIERDA; break;}
         }
     }
 
@@ -110,27 +119,63 @@ public class Bro extends Entidad implements Visitor.MovibleColisionante {
 
     public void visitBro(Bro bro){}
 
-    public void visitTrampa(Trampa trampa){}
+    public void visitTrampa(Trampa trampa){
+        jugador.restarVida();
+        xyposition.setFirst(checkpoint.getFirst());
+        xyposition.setSecond(checkpoint.getSecond());
+    }
 
     public void visitParedDestructible(ParedDestructible plataforma){}
 
-    public void visitEscalera(Escalera escalera){}
+    public void visitEscalera(Escalera escalera){
+        escalera.visitBro(this);
+    }
 
     public void visitPared(Pared pared){}
+
+    public void visitPlataforma(Plataforma plataforma) {
+        plataforma.visitBro(this);
+    }
+
+    public void visitProyectil(Proyectil proyectil) {
+        jugador.restarVida();
+        xyposition.setFirst(checkpoint.getFirst());
+        xyposition.setSecond(checkpoint.getSecond());
+    }
+
+    public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {
+        //TODO
+    }
+
+    public void alterarDanio(int danio){
+        this.danio = danio;
+    }
+
+    public void alterarVelocidad(int velocidad){
+        velocidadActual = velocidad;
+    }
+
+    public void resetarVelocidad(){
+        velocidadActual = VELOCIDAD_BASE;
+    }
+
+    public void resetearDaño(){
+        danio = DANIO_BASE;
+    }
+
+    public void agregarPuntaje(int puntaje){
+        jugador.sumarPuntaje(puntaje);
+    }
+
+    public void setCheckpoint(Pair<Integer,Integer> nuevoCheckpointXY){
+        checkpoint = nuevoCheckpointXY;
+    }
+
+    public void accept(MovibleColisionante colisionante){
+        nivel.actualizarEntidades();
+    }
 
     public void accionar(){
         //TODO
     }
-
-    /*
-
-+ visitPlataforma(plataforma: Plataforma): void
-+ visitProyectil(proyectil: Proyectil): void
-+ moverse(velocidad : float): void
-+ alterarDaño(d int): void
-+ alterarVelocidad(int velo): void
-+ resetarVelocidad(): void
-+ resetearDaño(): void
-+ agregarPuntaje(puntaje: int): void
-+ setCheckpoint(x,y : int): void */
 }

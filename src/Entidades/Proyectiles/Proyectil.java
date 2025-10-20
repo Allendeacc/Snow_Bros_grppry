@@ -2,7 +2,7 @@ package Entidades.Proyectiles;
 
 import Entidades.Entidad;
 import Entidades.Skin;
-import Juego.Nivel;
+import Juego.Nivel.Nivel;
 
 public abstract class Proyectil extends Entidad{ 
 

@@ -1,7 +1,7 @@
 package Entidades.PowerUps;
 
 import Entidades.Skin;
-import Juego.Nivel;
+import Juego.Nivel.Nivel;
 
 public class PocionVerde extends PowerUp {
     
