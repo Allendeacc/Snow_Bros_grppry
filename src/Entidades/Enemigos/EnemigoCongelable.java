@@ -1,7 +1,14 @@
 package Entidades.Enemigos;
 
+import Entidades.Skin;
+import Juego.Nivel.Nivel;
+
 public abstract class EnemigoCongelable extends Enemigo{
     protected  int nivelDeCongelamiento;
+
+    public EnemigoCongelable(int x, int y, Skin skin, Nivel nivel, int[] hitbox) {
+        super(x, y, skin, nivel, hitbox);
+    }
 
     public int getNivelDeCongelamiento(){
         return nivelDeCongelamiento;

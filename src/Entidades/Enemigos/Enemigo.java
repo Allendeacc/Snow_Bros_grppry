@@ -19,6 +19,10 @@ public abstract class Enemigo extends Entidad implements  Colisionable, MovibleC
     protected char direccionActual;
     protected EstadoEnemigo estadoActual;
 
+    public Enemigo(int x, int y, Skin skin, Nivel nivel, int[] hitbox) {
+        super(x, y, skin, nivel, hitbox);
+    }
+
     public int getPuntaje(){
         return puntaje;
     }
