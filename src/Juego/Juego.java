@@ -1,26 +1,36 @@
 package Juego;
 
+import Factories.Alternative1SkinFactory;
+import Factories.BaseSkinFactory;
 import Factories.SkinFactory;
 import Grafica.ControladorGrafica;
 import Hilos.HiloJugador;
 import Juego.ModosDeJuego.*;
+import Sonido.ReproductorDeSonido;
 
 public class Juego implements ControladorJuego{
     private ControladorGrafica controladorGrafica;
-    //private ReproductorDeSonido reproductorDeSonido; TODO
+    private ReproductorDeSonido reproductorDeSonido;
     private ModoDeJuego modoDeJuegoActual;
     private Jugador jugadorActual;
     private HiloJugador hiloJugador;
     private SkinFactory dominioTexturas;
 
     public Juego(ControladorGrafica controladorGrafica){
+        this.controladorGrafica = controladorGrafica;
 
+        dominioTexturas = new BaseSkinFactory();
+        modoDeJuegoActual = new ModoClasico(this);
+        modoDeJuegoActual.getCargadorDeNivel().setSkinFactory(dominioTexturas);
+
+        hiloJugador = new HiloJugador();
+        reproductorDeSonido = new ReproductorDeSonido();
     }
 
     @Override
     public void iniciar() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'iniciar'");
+        modoDeJuegoActual.getNivelActual().iniciarNivel();
+        hiloJugador.start();
     }
 
     public void configurar(){
@@ -33,6 +43,7 @@ public class Juego implements ControladorJuego{
         throw new UnsupportedOperationException("Unimplemented method 'reiniciar'");
     }
 
+    @Override
     public void cambiarModoDeJuego(int modo) {
         switch (modo) {
             case 0: {modoDeJuegoActual = new ModoClasico(this); break;}
@@ -43,8 +54,7 @@ public class Juego implements ControladorJuego{
 
     @Override
     public void cambiarDireccionJugador(char d) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'cambiarDireccionJugador'");
+        jugadorActual.getBro().setDireccion(d);
     }
 
     @Override
@@ -54,25 +64,17 @@ public class Juego implements ControladorJuego{
     }
 
     @Override
-    public void cambiarDominio() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'cambiarDominio'");
-    }
-
-
-
-    @Override
     public void cambiarDominio(String dominio) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'cambiarDominio'");
+        switch (dominio) {
+            case "Clasico":{ dominioTexturas = new BaseSkinFactory(); break;}
+            case "Alternativo":{ dominioTexturas = new Alternative1SkinFactory(); break;}
+        }
     }
-
-
 
     @Override
     public void seleccionarNivel(int nivel) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'seleccionarNivel'");
+        modoDeJuegoActual.getCargadorDeNivel().setSkinFactory(dominioTexturas); //por si cambie el dominio en algun momento
+        modoDeJuegoActual.cargarNivel(nivel);
     }
 
 }

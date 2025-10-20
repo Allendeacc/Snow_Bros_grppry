@@ -1,20 +1,21 @@
 package Juego.Nivel;
 
-import java.util.Collection;
-import java.util.LinkedList;
-import java.util.List;
-
 import Efectos.Efecto;
-import Entidades.Entidad;
 import Entidades.Bro.Bro;
 import Entidades.Enemigos.Enemigo;
+import Entidades.Entidad;
 import Hilos.HiloEfectos;
 import Hilos.HiloEnemigos;
+import Hilos.HiloJugador;
 import Juego.Jugador;
+import Juego.ModosDeJuego.ModoDeJuego;
 import Juego.SistemaDeColisiones;
 import Observers.ObserverEnemigos;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
+import java.util.Collection;
+import java.util.LinkedList;
+import java.util.List;
 
 public class Nivel {
 
@@ -31,6 +32,7 @@ public class Nivel {
     private ObserverEnemigos observerEnemigos;
     private Jugador jugador;
     private int pisoActual;
+    private ModoDeJuego modoDeJuego;
 
     public final static float GRAVEDAD = 1.5f;
 
@@ -38,6 +40,7 @@ public class Nivel {
         pisoActual = 0;
         this.pisos = pisos;
         this.creadorEntidades = creadorEntidades;
+        
         entidadesActivas = new LinkedList<>(); // TODO: podriamos usar un hashmap + ids
         moviblesColisionantes = new LinkedList<>(); // TODO: podriamos usar un hashmap + ids
         enemigos = new LinkedList<>(); // TODO: podriamos usar un hashmap + ids
@@ -59,7 +62,7 @@ public class Nivel {
     public void eliminarEnemigo(Enemigo enemigo){
         enemigos.remove(enemigo);
         enemigosMatables.remove(enemigo);
-        if (enemigos.size() == 0) // si la coleccion se vacio, duerme al hiloEnemigos
+        if (enemigos.isEmpty()) // si la coleccion se vacio, duerme al hiloEnemigos
             try{
                 hiloEnemigos.wait();
             }catch(InterruptedException e){
@@ -96,7 +99,7 @@ public class Nivel {
             entidadesActivas = new LinkedList<>();
             moviblesColisionantes = new LinkedList<>();
         } else {
-            //ganaste
+            //seGano
         }
     }
 
@@ -122,7 +125,7 @@ public class Nivel {
         // TODO: armar o bien un algoritmo de spawn random o que lo releve de piso
         int spawnX = 0;
         int spawnY = 0;
-        Pair<Integer, Integer> spawn = new Pair<Integer,Integer>(spawnX, spawnY);
+        Pair<Integer, Integer> spawn = new Pair<>(spawnX, spawnY);
         return spawn;
     }
 
@@ -132,5 +135,15 @@ public class Nivel {
 
     public void actualizarEntidades(){
         // creo que esto ya no va pero lo dejo por si acaso
-    }    
+    }   
+    
+    public void setModoDeJuego(ModoDeJuego modoDeJuego){
+        this.modoDeJuego = modoDeJuego;
+    }
+
+    public void iniciarNivel(){
+        cargarPiso(pisoActual);
+        hiloEnemigos.start();
+        hiloEfectos.start();
+    }
 }

@@ -5,17 +5,21 @@ import Juego.Nivel.Nivel;
 
 public class HiloEnemigos extends Thread{
     
-    private Nivel nivel;
+    private final Nivel nivel;
 
     public HiloEnemigos(Nivel nivel){
         this.nivel = nivel;
     }
 
+    @Override
     public void run(){
         for (Enemigo enemigo : nivel.getEnemigos()) {
             enemigo.accionar();
         }
-        sleep(500); // TODO: ver valores
+        try {
+            sleep(500); // TODO: ver valores
+        } catch (InterruptedException ex) {
+        }
     }
     
 }
