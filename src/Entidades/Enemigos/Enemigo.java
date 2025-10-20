@@ -13,7 +13,7 @@ import Entidades.Plataformas.Plataforma;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
 
-public abstract class Enemigo extends Entidad implements  Colisionable, MovibleColisionante {
+public abstract class Enemigo extends Entidad {
     protected float velocidad;
     protected int puntaje;
     protected char direccionActual;
