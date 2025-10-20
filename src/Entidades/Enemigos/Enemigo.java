@@ -1,4 +1,4 @@
-public package Entidades.Enemigos;
+package Entidades.Enemigos;
 
 import Entidades.Entidad;
 import Entidades.Skin;
