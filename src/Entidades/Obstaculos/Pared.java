@@ -2,7 +2,7 @@ package Entidades.Obstaculos;
 
 import Entidades.Entidad;
 import Entidades.Skin;
-import Juego.Nivel;
+import Juego.Nivel.Nivel;
 
 public class Pared extends Entidad {
     public Pared(int x, int y, Skin skin, Nivel nivel){

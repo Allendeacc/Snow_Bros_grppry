@@ -1,7 +1,7 @@
 package Entidades.Proyectiles;
 
 import Entidades.Skin;
-import Juego.Nivel;
+import Juego.Nivel.Nivel;
 
 public class BolaDeFuego extends Proyectil  {
     

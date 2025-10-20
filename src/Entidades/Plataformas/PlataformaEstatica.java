@@ -1,7 +1,7 @@
 package Entidades.Plataformas;
 
 import Entidades.Skin;
-import Juego.Nivel;
+import Juego.Nivel.Nivel;
 
 public class PlataformaEstatica extends Plataforma{
     

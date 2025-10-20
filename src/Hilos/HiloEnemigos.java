@@ -1,7 +1,7 @@
 package Hilos;
 
-import Juego.Nivel;
 import Entidades.Enemigos.Enemigo;
+import Juego.Nivel.Nivel;
 
 public class HiloEnemigos extends Thread{
     

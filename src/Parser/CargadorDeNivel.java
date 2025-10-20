@@ -6,7 +6,7 @@ import java.util.LinkedList;
 import java.util.List;
 
 import Factories.SkinFactory;
-import Juego.Nivel;
+import Juego.Nivel.Nivel;
 
 public class CargadorDeNivel {
 

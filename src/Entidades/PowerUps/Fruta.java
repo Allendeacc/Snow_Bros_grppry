@@ -1,7 +1,7 @@
 package Entidades.PowerUps;
 
 import Entidades.Skin;
-import Juego.Nivel;
+import Juego.Nivel.Nivel;
 
 public class Fruta extends PowerUp {
     public Fruta(int x, int y, Skin skin, Nivel nivel){

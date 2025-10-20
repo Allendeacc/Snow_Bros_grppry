@@ -1,6 +1,7 @@
 package Juego.ModosDeJuego;
 
 import Juego.*;
+import Juego.Nivel.Nivel;
 import Parser.CargadorDeNivel;
 
 public abstract class ModoDeJuego{

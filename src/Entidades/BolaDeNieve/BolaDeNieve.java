@@ -12,7 +12,7 @@ import Entidades.Obstaculos.Trampa;
 import Entidades.Plataformas.Plataforma;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
-import Juego.Nivel;
+import Juego.Nivel.Nivel;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
 

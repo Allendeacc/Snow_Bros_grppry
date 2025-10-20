@@ -1,7 +1,7 @@
 package Entidades.Plataformas;
 
 import Entidades.*;
-import Juego.Nivel;
+import Juego.Nivel.Nivel;
 
 public class PlataformaMovil extends Plataforma {
     protected float Velocidad;
