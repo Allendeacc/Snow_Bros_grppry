@@ -4,10 +4,17 @@ import Visitor.MovibleColisionante;
 
 public class Fantasma extends EnemigoNoCongelable{
 
-    @Override
-    public void accept(MovibleColisionante colisionante) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'accept'");
+    //TODO
+    public void updateEstado(){
+
+    }
+
+    public void recibirAtaque(int danio){
+
+    }
+
+    public void accionar(){
+
     }
     
 }

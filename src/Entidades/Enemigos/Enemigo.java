@@ -4,11 +4,16 @@ import Entidades.Entidad;
 import Entidades.Skin;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigo;
+import Visitor.Colisionable;
+import Visitor.MovibleColisionante;
 import Entidades.BolaDeNieve.BolaDeNieve;
+import Entidades.Bro.Bro;
 import Entidades.Obstaculos.Obstaculo;
+import Entidades.Plataformas.Plataforma;
+import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
 
-public abstract class Enemigo extends Entidad implements {
+public abstract class Enemigo extends Entidad implements  Colisionable, MovibleColisionante {
     protected float velocidad;
     protected int puntaje;
     protected char direccionActual;
