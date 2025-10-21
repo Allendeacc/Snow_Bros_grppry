@@ -2,6 +2,7 @@ package Entidades.Enemigos;
 
 import Entidades.Skin;
 import Juego.Nivel.Nivel;
+import States.EnemigoNoCongelable;
 import Visitor.MovibleColisionante;
 
 public class Fantasma extends EnemigoNoCongelable{

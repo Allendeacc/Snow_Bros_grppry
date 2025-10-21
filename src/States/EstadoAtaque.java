@@ -1,16 +1,16 @@
 package States;
 
+import Entidades.Enemigos.Enemigo;
+
 public class EstadoAtaque implements EstadoEnemigo {
 
     private Enemigo enemigo;
-    public EstadoAtaque(){
-
+    public EstadoAtaque(Enemigo enemigo){
+        this.enemigo = enemigo;
     }
-    
-    @Override
-    public void accionar() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'accionar'");
+
+    public void accionar(){
+        enemigo.moverse(enemigo.getVelocidad());
     }
     
 }

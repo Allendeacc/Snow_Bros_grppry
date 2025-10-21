@@ -1,6 +1,7 @@
-package Entidades.Enemigos;
+package States;
 
 import Entidades.Skin;
+import Entidades.Enemigos.Enemigo;
 import Juego.Nivel.Nivel;
 
 public abstract class EnemigoNoCongelable extends Enemigo{
