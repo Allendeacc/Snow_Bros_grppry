@@ -1,26 +1,23 @@
 package Efectos;
 
-import Entidades.Bro.Bro;
 import Juego.Nivel.Nivel;
 
 public class EfectoDetenerEnemigos extends Efecto{
 
     private Nivel nivel;
 
-    public EfectoVelocidad(Bro bro){
-        sujetoAfectado = bro;
+    public EfectoDetenerEnemigos(Nivel nivel){
+        this.nivel = nivel;
     }
 
     @Override
     public void eliminarEfecto() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'eliminarEfecto'");
+        nivel.renaudarHiloEnemigos();
     }
 
     @Override
     public void aplicarEfecto() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'aplicarEfecto'");
+        nivel.detenerHiloEnemigos();
     }
 
     

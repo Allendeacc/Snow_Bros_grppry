@@ -1,26 +1,23 @@
 package Efectos;
 
 import Entidades.Bro.Bro;
-import Juego.Nivel.Nivel;
 
 public class EfectoMasDanio extends Efecto {
 
     private Bro sujetoAfectado;
 
-    public EfectoMasDanio(Bro sujetoAfectado){
-
+    public EfectoMasDanio(Bro bro){
+        sujetoAfectado = bro;
     }
 
     @Override
     public void eliminarEfecto() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'eliminarEfecto'");
+        sujetoAfectado.resetearDanio();
     }
 
     @Override
     public void aplicarEfecto() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'aplicarEfecto'");
+        sujetoAfectado.alterarDanio(10);
     }
     
 }

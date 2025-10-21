@@ -166,4 +166,16 @@ public class Nivel {
         this.bro = bro;
         jugadorActual.setBro(bro);
     }
+
+    public void detenerHiloEnemigos(){
+        try {
+            hiloEnemigos.wait();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void renaudarHiloEnemigos(){
+        hiloEnemigos.notify();
+    }
 }

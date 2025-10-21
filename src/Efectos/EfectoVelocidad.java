@@ -1,7 +1,6 @@
 package Efectos;
 
 import Entidades.Bro.Bro;
-import Juego.Nivel.Nivel;
 
 public class EfectoVelocidad extends Efecto{
 
@@ -13,14 +12,12 @@ public class EfectoVelocidad extends Efecto{
 
     @Override
     public void eliminarEfecto() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'eliminarEfecto'");
+        sujetoAfectado.resetarVelocidad();
     }
 
     @Override
     public void aplicarEfecto() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'aplicarEfecto'");
+        sujetoAfectado.alterarVelocidad(10);
     }
 
     

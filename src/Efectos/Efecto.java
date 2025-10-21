@@ -1,7 +1,6 @@
 package Efectos;
 
 import Hilos.HiloEfectos;
-import Juego.Nivel.Nivel;
 
 public abstract class Efecto {
 
