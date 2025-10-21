@@ -15,9 +15,10 @@ public class ObserverEntidad extends ObserverGrafico{
     }
 
     public void actualizar() {
+        System.out.println("me actualize");
         // Actualiza la imagen
 		//String texturaActual = entidadObservada.getSkin().getTexturaActual(); // TO DO
-        //ImageIcon icono = new ImageIcon(getClass().getClassLoader().getResource(texturaActual)); // del profe
+        //ImageIcon icono = new ImageIcon(getClass().getClassLoader().getResource(texturaActual));
         ImageIcon icono = new ImageIcon(getClass().getClassLoader().getResource("Assets/img/dominioclasico/bro/static_right.png")); // del profe
 		setIcon(icono);
 

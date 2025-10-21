@@ -17,16 +17,16 @@ import Grafica.ConstantesTeclado;
 
 import Juego.Jugador;
 import Juego.Nivel.Nivel;
-
+import Observers.ObserverEntidad;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
 
-public class Bro extends Entidad implements Visitor.MovibleColisionante {
+public class Bro extends Entidad implements MovibleColisionante {
 
     protected Jugador jugador;
 
     private static final int DANIO_BASE = 1;
-    private static final float VELOCIDAD_BASE = 3;
+    private static final float VELOCIDAD_BASE = 20;
 
     protected int danio;
     protected char direccion;
@@ -38,6 +38,7 @@ public class Bro extends Entidad implements Visitor.MovibleColisionante {
         danio = DANIO_BASE;
         direccion = ConstantesTeclado.DERECHA;
         velocidadActual = VELOCIDAD_BASE;
+        observer = new ObserverEntidad(this);
     }
 
     public void agregarVida(){
@@ -57,7 +58,8 @@ public class Bro extends Entidad implements Visitor.MovibleColisionante {
             case 'u':{saltar(); break;}
             case 'd':{bajar(); break;}
        }
-       Observer.actualizar();
+       System.out.println("me movi");
+       observer.actualizar();
     }
 
     private void moverAIzq(){

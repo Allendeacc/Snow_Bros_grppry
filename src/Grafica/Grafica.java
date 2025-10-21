@@ -46,12 +46,23 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
     protected void registrarOyenteVentana(){
         ventana.addKeyListener(new KeyAdapter(){
             public void keyPressed(KeyEvent e){
-                    if (panelActual == panelNivel){
-                    if (e.getKeyCode() == KeyEvent.VK_A || e.getKeyCode() == KeyEvent.VK_LEFT) juego.cambiarDireccionJugador(ConstantesTeclado.IZQUIERDA);
-                    if (e.getKeyCode() == KeyEvent.VK_S || e.getKeyCode() == KeyEvent.VK_DOWN) juego.cambiarDireccionJugador(ConstantesTeclado.ABAJO);
-                    if (e.getKeyCode() == KeyEvent.VK_D || e.getKeyCode() == KeyEvent.VK_RIGHT) juego.cambiarDireccionJugador(ConstantesTeclado.DERECHA);
-                    if (e.getKeyCode() == KeyEvent.VK_W || e.getKeyCode() == KeyEvent.VK_UP) juego.cambiarDireccionJugador(ConstantesTeclado.ARRIBA);
-                    if (e.getKeyCode() == KeyEvent.VK_SPACE) juego.atacar();
+                if (panelActual == panelNivel){
+                    if (e.getKeyCode() == KeyEvent.VK_A || e.getKeyCode() == KeyEvent.VK_LEFT){
+                        juego.cambiarPosicionBro(ConstantesTeclado.IZQUIERDA);
+                    }
+                    if (e.getKeyCode() == KeyEvent.VK_S || e.getKeyCode() == KeyEvent.VK_DOWN){
+                        juego.cambiarPosicionBro(ConstantesTeclado.ABAJO);
+                    }    
+                    if (e.getKeyCode() == KeyEvent.VK_D || e.getKeyCode() == KeyEvent.VK_RIGHT){
+                        juego.cambiarPosicionBro(ConstantesTeclado.DERECHA);
+                    }
+                    if (e.getKeyCode() == KeyEvent.VK_W || e.getKeyCode() == KeyEvent.VK_UP){
+                        juego.cambiarPosicionBro(ConstantesTeclado.ARRIBA);
+                    }
+                    if (e.getKeyCode() == KeyEvent.VK_SPACE){
+                        juego.atacar();
+                    }
+                    refrescar();
                 }
             }
         });

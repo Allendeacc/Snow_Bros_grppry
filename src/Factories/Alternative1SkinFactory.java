@@ -6,7 +6,7 @@ public class Alternative1SkinFactory implements SkinFactory{
     String raiz;
 
     public Alternative1SkinFactory(){
-        raiz = "src/Assets/img/dominioclasico/";
+        raiz = "src/Assets/img/dominioalternativo/";
     }
 
     @Override

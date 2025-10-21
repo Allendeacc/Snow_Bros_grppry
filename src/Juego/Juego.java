@@ -36,7 +36,7 @@ public class Juego implements ControladorJuego{
     public void iniciar() {
         modoDeJuegoActual.getNivelActual().iniciarNivel();
 
-        jugadorActual.setBro(new Bro(0, 0, dominioTexturas.crearSkinBro(), modoDeJuegoActual.getNivelActual()));
+        jugadorActual.setBro(new Bro(300, 300, dominioTexturas.crearSkinBro(), modoDeJuegoActual.getNivelActual()));
         registrarEntidad(jugadorActual.getBro());
         //TODO HARDCODEO MAL MAL MAL!!!!!!''''1!!!
 
@@ -64,8 +64,9 @@ public class Juego implements ControladorJuego{
     }
 
     @Override
-    public void cambiarDireccionJugador(char d) {
+    public void cambiarPosicionBro(char d) {
         jugadorActual.getBro().setDireccion(d);
+        jugadorActual.getBro().moverse(100); //TODO HARDCODE ME ENCANTA EL HARDCODE 
     }
 
     @Override
