@@ -1,0 +1,187 @@
+package Factories;
+
+import Entidades.Skin;
+
+public class BaseSkinFactory implements SkinFactory{
+    String raiz;
+
+    public BaseSkinFactory(){
+        raiz = "Assets/img/dominioclasico/";
+    }
+
+    @Override
+    public Skin crearSkinDemonioRojo() {
+        Skin res = new Skin();
+        res.setTexturas("static_l", new String[] {raiz+"demonioRojo/static_left.png"});
+        return res;
+    }
+
+    @Override
+    public Skin crearSkinTrollAmarillo(){
+        Skin res = new Skin();
+        res.setTexturas("static_l", new String[] {raiz+"trollAmarillo/static_left.png"});
+        return res;
+    }
+
+    @Override
+    public Skin crearSkinRanaDeFuego() {
+        Skin res = new Skin();
+        return res;
+    }
+
+    @Override
+    public Skin crearSkinFantasma() {
+        Skin res = new Skin();
+        return res;
+    }
+
+    @Override
+    public Skin crearSkinCalabaza() {
+        Skin res = new Skin();
+        return res;
+    }
+
+    @Override
+    public Skin crearSkinLlamarada() {
+        Skin res = new Skin();
+        return res;
+    }
+
+    @Override
+    public Skin crearSkinBomba() {
+        Skin res = new Skin();
+        return res;
+    }
+
+    @Override
+    public Skin crearSkinBolaDeFuego() {
+        Skin res = new Skin();
+        return res;
+    }
+
+    @Override
+    public Skin crearSkinBro() {
+        Skin res = new Skin();
+<<<<<<< HEAD
+
+        res.setTexturas("static_l", new String[] {raiz+"bro/static_left.png"});
+        res.setTexturas("static_r", new String[] {raiz+"bro/static_right.png"});
+=======
+        res.setTexturas("static-l", new String[] {raiz+"bro/static_left.png"});
+        res.setTexturas("static-r", new String[] {raiz+"bro/static_right.png"});
+>>>>>>> 7a45c0424a3ced08252128be1da2e353edb8016d
+        return res;
+    }
+
+    @Override
+    public Skin crearSkinBolaDeNieve() {
+        Skin res = new Skin();
+        return res;
+    }
+
+    @Override
+    public Skin crearSkinMoghera() {
+        Skin res = new Skin();
+        return res;
+    }
+
+    @Override
+    public Skin crearSkinKamakichi() {
+        Skin res = new Skin();
+        return res;
+    }
+
+    @Override
+    public Skin crearSkinPlataformaMovible() {
+        Skin res = new Skin();
+        return res;
+        
+    }
+
+    @Override
+    public Skin crearSkinPlataformaEstatica() {
+        Skin res = new Skin();
+
+        res.setTexturas("static_l", new String[] {
+            raiz+"plataformaEstatica/plataforma1.png", 
+            raiz+"plataformaEstatica/plataforma2.png",
+            raiz+"plataformaEstatica/plataforma3.png",
+            raiz+"plataformaEstatica/plataforma4.png",
+            raiz+"plataformaEstatica/plataforma5.png"
+        });
+
+        return res;
+        
+    }
+
+    @Override
+    public Skin crearSkinPlataformaQuebradiza() {
+        Skin res = new Skin();
+        return res;
+    }
+
+    @Override
+    public Skin crearSkinEscalera() {
+        Skin res = new Skin();
+        return res;
+        
+    }
+
+    @Override
+    public Skin crearSkinPocionAzul() {
+        Skin res = new Skin();
+        res.setTexturas("static", new String[] {raiz+"pocion/azul.png"});
+        return res;
+    }
+
+    @Override
+    public Skin crearSkinPocionRoja() {
+        Skin res = new Skin();
+        res.setTexturas("static", new String[] {raiz+"pocion/roja.png"});
+        return res;
+    }
+
+    @Override
+    public Skin crearSkinPocionVerde() {
+        Skin res = new Skin();
+        res.setTexturas("static", new String[] {raiz+"pocion/verde.png"});
+        return res;
+    }
+
+    @Override
+    public Skin crearSkinFruta() {
+        Skin res = new Skin();
+        return res;
+    }
+
+    @Override
+    public Skin crearSkinVidaExtra() {
+        Skin res = new Skin();
+        return res;
+    }
+
+    @Override
+    public Skin crearSkinSueloResbaladizo() {
+        Skin res = new Skin();
+        return res;
+    }
+
+    @Override
+    public Skin crearSkinTrampa() {
+        Skin res = new Skin();
+        return res;
+    }
+
+    @Override
+    public Skin crearSkinPared() {
+        Skin res = new Skin();
+        return res;
+    }
+
+    @Override
+    public Skin crearSkinParedDestructible() {
+        Skin res = new Skin();
+        return res;
+    }
+
+}
