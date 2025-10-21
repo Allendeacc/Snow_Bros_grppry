@@ -47,16 +47,41 @@ public class CreadorEntidades {
                 nivel.agregarEnemigoMatable((Enemigo)entidadCreada);
                 break;
             } 
-            case ConstanteEntidades.kamakichi:/*{entidadCreada = new Kamakichi(x,y,skinFactory.crearSkinKamakichi(),nivel,true);
-                nivel.agregarEnemigo(entidadCreada); nivel.agregarEnemigoMatable(entidadCreada); break;}*/
-            case ConstanteEntidades.moghera:/*{entidadCreada = new Moghera(x,y,skinFactory.crearSkinMoghera(),nivel,true);
-                nivel.agregarEnemigo(entidadCreada); nivel.agregarEnemigoMatable(entidadCreada); break;}*/
-            case ConstanteEntidades.ranaDeFuego:/*{entidadCreada = new RanaDeFuego(x,y,skinFactory.crearSkinRanaDeFuego(),nivel,true);
-                nivel.agregarEnemigo(entidadCreada); nivel.agregarEnemigoMatable(entidadCreada); break;}*/
-            case ConstanteEntidades.fantasma:/*{entidadCreada = new Fantasma(x,y,skinFactory.crearSkinFantasma(),nivel,true);
-                nivel.agregarEnemigo(entidadCreada); break;}*/
-            case ConstanteEntidades.calabaza:/*{entidadCreada = new Calabaza(x,y,skinFactory.crearSkinCalabaza(),nivel,true);//direccion derecha a todos los enemigos
-                nivel.agregarEnemigo(entidadCreada); break;}*/
+            
+            case ConstanteEntidades.kamakichi:{
+                entidadCreada = new Kamakichi(x,y,skinFactory.crearSkinKamakichi(),nivel);
+                nivel.agregarEnemigo((Enemigo)entidadCreada); 
+                nivel.agregarEnemigoMatable((Enemigo)entidadCreada);
+                break;
+            }
+
+            case ConstanteEntidades.moghera:{entidadCreada = new Moghera(x,y,skinFactory.crearSkinMoghera(),nivel);
+                nivel.agregarEnemigo((Enemigo)entidadCreada); 
+                nivel.agregarEnemigoMatable((Enemigo)entidadCreada);
+                break;
+            }
+
+            case ConstanteEntidades.ranaDeFuego:{
+                entidadCreada = new RanaDeFuego(x,y,skinFactory.crearSkinRanaDeFuego(),nivel);
+                nivel.agregarEnemigo((Enemigo)entidadCreada); 
+                nivel.agregarEnemigoMatable((Enemigo)entidadCreada); 
+                break;
+            }
+
+            case ConstanteEntidades.fantasma:{
+                entidadCreada = new Fantasma(x,y,skinFactory.crearSkinFantasma(),nivel);
+                nivel.agregarEnemigo((Enemigo)entidadCreada); 
+                nivel.agregarEnemigoMatable((Enemigo)entidadCreada);
+                break;
+            }
+
+            case ConstanteEntidades.calabaza:{
+                entidadCreada = new Calabaza(x,y,skinFactory.crearSkinCalabaza(),nivel);
+                nivel.agregarEnemigo((Enemigo)entidadCreada); 
+                nivel.agregarEnemigoMatable((Enemigo)entidadCreada);
+                break;
+            }
+            
             case ConstanteEntidades.trampa:{entidadCreada = new Trampa(x,y,skinFactory.crearSkinTrampa(),nivel); break;}
             case ConstanteEntidades.pared:{
                 entidadCreada = new Pared(x,y,skinFactory.crearSkinPared(),nivel);

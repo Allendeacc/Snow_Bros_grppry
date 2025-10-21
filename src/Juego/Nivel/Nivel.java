@@ -110,7 +110,7 @@ public class Nivel {
         for (int i = 0; i < mapaPisoActual.length; i++){
             for(int j = 0; j < mapaPisoActual[0].length; j++){
                 char entidad = mapaPisoActual[i][j];
-                if (entidad != ' ') creadorEntidades.createEntity(entidad, j*ConstantesVista.PANEL_ANCHO/mapaPisoActual[0].length, i*ConstantesVista.PANEL_ALTO/mapaPisoActual.length, 'l');
+                if (entidad != ' ') creadorEntidades.createEntity(entidad, j*ConstantesVista.PANEL_ANCHO/mapaPisoActual[0].length, i*ConstantesVista.PANEL_ALTO/mapaPisoActual.length);
             }
         }
         indicePiso++;
