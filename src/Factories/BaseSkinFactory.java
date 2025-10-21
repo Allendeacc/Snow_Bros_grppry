@@ -12,12 +12,16 @@ public class BaseSkinFactory implements SkinFactory{
     @Override
     public Skin crearSkinDemonioRojo() {
         Skin res = new Skin();
+        res.setTexturas("static_l", new String[] {raiz+"demonioRojo/static_left.png"});
+
         return res;
     }
 
     @Override
     public Skin crearSkinTrollAmarillo(){
         Skin res = new Skin();
+        res.setTexturas("static_l", new String[] {raiz+"trollAmarillo/static_left.png"});
+
         return res;
     }
 
