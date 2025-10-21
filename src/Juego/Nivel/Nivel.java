@@ -3,11 +3,10 @@ package Juego.Nivel;
 import Efectos.Efecto;
 import Entidades.Bro.Bro;
 import Entidades.Enemigos.Enemigo;
-import Grafica.ConstantesVista;
 import Entidades.Entidad;
+import Grafica.ConstantesVista;
 import Hilos.HiloEfectos;
 import Hilos.HiloEnemigos;
-import Hilos.HiloJugador;
 import Juego.Jugador;
 import Juego.ModosDeJuego.ModoDeJuego;
 import Juego.SistemaDeColisiones;
@@ -31,7 +30,7 @@ public class Nivel {
     private HiloEnemigos hiloEnemigos;
     private HiloEfectos hiloEfectos;
     private ObserverEnemigos observerEnemigos;
-    private Jugador jugador;
+    private Jugador jugadorActual;
     private int pisoActual;
     private ModoDeJuego modoDeJuego;
 
@@ -92,7 +91,7 @@ public class Nivel {
     }
 
     public void agregarPuntaje(int puntaje){
-        jugador.sumarPuntaje(puntaje);
+        jugadorActual.sumarPuntaje(puntaje);
     }
 
     public void siguientePiso(){
@@ -154,5 +153,9 @@ public class Nivel {
         cargarPiso(0);
         //hiloEnemigos.start();
         //hiloEfectos.start();
+    }
+
+    public void setBro(Bro bro){
+        this.bro = bro;
     }
 }
