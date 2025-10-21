@@ -1,6 +1,7 @@
 package Entidades.Plataformas;
 
 import Entidades.*;
+import Entidades.Bro.Bro;
 import Entidades.Obstaculos.Pared;
 import Juego.Nivel.Nivel;
 import Visitor.MovibleColisionante;
@@ -27,7 +28,13 @@ public class PlataformaMovil extends Plataforma {
         throw new UnsupportedOperationException("Unimplemented method 'visitPared'");
     }
 
-    
+    public void visitBro(Bro bro) {
+        int xDeBro= bro.getPosition().getFirst();
+        int yDeBro= bro.getPosition().getSecond();
+        if(yDeBro>xyposition.getSecond()){
+            //TODO
+        }
+    } 
 
     /*
     public void visitPowerUp(PowerUp powerUp){

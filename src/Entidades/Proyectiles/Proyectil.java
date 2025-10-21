@@ -2,9 +2,20 @@ package Entidades.Proyectiles;
 
 import Entidades.Entidad;
 import Entidades.Skin;
+import Entidades.BolaDeNieve.BolaDeNieve;
+import Entidades.Bro.Bro;
+import Entidades.Enemigos.Enemigo;
+import Entidades.Obstaculos.Escalera;
+import Entidades.Obstaculos.Pared;
+import Entidades.Obstaculos.ParedDestructible;
+import Entidades.Obstaculos.SueloResbaladizo;
+import Entidades.Obstaculos.Trampa;
+import Entidades.Plataformas.Plataforma;
+import Entidades.PowerUps.PowerUp;
 import Juego.Nivel.Nivel;
+import Visitor.MovibleColisionante;
 
-public abstract class Proyectil extends Entidad{ 
+public abstract class Proyectil extends Entidad implements MovibleColisionante{ 
     protected char direccion; // r right, l left, u up, d down
     protected float velocidad;
 
@@ -13,4 +24,42 @@ public abstract class Proyectil extends Entidad{
     }
 
     public abstract void moverse(float velocidad);
+    public void visitPowerUp(PowerUp powerUp){
+        powerUp.aplicarEfecto();
+    }
+
+    public void visitEnemigo(Enemigo enemigo){}
+
+    public void visitBolaDeNieve(BolaDeNieve boladenieve){}
+
+    public void visitBro(Bro bro){
+        bro.visitProyectil(this);
+    }
+
+    public void visitTrampa(Trampa trampa){}
+
+    public void visitParedDestructible(ParedDestructible plataforma){
+        nivel.eliminarMovibleColisionante(this);
+        nivel.eliminarEntidad(this);
+    }
+
+    public void visitEscalera(Escalera escalera){}
+
+    public void visitPared(Pared pared){
+        nivel.eliminarMovibleColisionante(this);
+        nivel.eliminarEntidad(this);
+    }
+
+    public void visitPlataforma(Plataforma plataforma) {
+        nivel.eliminarMovibleColisionante(this);
+        nivel.eliminarEntidad(this);
+    }
+
+    public void visitProyectil(Proyectil proyectil) {}
+
+    public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {}
+
+    public void accept(MovibleColisionante colisionante){
+        colisionante.visitProyectil(this);
+    }
 }

@@ -22,12 +22,4 @@ public class Llamarada extends Proyectil {
         
        observer.actualizar();
     }
-
-    public void accept(MovibleColisionante colisionante) {
-        colisionante.visitProyectil(this);
-    }
-
-    public void visitPared(Pared pared) {
-        nivel.eliminarEntidad(this);
-    }
 }
