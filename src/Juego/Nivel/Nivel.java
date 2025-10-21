@@ -72,6 +72,7 @@ public class Nivel {
 
     public void agregarEntidad(Entidad entidad){
         entidadesActivas.add(entidad);
+        entidad.setObserver(modoDeJuego.registrarEntidad(entidad));
     }
 
     public void agregarEnemigo(Enemigo enemigo){

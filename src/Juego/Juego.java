@@ -1,5 +1,6 @@
 package Juego;
 
+import Entidades.Entidad;
 import Entidades.Bro.Bro;
 import Factories.Alternative1SkinFactory;
 import Factories.BaseSkinFactory;
@@ -7,6 +8,7 @@ import Factories.SkinFactory;
 import Grafica.ControladorGrafica;
 import Hilos.HiloJugador;
 import Juego.ModosDeJuego.*;
+import Observers.Observer;
 import Sonido.ReproductorDeSonido;
 
 public class Juego implements ControladorJuego{
@@ -34,7 +36,9 @@ public class Juego implements ControladorJuego{
     public void iniciar() {
         modoDeJuegoActual.getNivelActual().iniciarNivel();
 
-        jugadorActual.setBro(new Bro(0, 0, null, modoDeJuegoActual.getNivelActual())); //TODO HARDCODEO MAL MAL MAL!!!!!!''''1!!!
+        jugadorActual.setBro(new Bro(0, 0, dominioTexturas.crearSkinBro(), modoDeJuegoActual.getNivelActual()));
+        registrarEntidad(jugadorActual.getBro());
+        //TODO HARDCODEO MAL MAL MAL!!!!!!''''1!!!
 
         hiloJugador.setBro(jugadorActual.getBro());
         hiloJugador.start();
@@ -82,6 +86,10 @@ public class Juego implements ControladorJuego{
     public void seleccionarNivel(int nivel) {
         modoDeJuegoActual.getCargadorDeNivel().setSkinFactory(dominioTexturas); //por si cambie el dominio en algun momento
         modoDeJuegoActual.cargarNivel(nivel);
+    }
+
+    public Observer registrarEntidad(Entidad entidad){
+        return controladorGrafica.registrarEntidad(entidad);
     }
 
 }

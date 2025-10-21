@@ -1,7 +1,9 @@
 package Juego.ModosDeJuego;
 
+import Entidades.Entidad;
 import Juego.*;
 import Juego.Nivel.Nivel;
+import Observers.Observer;
 import Parser.CargadorDeNivel;
 
 public abstract class ModoDeJuego{
@@ -30,5 +32,9 @@ public abstract class ModoDeJuego{
 
     public CargadorDeNivel getCargadorDeNivel(){
         return cargNivel;
+    }
+
+    public Observer registrarEntidad(Entidad entidad){
+        return juego.registrarEntidad(entidad);
     }
 }

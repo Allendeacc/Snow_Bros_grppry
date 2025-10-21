@@ -10,7 +10,7 @@ public abstract class Entidad implements Colisionable {
     protected int[] hitbox;
     protected Nivel nivel;
     protected Skin skin;
-    protected Observer Observer;
+    protected Observer observer;
 
     public Entidad(int x, int y, Skin skin, Nivel nivel, int[] hitbox){
         xyposition = new Pair<>(x,y);
@@ -43,4 +43,7 @@ public abstract class Entidad implements Colisionable {
         nivel.eliminarEntidad(this);
     }
 
+    public void setObserver(Observer observer){
+        this.observer = observer;
+    }
 }
