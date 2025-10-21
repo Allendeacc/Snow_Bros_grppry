@@ -62,7 +62,6 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
                     if (e.getKeyCode() == KeyEvent.VK_SPACE){
                         juego.atacar();
                     }
-                    refrescar();
                 }
             }
         });

@@ -53,12 +53,11 @@ public class Bro extends Entidad implements MovibleColisionante {
     public void moverse(float velocidad){
        velocidadActual = velocidad;
        switch (direccion){
-            case 'r':{moverADere(); break;}
-            case 'l':{moverAIzq(); break;}
-            case 'u':{saltar(); break;}
-            case 'd':{bajar(); break;}
+            case 'r':{moverADere();break;}
+            case 'l':{moverAIzq();break;}
+            case 'u':{saltar();break;}
+            case 'd':{bajar();break;}
        }
-       System.out.println("me movi");
        observer.actualizar();
     }
 
@@ -78,7 +77,8 @@ public class Bro extends Entidad implements MovibleColisionante {
     }
 
     private void bajar(){
-        //TODO
+        direccion = ConstantesTeclado.ABAJO;
+        xyposition.setSecond(xyposition.getSecond()-(int)VELOCIDAD_BASE);
     }
 
     public void invocar(){
