@@ -11,21 +11,27 @@ public class Bomba extends Proyectil{
         super(x,y,skin,nivel);
     }
 
-    @Override
+     public void moverse(float velocidad){
+        this.velocidad= velocidad;
+        //TODO
+        if(direccion== 'l'){
+            xyposition.setFirst(xyposition.getFirst()-(int)velocidad);
+            xyposition.setSecond(xyposition.getSecond()+(int)velocidad);
+        }
+        else{
+            xyposition.setFirst(xyposition.getFirst()+(int)velocidad);
+            xyposition.setSecond(xyposition.getSecond()+(int)velocidad);
+
+        }
+        
+       observer.actualizar();
+    }
+
     public void accept(MovibleColisionante colisionante) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'accept'");
+        colisionante.visitProyectil(this);
     }
 
-    @Override
-    public void moverse(float velocidad) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'moverse'");
-    }
-
-    @Override
     public void visitPared(Pared pared) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitPared'");
+        nivel.eliminarEntidad(this);
     }
 }

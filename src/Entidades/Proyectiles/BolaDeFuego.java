@@ -12,7 +12,7 @@ public class BolaDeFuego extends Proyectil  {
         super(x,y,skin,nivel);
     }
 
-    public void moverse(float velocidad){
+     public void moverse(float velocidad){
         this.velocidad= velocidad;
         if(direccion== 'l'){
             xyposition.setFirst(xyposition.getFirst()-(int)velocidad);
@@ -28,9 +28,8 @@ public class BolaDeFuego extends Proyectil  {
         colisionante.visitProyectil(this);
     }
 
-    @Override
     public void visitPared(Pared pared) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitPared'");
+        nivel.eliminarEntidad(this);
     }
 }
+
