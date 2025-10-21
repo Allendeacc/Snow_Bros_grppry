@@ -12,15 +12,20 @@ public class BolaDeFuego extends Proyectil  {
         super(x,y,skin,nivel);
     }
 
-    @Override
     public void moverse(float velocidad){
         this.velocidad= velocidad;
+        if(direccion== 'l'){
+            xyposition.setFirst(xyposition.getFirst()-(int)velocidad);
+        }
+        else{
+            xyposition.setFirst(xyposition.getFirst()+(int)velocidad);
+        }
+        
+       observer.actualizar();
     }
 
-    @Override
     public void accept(MovibleColisionante colisionante) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'accept'");
+        colisionante.visitProyectil(this);
     }
 
     @Override
