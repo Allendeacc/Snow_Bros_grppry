@@ -53,11 +53,12 @@ public class Bro extends Entidad implements MovibleColisionante {
     public void moverse(float velocidad){
        velocidadActual = velocidad;
        switch (direccion){
-            case 'r':{moverADere();break;}
-            case 'l':{moverAIzq();break;}
-            case 'u':{saltar();break;}
-            case 'd':{bajar();break;}
+            case 'r':{moverADere(); break;}
+            case 'l':{moverAIzq(); break;}
+            case 'u':{saltar(); break;}
+            case 'd':{bajar(); break;}
        }
+       System.out.println("me movi");
        observer.actualizar();
     }
 
@@ -73,12 +74,11 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     private void saltar(){
         direccion = ConstantesTeclado.ARRIBA;
-        xyposition.setSecond(xyposition.getSecond()+(int)VELOCIDAD_BASE);
+        xyposition.setSecond(xyposition.getSecond()+(int)velocidadActual);
     }
 
     private void bajar(){
-        direccion = ConstantesTeclado.ABAJO;
-        xyposition.setSecond(xyposition.getSecond()-(int)VELOCIDAD_BASE);
+        //TODO
     }
 
     public void invocar(){
@@ -101,10 +101,7 @@ public class Bro extends Entidad implements MovibleColisionante {
     }
 
     public void setDireccion(char direccion) {
-        switch (direccion){
-            case 'r':{this.direccion = ConstantesTeclado.DERECHA; break;}
-            case 'l':{this.direccion = ConstantesTeclado.IZQUIERDA; break;}
-        }
+        this.direccion = direccion;
     }
 
     public void visitPowerUp(PowerUp powerUp){
