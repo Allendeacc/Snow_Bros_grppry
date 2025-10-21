@@ -2,6 +2,7 @@ package Entidades.Enemigos;
 
 import Entidades.Skin;
 import Juego.Nivel.Nivel;
+import States.EnemigoCongelable;
 import Visitor.MovibleColisionante;
 
 public class DemonioRojo extends EnemigoCongelable {
@@ -10,13 +11,6 @@ public class DemonioRojo extends EnemigoCongelable {
         super(x, y, skin, nivel, hitbox);
     }
     //TODO
-    public void updateEstado(){
-
-    }
-
-    public void recibirAtaque(int danio){
-
-    }
 
     public void accionar(){
 

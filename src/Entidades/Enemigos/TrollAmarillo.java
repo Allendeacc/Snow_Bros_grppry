@@ -2,6 +2,7 @@ package Entidades.Enemigos;
 
 import Entidades.Skin;
 import Juego.Nivel.Nivel;
+import States.EnemigoCongelable;
 import Visitor.MovibleColisionante;
 
 public class TrollAmarillo extends EnemigoCongelable {
@@ -11,13 +12,6 @@ public class TrollAmarillo extends EnemigoCongelable {
     }
     
     //TODO
-    public void updateEstado(){
-
-    }
-
-    public void recibirAtaque(int danio){
-
-    }
 
     public void accionar(){
 

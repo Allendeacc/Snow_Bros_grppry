@@ -7,6 +7,7 @@ import Entidades.Obstaculos.ParedDestructible;
 import Entidades.Obstaculos.SueloResbaladizo;
 import Entidades.Obstaculos.Trampa;
 import Juego.Nivel.Nivel;
+import States.EnemigoNoCongelable;
 import Visitor.MovibleColisionante;
 
 public class Calabaza extends  EnemigoNoCongelable{
