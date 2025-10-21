@@ -3,149 +3,165 @@ package Factories;
 import Entidades.Skin;
 
 public class Alternative1SkinFactory implements SkinFactory{
+    String raiz;
+
+    public Alternative1SkinFactory(){
+        raiz = "src/Assets/img/dominioclasico/";
+    }
 
     @Override
     public Skin crearSkinDemonioRojo() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'crearSkinDemonioRojo'");
+        Skin res = new Skin();
+        return res;
+    }
+
+    @Override
+    public Skin crearSkinTrollAmarillo(){
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinRanaDeFuego() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'crearSkinRanaDeFuego'");
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinFantasma() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'crearSkinFantasma'");
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinCalabaza() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'crearSkinCalabaza'");
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinLlamarada() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'crearSkinLlamarada'");
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinBomba() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'crearSkinBomba'");
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinBolaDeFuego() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'crearSkinBolaDeFuego'");
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinBro() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'crearSkinBro'");
+        Skin res = new Skin();
+
+        res.setTexturas("static", new String[] {raiz+"bro/static_left.png"});
+        return res;
     }
 
     @Override
     public Skin crearSkinBolaDeNieve() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'crearSkinBolaDeNieve'");
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinMoghera() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'crearSkinMoghera'");
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinKamakichi() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'crearSkinKamakichi'");
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinPlataformaMovible() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'crearSkinPlataformaMovible'");
+        Skin res = new Skin();
+        return res;
+        
     }
 
     @Override
     public Skin crearSkinPlataformaEstatica() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'crearSkinPlataformaEstatica'");
+        Skin res = new Skin();
+        return res;
+        
     }
 
     @Override
     public Skin crearSkinPlataformaQuebradiza() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'crearSkinPlataformaQuebradiza'");
+        Skin res = new Skin();
+        return res;
+        
     }
 
     @Override
     public Skin crearSkinEscalera() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'crearSkinEscalera'");
+        Skin res = new Skin();
+        return res;
+        
     }
 
     @Override
     public Skin crearSkinPocionAzul() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'crearSkinPocionAzul'");
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinPocionRoja() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'crearSkinPocionRoja'");
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinPocionVerde() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'crearSkinPocionVerde'");
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinFruta() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'crearSkinFruta'");
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinVidaExtra() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'crearSkinVidaExtra'");
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinSueloResbaladizo() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'crearSkinSueloResbaladizo'");
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinTrampa() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'crearSkinTrampa'");
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinPared() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'crearSkinPared'");
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinParedDestructible() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'crearSkinParedDestructible'");
+        Skin res = new Skin();
+        return res;
     }
-
 }

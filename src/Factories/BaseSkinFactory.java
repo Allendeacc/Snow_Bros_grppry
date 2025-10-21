@@ -11,50 +11,50 @@ public class BaseSkinFactory implements SkinFactory{
 
     @Override
     public Skin crearSkinDemonioRojo() {
-        // TODO Auto-generated method stub
-        return null;
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinTrollAmarillo(){
-        //TODO
-        return null;
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinRanaDeFuego() {
-        // TODO Auto-generated method stub
-        return null;
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinFantasma() {
-        // TODO Auto-generated method stub
-        return null;
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinCalabaza() {
-        // TODO Auto-generated method stub
-        return null;
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinLlamarada() {
-        // TODO Auto-generated method stub
-        return null;
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinBomba() {
-        // TODO Auto-generated method stub
-        return null;
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinBolaDeFuego() {
-        // TODO Auto-generated method stub
-        return null;
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
@@ -67,102 +67,102 @@ public class BaseSkinFactory implements SkinFactory{
 
     @Override
     public Skin crearSkinBolaDeNieve() {
-        // TODO Auto-generated method stub
-        return null;
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinMoghera() {
-        // TODO Auto-generated method stub
-        return null;
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinKamakichi() {
-        // TODO Auto-generated method stub
-        return null;
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinPlataformaMovible() {
-        // TODO Auto-generated method stub
-        return null;
+        Skin res = new Skin();
+        return res;
         
     }
 
     @Override
     public Skin crearSkinPlataformaEstatica() {
-        // TODO Auto-generated method stub
-        return null;
+        Skin res = new Skin();
+        return res;
         
     }
 
     @Override
     public Skin crearSkinPlataformaQuebradiza() {
-        // TODO Auto-generated method stub
-        return null;
+        Skin res = new Skin();
+        return res;
         
     }
 
     @Override
     public Skin crearSkinEscalera() {
-        // TODO Auto-generated method stub
-        return null;
+        Skin res = new Skin();
+        return res;
         
     }
 
     @Override
     public Skin crearSkinPocionAzul() {
-        // TODO Auto-generated method stub
-        return null;
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinPocionRoja() {
-        // TODO Auto-generated method stub
-        return null;
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinPocionVerde() {
-        // TODO Auto-generated method stub
-        return null;
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinFruta() {
-        // TODO Auto-generated method stub
-        return null;
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinVidaExtra() {
-        // TODO Auto-generated method stub
-        return null;
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinSueloResbaladizo() {
-        // TODO Auto-generated method stub
-        return null;
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinTrampa() {
-        // TODO Auto-generated method stub
-        return null;
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinPared() {
-        // TODO Auto-generated method stub
-        return null;
+        Skin res = new Skin();
+        return res;
     }
 
     @Override
     public Skin crearSkinParedDestructible() {
-        // TODO Auto-generated method stub
-        return null;
+        Skin res = new Skin();
+        return res;
     }
 
 }
