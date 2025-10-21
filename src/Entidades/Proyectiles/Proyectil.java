@@ -8,8 +8,8 @@ public abstract class Proyectil extends Entidad{
 
     protected float velocidad;
 
-    public Proyectil(int x, int y, Skin skin, Nivel nivel, int[] hitbox, char direccion){
-        super(x , y,skin,nivel, hitbox, direccion);
+    public Proyectil(int x, int y, Skin skin, Nivel nivel){
+        super(x , y,skin,nivel);
     }
 
     public abstract void moverse(float velocidad);

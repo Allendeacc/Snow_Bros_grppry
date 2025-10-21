@@ -21,7 +21,7 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
     protected float velocidad;
 
     public BolaDeNieve(int x, int y, Skin skin, Nivel nivel, char direccion){
-        super(x, y, skin, nivel, new int[]{3, 3}, direccion); // a chequear
+        super(x, y, skin, nivel);
         velocidad = 1.5f;
         danio = 1;
     }

@@ -8,8 +8,8 @@ import Visitor.MovibleColisionante;
 public class BolaDeFuego extends Proyectil  {
     
 
-    public BolaDeFuego(int x, int y, Skin skin, Nivel nivel, char direccion){
-        super(x,y,skin,nivel, new int[]{2,2}, direccion);
+    public BolaDeFuego(int x, int y, Skin skin, Nivel nivel){
+        super(x,y,skin,nivel);
     }
 
     @Override

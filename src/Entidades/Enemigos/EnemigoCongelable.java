@@ -6,8 +6,8 @@ import Juego.Nivel.Nivel;
 public abstract class EnemigoCongelable extends Enemigo{
     protected  int nivelDeCongelamiento;
 
-    public EnemigoCongelable(int x, int y, Skin skin, Nivel nivel, int[] hitbox, char direccion) {
-        super(x, y, skin, nivel, hitbox, direccion);
+    public EnemigoCongelable(int x, int y, Skin skin, Nivel nivel) {
+        super(x, y, skin, nivel);
     }
 
     public int getNivelDeCongelamiento(){

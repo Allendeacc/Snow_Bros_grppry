@@ -7,8 +7,8 @@ import Visitor.MovibleColisionante;
 
 public class Bomba extends Proyectil{
 
-    public Bomba(int x, int y, Skin skin, Nivel nivel, char direccion){
-        super(x,y,skin,nivel,new int[]{2,2},direccion);
+    public Bomba(int x, int y, Skin skin, Nivel nivel){
+        super(x,y,skin,nivel);
     }
 
     @Override

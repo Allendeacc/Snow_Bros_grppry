@@ -1,9 +1,9 @@
 package Entidades;
 
-import Visitor.Colisionable;
 import Juego.Nivel.Nivel;
 import Observers.Observer;
 import Utilities.Pair;
+import Visitor.Colisionable;
 
 public abstract class Entidad implements Colisionable {
     protected Pair<Integer,Integer> xyposition;
@@ -13,12 +13,12 @@ public abstract class Entidad implements Colisionable {
     protected Observer observer;
     protected char direccion;
 
-    public Entidad(int x, int y, Skin skin, Nivel nivel, int[] hitbox, char direccion){
+    public Entidad(int x, int y, Skin skin, Nivel nivel){
         xyposition = new Pair<>(x,y);
         this.skin = skin;
-        this.hitbox = hitbox;
-        this.nivel= nivel;
-        this.direccion = direccion;
+        hitbox = new int[] {2,2};
+        this.nivel= nivel; //se redefine por entidad
+        direccion = 'l'; //se redefine por entidad
     }
 
     public Pair<Integer,Integer> getPosition() {

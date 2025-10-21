@@ -1,14 +1,14 @@
 package Entidades.Enemigos;
 
-import Entidades.Skin;
 import Entidades.Obstaculos.Pared;
+import Entidades.Skin;
 import Juego.Nivel.Nivel;
 import Visitor.MovibleColisionante;
 
 public class Fantasma extends EnemigoNoCongelable{
 
-    public Fantasma(int x, int y, Skin skin, Nivel nivel, int[] hitbox, char direccion) {
-        super(x, y, skin, nivel, hitbox, direccion);
+    public Fantasma(int x, int y, Skin skin, Nivel nivel) {
+        super(x, y, skin, nivel);
     }
     
     //TODO

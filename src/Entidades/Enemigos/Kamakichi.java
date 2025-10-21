@@ -7,8 +7,8 @@ import Visitor.MovibleColisionante;
 
 public class Kamakichi extends Jefe {
 
-    public Kamakichi(int x, int y, Skin skin, Nivel nivel, int[] hitbox, char direccion) {
-        super(x, y, skin, nivel, hitbox, direccion);
+    public Kamakichi(int x, int y, Skin skin, Nivel nivel) {
+        super(x, y, skin, nivel);
     }
     
     @Override

@@ -1,18 +1,18 @@
 package Entidades.Enemigos;
 
-import Entidades.Skin;
 import Entidades.Obstaculos.Escalera;
 import Entidades.Obstaculos.Pared;
 import Entidades.Obstaculos.ParedDestructible;
 import Entidades.Obstaculos.SueloResbaladizo;
 import Entidades.Obstaculos.Trampa;
+import Entidades.Skin;
 import Juego.Nivel.Nivel;
 import Visitor.MovibleColisionante;
 
 public class Calabaza extends EnemigoNoCongelable{
     
-    public Calabaza(int x, int y, Skin skin, Nivel nivel, int[] hitbox, char direccion) {
-        super(x, y, skin, nivel, hitbox, direccion);
+    public Calabaza(int x, int y, Skin skin, Nivel nivel) {
+        super(x, y, skin, nivel);
     }
     
     //TODO
@@ -34,25 +34,21 @@ public class Calabaza extends EnemigoNoCongelable{
         throw new UnsupportedOperationException("Unimplemented method 'accept'");
     }
 
-    @Override
     public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'visitSueloResbaladizo'");
     }
 
-    @Override
     public void visitParedDestructible(ParedDestructible paredDestructible) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'visitParedDestructible'");
     }
 
-    @Override
     public void visitTrampa(Trampa trampa) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'visitTrampa'");
     }
 
-    @Override
     public void visitEscalera(Escalera escalera) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'visitEscalera'");

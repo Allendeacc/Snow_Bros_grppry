@@ -1,14 +1,14 @@
 package Entidades.Enemigos;
 
-import Entidades.Skin;
 import Entidades.Obstaculos.Pared;
+import Entidades.Skin;
 import Juego.Nivel.Nivel;
 import Visitor.MovibleColisionante;
 
 public class TrollAmarillo extends EnemigoCongelable {
 
-    public TrollAmarillo(int x, int y, Skin skin, Nivel nivel, char direccion) {
-        super(x, y, skin, nivel, new int[]{2,2}, direccion);
+    public TrollAmarillo(int x, int y, Skin skin, Nivel nivel) {
+        super(x, y, skin, nivel);
     }
     
     //TODO

@@ -1,7 +1,9 @@
 package Entidades.Plataformas;
 
 import Entidades.*;
+import Entidades.Obstaculos.Pared;
 import Juego.Nivel.Nivel;
+import Visitor.MovibleColisionante;
 
 public class PlataformaMovil extends Plataforma {
     protected float Velocidad;
@@ -12,8 +14,22 @@ public class PlataformaMovil extends Plataforma {
         //velocidad TODO;
         //TODO direccion
     }
+
+    @Override
+    public void accept(MovibleColisionante colisionante) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'accept'");
+    }
+
+    @Override
+    public void visitPared(Pared pared) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'visitPared'");
+    }
+
+    
+
     /*
-    //TODO
     public void visitPowerUp(PowerUp powerUp){
 
     }
@@ -43,7 +59,7 @@ public class PlataformaMovil extends Plataforma {
     }
 
     public void moverse( float velocidad){
-        this.Velocidad= velocidad;
+        this.velocidad= velocidad;
     }
     */
 }

@@ -1,14 +1,14 @@
 package Entidades.Plataformas;
 
+import Entidades.Bro.Bro;
 import Entidades.Entidad;
 import Entidades.Skin;
-import Entidades.Bro.Bro;
 import Juego.Nivel.Nivel;
 
 public abstract class Plataforma extends Entidad{
 
-    public Plataforma(int x, int y, Skin skin, Nivel nivel, char direccion) {
-        super(x, y, skin, nivel, new int[]{2,2},direccion);
+    public Plataforma(int x, int y, Skin skin, Nivel nivel) {
+        super(x, y, skin, nivel);
     }
 
     public void visitBro(Bro bro) {

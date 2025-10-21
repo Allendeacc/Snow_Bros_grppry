@@ -7,7 +7,7 @@ import Visitor.MovibleColisionante;
 
 public class Pared extends Entidad {
     public Pared(int x, int y, Skin skin, Nivel nivel, char direccion){
-        super(x, y, skin, nivel, new int[]{2,2}, direccion);
+        super(x, y, skin, nivel);
     }
 
     @Override

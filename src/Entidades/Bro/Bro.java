@@ -1,20 +1,18 @@
 package Entidades.Bro;
 
-import Entidades.Entidad;
-import Entidades.Enemigos.Enemigo;
-import Entidades.Skin;
-import Entidades.PowerUps.PowerUp;
-import Entidades.Proyectiles.Proyectil;
 import Entidades.BolaDeNieve.BolaDeNieve;
+import Entidades.Enemigos.Enemigo;
+import Entidades.Entidad;
 import Entidades.Obstaculos.Escalera;
 import Entidades.Obstaculos.Pared;
 import Entidades.Obstaculos.ParedDestructible;
 import Entidades.Obstaculos.SueloResbaladizo;
 import Entidades.Obstaculos.Trampa;
 import Entidades.Plataformas.Plataforma;
-
+import Entidades.PowerUps.PowerUp;
+import Entidades.Proyectiles.Proyectil;
+import Entidades.Skin;
 import Grafica.ConstantesTeclado;
-
 import Juego.Jugador;
 import Juego.Nivel.Nivel;
 import Observers.ObserverEntidad;
@@ -34,7 +32,7 @@ public class Bro extends Entidad implements MovibleColisionante {
     protected Pair<Integer,Integer> checkpoint;
 
     public Bro (int x, int y, Skin skin, Nivel nivel){
-        super(x,y,skin,nivel,new int[]{6,8},ConstantesTeclado.DERECHA);//checkear hitbox
+        super(x,y,skin,nivel);
         danio = DANIO_BASE;
         direccion = ConstantesTeclado.DERECHA;
         velocidadActual = VELOCIDAD_BASE;

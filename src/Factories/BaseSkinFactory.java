@@ -12,14 +12,14 @@ public class BaseSkinFactory implements SkinFactory{
     @Override
     public Skin crearSkinDemonioRojo() {
         Skin res = new Skin();
-        res.setTexturas("static_l", new String[] {raiz+"demonioRojo/static_left.png"});
+        res.setTexturas("static-l", new String[] {raiz+"demonioRojo/static_left.png"});
         return res;
     }
 
     @Override
     public Skin crearSkinTrollAmarillo(){
         Skin res = new Skin();
-        res.setTexturas("static_l", new String[] {raiz+"trollAmarillo/static_left.png"});
+        res.setTexturas("static-l", new String[] {raiz+"trollAmarillo/static_left.png"});
         return res;
     }
 
@@ -96,7 +96,7 @@ public class BaseSkinFactory implements SkinFactory{
     public Skin crearSkinPlataformaEstatica() {
         Skin res = new Skin();
 
-        res.setTexturas("static_l", new String[] {
+        res.setTexturas("static-l", new String[] {
             raiz+"plataformaEstatica/plataforma1.png", 
             raiz+"plataformaEstatica/plataforma2.png",
             raiz+"plataformaEstatica/plataforma3.png",

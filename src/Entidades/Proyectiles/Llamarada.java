@@ -7,8 +7,8 @@ import Visitor.MovibleColisionante;
 
 public class Llamarada extends Proyectil {
     
-    public Llamarada(int x, int y, Skin skin, Nivel nivel, char direccion) {
-        super(x, y, skin, nivel, new int[]{2,2}, direccion);
+    public Llamarada(int x, int y, Skin skin, Nivel nivel) {
+        super(x, y, skin, nivel);
     }
     
     @Override

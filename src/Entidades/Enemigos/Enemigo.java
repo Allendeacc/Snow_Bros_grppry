@@ -1,17 +1,15 @@
 package Entidades.Enemigos;
 
-import Entidades.Entidad;
-import Entidades.Skin;
-import Juego.Nivel.Nivel;
-import States.EstadoEnemigo;
-import Visitor.Colisionable;
-import Visitor.MovibleColisionante;
 import Entidades.BolaDeNieve.BolaDeNieve;
 import Entidades.Bro.Bro;
+import Entidades.Entidad;
 import Entidades.Obstaculos.Obstaculo;
 import Entidades.Plataformas.Plataforma;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
+import Entidades.Skin;
+import Juego.Nivel.Nivel;
+import States.EstadoEnemigo;
 
 public abstract class Enemigo extends Entidad {
     protected float velocidad;
@@ -19,8 +17,8 @@ public abstract class Enemigo extends Entidad {
     protected char direccionActual;
     protected EstadoEnemigo estadoActual;
 
-    public Enemigo(int x, int y, Skin skin, Nivel nivel, int[] hitbox, char direccion) {
-        super(x, y, skin, nivel, hitbox, direccion);
+    public Enemigo(int x, int y, Skin skin, Nivel nivel){
+        super(x, y, skin, nivel);
     }
 
     public int getPuntaje(){
