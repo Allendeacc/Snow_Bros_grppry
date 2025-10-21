@@ -53,6 +53,10 @@ public class Nivel {
         // quizas se deberia registrar aca el observer (no me acuerdo)
     }
 
+    public Bro getBro(){
+        return bro;
+    }
+{}
     public void eliminarEntidad(Entidad entidad) {
         entidadesActivas.remove(entidad);
     }
