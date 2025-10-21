@@ -10,7 +10,6 @@ import Hilos.HiloEnemigos;
 import Juego.Jugador;
 import Juego.ModosDeJuego.ModoDeJuego;
 import Juego.SistemaDeColisiones;
-import Observers.ObserverEnemigos;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
 import java.util.Collection;
@@ -29,7 +28,6 @@ public class Nivel {
     private CreadorEntidades creadorEntidades;
     private HiloEnemigos hiloEnemigos;
     private HiloEfectos hiloEfectos;
-    private ObserverEnemigos observerEnemigos;
     private Jugador jugadorActual;
     private int pisoActual;
     private ModoDeJuego modoDeJuego;
@@ -53,6 +51,10 @@ public class Nivel {
         // quizas se deberia registrar aca el observer (no me acuerdo)
     }
 
+    public Bro getBro(){
+        return bro;
+    }
+{}
     public void eliminarEntidad(Entidad entidad) {
         entidadesActivas.remove(entidad);
     }
@@ -111,7 +113,7 @@ public class Nivel {
         for (int i = 0; i < mapaPisoActual.length; i++){
             for(int j = 0; j < mapaPisoActual[0].length; j++){
                 char entidad = mapaPisoActual[i][j];
-                if (entidad != ' ') creadorEntidades.createEntity(entidad, j*ConstantesVista.PANEL_ANCHO/mapaPisoActual[0].length, (mapaPisoActual.length-i)*ConstantesVista.PANEL_ALTO/mapaPisoActual.length);
+                if (entidad != ' ') creadorEntidades.createEntity(entidad, j*ConstantesVista.PANEL_ANCHO/mapaPisoActual[0].length-12, (mapaPisoActual.length-i)*ConstantesVista.PANEL_ALTO/mapaPisoActual.length+14); //aca hay cuestiones de acomodamiento
             }
         }
         indicePiso++;
@@ -163,5 +165,17 @@ public class Nivel {
     public void setBro(Bro bro){
         this.bro = bro;
         jugadorActual.setBro(bro);
+    }
+
+    public void detenerHiloEnemigos(){
+        try {
+            hiloEnemigos.wait();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void renaudarHiloEnemigos(){
+        hiloEnemigos.notify();
     }
 }
