@@ -10,21 +10,13 @@ public class Fruta extends PowerUp {
         super(x,y,skin,nivel);
     }
     
-    @Override
     public void aplicarEfecto() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'aplicarEfecto'");
     }
 
-    @Override
     public void accept(MovibleColisionante colisionante) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'accept'");
+        colisionante.visitPowerUp(this);
     }
 
-    @Override
-    public void visitPared(Pared pared) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitPared'");
-    }
 }

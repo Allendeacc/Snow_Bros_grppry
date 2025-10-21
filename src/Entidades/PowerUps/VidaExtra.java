@@ -17,15 +17,7 @@ public class VidaExtra extends PowerUp{
         throw new UnsupportedOperationException("Unimplemented method 'aplicarEfecto'");
     }
 
-    @Override
     public void accept(MovibleColisionante colisionante) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'accept'");
-    }
-
-    @Override
-    public void visitPared(Pared pared) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitPared'");
+        colisionante.visitPowerUp(this);
     }
 }

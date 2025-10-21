@@ -12,8 +12,9 @@ public abstract class Plataforma extends Entidad{
     }
 
     public void visitBro(Bro bro) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitBro'");
+        int xDeBro= bro.getPosition().getFirst();
+        int yDeBro= bro.getPosition().getFirst();
+        if(bro.getPosition())
     }  
    
 }
