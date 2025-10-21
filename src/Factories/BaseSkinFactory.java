@@ -98,6 +98,15 @@ public class BaseSkinFactory implements SkinFactory{
     @Override
     public Skin crearSkinPlataformaEstatica() {
         Skin res = new Skin();
+
+        res.setTexturas("static", new String[] {
+            raiz+"plataformaEstatica/plataforma1.png", 
+            raiz+"plataformaEstatica/plataforma2.png",
+            raiz+"plataformaEstatica/plataforma3.png",
+            raiz+"plataformaEstatica/plataforma4.png",
+            raiz+"plataformaEstatica/plataforma5.png"
+        });
+
         return res;
         
     }
