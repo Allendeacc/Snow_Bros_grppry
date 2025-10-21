@@ -7,7 +7,7 @@ import Visitor.MovibleColisionante;
 
 public class PlataformaEstatica extends Plataforma{
     
-    public PlataformaEstatica(int x, int y, Skin skin, Nivel nivel, char direccion){
+    public PlataformaEstatica(int x, int y, Skin skin, Nivel nivel){
         super(x,y,skin,nivel);
     }
 

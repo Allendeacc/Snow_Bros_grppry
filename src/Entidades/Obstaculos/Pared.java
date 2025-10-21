@@ -6,7 +6,7 @@ import Juego.Nivel.Nivel;
 import Visitor.MovibleColisionante;
 
 public class Pared extends Entidad {
-    public Pared(int x, int y, Skin skin, Nivel nivel, char direccion){
+    public Pared(int x, int y, Skin skin, Nivel nivel){
         super(x, y, skin, nivel);
     }
 
