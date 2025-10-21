@@ -13,7 +13,6 @@ public class BaseSkinFactory implements SkinFactory{
     public Skin crearSkinDemonioRojo() {
         Skin res = new Skin();
         res.setTexturas("static_l", new String[] {raiz+"demonioRojo/static_left.png"});
-
         return res;
     }
 
@@ -21,7 +20,6 @@ public class BaseSkinFactory implements SkinFactory{
     public Skin crearSkinTrollAmarillo(){
         Skin res = new Skin();
         res.setTexturas("static_l", new String[] {raiz+"trollAmarillo/static_left.png"});
-
         return res;
     }
 
@@ -64,7 +62,6 @@ public class BaseSkinFactory implements SkinFactory{
     @Override
     public Skin crearSkinBro() {
         Skin res = new Skin();
-
         res.setTexturas("static-l", new String[] {raiz+"bro/static_left.png"});
         res.setTexturas("static-r", new String[] {raiz+"bro/static_right.png"});
         return res;
@@ -115,7 +112,6 @@ public class BaseSkinFactory implements SkinFactory{
     public Skin crearSkinPlataformaQuebradiza() {
         Skin res = new Skin();
         return res;
-        
     }
 
     @Override
@@ -128,18 +124,21 @@ public class BaseSkinFactory implements SkinFactory{
     @Override
     public Skin crearSkinPocionAzul() {
         Skin res = new Skin();
+        res.setTexturas("static", new String[] {raiz+"pocion/azul.png"});
         return res;
     }
 
     @Override
     public Skin crearSkinPocionRoja() {
         Skin res = new Skin();
+        res.setTexturas("static", new String[] {raiz+"pocion/roja.png"});
         return res;
     }
 
     @Override
     public Skin crearSkinPocionVerde() {
         Skin res = new Skin();
+        res.setTexturas("static", new String[] {raiz+"pocion/verde.png"});
         return res;
     }
 
