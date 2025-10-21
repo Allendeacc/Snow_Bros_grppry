@@ -20,6 +20,10 @@ public class CreadorEntidades {
         this.skinFactory = skinFactory;
     }
 
+    public void setNivel(Nivel nivel){
+        this.nivel = nivel;
+    }
+
     public Entidad createEntity(char entidad, int x, int y,char direccion) {
         Entidad entidadCreada = null;
         switch (entidad) {

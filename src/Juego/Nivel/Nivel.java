@@ -41,7 +41,8 @@ public class Nivel {
         pisoActual = 0;
         this.pisos = pisos;
         this.creadorEntidades = creadorEntidades;
-        
+        creadorEntidades.setNivel(this);
+
         entidadesActivas = new LinkedList<>(); // TODO: podriamos usar un hashmap + ids
         moviblesColisionantes = new LinkedList<>(); // TODO: podriamos usar un hashmap + ids
         enemigos = new LinkedList<>(); // TODO: podriamos usar un hashmap + ids
