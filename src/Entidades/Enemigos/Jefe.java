@@ -2,6 +2,7 @@ package Entidades.Enemigos;
 
 import Entidades.Skin;
 import Juego.Nivel.Nivel;
+import States.EnemigoCongelable;
 
 public abstract class Jefe extends EnemigoCongelable {
     public Jefe(int x, int y, Skin skin, Nivel nivel, int[] hitbox) {

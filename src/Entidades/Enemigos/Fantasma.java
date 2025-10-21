@@ -2,6 +2,7 @@ package Entidades.Enemigos;
 
 import Entidades.Skin;
 import Juego.Nivel.Nivel;
+import States.EnemigoNoCongelable;
 import Visitor.MovibleColisionante;
 
 public class Fantasma extends EnemigoNoCongelable{
@@ -21,6 +22,18 @@ public class Fantasma extends EnemigoNoCongelable{
 
     public void accionar(){
 
+    }
+
+    @Override
+    public void accept(MovibleColisionante colisionante) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'accept'");
+    }
+
+    @Override
+    public void moverse(float velocidad) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'moverse'");
     }
     
 }
