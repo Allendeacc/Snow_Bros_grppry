@@ -58,7 +58,6 @@ public class Bro extends Entidad implements MovibleColisionante {
             case 'u':{saltar(); break;}
             case 'd':{bajar(); break;}
        }
-       System.out.println("me movi");
        observer.actualizar();
     }
 
@@ -80,8 +79,8 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     public void invocar(){
         switch (direccion){
-            case 'r': {nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()+6,xyposition.getSecond()+6,true); break;}
-            case 'l': {nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()-6,xyposition.getSecond()+6,false); break;}
+            case 'r': {nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()+6,xyposition.getSecond()+6,'r'); break;}
+            case 'l': {nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()-6,xyposition.getSecond()+6,'l'); break;}
         }
     }//lo apropiado seria trabajar la invocacion de la bola de nieve usando la hitbox de bro?
 

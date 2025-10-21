@@ -28,7 +28,7 @@ public class CargadorDeNivel {
         Nivel nivelCargado = null;
 
         try {
-            lineas = Files.readAllLines(Paths.get("src/Assets/niveles/nivel"+nroDeNivel+".txt")); // rescata todas las lineas del archivo de nivel correspondiente
+            lineas = Files.readAllLines(Paths.get("src/Assets/niveles/nivel"+1+".txt")); // rescata todas las lineas del archivo de nivel correspondiente
             for (String linea : lineas) {
 
                 if (linea.contains("Piso")) {
@@ -60,6 +60,7 @@ public class CargadorDeNivel {
             }
 
             Piso[] pisosParametro = pasarLinkedListAArray(pisos);
+
             nivelCargado = new Nivel(pisosParametro, creadorEntidades);
         } catch (IOException ex) {
             ex.printStackTrace();

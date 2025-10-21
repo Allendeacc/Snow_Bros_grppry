@@ -74,6 +74,7 @@ public class CreadorEntidades {
             case ConstanteEntidades.bomba:{entidadCreada = new Bomba(x,y,skinFactory.crearSkinBomba(),nivel,direccion); break;}
         }
         nivel.agregarEntidad(entidadCreada);
+        System.out.println(entidadCreada.getSkin().getTexturas("static_l")[0]);
         return entidadCreada;
     }
 }

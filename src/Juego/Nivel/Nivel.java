@@ -73,7 +73,7 @@ public class Nivel {
 
     public void agregarEntidad(Entidad entidad){
         entidadesActivas.add(entidad);
-        entidad.setObserver(modoDeJuego.registrarEntidad(entidad));
+        modoDeJuego.registrarEntidad(entidad);
     }
 
     public void agregarEnemigo(Enemigo enemigo){
@@ -150,7 +150,7 @@ public class Nivel {
     }
 
     public void iniciarNivel(){
-        cargarPiso(pisoActual);
+        cargarPiso(0);
         //hiloEnemigos.start();
         //hiloEfectos.start();
     }
