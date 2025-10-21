@@ -1,7 +1,7 @@
 package Entidades.PowerUps;
 
+import Efectos.EfectoMasDanio;
 import Entidades.Skin;
-import Entidades.Obstaculos.Pared;
 import Juego.Nivel.Nivel;
 import Visitor.MovibleColisionante;
 
@@ -13,8 +13,7 @@ public class PocionRoja extends PowerUp {
     
     @Override
     public void aplicarEfecto() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'aplicarEfecto'");
+        nivel.agregarEfecto(new EfectoMasDanio(nivel.getBro()));
     }
 
     public void accept(MovibleColisionante colisionante) {

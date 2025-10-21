@@ -1,6 +1,6 @@
 package Entidades.PowerUps;
 
-import Entidades.Obstaculos.Pared;
+import Efectos.EfectoDetenerEnemigos;
 import Entidades.Skin;
 import Juego.Nivel.Nivel;
 import Visitor.MovibleColisionante;
@@ -13,11 +13,11 @@ public class PocionVerde extends PowerUp {
     
     @Override
     public void aplicarEfecto() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'aplicarEfecto'");
+        nivel.agregarEfecto(new EfectoDetenerEnemigos(nivel));
     }
 
     public void accept(MovibleColisionante colisionante) {
         colisionante.visitPowerUp(this);
     }
+
 }

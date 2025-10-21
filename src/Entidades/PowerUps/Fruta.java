@@ -1,6 +1,5 @@
 package Entidades.PowerUps;
 
-import Entidades.Obstaculos.Pared;
 import Entidades.Skin;
 import Juego.Nivel.Nivel;
 import Visitor.MovibleColisionante;
@@ -11,8 +10,7 @@ public class Fruta extends PowerUp {
     }
     
     public void aplicarEfecto() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'aplicarEfecto'");
+        
     }
 
     public void accept(MovibleColisionante colisionante) {

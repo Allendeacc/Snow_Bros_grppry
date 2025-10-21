@@ -1,6 +1,6 @@
 package Entidades.PowerUps;
 
-import Entidades.Obstaculos.Pared;
+import Efectos.EfectoVelocidad;
 import Entidades.Skin;
 import Juego.Nivel.Nivel;
 import Visitor.MovibleColisionante;
@@ -13,8 +13,7 @@ public class PocionAzul extends PowerUp{
     
     @Override
     public void aplicarEfecto() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'aplicarEfecto'");
+        nivel.agregarEfecto(new EfectoVelocidad(nivel.getBro()));
     }
 
     public void accept(MovibleColisionante colisionante) {
