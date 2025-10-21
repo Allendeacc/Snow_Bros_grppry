@@ -15,126 +15,65 @@ import Juego.Nivel.Nivel;
 import Visitor.MovibleColisionante;
 
 public class PlataformaMovil extends Plataforma implements MovibleColisionante {
-    protected float Velocidad;
-    protected char direccion;
+    protected static final float velocidad = (float) 0.2;
+    protected String estado;//???
 
     public PlataformaMovil(int x, int y, Skin skin, Nivel nivel){
         super(x,y,skin,nivel);
-        //velocidad TODO;
-        //TODO direccion
     }
 
-    @Override
     public void accept(MovibleColisionante colisionante) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'accept'");
+        colisionante.visitPlataformaMovil(this);
     }
 
-    @Override
-    public void visitPared(Pared pared) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitPared'");
-    }
+    public void visitPared(Pared pared) {}
 
     public void visitBro(Bro bro) {
-        int xDeBro= bro.getPosition().getFirst();
-        int yDeBro= bro.getPosition().getSecond();
-        if(yDeBro>xyposition.getSecond()){
-            //TODO
+        if(bro.getPosition().getSecond()<this.getPosition().getSecond()){//bro esta por debajo de la plataforma
+            bro.getPosition().setSecond(bro.getPosition().getSecond()+1);
         }
+        else {bro.getPosition().setSecond(this.getPosition().getSecond());}
     }
 
-    @Override
-    public void visitPowerUp(PowerUp powerUp) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitPowerUp'");
-    }
+    public void visitPowerUp(PowerUp powerUp) {}
 
-    @Override
     public void visitEnemigo(Enemigo enemigo) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitEnemigo'");
+        if(enemigo.getPosition().getSecond()<this.getPosition().getSecond()){
+            enemigo.getPosition().setSecond(enemigo.getPosition().getSecond()+1);
+        }
+        else {enemigo.getPosition().setSecond(this.getPosition().getSecond());}
     }
 
-    @Override
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitBolaDeNieve'");
+        bolaDeNieve.visitPlataformaMovil(this);
     }
 
-    @Override
-    public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitSueloResbaladizo'");
-    }
+    public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {}//asumo que no spawnea sobre una plataformaMovible xd
 
-    @Override
-    public void visitParedDestructible(ParedDestructible paredDestructible) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitParedDestructible'");
-    }
+    public void visitParedDestructible(ParedDestructible paredDestructible) {}
 
-    @Override
-    public void visitTrampa(Trampa trampa) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitTrampa'");
-    }
+    public void visitTrampa(Trampa trampa) {}
 
-    @Override
-    public void visitEscalera(Escalera escalera) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitEscalera'");
-    }
+    public void visitEscalera(Escalera escalera) {}
 
-    @Override
-    public void visitPlataforma(Plataforma plataforma) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitPlataforma'");
-    }
-
-    @Override
     public void visitProyectil(Proyectil proyectil) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitProyectil'");
+        proyectil.visitPlataformaMovil(this);
     }
 
-    @Override
-    public void moverse(float velocidad) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'moverse'");
-    } 
+    public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {}
 
-    /*
-    public void visitPowerUp(PowerUp powerUp){
+    public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {}
 
+    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {}
+
+    public void moverse(float velocidad){//la velocidad esta no sirve xq es constante xd
+        switch (direccion){
+            case 'r':{moverADere(); break;}
+            case 'l':{moverAIzq(); break;}
+       }
     }
+    
+    protected void moverADere(){}//TODO
+    protected void moverAIzq(){}//TODO
 
-    public void visitEnemigo(Enemigo enemigo){
-        
-    }
-
-    public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){
-
-    }
-
-    public void visitBro(Bro bro){
-        
-    }
-
-    public void visitObstaculo(Obstaculo obstaculo ){
-
-    }
-
-    public void visitPlataforma(Plataforma plataforma){
-
-    }
-
-    public void visitProyectil(Proyectil proyectil){
-        
-    }
-
-    public void moverse( float velocidad){
-        this.velocidad= velocidad;
-    }
-    */
 }

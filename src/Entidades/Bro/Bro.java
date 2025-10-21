@@ -8,7 +8,9 @@ import Entidades.Obstaculos.Pared;
 import Entidades.Obstaculos.ParedDestructible;
 import Entidades.Obstaculos.SueloResbaladizo;
 import Entidades.Obstaculos.Trampa;
-import Entidades.Plataformas.Plataforma;
+import Entidades.Plataformas.PlataformaEstatica;
+import Entidades.Plataformas.PlataformaMovil;
+import Entidades.Plataformas.PlataformaQuebradiza;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
 import Entidades.Skin;
@@ -36,7 +38,6 @@ public class Bro extends Entidad implements MovibleColisionante {
         danio = DANIO_BASE;
         direccion = ConstantesTeclado.DERECHA;
         velocidadActual = VELOCIDAD_BASE;
-        //observer = new ObserverEntidad(this);
     }
 
     public void agregarVida(){
@@ -126,8 +127,16 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     public void visitPared(Pared pared){}
 
-    public void visitPlataforma(Plataforma plataforma) {
-        plataforma.accept(this);
+    public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
+        plataformaMovil.accept(this);
+    }
+
+    public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {
+        plataformaEstatica.accept(this);
+    }
+
+    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {
+        plataformaQuebradiza.accept(this);
     }
 
     public void visitProyectil(Proyectil proyectil) {

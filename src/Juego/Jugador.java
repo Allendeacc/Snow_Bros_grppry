@@ -50,6 +50,9 @@ public class Jugador{
 
     public void restarVida(){
         vidas--;
+        if(vidas == 0){
+            observerVida.actualizar();
+        }
     }
 
     public void cambiarDireccion(char direccion){

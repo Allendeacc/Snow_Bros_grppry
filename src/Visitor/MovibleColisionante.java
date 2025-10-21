@@ -5,9 +5,9 @@ import Entidades.Obstaculos.Pared;
 import Entidades.Obstaculos.ParedDestructible;
 import Entidades.Obstaculos.Escalera;
 import Entidades.Obstaculos.Trampa;
-
-import Entidades.Plataformas.Plataforma;
-
+import Entidades.Plataformas.PlataformaEstatica;
+import Entidades.Plataformas.PlataformaMovil;
+import Entidades.Plataformas.PlataformaQuebradiza;
 import Entidades.Enemigos.Enemigo;
 
 import Entidades.BolaDeNieve.BolaDeNieve;
@@ -28,7 +28,9 @@ public interface MovibleColisionante {
     public void visitTrampa(Trampa trampa);
     public void visitEscalera(Escalera escalera);
     public void visitPared(Pared pared);
-    public void visitPlataforma(Plataforma plataforma);
+    public void visitPlataformaMovil(PlataformaMovil plataformaMovil);
+    public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica);
+    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza);
     public void visitProyectil(Proyectil proyectil);
     public void moverse(float velocidad);
 }

@@ -10,6 +10,9 @@ import Entidades.Obstaculos.ParedDestructible;
 import Entidades.Obstaculos.SueloResbaladizo;
 import Entidades.Obstaculos.Trampa;
 import Entidades.Plataformas.Plataforma;
+import Entidades.Plataformas.PlataformaEstatica;
+import Entidades.Plataformas.PlataformaMovil;
+import Entidades.Plataformas.PlataformaQuebradiza;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
 import Juego.Nivel.Nivel;
@@ -53,8 +56,17 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
 
     public void visitBro(Bro bro){}
 
-    public void visitPlataforma(Plataforma plataforma){
+    public void visitPlataformaMovil(PlataformaMovil plataformaMovil){
         eliminarse();
+    }
+
+    public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica){
+        eliminarse();
+    }
+
+    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza){
+        eliminarse();
+        plataformaQuebradiza.eliminarse();
     }
     
     public void visitProyectil(Proyectil proyectil){
@@ -62,7 +74,7 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
 
     public void moverse(float velocidad){
         int nuevaY = (int)(xyposition.getSecond() + nivel.GRAVEDAD/this.velocidad);
-        if (direccion){
+        if (direccion == 'r'){
             int nuevaX = (int)(xyposition.getFirst() + velocidad);
             this.velocidad = velocidad - 0.1f;
             xyposition = new Pair<Integer,Integer>(nuevaX, nuevaY);
