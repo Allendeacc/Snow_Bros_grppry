@@ -75,6 +75,7 @@ public class BaseSkinFactory implements SkinFactory{
     @Override
     public Skin crearSkinBolaDeNieve() {
         Skin res = new Skin();
+        res.setTexturas("static-l", new String[] {raiz+"boladenieve/static_left.png"});
         return res;
     }
 
@@ -174,6 +175,7 @@ public class BaseSkinFactory implements SkinFactory{
     @Override
     public Skin crearSkinPared() {
         Skin res = new Skin();
+        res.setTexturas("static-l", new String[] {raiz+"plataformaEstatica/plataforma4.png"});
         return res;
     }
 

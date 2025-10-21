@@ -66,8 +66,7 @@ public class Juego implements ControladorJuego{
 
     @Override
     public void atacar() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'atacar'");
+        jugadorActual.getBro().invocar();
     }
 
     @Override

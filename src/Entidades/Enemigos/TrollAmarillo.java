@@ -1,6 +1,9 @@
 package Entidades.Enemigos;
 
 import Entidades.Obstaculos.Pared;
+
+import java.util.random.RandomGenerator;
+
 import Entidades.Skin;
 import Juego.Nivel.Nivel;
 import Visitor.MovibleColisionante;
@@ -15,10 +18,11 @@ public class TrollAmarillo extends EnemigoCongelable {
 
     public void accionar(){
         // TODO: cambiar esto
-        moverse(30);
+        moverse(1);
         observer.actualizar();
-        if (direccionActual=='r') setDireccion('l');
-        else setDireccion('r');
+        int r = RandomGenerator.getDefault().nextInt();
+        if (r % 3 == 1) setDireccion('r');
+        else if(r % 3 == 2) setDireccion('l');
     }
     @Override
     public void accept(MovibleColisionante colisionante) {

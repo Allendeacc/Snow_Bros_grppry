@@ -24,7 +24,7 @@ public class Bro extends Entidad implements MovibleColisionante {
     protected Jugador jugador;
 
     private static final int DANIO_BASE = 1;
-    private static final float VELOCIDAD_BASE = 20;
+    private static final float VELOCIDAD_BASE = 27;
 
     protected int danio;
     protected char direccion;
