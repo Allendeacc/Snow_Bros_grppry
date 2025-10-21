@@ -29,7 +29,10 @@ public abstract class ModoDeJuego{
 
     public abstract boolean seGano();
     public abstract boolean sePerdio();
-    public abstract boolean quedanEnemigosVivos();
+
+    public void noQuedanEnemigosVivos(){
+        
+    }
 
     public CargadorDeNivel getCargadorDeNivel(){
         return cargNivel;

@@ -10,7 +10,6 @@ import Hilos.HiloEnemigos;
 import Juego.Jugador;
 import Juego.ModosDeJuego.ModoDeJuego;
 import Juego.SistemaDeColisiones;
-import Observers.ObserverEnemigos;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
 import java.util.Collection;
@@ -29,7 +28,6 @@ public class Nivel {
     private CreadorEntidades creadorEntidades;
     private HiloEnemigos hiloEnemigos;
     private HiloEfectos hiloEfectos;
-    private ObserverEnemigos observerEnemigos;
     private Jugador jugadorActual;
     private int pisoActual;
     private ModoDeJuego modoDeJuego;
