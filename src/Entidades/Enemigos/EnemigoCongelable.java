@@ -22,6 +22,4 @@ public abstract class EnemigoCongelable extends Enemigo{
 
     public abstract void updateEstado();
 
-    public abstract void recibirAtaque(int danio);
-
 }

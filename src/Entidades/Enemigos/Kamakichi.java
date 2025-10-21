@@ -30,12 +30,6 @@ public class Kamakichi extends Jefe {
     }
 
     @Override
-    public void recibirAtaque(int danio) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'recibirAtaque'");
-    }
-
-    @Override
     public void accionar() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'accionar'");

@@ -16,10 +16,6 @@ public class Fantasma extends EnemigoNoCongelable{
 
     }
 
-    public void recibirAtaque(int danio){
-
-    }
-
     public void accionar(){
 
     }

@@ -20,18 +20,13 @@ public class Calabaza extends EnemigoNoCongelable{
 
     }
 
-    public void recibirAtaque(int danio){
-
-    }
-
     public void accionar(){
 
     }
 
     @Override
     public void accept(MovibleColisionante colisionante) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'accept'");
+        colisionante.visitEnemigo(this);
     }
 
     public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {

@@ -35,16 +35,9 @@ public class DemonioRojo extends EnemigoCongelable {
     }
 
     @Override
-    public void recibirAtaque(int danio) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'recibirAtaque'");
-    }
-
-    @Override
     public void visitPared(Pared pared) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'visitPared'");
     }
-
     
 }

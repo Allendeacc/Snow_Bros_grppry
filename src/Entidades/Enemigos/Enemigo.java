@@ -74,8 +74,6 @@ public abstract class Enemigo extends Entidad {
 
     public abstract void updateEstado();
 
-    public abstract void recibirAtaque(int danio);
-
     public void accionar(){
 
     }
