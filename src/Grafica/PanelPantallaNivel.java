@@ -38,6 +38,7 @@ public class PanelPantallaNivel extends PanelVista {
     public Observer incorporarEntidad(Entidad entidad){
         ObserverEntidad observerGrafico = new ObserverEntidad(entidad);
         fondoPanelNivel.add(observerGrafico);
+		entidad.setObserver(observerGrafico);
         return observerGrafico;
     }
 
