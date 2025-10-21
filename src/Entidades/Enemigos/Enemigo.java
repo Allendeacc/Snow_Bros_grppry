@@ -10,8 +10,9 @@ import Entidades.Proyectiles.Proyectil;
 import Entidades.Skin;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigo;
+import Visitor.MovibleColisionante;
 
-public abstract class Enemigo extends Entidad {
+public abstract class Enemigo extends Entidad implements MovibleColisionante{
     protected float velocidad;
     protected int puntaje;
     protected char direccionActual;

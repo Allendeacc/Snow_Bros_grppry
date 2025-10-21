@@ -36,7 +36,7 @@ public class Bro extends Entidad implements MovibleColisionante {
         danio = DANIO_BASE;
         direccion = ConstantesTeclado.DERECHA;
         velocidadActual = VELOCIDAD_BASE;
-        observer = new ObserverEntidad(this);
+        //observer = new ObserverEntidad(this);
     }
 
     public void agregarVida(){

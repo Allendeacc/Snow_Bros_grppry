@@ -14,7 +14,11 @@ public class TrollAmarillo extends EnemigoCongelable {
     //TODO
 
     public void accionar(){
-
+        // TODO: cambiar esto
+        moverse(30);
+        observer.actualizar();
+        if (direccionActual=='r') setDireccion('l');
+        else setDireccion('r');
     }
     @Override
     public void accept(MovibleColisionante colisionante) {
@@ -24,20 +28,14 @@ public class TrollAmarillo extends EnemigoCongelable {
 
     @Override
     public void moverse(float velocidad) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'moverse'");
+        if (direccionActual=='r') xyposition.setFirst((int)(xyposition.getFirst()+velocidad));
+        else xyposition.setFirst((int)(xyposition.getFirst()-velocidad));
     }
 
     @Override
     public void updateEstado() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'updateEstado'");
-    }
-
-    @Override
-    public void visitPared(Pared pared) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitPared'");
     }
     
 }

@@ -74,9 +74,13 @@ public class Nivel {
             } 
     }
 
+    public void agregarMovibleColisionante(MovibleColisionante movibleColisionante){
+        moviblesColisionantes.add(movibleColisionante);
+    }
+
     public void agregarEntidad(Entidad entidad){
         entidadesActivas.add(entidad);
-        modoDeJuego.registrarEntidad(entidad);
+        entidad.setObserver(modoDeJuego.registrarEntidad(entidad));
     }
 
     public void agregarEnemigo(Enemigo enemigo){
