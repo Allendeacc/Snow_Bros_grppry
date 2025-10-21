@@ -2,13 +2,12 @@ package Entidades.Enemigos;
 
 import Entidades.Skin;
 import Juego.Nivel.Nivel;
-import States.EnemigoCongelable;
 import Visitor.MovibleColisionante;
 
 public class RanaDeFuego extends EnemigoCongelable {
 
-    public RanaDeFuego(int x, int y, Skin skin, Nivel nivel, int[] hitbox) {
-        super(x, y, skin, nivel, hitbox);
+    public RanaDeFuego(int x, int y, Skin skin, Nivel nivel, int[] hitbox, char direccion) {
+        super(x, y, skin, nivel, hitbox, direccion);
     }
     
     //TODO

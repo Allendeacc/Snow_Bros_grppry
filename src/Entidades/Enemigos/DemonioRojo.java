@@ -2,13 +2,12 @@ package Entidades.Enemigos;
 
 import Entidades.Skin;
 import Juego.Nivel.Nivel;
-import States.EnemigoCongelable;
 import Visitor.MovibleColisionante;
 
 public class DemonioRojo extends EnemigoCongelable {
     
-    public DemonioRojo(int x, int y, Skin skin, Nivel nivel, int[] hitbox) {
-        super(x, y, skin, nivel, hitbox);
+    public DemonioRojo(int x, int y, Skin skin, Nivel nivel, char direccion) {
+        super(x, y, skin, nivel, new int[]{2,2}, direccion);
     }
     //TODO
 

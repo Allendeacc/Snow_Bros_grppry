@@ -19,8 +19,8 @@ public abstract class Enemigo extends Entidad {
     protected char direccionActual;
     protected EstadoEnemigo estadoActual;
 
-    public Enemigo(int x, int y, Skin skin, Nivel nivel, int[] hitbox) {
-        super(x, y, skin, nivel, hitbox);
+    public Enemigo(int x, int y, Skin skin, Nivel nivel, int[] hitbox, char direccion) {
+        super(x, y, skin, nivel, hitbox, direccion);
     }
 
     public int getPuntaje(){

@@ -16,8 +16,7 @@ public class HiloJugador extends Thread{
     @Override
     public void run(){
         while(true){
-            bro.moverse(5);  // o moverse() 
-            System.out.println("hilo");
+            bro.moverse(5);  
             synchronized(this){
                 try {
                     sleep(100);

@@ -6,8 +6,8 @@ import Visitor.MovibleColisionante;
 
 public class Moghera extends Jefe {
     
-    public Moghera(int x, int y, Skin skin, Nivel nivel, int[] hitbox) {
-        super(x, y, skin, nivel, hitbox);
+    public Moghera(int x, int y, Skin skin, Nivel nivel, int[] hitbox, char direccion) {
+        super(x, y, skin, nivel, hitbox, direccion);
     }
     
     @Override

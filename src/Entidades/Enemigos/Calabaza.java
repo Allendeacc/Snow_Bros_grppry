@@ -7,13 +7,12 @@ import Entidades.Obstaculos.ParedDestructible;
 import Entidades.Obstaculos.SueloResbaladizo;
 import Entidades.Obstaculos.Trampa;
 import Juego.Nivel.Nivel;
-import States.EnemigoNoCongelable;
 import Visitor.MovibleColisionante;
 
-public class Calabaza extends  EnemigoNoCongelable{
+public class Calabaza extends EnemigoNoCongelable{
     
-    public Calabaza(int x, int y, Skin skin, Nivel nivel, int[] hitbox) {
-        super(x, y, skin, nivel, hitbox);
+    public Calabaza(int x, int y, Skin skin, Nivel nivel, int[] hitbox, char direccion) {
+        super(x, y, skin, nivel, hitbox, direccion);
     }
     
     //TODO

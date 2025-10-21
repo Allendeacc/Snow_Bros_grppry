@@ -19,12 +19,10 @@ import Visitor.MovibleColisionante;
 public class BolaDeNieve extends Entidad implements MovibleColisionante{
     protected int danio;
     protected float velocidad;
-    protected boolean direccion; //true=dere, false=izq
 
-    public BolaDeNieve(int x, int y, Skin skin, Nivel nivel, boolean direccion){
-        super(x, y, skin, nivel, new int[]{3, 3}); // a chequear
+    public BolaDeNieve(int x, int y, Skin skin, Nivel nivel, char direccion){
+        super(x, y, skin, nivel, new int[]{3, 3}, direccion); // a chequear
         velocidad = 1.5f;
-        this.direccion = direccion;
         danio = 1;
     }
 

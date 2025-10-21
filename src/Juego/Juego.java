@@ -5,6 +5,8 @@ import Entidades.Bro.Bro;
 import Factories.Alternative1SkinFactory;
 import Factories.BaseSkinFactory;
 import Factories.SkinFactory;
+import Grafica.ConstantesTeclado;
+import Grafica.ConstantesVista;
 import Grafica.ControladorGrafica;
 import Hilos.HiloJugador;
 import Juego.ModosDeJuego.*;
@@ -36,7 +38,7 @@ public class Juego implements ControladorJuego{
     public void iniciar() {
         modoDeJuegoActual.getNivelActual().iniciarNivel();
 
-        jugadorActual.setBro(new Bro(300, 300, dominioTexturas.crearSkinBro(), modoDeJuegoActual.getNivelActual()));
+        jugadorActual.setBro(new Bro(400,300, dominioTexturas.crearSkinBro(), modoDeJuegoActual.getNivelActual()));
         registrarEntidad(jugadorActual.getBro());
         //TODO HARDCODEO MAL MAL MAL!!!!!!''''1!!!
 

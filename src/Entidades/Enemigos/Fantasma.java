@@ -6,8 +6,8 @@ import Visitor.MovibleColisionante;
 
 public class Fantasma extends EnemigoNoCongelable{
 
-    public Fantasma(int x, int y, Skin skin, Nivel nivel, int[] hitbox) {
-        super(x, y, skin, nivel, hitbox);
+    public Fantasma(int x, int y, Skin skin, Nivel nivel, int[] hitbox, char direccion) {
+        super(x, y, skin, nivel, hitbox, direccion);
     }
     
     //TODO
@@ -21,6 +21,18 @@ public class Fantasma extends EnemigoNoCongelable{
 
     public void accionar(){
 
+    }
+
+    @Override
+    public void accept(MovibleColisionante colisionante) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'accept'");
+    }
+
+    @Override
+    public void moverse(float velocidad) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'moverse'");
     }
     
 }

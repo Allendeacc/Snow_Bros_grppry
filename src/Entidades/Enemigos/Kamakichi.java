@@ -4,10 +4,10 @@ import Entidades.Skin;
 import Juego.Nivel.Nivel;
 import Visitor.MovibleColisionante;
 
-public class Kamaquichi extends Jefe {
+public class Kamakichi extends Jefe {
 
-    public Kamaquichi(int x, int y, Skin skin, Nivel nivel, int[] hitbox) {
-        super(x, y, skin, nivel, hitbox);
+    public Kamakichi(int x, int y, Skin skin, Nivel nivel, int[] hitbox, char direccion) {
+        super(x, y, skin, nivel, hitbox, direccion);
     }
     
     @Override

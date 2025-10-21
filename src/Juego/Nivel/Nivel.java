@@ -3,6 +3,7 @@ package Juego.Nivel;
 import Efectos.Efecto;
 import Entidades.Bro.Bro;
 import Entidades.Enemigos.Enemigo;
+import Grafica.ConstantesVista;
 import Entidades.Entidad;
 import Hilos.HiloEfectos;
 import Hilos.HiloEnemigos;
@@ -105,7 +106,13 @@ public class Nivel {
     }
 
     private void cargarPiso(int indicePiso){
-        // TODO: cargar piso
+        char[][] mapaPisoActual = pisos[indicePiso].getMapa();
+        for (int i = 0; i < mapaPisoActual.length; i++){
+            for(int j = 0; j < mapaPisoActual[0].length; j++){
+                char entidad = mapaPisoActual[i][j];
+                if (entidad != ' ') creadorEntidades.createEntity(entidad, j*ConstantesVista.PANEL_ANCHO/mapaPisoActual[0].length, i*ConstantesVista.PANEL_ALTO/mapaPisoActual.length, 'l');
+            }
+        }
         indicePiso++;
     }
 
@@ -144,7 +151,7 @@ public class Nivel {
 
     public void iniciarNivel(){
         cargarPiso(pisoActual);
-        hiloEnemigos.start();
-        hiloEfectos.start();
+        //hiloEnemigos.start();
+        //hiloEfectos.start();
     }
 }
