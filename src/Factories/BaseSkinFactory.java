@@ -6,7 +6,7 @@ public class BaseSkinFactory implements SkinFactory{
     String raiz;
 
     public BaseSkinFactory(){
-        raiz = "src/Assets/img/dominioclasico/";
+        raiz = "Assets/img/dominioclasico/";
     }
 
     @Override
@@ -61,7 +61,8 @@ public class BaseSkinFactory implements SkinFactory{
     public Skin crearSkinBro() {
         Skin res = new Skin();
 
-        res.setTexturas("static", new String[] {raiz+"bro/static_left.png"});
+        res.setTexturas("static-l", new String[] {raiz+"bro/static_left.png"});
+        res.setTexturas("static-r", new String[] {raiz+"bro/static_right.png"});
         return res;
     }
 

@@ -11,12 +11,14 @@ public abstract class Entidad implements Colisionable {
     protected Nivel nivel;
     protected Skin skin;
     protected Observer observer;
+    protected char direccion;
 
-    public Entidad(int x, int y, Skin skin, Nivel nivel, int[] hitbox){
+    public Entidad(int x, int y, Skin skin, Nivel nivel, int[] hitbox, char direccion){
         xyposition = new Pair<>(x,y);
         this.skin = skin;
         this.hitbox = hitbox;
         this.nivel= nivel;
+        this.direccion = direccion;
     }
 
     public Pair<Integer,Integer> getPosition() {
@@ -45,5 +47,9 @@ public abstract class Entidad implements Colisionable {
 
     public void setObserver(Observer observer){
         this.observer = observer;
+    }
+
+    public char getDireccion(){
+        return direccion;
     }
 }

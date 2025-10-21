@@ -11,7 +11,7 @@ public class Pair<T1, T2> {
 
     public void setFirst(T1 elem){primerElemento = elem;}
 
-    public void setSecond(T1 elem){primerElemento = elem;}
+    public void setSecond(T2 elem){segundoElemento = elem;}
 
     public T1 getFirst(){return primerElemento;}
 

@@ -34,7 +34,7 @@ public class Bro extends Entidad implements MovibleColisionante {
     protected Pair<Integer,Integer> checkpoint;
 
     public Bro (int x, int y, Skin skin, Nivel nivel){
-        super(x,y,skin,nivel,new int[]{6,8});//checkear hitbox
+        super(x,y,skin,nivel,new int[]{6,8},ConstantesTeclado.DERECHA);//checkear hitbox
         danio = DANIO_BASE;
         direccion = ConstantesTeclado.DERECHA;
         velocidadActual = VELOCIDAD_BASE;
@@ -63,22 +63,19 @@ public class Bro extends Entidad implements MovibleColisionante {
     }
 
     private void moverAIzq(){
-        direccion = ConstantesTeclado.IZQUIERDA;
         xyposition.setFirst(xyposition.getFirst()-(int)velocidadActual);
     }
 
     private void moverADere(){
-        direccion = ConstantesTeclado.DERECHA;
         xyposition.setFirst(xyposition.getFirst()+(int)velocidadActual);
     }
 
     private void saltar(){
-        direccion = ConstantesTeclado.ARRIBA;
         xyposition.setSecond(xyposition.getSecond()+(int)velocidadActual);
     }
 
     private void bajar(){
-        //TODO
+        xyposition.setSecond(xyposition.getSecond()-(int)velocidadActual);
     }
 
     public void invocar(){

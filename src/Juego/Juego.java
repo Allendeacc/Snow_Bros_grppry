@@ -66,7 +66,7 @@ public class Juego implements ControladorJuego{
     @Override
     public void cambiarPosicionBro(char d) {
         jugadorActual.getBro().setDireccion(d);
-        jugadorActual.getBro().moverse(100); //TODO HARDCODE ME ENCANTA EL HARDCODE 
+        //jugadorActual.getBro().moverse(100); TODO HARDCODE ME ENCANTA EL HARDCODE 
     }
 
     @Override

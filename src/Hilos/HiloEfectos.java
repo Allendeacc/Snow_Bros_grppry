@@ -21,20 +21,22 @@ public class HiloEfectos extends Thread{
     }
 
     public void run(){
-        try {
-            if (efectos.isEmpty()) {
-                durmiendo = true; 
-                synchronized (this) {
-                    wait(); // pausar si no hay efectos
+        while(true){
+            try {
+                if (efectos.isEmpty()) {
+                    durmiendo = true; 
+                    synchronized (this) {
+                        wait(); // pausar si no hay efectos
+                    }
                 }
-            }
 
-            for (Efecto efecto : efectos) {
-                efecto.decrementarTiempo();
+                for (Efecto efecto : efectos) {
+                    efecto.decrementarTiempo();
+                }
+                sleep(sleepTimeInMilliSeconds);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
             }
-            sleep(sleepTimeInMilliSeconds);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
         }
     }
 

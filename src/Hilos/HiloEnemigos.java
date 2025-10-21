@@ -13,12 +13,14 @@ public class HiloEnemigos extends Thread{
 
     @Override
     public void run(){
-        for (Enemigo enemigo : nivel.getEnemigos()) {
-            enemigo.accionar();
-        }
-        try {
-            sleep(500); // TODO: ver valores
-        } catch (InterruptedException ex) {
+        while(true){
+            for (Enemigo enemigo : nivel.getEnemigos()) {
+                enemigo.accionar();
+            }
+            try {
+                sleep(500); // TODO: ver valores
+            } catch (InterruptedException ex) {
+            }
         }
     }
     
