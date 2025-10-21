@@ -1,6 +1,5 @@
 package Entidades.Proyectiles;
 
-import Entidades.Entidad;
 import Entidades.Skin;
 import Entidades.Obstaculos.Pared;
 import Juego.Nivel.Nivel;
