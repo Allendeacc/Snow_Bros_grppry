@@ -34,8 +34,6 @@ public class Juego implements ControladorJuego{
     @Override
     public void iniciar() {
         modoDeJuegoActual.getNivelActual().iniciarNivel();
-        registrarEntidad(jugadorActual.getBro());
-        //TODO HARDCODEO MAL MAL MAL!!!!!!''''1!!!
 
         hiloJugador.setBro(jugadorActual.getBro());
         hiloJugador.start();
@@ -63,7 +61,7 @@ public class Juego implements ControladorJuego{
     @Override
     public void cambiarPosicionBro(char d) {
         jugadorActual.getBro().setDireccion(d);
-        //jugadorActual.getBro().moverse(100); TODO HARDCODE ME ENCANTA EL HARDCODE 
+        jugadorActual.getBro().moverse(jugadorActual.getBro().getVelocidad()); //mover al hiljugador segun sea necesario
     }
 
     @Override
@@ -88,6 +86,10 @@ public class Juego implements ControladorJuego{
 
     public Observer registrarEntidad(Entidad entidad){
         return controladorGrafica.registrarEntidad(entidad);
+    }
+
+    public Jugador getJugadorActual(){
+        return jugadorActual;
     }
 
 }

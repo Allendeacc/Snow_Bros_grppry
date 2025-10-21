@@ -49,6 +49,7 @@ public class Nivel {
         hiloEfectos = new HiloEfectos(this);
         hiloEnemigos = new HiloEnemigos(this);
         sisColisiones = new SistemaDeColisiones(moviblesColisionantes);
+
         // quizas se deberia registrar aca el observer (no me acuerdo)
     }
 
@@ -110,7 +111,7 @@ public class Nivel {
         for (int i = 0; i < mapaPisoActual.length; i++){
             for(int j = 0; j < mapaPisoActual[0].length; j++){
                 char entidad = mapaPisoActual[i][j];
-                if (entidad != ' ') creadorEntidades.createEntity(entidad, j*ConstantesVista.PANEL_ANCHO/mapaPisoActual[0].length, i*ConstantesVista.PANEL_ALTO/mapaPisoActual.length);
+                if (entidad != ' ') creadorEntidades.createEntity(entidad, j*ConstantesVista.PANEL_ANCHO/mapaPisoActual[0].length, (mapaPisoActual.length-i)*ConstantesVista.PANEL_ALTO/mapaPisoActual.length);
             }
         }
         indicePiso++;
@@ -155,7 +156,12 @@ public class Nivel {
         //hiloEfectos.start();
     }
 
+    public void setJugadorActual(Jugador jugador){
+        jugadorActual = jugador;
+    }
+
     public void setBro(Bro bro){
         this.bro = bro;
+        jugadorActual.setBro(bro);
     }
 }

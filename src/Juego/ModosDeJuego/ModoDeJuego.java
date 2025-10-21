@@ -23,6 +23,7 @@ public abstract class ModoDeJuego{
     public Nivel cargarNivel(int nroDeNivel){
         nivelActual = cargNivel.cargarNivel(nroDeNivel);
         nivelActual.setModoDeJuego(this);
+        nivelActual.setJugadorActual(juego.getJugadorActual());
         return nivelActual;
     }
 
