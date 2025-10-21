@@ -1,6 +1,7 @@
 package Entidades.Enemigos;
 
 import Entidades.Skin;
+import Entidades.Obstaculos.Pared;
 import Juego.Nivel.Nivel;
 import Visitor.MovibleColisionante;
 
@@ -44,6 +45,12 @@ public class Moghera extends Jefe {
     public void accionar() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'accionar'");
+    }
+
+    @Override
+    public void visitPared(Pared pared) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'visitPared'");
     }
     
 }

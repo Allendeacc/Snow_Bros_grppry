@@ -6,6 +6,9 @@ import Entidades.BolaDeNieve.BolaDeNieve;
 import Entidades.Bro.Bro;
 import Entidades.Enemigos.*;
 import Entidades.Obstaculos.*;
+import Entidades.Plataformas.*;
+import Entidades.PowerUps.*;
+import Entidades.Proyectiles.*;
 import Factories.SkinFactory;
 
 public class CreadorEntidades {
@@ -64,7 +67,7 @@ public class CreadorEntidades {
             case ConstanteEntidades.fruta:{entidadCreada = new Fruta(x,y,skinFactory.crearSkinFruta(),nivel); break;}
             case ConstanteEntidades.vidaExtra:{entidadCreada = new VidaExtra(x,y,skinFactory.crearSkinVidaExtra(),nivel); break;}
             case ConstanteEntidades.plataformaQuebradiza:{entidadCreada = new PlataformaQuebradiza(x,y,skinFactory.crearSkinPlataformaQuebradiza(),nivel); break;}
-            case ConstanteEntidades.plataformaEstatica:{entidadCreada = new PlataformaEstatica(x,y,skinFactory.crearSkinPlataformaEstatica(),nivel); break;}
+            case ConstanteEntidades.plataformaEstatica:{entidadCreada = new PlataformaEstatica(x,y,skinFactory.crearSkinPlataformaEstatica(),nivel, direccion); break;}
             case ConstanteEntidades.plataformaMovil:{entidadCreada = new PlataformaMovil(x,y,skinFactory.crearSkinPlataformaMovible(),nivel); break;}
             case ConstanteEntidades.bolaDeFuego:{entidadCreada = new BolaDeFuego(x,y,skinFactory.crearSkinBolaDeFuego(),nivel,direccion); break;}
             case ConstanteEntidades.llamarada:{entidadCreada = new Llamarada(x,y,skinFactory.crearSkinLlamarada(),nivel,direccion); break;}

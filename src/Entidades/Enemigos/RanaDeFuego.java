@@ -1,6 +1,7 @@
 package Entidades.Enemigos;
 
 import Entidades.Skin;
+import Entidades.Obstaculos.Pared;
 import Juego.Nivel.Nivel;
 import Visitor.MovibleColisionante;
 
@@ -38,6 +39,12 @@ public class RanaDeFuego extends EnemigoCongelable {
     public void recibirAtaque(int danio) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'recibirAtaque'");
+    }
+
+    @Override
+    public void visitPared(Pared pared) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'visitPared'");
     }
     
 }

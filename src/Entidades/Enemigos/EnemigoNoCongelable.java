@@ -1,4 +1,4 @@
-package States;
+package Entidades.Enemigos;
 
 import Entidades.Skin;
 import Entidades.Enemigos.Enemigo;

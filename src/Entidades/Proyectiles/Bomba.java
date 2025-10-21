@@ -2,13 +2,14 @@ package Entidades.Proyectiles;
 
 import Entidades.Entidad;
 import Entidades.Skin;
+import Entidades.Obstaculos.Pared;
 import Juego.Nivel.Nivel;
 import Visitor.MovibleColisionante;
 
 public class Bomba extends Proyectil{
 
-    public Bomba(int x, int y, Skin skin, Nivel nivel, boolean direccion){
-        super(x,y,skin,nivel,direccion);
+    public Bomba(int x, int y, Skin skin, Nivel nivel, char direccion){
+        super(x,y,skin,nivel,new int[]{2,2},direccion);
     }
 
     @Override
@@ -21,5 +22,11 @@ public class Bomba extends Proyectil{
     public void moverse(float velocidad) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'moverse'");
+    }
+
+    @Override
+    public void visitPared(Pared pared) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'visitPared'");
     }
 }
