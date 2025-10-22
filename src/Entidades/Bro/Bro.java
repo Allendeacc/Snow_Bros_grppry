@@ -17,7 +17,6 @@ import Entidades.Skin;
 import Grafica.ConstantesTeclado;
 import Juego.Jugador;
 import Juego.Nivel.Nivel;
-import Observers.ObserverEntidad;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
 
@@ -142,7 +141,7 @@ public class Bro extends Entidad implements MovibleColisionante {
     }
 
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {
-        if (plataformaEstatica.getPosition().getSecond()<xyposition.getSecond()) xyposition.setSecond(xyposition.getSecond()+3);
+        if (plataformaEstatica.getPosition().getSecond()<xyposition.getSecond()+1) xyposition.setSecond(xyposition.getSecond()+1);
     }
 
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {
