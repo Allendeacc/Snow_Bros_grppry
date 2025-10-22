@@ -61,7 +61,7 @@ public class Bro extends Entidad implements MovibleColisionante {
             case 'u':{saltar(); break;}
             case 'd':{bajar(); break;}
         }
-       nivel.chequearColisiones(this);
+       nivel.chequearColisiones();
        observer.actualizar();
     }
 

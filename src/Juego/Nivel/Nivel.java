@@ -148,8 +148,8 @@ public class Nivel {
         return spawn;
     }
 
-    public void chequearColisiones(MovibleColisionante colisionante){
-        sisColisiones.detectCollisions(entidadesActivas, colisionante);
+    public void chequearColisiones(){
+        sisColisiones.detectCollisions(entidadesActivas);
     }
 
     public void actualizarEntidades(){

@@ -5,27 +5,27 @@ import java.util.LinkedList;
 import java.util.List;
 
 import Entidades.Entidad;
+import Grafica.ConstantesTeclado;
 import Utilities.Pair;
 import Visitor.*;
 
 public class SistemaDeColisiones {
-    //private Collection<MovibleColisionante> colisionantes;
+    private Collection<MovibleColisionante> colisionantes;
 
     public SistemaDeColisiones(Collection<MovibleColisionante> colisionantes){
-        //this.colisionantes = colisionantes;
+        this.colisionantes = colisionantes;
     }
 
-    public Collection<Pair<Colisionable, MovibleColisionante>> detectCollisions(List<Entidad> entidades, MovibleColisionante colisionante){
+    public Collection<Pair<Colisionable, MovibleColisionante>> detectCollisions(List<Entidad> entidades){
         Collection<Pair<Colisionable, MovibleColisionante>> colisiones = new LinkedList<>();
-        //List<Entidad> chequeados = new LinkedList<>();
-        for (Entidad entidad : entidades) {
-            if (entidad!=colisionante){
+        List<Entidad> chequeados = new LinkedList<>();
+        for (MovibleColisionante colisionante : colisionantes) {
+            if (!chequeados.contains(colisionante)){
                 Entidad entidadColisionante = entidades.get(entidades.indexOf(colisionante));
-                //chequeados.add(entidadColisionante);
-                //for (Entidad entidad : entidades) {
-                    //if (!chequeados.contains(entidad) && seSuperponen(entidad, entidadColisionante)) colisiones.add(new Pair<>((Colisionable) entidad, colisionante));
-                    if (seSuperponen(entidad, entidadColisionante)) colisiones.add(new Pair<>((Colisionable) entidad, colisionante));
-                //}
+                chequeados.add(entidadColisionante);
+                for (Entidad entidad : entidades) {
+                    if (!chequeados.contains(entidad) && seSuperponen(entidad, entidadColisionante)) colisiones.add(new Pair<>((Colisionable) entidad, colisionante));
+                }
             }
         }
         solveCollisions(colisiones);
@@ -48,6 +48,49 @@ public class SistemaDeColisiones {
         }
         return superposicion;
     }
+
+    /* toca experimentar mas con esto
+    private boolean seSuperponenAnticipado(Entidad colisionable, MovibleColisionante colisionante){
+        if (colisionable == colisionante) return false;
+
+        Entidad entidadColisionante = (Entidad) colisionante;
+
+        int[] hitboxColisionable = colisionable.getHitBox();
+        int[] hitboxColisionante = entidadColisionante.getHitBox();
+
+        // Posición actual del colisionante
+        int x = entidadColisionante.getPosition().getFirst();
+        int y = entidadColisionante.getPosition().getSecond();
+
+        // Posición futura del colisionante (predicha)
+        int vx = (int) colisionante.getVelocidad();
+        int vy = (int) colisionante.getVelocidad();
+
+        int xFuturo = x ;
+        int yFuturo = y;
+
+        switch (colisionable.getDireccion()){
+            case 'r': {xFuturo += vx;break;} 
+            case 'l': {xFuturo -= vx;break;}
+            case 'u': {yFuturo += vy;break;} 
+            case 'd': {yFuturo += vy;break;}
+        }
+
+        // Posición actual del colisionable (estático o movible)
+        int xCol = colisionable.getPosition().getFirst();
+        int yCol = colisionable.getPosition().getSecond();
+
+        // Comprobación de solapamiento con la hitbox proyectada
+        boolean superposicion = true;
+
+        if (xCol + hitboxColisionable[0] < xFuturo) superposicion = false;
+        else if (xCol > xFuturo + hitboxColisionante[0]) superposicion = false;
+        else if (yCol < yFuturo - hitboxColisionante[1]) superposicion = false;
+        else if (yCol - hitboxColisionable[1] > yFuturo) superposicion = false;
+
+        return superposicion;
+    }*/
+
 
     protected void solveCollisions(Collection<Pair<Colisionable, MovibleColisionante>> colisiones){
         for (Pair<Colisionable,MovibleColisionante> colision : colisiones) {

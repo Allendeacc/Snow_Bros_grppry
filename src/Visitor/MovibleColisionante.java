@@ -33,4 +33,5 @@ public interface MovibleColisionante {
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza);
     public void visitProyectil(Proyectil proyectil);
     public void moverse(float velocidad);
+    public float getVelocidad(); // un vector podria ser
 }
