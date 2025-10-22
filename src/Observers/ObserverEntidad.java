@@ -19,7 +19,7 @@ public class ObserverEntidad extends ObserverGrafico{
 
     public void actualizar() {
         // Actualiza la imagen
-		String texturaActual = entidadObservada.getSkin().getTexturas(entidadObservada.getEstado()+"-"+entidadObservada.getDireccion())[0]; // TODO
+		String texturaActual = entidadObservada.getSkin().getTexturas("static-l")[0]; // TODO PONE EL GIFT //entidadObservada.getEstado()+"-"+entidadObservada.getDireccion()
         ImageIcon icono = new ImageIcon(getClass().getClassLoader().getResource(texturaActual)); //puede ser un metodo privado
         Image imagenEscalada = icono.getImage().getScaledInstance(ConstantesVista.TAMANIO_TILES, ConstantesVista.TAMANIO_TILES, Image.SCALE_SMOOTH); //la relacion esta gaga, no sabemos cual es pero funciona
         Icon iconoImagenEscalada = new ImageIcon(imagenEscalada);
