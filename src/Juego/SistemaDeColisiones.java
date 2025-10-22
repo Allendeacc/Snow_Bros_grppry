@@ -23,7 +23,7 @@ public class SistemaDeColisiones {
                 Entidad entidadColisionante = entidades.get(entidades.indexOf(colisionante));
                 chequeados.add(entidadColisionante);
                 for (Entidad entidad : entidades) {
-                    if (!chequeados.contains(entidad) && seSuperponen(entidad, entidadColisionante)) colisiones.add(new Pair<Colisionable,MovibleColisionante>((Colisionable) entidad, colisionante));
+                    if (!chequeados.contains(entidad) && seSuperponen(entidad, entidadColisionante)) colisiones.add(new Pair<>((Colisionable) entidad, colisionante));
                 }
             }
         }
@@ -40,10 +40,10 @@ public class SistemaDeColisiones {
             int[] posicionColisionable = {colisionable.getPosition().getFirst(), colisionable.getPosition().getSecond()};
             int[] posicionColisionante = {colisionante.getPosition().getFirst(), colisionante.getPosition().getSecond()};
 
-            if ( posicionColisionable[0]<posicionColisionante[0] && posicionColisionable[0]+hitboxColisionable[0]<posicionColisionante[0] ) superposicion = false;
-            else if ( posicionColisionable[0]>posicionColisionante[0]+hitboxColisionante[0]) superposicion = false;
-            else if ( posicionColisionable[1]<posicionColisionante[1] && posicionColisionable[1]<posicionColisionante[1]-hitboxColisionante[1] ) superposicion = false;
-            else if ( posicionColisionable[1]-hitboxColisionable[1]>posicionColisionante[1]) superposicion = false; 
+            if (posicionColisionable[0]+hitboxColisionable[0]<=posicionColisionante[0] ) superposicion = false;
+            else if ( posicionColisionable[0]>=posicionColisionante[0]+hitboxColisionante[0]) superposicion = false;
+            else if ( posicionColisionable[1]<=posicionColisionante[1]-hitboxColisionante[1] ) superposicion = false;
+            else if ( posicionColisionable[1]-hitboxColisionable[1]>=posicionColisionante[1]) superposicion = false; 
         }
         return superposicion;
     }
