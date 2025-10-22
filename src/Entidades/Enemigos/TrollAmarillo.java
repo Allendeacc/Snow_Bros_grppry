@@ -43,7 +43,7 @@ public class TrollAmarillo extends EnemigoCongelable {
     public void moverse(float velocidad) {
         if (direccionActual=='r') xyposition.setFirst((int)(xyposition.getFirst()+velocidad));
         else xyposition.setFirst((int)(xyposition.getFirst()-velocidad));
-        nivel.chequearColisiones();
+        nivel.chequearColisiones(this);
     }
 
     public void updateEstado() {
