@@ -11,6 +11,9 @@ import Entidades.Obstaculos.ParedDestructible;
 import Entidades.Obstaculos.SueloResbaladizo;
 import Entidades.Obstaculos.Trampa;
 import Entidades.Plataformas.Plataforma;
+import Entidades.Plataformas.PlataformaEstatica;
+import Entidades.Plataformas.PlataformaMovil;
+import Entidades.Plataformas.PlataformaQuebradiza;
 import Entidades.PowerUps.PowerUp;
 import Juego.Nivel.Nivel;
 import Visitor.MovibleColisionante;
@@ -50,7 +53,21 @@ public abstract class Proyectil extends Entidad implements MovibleColisionante{
         nivel.eliminarEntidad(this);
     }
 
-    public void visitPlataforma(Plataforma plataforma) {
+    @Override
+    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataforma) {
+        nivel.eliminarMovibleColisionante(this);
+        nivel.eliminarEntidad(this);
+        nivel.eliminarEntidad(plataforma);
+    }
+
+    @Override
+    public void visitPlataformaMovil(PlataformaMovil plataforma) {
+        nivel.eliminarMovibleColisionante(this);
+        nivel.eliminarEntidad(this);
+    }
+
+    @Override
+    public void visitPlataformaEstatica(PlataformaEstatica plataforma) {
         nivel.eliminarMovibleColisionante(this);
         nivel.eliminarEntidad(this);
     }

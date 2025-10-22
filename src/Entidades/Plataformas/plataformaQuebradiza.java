@@ -13,16 +13,7 @@ public class PlataformaQuebradiza extends Plataforma{
         super(x, y, skin, nivel);
     }
 
-    @Override
     public void accept(MovibleColisionante colisionante) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'accept'");
+        colisionante.visitPlataformaQuebradiza(this);
     }
-
-    @Override
-    public void visitPared(Pared pared) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitPared'");
-    }
-    
 }
