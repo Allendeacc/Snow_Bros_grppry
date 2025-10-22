@@ -13,6 +13,7 @@ public abstract class Entidad implements Colisionable {
     protected Skin skin;
     protected Observer observer;
     protected char direccion;
+    protected String estado;
 
     public Entidad(int x, int y, Skin skin, Nivel nivel){
         xyposition = new Pair<>(x,y);
@@ -20,6 +21,7 @@ public abstract class Entidad implements Colisionable {
         hitbox = new int[] {ConstantesVista.TAMANIO_TILES, ConstantesVista.TAMANIO_TILES};
         this.nivel= nivel; //se redefine por entidad
         direccion = 'l'; //se redefine por entidad
+        estado = "static";
     }
 
     public Pair<Integer,Integer> getPosition() {
@@ -52,5 +54,13 @@ public abstract class Entidad implements Colisionable {
 
     public char getDireccion(){
         return direccion;
+    }
+
+    public String getEstado(){
+        return estado;
+    }
+
+    public void setEstado(String estado){
+        this.estado = estado;
     }
 }
