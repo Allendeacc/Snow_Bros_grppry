@@ -16,10 +16,4 @@ public class SueloResbaladizo extends Entidad{
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'accept'");
     }
-
-    @Override
-    public void visitPared(Pared pared) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitPared'");
-    }
 }

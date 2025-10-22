@@ -1,12 +1,6 @@
 package Entidades.Enemigos;
 
-import Entidades.BolaDeNieve.BolaDeNieve;
-import Entidades.Bro.Bro;
 import Entidades.Entidad;
-import Entidades.Obstaculos.Obstaculo;
-import Entidades.Plataformas.Plataforma;
-import Entidades.PowerUps.PowerUp;
-import Entidades.Proyectiles.Proyectil;
 import Entidades.Skin;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigo;

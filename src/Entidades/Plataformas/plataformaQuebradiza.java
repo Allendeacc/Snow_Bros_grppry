@@ -1,7 +1,6 @@
 package Entidades.Plataformas;
 
 import Entidades.Skin;
-import Entidades.Obstaculos.Pared;
 import Juego.Nivel.Nivel;
 import Visitor.MovibleColisionante;
 
