@@ -27,13 +27,6 @@ public abstract class ModoDeJuego{
         return nivelActual;
     }
 
-    public abstract boolean seGano();
-    public abstract boolean sePerdio();
-
-    public void noQuedanEnemigosVivos(){
-        
-    }
-
     public CargadorDeNivel getCargadorDeNivel(){
         return cargNivel;
     }
@@ -41,4 +34,10 @@ public abstract class ModoDeJuego{
     public Observer registrarEntidad(Entidad entidad){
         return juego.registrarEntidad(entidad);
     }
+
+    public abstract void seGano();
+
+    public abstract void sePerdio();
+
+    public abstract void noQuedanEnemigosVivos();
 }

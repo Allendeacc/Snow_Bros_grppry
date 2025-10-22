@@ -1,6 +1,5 @@
 package Entidades.Plataformas;
 
-import Entidades.Bro.Bro;
 import Entidades.Entidad;
 import Entidades.Skin;
 import Juego.Nivel.Nivel;

@@ -10,18 +10,19 @@ public class ModoSupervivencia extends ModoDeJuego{
     }
 
     @Override
-    public boolean seGano() {
+    public void seGano() {
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
-    public boolean sePerdio() {
+    public void sePerdio() {
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
-    public boolean quedanEnemigosVivos() {
-        throw new UnsupportedOperationException("Not supported yet.");
+    public void noQuedanEnemigosVivos() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'noQuedanEnemigosVivos'");
     }
 
 }

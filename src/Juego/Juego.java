@@ -84,4 +84,11 @@ public class Juego implements ControladorJuego{
         return jugadorActual;
     }
 
+    public void mostrarSeGano(){
+        // llama a la grafica para q muestre la pantalla de cuando se gana
+    }
+
+    public void mostrarSePerdio(){
+        // llama a la grafica para q muestre la pantalla de game over
+    }
 }
