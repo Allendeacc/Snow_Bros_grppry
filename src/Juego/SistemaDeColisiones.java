@@ -42,8 +42,8 @@ public class SistemaDeColisiones {
 
             if ( posicionColisionable[0]<posicionColisionante[0] && posicionColisionable[0]+hitboxColisionable[0]<posicionColisionante[0] ) superposicion = false;
             else if ( posicionColisionable[0]>posicionColisionante[0]+hitboxColisionante[0]) superposicion = false;
-            else if ( posicionColisionable[1]<posicionColisionante[1] && posicionColisionable[1]+hitboxColisionable[1]<posicionColisionante[1] ) superposicion = false;
-            else if ( posicionColisionable[1]>posicionColisionante[1]+hitboxColisionante[1]) superposicion = false; 
+            else if ( posicionColisionable[1]<posicionColisionante[1] && posicionColisionable[1]<posicionColisionante[1]-hitboxColisionable[1] ) superposicion = false;
+            else if ( posicionColisionable[1]-hitboxColisionante[1]>posicionColisionante[1]) superposicion = false; 
         }
         return superposicion;
     }
