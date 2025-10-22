@@ -14,7 +14,6 @@ import Entidades.Plataformas.PlataformaQuebradiza;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
 import Entidades.Skin;
-import Grafica.ConstantesTeclado;
 import Juego.Jugador;
 import Juego.Nivel.Nivel;
 import Utilities.Pair;
@@ -28,14 +27,12 @@ public class Bro extends Entidad implements MovibleColisionante {
     private static final float VELOCIDAD_BASE = 3;
 
     protected int danio;
-    protected char direccion;
     protected float velocidadActual;
     protected Pair<Integer,Integer> checkpoint;
 
     public Bro (int x, int y, Skin skin, Nivel nivel){
         super(x,y,skin,nivel);
         danio = DANIO_BASE;
-        direccion = ConstantesTeclado.DERECHA;
         velocidadActual = VELOCIDAD_BASE;
     }
 
@@ -67,6 +64,7 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     private void moverAIzq(){
         xyposition.setFirst(xyposition.getFirst()-(int)velocidadActual);
+        setEstado("walking-l");
     }
 
     private void moverADere(){
