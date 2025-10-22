@@ -97,10 +97,9 @@ public class PanelPantallaNivel extends PanelVista {
 
     protected void agregarImagenFondo(){
         ImageIcon iconoImagen = new ImageIcon(getClass().getResource("/Assets/img/fondo_nivel"+nivelActual+".png"));
-		Image imagenEscalada = iconoImagen.getImage().getScaledInstance(ConstantesVista.PANEL_ANCHO, 3*ConstantesVista.PANEL_ALTO, Image.SCALE_SMOOTH);
+		Image imagenEscalada = iconoImagen.getImage().getScaledInstance(ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO, Image.SCALE_SMOOTH);
         Icon iconoImagenEscalada = new ImageIcon(imagenEscalada);
         fondoPanelNivel.setIcon(iconoImagenEscalada);
-	
     }
     
 }
