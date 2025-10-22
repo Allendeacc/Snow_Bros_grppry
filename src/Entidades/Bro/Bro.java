@@ -26,7 +26,7 @@ public class Bro extends Entidad implements MovibleColisionante {
     protected Jugador jugador;
 
     private static final int DANIO_BASE = 1;
-    private static final float VELOCIDAD_BASE = 27;
+    private static final float VELOCIDAD_BASE = 3;
 
     protected int danio;
     protected char direccion;
@@ -38,6 +38,10 @@ public class Bro extends Entidad implements MovibleColisionante {
         danio = DANIO_BASE;
         direccion = ConstantesTeclado.DERECHA;
         velocidadActual = VELOCIDAD_BASE;
+    }
+
+    public void setJugadorActual(Jugador jugadorActual){
+        jugador = jugadorActual;
     }
 
     public void agregarVida(){
@@ -57,6 +61,7 @@ public class Bro extends Entidad implements MovibleColisionante {
             case 'u':{saltar(); break;}
             case 'd':{bajar(); break;}
        }
+       //nivel.chequearColisiones();
        observer.actualizar();
     }
 
@@ -105,8 +110,9 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     public void visitEnemigo(Enemigo enemigo){
         jugador.restarVida();
-        xyposition.setFirst(checkpoint.getFirst());
-        xyposition.setSecond(checkpoint.getSecond());
+        System.out.println(jugador.getVidas());
+        //xyposition.setFirst(checkpoint.getFirst());
+        //xyposition.setSecond(checkpoint.getSecond());
     }
 
     public void visitBolaDeNieve(BolaDeNieve boladenieve){}
@@ -125,14 +131,18 @@ public class Bro extends Entidad implements MovibleColisionante {
         escalera.visitBro(this);
     }
 
-    public void visitPared(Pared pared){}
+    public void visitPared(Pared pared) {
+        if (pared.getPosition().getFirst()>xyposition.getFirst()) xyposition.setFirst(xyposition.getFirst()-1);
+        else xyposition.setFirst(xyposition.getFirst()+1);
+    }
+
 
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
         plataformaMovil.accept(this);
     }
 
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {
-        plataformaEstatica.accept(this);
+        if (plataformaEstatica.getPosition().getSecond()<xyposition.getSecond()) xyposition.setSecond(xyposition.getSecond()+3);
     }
 
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {

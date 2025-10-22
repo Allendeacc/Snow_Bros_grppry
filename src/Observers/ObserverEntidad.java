@@ -21,7 +21,7 @@ public class ObserverEntidad extends ObserverGrafico{
         String accion = "static-l";
 		String texturaActual = entidadObservada.getSkin().getTexturas(accion)[0]; // TODO
         ImageIcon icono = new ImageIcon(getClass().getClassLoader().getResource(texturaActual)); //puede ser un metodo privado
-        Image imagenEscalada = icono.getImage().getScaledInstance(50, 54, Image.SCALE_SMOOTH); //la relacion esta gaga, no sabemos cual es pero funciona
+        Image imagenEscalada = icono.getImage().getScaledInstance(entidadObservada.getHitBox()[0], entidadObservada.getHitBox()[1], Image.SCALE_SMOOTH); //la relacion esta gaga, no sabemos cual es pero funciona
         Icon iconoImagenEscalada = new ImageIcon(imagenEscalada);
 		setIcon(iconoImagenEscalada);
 

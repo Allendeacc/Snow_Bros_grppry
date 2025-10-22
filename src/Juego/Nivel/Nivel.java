@@ -169,6 +169,7 @@ public class Nivel {
     public void setBro(Bro bro){
         this.bro = bro;
         jugadorActual.setBro(bro);
+        bro.setJugadorActual(jugadorActual);
     }
 
     public void detenerHiloEnemigos(){

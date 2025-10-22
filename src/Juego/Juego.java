@@ -31,7 +31,6 @@ public class Juego implements ControladorJuego{
         reproductorDeSonido = new ReproductorDeSonido();
     }
 
-    @Override
     public void iniciar() {
         modoDeJuegoActual.getNivelActual().iniciarNivel();
 
@@ -43,13 +42,11 @@ public class Juego implements ControladorJuego{
         
     }
 
-    @Override
     public void reiniciar() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'reiniciar'");
     }
 
-    @Override
     public void cambiarModoDeJuego(int modo) {
         switch (modo) {
             case 0: {modoDeJuegoActual = new ModoClasico(this); break;}
@@ -58,18 +55,15 @@ public class Juego implements ControladorJuego{
         }
     }
 
-    @Override
     public void cambiarPosicionBro(char d) {
         jugadorActual.getBro().setDireccion(d);
         jugadorActual.getBro().moverse(jugadorActual.getBro().getVelocidad()); //mover al hiljugador segun sea necesario
     }
 
-    @Override
     public void atacar() {
         jugadorActual.getBro().invocar();
     }
-
-    @Override
+    
     public void cambiarDominio(String dominio) {
         switch (dominio) {
             case "Clasico":{ dominioTexturas = new BaseSkinFactory(); break;}
@@ -77,7 +71,6 @@ public class Juego implements ControladorJuego{
         }
     }
 
-    @Override
     public void seleccionarNivel(int nivel) {
         modoDeJuegoActual.getCargadorDeNivel().setSkinFactory(dominioTexturas); //por si cambie el dominio en algun momento
         modoDeJuegoActual.cargarNivel(nivel);
