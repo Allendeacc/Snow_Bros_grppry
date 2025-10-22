@@ -54,7 +54,7 @@ public class Nivel {
     public Bro getBro(){
         return bro;
     }
-{}
+
     public void eliminarEntidad(Entidad entidad) {
         entidadesActivas.remove(entidad);
     }
@@ -85,8 +85,12 @@ public class Nivel {
 
     public void agregarEnemigo(Enemigo enemigo){
         enemigos.add(enemigo);
+        /*
         if (!hiloEnemigos.isAlive()) hiloEnemigos.start(); // si no fue iniciado previamente, inica el hiloEnemigos
-        else if (enemigos.size() == 1) hiloEnemigos.notify(); // si la coleccion poseia 0 elementos (antes añadimos uno) despierta al hilo;
+        else if (enemigos.size() == 1){
+            hiloEnemigos.notify(); // si la coleccion poseia 0 elementos (antes añadimos uno) despierta al hilo;
+        }
+        */
     }
 
     public void agregarEnemigoMatable(Enemigo enemigo){
@@ -117,7 +121,7 @@ public class Nivel {
         for (int i = 0; i < mapaPisoActual.length; i++){
             for(int j = 0; j < mapaPisoActual[0].length; j++){
                 char entidad = mapaPisoActual[i][j];
-                if (entidad != ' ') creadorEntidades.createEntity(entidad, j*ConstantesVista.PANEL_ANCHO, (mapaPisoActual.length-i)*ConstantesVista.PANEL_ALTO); //aca hay cuestiones de acomodamiento
+                if (entidad != ' ') creadorEntidades.createEntity(entidad, j*ConstantesVista.PANEL_ANCHO/mapaPisoActual[0].length, (mapaPisoActual.length-i)*ConstantesVista.PANEL_ALTO/mapaPisoActual.length); //aca hay cuestiones de acomodamiento
             }
         }
         indicePiso++;
@@ -135,7 +139,7 @@ public class Nivel {
         return creadorEntidades;
     }
 
-    public Pair<Integer, Integer> calcularSpawn(){
+    public Pair<Integer, Integer> calcularSpawn(){ //creo q deberia ser fijo x piso
         // no se si es necesario esto igual
         // TODO: armar o bien un algoritmo de spawn random o que lo releve de piso
         int spawnX = 0;
@@ -158,7 +162,7 @@ public class Nivel {
 
     public void iniciarNivel(){
         cargarPiso(0);
-        //hiloEnemigos.start();
+        hiloEnemigos.start();
         //hiloEfectos.start();
     }
 
