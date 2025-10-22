@@ -25,24 +25,31 @@ public class BaseSkinFactory implements SkinFactory{
     public Skin crearSkinTrollAmarillo(){
         Skin res = new Skin();
         res.setTexturas("static-l", new String[] {raiz+"trollAmarillo/static_left.png"});
+        res.setTexturas("static-r", new String[] {raiz+"trollAmarillo/static-right.png"});
         return res;
     }
 
     @Override
     public Skin crearSkinRanaDeFuego() {
         Skin res = new Skin();
+        res.setTexturas("static-l", new String[] {raiz+"ranaDeFuego/static_left.png"});
+        res.setTexturas("static-r", new String[] {raiz+"ranaDeFuego/static_right.png"});
         return res;
     }
 
     @Override
     public Skin crearSkinFantasma() {
         Skin res = new Skin();
+        res.setTexturas("static-l", new String[] {raiz+"fantasma/static_left.png"});
+        res.setTexturas("static-r", new String[] {raiz+"fantasma/static_right.png"});
         return res;
     }
 
     @Override
     public Skin crearSkinCalabaza() {
         Skin res = new Skin();
+        res.setTexturas("static-l", new String[] {raiz+"calabaza/static_left.png"});
+        res.setTexturas("static-r", new String[] {raiz+"calabaza/static_right.png"});
         return res;
     }
 
@@ -61,6 +68,8 @@ public class BaseSkinFactory implements SkinFactory{
     @Override
     public Skin crearSkinBolaDeFuego() {
         Skin res = new Skin();
+        res.setTexturas("static-l", new String[] {raiz+"bolaDeFuego/static_left.png"});
+        res.setTexturas("static-r", new String[] {raiz+"bolaDeFuego/static_right.png"});
         return res;
     }
 
@@ -82,12 +91,15 @@ public class BaseSkinFactory implements SkinFactory{
     @Override
     public Skin crearSkinMoghera() {
         Skin res = new Skin();
+        res.setTexturas("static-l", new String[] {raiz+"moghera/static_left.png"});
+        res.setTexturas("static-r", new String[] {raiz+"moghera/static_right.png"});
         return res;
     }
 
     @Override
     public Skin crearSkinKamakichi() {
         Skin res = new Skin();
+        res.setTexturas("static-l", new String[] {raiz+"kamakichi/static.png"});
         return res;
     }
 
@@ -106,8 +118,7 @@ public class BaseSkinFactory implements SkinFactory{
             raiz+"plataformaEstatica/plataforma1.png", 
             raiz+"plataformaEstatica/plataforma2.png",
             raiz+"plataformaEstatica/plataforma3.png",
-            raiz+"plataformaEstatica/plataforma4.png",
-            raiz+"plataformaEstatica/plataforma5.png"
+            raiz+"plataformaEstatica/plataforma4.png"
         });
 
         return res;
@@ -130,27 +141,28 @@ public class BaseSkinFactory implements SkinFactory{
     @Override
     public Skin crearSkinPocionAzul() {
         Skin res = new Skin();
-        res.setTexturas("static", new String[] {raiz+"pocion/azul.png"});
+        res.setTexturas("static", new String[] {raiz+"poweUps/pocionAzul.png"});
         return res;
     }
 
     @Override
     public Skin crearSkinPocionRoja() {
         Skin res = new Skin();
-        res.setTexturas("static", new String[] {raiz+"pocion/roja.png"});
+        res.setTexturas("static", new String[] {raiz+"poweUps/pocionRoja.png"});
         return res;
     }
 
     @Override
     public Skin crearSkinPocionVerde() {
         Skin res = new Skin();
-        res.setTexturas("static", new String[] {raiz+"pocion/verde.png"});
+        res.setTexturas("static", new String[] {raiz+"poweUps/pocionVerde.png"});
         return res;
     }
 
     @Override
     public Skin crearSkinFruta() {
         Skin res = new Skin();
+        res.setTexturas("static", new String[] {raiz+"poweUps/fruta.png"});
         return res;
     }
 
@@ -175,7 +187,7 @@ public class BaseSkinFactory implements SkinFactory{
     @Override
     public Skin crearSkinPared() {
         Skin res = new Skin();
-        res.setTexturas("static-l", new String[] {raiz+"plataformaEstatica/plataforma4.png"});
+        res.setTexturas("static-l", new String[] {raiz+"pared/pared1.png"});
         return res;
     }
 
