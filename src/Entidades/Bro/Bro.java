@@ -48,8 +48,9 @@ public class Bro extends Entidad implements MovibleColisionante {
     }
 
     public void restarVida(){
+        xyposition = checkpoint.clonePair();
+        observer.actualizar();
         jugador.restarVida();
-        xyposition = checkpoint;
     }
 
     public void moverse(float velocidad){
@@ -60,7 +61,7 @@ public class Bro extends Entidad implements MovibleColisionante {
             case 'u':{saltar(); break;}
             case 'd':{bajar(); break;}
         }
-       //nivel.chequearColisiones();
+       nivel.chequearColisiones(this);
        observer.actualizar();
     }
 
@@ -108,7 +109,7 @@ public class Bro extends Entidad implements MovibleColisionante {
     }
 
     public void visitEnemigo(Enemigo enemigo){
-        jugador.restarVida();
+        restarVida();
         System.out.println(jugador.getVidas());
         //xyposition.setFirst(checkpoint.getFirst());
         //xyposition.setSecond(checkpoint.getSecond());

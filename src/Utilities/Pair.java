@@ -16,4 +16,6 @@ public class Pair<T1, T2> {
     public T1 getFirst(){return primerElemento;}
 
     public T2 getSecond(){return segundoElemento;} 
+
+    public Pair<T1,T2> clonePair(){return new Pair<>(primerElemento, segundoElemento);}
 }
