@@ -32,8 +32,6 @@ public class Nivel {
     private int pisoActual;
     private ModoDeJuego modoDeJuego;
 
-    public final static float GRAVEDAD = 1.5f;
-
     public Nivel(Piso[] pisos, CreadorEntidades creadorEntidades){
         pisoActual = 0;
         this.pisos = pisos;
@@ -85,12 +83,9 @@ public class Nivel {
 
     public void agregarEnemigo(Enemigo enemigo){
         enemigos.add(enemigo);
-        /*
-        if (!hiloEnemigos.isAlive()) hiloEnemigos.start(); // si no fue iniciado previamente, inica el hiloEnemigos
-        else if (enemigos.size() == 1){
-            hiloEnemigos.notify(); // si la coleccion poseia 0 elementos (antes añadimos uno) despierta al hilo;
-        }
-        */
+        /*if (enemigos.size() == 1){
+            renaudarHiloEnemigos();; // si la coleccion poseia 0 elementos (antes añadimos uno) despierta al hilo;
+        }*/
     }
 
     public void agregarEnemigoMatable(Enemigo enemigo){
@@ -112,7 +107,7 @@ public class Nivel {
             entidadesActivas = new LinkedList<>();
             moviblesColisionantes = new LinkedList<>();
         } else {
-            //seGano
+            //TODO: seGano
         }
     }
 
@@ -153,7 +148,7 @@ public class Nivel {
     }
 
     public void actualizarEntidades(){
-        // creo que esto ya no va pero lo dejo por si acaso
+        // TODO: creo que esto ya no va pero lo dejo por si acaso
     }   
     
     public void setModoDeJuego(ModoDeJuego modoDeJuego){
@@ -163,7 +158,7 @@ public class Nivel {
     public void iniciarNivel(){
         cargarPiso(0);
         hiloEnemigos.start();
-        //hiloEfectos.start();
+        hiloEfectos.start();
     }
 
     public void setJugadorActual(Jugador jugador){
@@ -173,7 +168,6 @@ public class Nivel {
     public void setBro(Bro bro){
         this.bro = bro;
         jugadorActual.setBro(bro);
-        bro.setJugadorActual(jugadorActual);
         bro.setCheckpoint(bro.getPosition().clonePair());
     }
 

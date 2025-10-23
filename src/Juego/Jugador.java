@@ -61,5 +61,6 @@ public class Jugador{
 
     public void setBro(Bro bro){
         this.bro = bro;
+        bro.setJugadorActual(this);
     }
 }

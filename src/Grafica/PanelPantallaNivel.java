@@ -31,7 +31,7 @@ public class PanelPantallaNivel extends PanelVista {
 		setPreferredSize(new Dimension(ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO));
 		setLayout(new BorderLayout());
 		setDoubleBuffered(true);
-		nivelActual=1; //HARDCODEO TODO
+		nivelActual=1; //TODO: deshardcodear
 		agregarPanelNivelConFondoYScroll();
 	}
 	

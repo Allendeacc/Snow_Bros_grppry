@@ -28,8 +28,8 @@ public class ObserverEntidad extends ObserverGrafico{
         // Actualiza la posicion y el tamaño
         int x = AdaptadorPosicionPixel.transformarX(entidadObservada.getPosition().getFirst());
 		int y = AdaptadorPosicionPixel.transformarY(entidadObservada.getPosition().getSecond());
-		int ancho = this.getIcon().getIconWidth()*2;
-		int alto = this.getIcon().getIconHeight()*2;
+		int ancho = this.getIcon().getIconWidth();
+		int alto = this.getIcon().getIconHeight();
 		setBounds(x, y, ancho, alto); // acomodar posiciones
 	}
 
