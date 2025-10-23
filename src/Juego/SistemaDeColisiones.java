@@ -49,7 +49,17 @@ public class SistemaDeColisiones {
         return superposicion;
     }
 
-    /* toca experimentar mas con esto
+    // toca experimentar mas con esto
+
+    public Collection<Pair<Colisionable, MovibleColisionante>> detectCollisions(List<Entidad> entidades, Entidad colisionante){
+        Collection<Pair<Colisionable, MovibleColisionante>> colisiones = new LinkedList<>();
+        for (Entidad entidad : entidades) {
+            if (entidad!=colisionante && seSuperponenAnticipado(entidad, (MovibleColisionante)colisionante)) colisiones.add(new Pair<>((Colisionable) entidad, (MovibleColisionante)colisionante));
+        }
+        solveCollisions(colisiones);
+        return colisiones;
+    }
+
     private boolean seSuperponenAnticipado(Entidad colisionable, MovibleColisionante colisionante){
         if (colisionable == colisionante) return false;
 
@@ -63,8 +73,8 @@ public class SistemaDeColisiones {
         int y = entidadColisionante.getPosition().getSecond();
 
         // Posición futura del colisionante (predicha)
-        int vx = (int) colisionante.getVelocidad();
-        int vy = (int) colisionante.getVelocidad();
+        int vx = (int) colisionante.getVelocidad().getFirst();
+        int vy = (int) colisionante.getVelocidad().getSecond();
 
         int xFuturo = x ;
         int yFuturo = y;
@@ -89,7 +99,7 @@ public class SistemaDeColisiones {
         else if (yCol - hitboxColisionable[1] > yFuturo) superposicion = false;
 
         return superposicion;
-    }*/
+    } //
 
 
     protected void solveCollisions(Collection<Pair<Colisionable, MovibleColisionante>> colisiones){
