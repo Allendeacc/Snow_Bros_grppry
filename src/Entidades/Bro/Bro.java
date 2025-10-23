@@ -34,7 +34,6 @@ public class Bro extends Entidad implements MovibleColisionante {
         super(x,y,skin,nivel);
         danio = DANIO_BASE;
         velocidadActual = VELOCIDAD_BASE;
-        estado = "walking";
     }
 
     public void setJugadorActual(Jugador jugadorActual){

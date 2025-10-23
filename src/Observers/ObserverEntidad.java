@@ -23,7 +23,7 @@ public class ObserverEntidad extends ObserverGrafico{
     public void actualizar() {
         // Actualiza la imagen
         String clave = entidadObservada.getEstado() + "-" + entidadObservada.getDireccion();
-		String texturaActual = entidadObservada.getSkin().getTexturas(clave); // TODO PONE EL GIFT
+		String texturaActual = entidadObservada.getSkin().getTexturas(clave); // TODO PONE EL GIF
 
         if (texturaActual != texturaPrevia){
             ImageIcon icono = new ImageIcon(getClass().getClassLoader().getResource(texturaActual)); //puede ser un metodo privado
