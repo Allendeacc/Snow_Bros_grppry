@@ -4,6 +4,7 @@ import Entidades.Entidad;
 import Juego.*;
 import Juego.Nivel.Nivel;
 import Observers.Observer;
+import Observers.ObserverEntidad;
 import Parser.CargadorDeNivel;
 
 public abstract class ModoDeJuego{
@@ -31,7 +32,7 @@ public abstract class ModoDeJuego{
         return cargNivel;
     }
 
-    public Observer registrarEntidad(Entidad entidad){
+    public ObserverEntidad registrarEntidad(Entidad entidad){
         return juego.registrarEntidad(entidad);
     }
 

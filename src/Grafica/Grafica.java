@@ -4,6 +4,8 @@ import Entidades.Entidad;
 import Juego.ControladorJuego;
 import Juego.Jugador;
 import Observers.Observer;
+import Observers.ObserverEntidad;
+
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import javax.swing.JFrame;
@@ -136,8 +138,8 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
         refrescar();
     }
 
-    public Observer registrarEntidad(Entidad entidad){
-        Observer observerEntidad = panelNivel.incorporarEntidad(entidad);
+    public ObserverEntidad registrarEntidad(Entidad entidad){
+        ObserverEntidad observerEntidad = panelNivel.incorporarEntidad(entidad);
         refrescar();
         return observerEntidad;
     }

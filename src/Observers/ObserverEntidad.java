@@ -32,4 +32,8 @@ public class ObserverEntidad extends ObserverGrafico{
 		int alto = this.getIcon().getIconHeight()*2;
 		setBounds(x, y, ancho, alto); // acomodar posiciones
 	}
+
+    public void eliminarse(){
+        getParent().remove(this);
+    }
 }

@@ -35,7 +35,7 @@ public class PanelPantallaNivel extends PanelVista {
 		agregarPanelNivelConFondoYScroll();
 	}
 	
-    public Observer incorporarEntidad(Entidad entidad){
+    public ObserverEntidad incorporarEntidad(Entidad entidad){
         ObserverEntidad observerGrafico = new ObserverEntidad(entidad);
         fondoPanelNivel.add(observerGrafico,-1);
 		entidad.setObserver(observerGrafico);

@@ -2,7 +2,7 @@ package Entidades;
 
 import Grafica.ConstantesVista;
 import Juego.Nivel.Nivel;
-import Observers.Observer;
+import Observers.ObserverEntidad;
 import Utilities.Pair;
 import Visitor.Colisionable;
 
@@ -11,7 +11,7 @@ public abstract class Entidad implements Colisionable {
     protected int[] hitbox;
     protected Nivel nivel;
     protected Skin skin;
-    protected Observer observer;
+    protected ObserverEntidad observer;
     protected char direccion;
     protected String estado;
 
@@ -46,9 +46,10 @@ public abstract class Entidad implements Colisionable {
 
     public void eliminarse() {
         nivel.eliminarEntidad(this);
+        observer.eliminarse();
     }
 
-    public void setObserver(Observer observer){
+    public void setObserver(ObserverEntidad observer){
         this.observer = observer;
     }
 

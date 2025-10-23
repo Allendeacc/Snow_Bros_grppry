@@ -8,6 +8,7 @@ import Grafica.ControladorGrafica;
 import Hilos.HiloJugador;
 import Juego.ModosDeJuego.*;
 import Observers.Observer;
+import Observers.ObserverEntidad;
 import Sonido.ReproductorDeSonido;
 
 public class Juego implements ControladorJuego{
@@ -76,7 +77,7 @@ public class Juego implements ControladorJuego{
         modoDeJuegoActual.cargarNivel(nivel);
     }
 
-    public Observer registrarEntidad(Entidad entidad){
+    public ObserverEntidad registrarEntidad(Entidad entidad){
         return controladorGrafica.registrarEntidad(entidad);
     }
 

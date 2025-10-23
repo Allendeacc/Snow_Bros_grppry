@@ -48,6 +48,7 @@ public class Bro extends Entidad implements MovibleColisionante {
         xyposition = checkpoint.clonePair();
         observer.actualizar();
         jugador.restarVida();
+        if (jugador.getVidas() == 0) eliminarse();
     }
 
     public void moverse(float velocidad){

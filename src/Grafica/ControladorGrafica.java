@@ -1,6 +1,7 @@
 package Grafica;
 
 import Entidades.Entidad;
+import Observers.ObserverEntidad;
 import Observers.Observer;
 import Juego.Jugador;
 import Juego.ControladorJuego;
@@ -17,7 +18,7 @@ public interface ControladorGrafica {
 
     public void mostrarPantallaGameOver();
 
-    public Observer registrarEntidad(Entidad entidad);
+    public ObserverEntidad registrarEntidad(Entidad entidad);
 
     public Observer registrarJugador(Jugador jugador);
 
