@@ -1,14 +1,11 @@
 package Hilos;
 
+import Efectos.Efecto;
+import Grafica.ConstantesVista;
 import java.util.Collection;
 import java.util.LinkedList;
 
-import Efectos.Efecto;
-
 public class HiloEfectos extends Thread{
-
-    private static final long sleepTimeInMilliSeconds = 1000;
-
     private Collection<Efecto> efectos;
     private boolean durmiendo;
 
@@ -18,6 +15,8 @@ public class HiloEfectos extends Thread{
     }
 
     public void run(){
+        double intervaloAccion = 1000000000/ConstantesVista.FPS;
+        double proximoIntervaloAccion = System.nanoTime() + intervaloAccion;
         while(true){
             try {
                 if (efectos.isEmpty()) {
@@ -30,7 +29,8 @@ public class HiloEfectos extends Thread{
                 for (Efecto efecto : efectos) {
                     efecto.decrementarTiempo();
                 }
-                sleep(sleepTimeInMilliSeconds);
+                sleep(obtenerTiempoRestante(proximoIntervaloAccion));
+                proximoIntervaloAccion += intervaloAccion;
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
@@ -52,5 +52,16 @@ public class HiloEfectos extends Thread{
     public void eliminarEfecto(Efecto efecto){
         efectos.remove(efecto);
         efecto.eliminarEfecto();
+    }
+
+    private long obtenerTiempoRestante(double proximoIntervaloAccion){
+        double tiempoRestante = proximoIntervaloAccion - System.nanoTime();
+        tiempoRestante/=1000000;
+
+        if(tiempoRestante < 0){
+            tiempoRestante = 0;
+        }
+
+        return (long) tiempoRestante;
     }
 }
