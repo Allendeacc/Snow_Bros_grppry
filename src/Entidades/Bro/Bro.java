@@ -65,19 +65,22 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     private void moverAIzq(){
         xyposition.setFirst(xyposition.getFirst()-(int)velocidadActual);
-        setEstado("walking-l");
+        setEstado("walking");//TODO va a caminar al final??
     }
 
     private void moverADere(){
         xyposition.setFirst(xyposition.getFirst()+(int)velocidadActual);
+        setEstado("walking");
     }
 
     private void saltar(){
         xyposition.setSecond(xyposition.getSecond()+(int)velocidadActual);
+        setEstado("jumping");
     }
 
     private void bajar(){
         xyposition.setSecond(xyposition.getSecond()-(int)velocidadActual);
+        setEstado("falling");
     }
 
     public void invocar(){

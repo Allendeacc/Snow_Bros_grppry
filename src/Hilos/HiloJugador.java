@@ -15,8 +15,6 @@ public class HiloJugador extends Thread{
 
     public void run(){
         while(true){
-            synchronized(this){
-                bro.moverse(1);
                 try {
                     sleep(100);
                 } catch (InterruptedException e) {
@@ -25,4 +23,3 @@ public class HiloJugador extends Thread{
             }
         }
     }
-}
