@@ -3,7 +3,6 @@ package Juego.ModosDeJuego;
 import Entidades.Entidad;
 import Juego.*;
 import Juego.Nivel.Nivel;
-import Observers.Observer;
 import Observers.ObserverEntidad;
 import Parser.CargadorDeNivel;
 
@@ -40,5 +39,5 @@ public abstract class ModoDeJuego{
 
     public abstract void sePerdio();
 
-    public abstract void noQuedanEnemigosVivos();
+    public abstract void noQuedanEnemigosVivos(); //TODO: Revisar esto, estoy bastante seguro que esto no es necesario
 }

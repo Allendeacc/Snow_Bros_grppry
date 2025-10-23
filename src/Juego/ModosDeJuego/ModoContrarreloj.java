@@ -1,28 +1,25 @@
 package Juego.ModosDeJuego;
 
+import Juego.ConstantesJuego;
 import Juego.Juego;
 
 public class ModoContrarreloj extends ModoDeJuego{
 
+    private int cronometro;
+
     public ModoContrarreloj(Juego juego) {
         super(juego);
-        //TODO Auto-generated constructor stub
+        cronometro = ConstantesJuego.TIEMPO_CONTRARRELOJ;
     }
 
-    @Override
     public void seGano() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        //TODO: implementar
     }
 
-    @Override
     public void sePerdio() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        //TODO: implementar
     }
 
-    @Override
-    public void noQuedanEnemigosVivos() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'noQuedanEnemigosVivos'");
-    }
+    public void noQuedanEnemigosVivos() {}
 
 }
