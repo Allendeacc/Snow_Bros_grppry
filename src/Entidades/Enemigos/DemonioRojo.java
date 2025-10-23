@@ -27,100 +27,69 @@ public class DemonioRojo extends EnemigoCongelable {
 
     }
 
-    @Override
     public void accept(MovibleColisionante colisionante) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'accept'");
+        colisionante.visitEnemigo(this);
     }
 
-    @Override
-    public void moverse(float velocidad) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'moverse'");
+    public void moverse() {
+        // TODO
     }
 
-    @Override
     public void updateEstado() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'updateEstado'");
+        // TODO
     }
 
-    @Override
     public void visitPowerUp(PowerUp powerUp) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitPowerUp'");
+        // TODO
     }
 
-    @Override
     public void visitEnemigo(Enemigo enemigo) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitEnemigo'");
+        // TODO
     }
 
-    @Override
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitBolaDeNieve'");
+        // TODO
     }
 
-    @Override
     public void visitBro(Bro bro) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitBro'");
+        // TODO
     }
 
-    @Override
     public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitSueloResbaladizo'");
+        // TODO
     }
 
-    @Override
     public void visitParedDestructible(ParedDestructible paredDestructible) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitParedDestructible'");
+        // TODO
     }
 
-    @Override
     public void visitTrampa(Trampa trampa) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitTrampa'");
+        // TODO
     }
 
-    @Override
     public void visitEscalera(Escalera escalera) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitEscalera'");
+        // TODO
     }
 
-    @Override
     public void visitPared(Pared pared) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitPared'");
+        // TODO
     }
 
-    @Override
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitPlataformaMovil'");
+        // TODO
     }
 
-    @Override
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitPlataformaEstatica'");
+        // TODO
     }
 
-    @Override
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitPlataformaQuebradiza'");
+        // TODO
     }
 
-    @Override
+
     public void visitProyectil(Proyectil proyectil) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitProyectil'");
+        // TODO
     }
     
 }

@@ -20,11 +20,11 @@ import Visitor.MovibleColisionante;
 
 public class BolaDeNieve extends Entidad implements MovibleColisionante{
     protected int danio;
-    protected float velocidad;
+    protected Pair<Integer, Integer> velocidadActual;
 
     public BolaDeNieve(int x, int y, Skin skin, Nivel nivel){
         super(x, y, skin, nivel);
-        velocidad = 1.5f;
+        velocidadActual = new Pair<Integer,Integer>(2, 0);
         danio = 1;
     }
 
@@ -36,12 +36,13 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
         this.danio=danio;
     }
 
-    public float getVelocidad(){
-        return velocidad;
+    public Pair<Integer, Integer> getVelocidad(){
+        return velocidadActual;
     }
 
-    public void setVelocidad(float velocidad){
-        this.velocidad= velocidad;
+    public void setVelocidad(int vx, int vy){
+        velocidadActual.setFirst(vx);
+        velocidadActual.setSecond(vy);
     }
 
     public void visitPowerUp(PowerUp powerUp){}
@@ -71,8 +72,8 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
     public void visitProyectil(Proyectil proyectil){
     }
 
-    public void moverse(float velocidad){
-        int nuevaY = (int)(xyposition.getSecond() + nivel.GRAVEDAD/this.velocidad);
+    public void moverse(){ //TODO: arreglar este bolonqui
+        int nuevaY = (int)(xyposition.getSecond() + ConstantesJuego.GRAVEDAD/this.velocidad);
         if (direccion == 'r'){
             int nuevaX = (int)(xyposition.getFirst() + velocidad);
             this.velocidad = velocidad - 0.1f;

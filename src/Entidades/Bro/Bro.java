@@ -24,16 +24,16 @@ public class Bro extends Entidad implements MovibleColisionante {
     protected Jugador jugador;
 
     private static final int DANIO_BASE = 1;
-    private static final float VELOCIDAD_BASE = 3;
+    private static final int VELOCIDAD_BASE_X = 3;
 
     protected int danio;
-    protected float velocidadActual;
+    protected Pair<Integer,Integer> velocidadActual;
     protected Pair<Integer,Integer> checkpoint;
 
     public Bro (int x, int y, Skin skin, Nivel nivel){
         super(x,y,skin,nivel);
         danio = DANIO_BASE;
-        velocidadActual = VELOCIDAD_BASE;
+        velocidadActual = new Pair<>(1, 1);
     }
 
     public void setJugadorActual(Jugador jugadorActual){
@@ -51,8 +51,7 @@ public class Bro extends Entidad implements MovibleColisionante {
         if (jugador.getVidas() == 0) eliminarse();
     }
 
-    public void moverse(float velocidad){
-       velocidadActual = velocidad;
+    public void moverse(){
        switch (direccion){
             case 'r':{moverADere(); break;}
             case 'l':{moverAIzq(); break;}
@@ -64,22 +63,24 @@ public class Bro extends Entidad implements MovibleColisionante {
     }
 
     private void moverAIzq(){
-        xyposition.setFirst(xyposition.getFirst()-(int)velocidadActual);
+        xyposition.setFirst(xyposition.getFirst()-velocidadActual.getFirst());
+        xyposition.setSecond(xyposition.getSecond()-velocidadActual.getSecond());
         setEstado("walking");//TODO va a caminar al final??
     }
 
     private void moverADere(){
-        xyposition.setFirst(xyposition.getFirst()+(int)velocidadActual);
+        xyposition.setFirst(xyposition.getFirst()+velocidadActual.getFirst());
+        xyposition.setSecond(xyposition.getSecond()-velocidadActual.getSecond());
         setEstado("walking");
     }
 
     private void saltar(){
-        xyposition.setSecond(xyposition.getSecond()+(int)velocidadActual);
+        xyposition.setSecond(xyposition.getSecond()+velocidadActual.getSecond());
         setEstado("jumping");
     }
 
     private void bajar(){
-        xyposition.setSecond(xyposition.getSecond()-(int)velocidadActual);
+        xyposition.setSecond(xyposition.getSecond()-velocidadActual.getSecond());
         setEstado("falling");
     }
 
@@ -90,12 +91,13 @@ public class Bro extends Entidad implements MovibleColisionante {
         }
     }//lo apropiado seria trabajar la invocacion de la bola de nieve usando la hitbox de bro?
 
-    public float getVelocidad(){
+    public Pair<Integer,Integer> getVelocidad(){
         return velocidadActual;
     }
 
-    public void setVelocidad(float velocidad){
-        velocidadActual = velocidad;
+    public void setVelocidad(int vx, int vy){
+        velocidadActual.setFirst(vx);
+        velocidadActual.setSecond(vy);
     }
 
     public void setDanio(int danio){
@@ -165,12 +167,16 @@ public class Bro extends Entidad implements MovibleColisionante {
         this.danio += danio;
     }
 
-    public void alterarVelocidad(int velocidad){
-        velocidadActual += velocidad;
+    public void alterarVelocidad(int vx, int vy){
+        int velocidadNuevaX = velocidadActual.getFirst()+vx;
+        int velocidadNuevaY = velocidadActual.getSecond()+vy;
+        velocidadActual.setFirst(velocidadNuevaX);
+        velocidadActual.setSecond(velocidadNuevaY);
     }
 
     public void resetarVelocidad(){
-        velocidadActual = VELOCIDAD_BASE;
+        velocidadActual.setFirst(VELOCIDAD_BASE_X);
+        velocidadActual.setSecond(0);
     }
 
     public void resetearDanio(){

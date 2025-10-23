@@ -12,7 +12,7 @@ public abstract class Jefe extends EnemigoCongelable {
 
     public abstract void invocar();
 
-    public abstract void moverse(float velocidad);
+    public abstract void moverse();
 
     public abstract void updateEstado();
 

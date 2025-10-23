@@ -4,30 +4,33 @@ import Entidades.Entidad;
 import Entidades.Skin;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigo;
+import Utilities.Pair;
 import Visitor.MovibleColisionante;
 
 public abstract class Enemigo extends Entidad implements MovibleColisionante{
-    protected float velocidad;
+    protected Pair<Integer,Integer> velocidadActual;
     protected int puntaje;
     protected EstadoEnemigo estadoActual;
 
     public Enemigo(int x, int y, Skin skin, Nivel nivel){
         super(x, y, skin, nivel);
+        velocidadActual = new Pair<>(2, 0);
     }
 
     public int getPuntaje(){
         return puntaje;
     }
     
-    public float getVelocidad(){
-        return velocidad;
+    public Pair<Integer,Integer> getVelocidad(){
+        return velocidadActual;
     }
 
-    public void setVelocidad(float velocidad){
-        this.velocidad=velocidad;
+    public void setVelocidad(int vx, int vy){
+        velocidadActual.setFirst(vx);
+        velocidadActual.setSecond(vy);
     }
  
-    public abstract void moverse(float velocidad);
+    public abstract void moverse();
 
     public abstract void updateEstado();
 

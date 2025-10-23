@@ -17,9 +17,4 @@ public abstract class EnemigoCongelable extends Enemigo{
     public void setNivelDeCongelamiento(int nivelDeCongelamiento){
         this.nivelDeCongelamiento = nivelDeCongelamiento;
     }
-
-    public abstract void moverse(float velocidad);
-
-    public abstract void updateEstado();
-
 }

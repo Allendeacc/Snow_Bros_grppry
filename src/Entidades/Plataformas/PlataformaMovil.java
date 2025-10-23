@@ -12,14 +12,16 @@ import Entidades.Obstaculos.Trampa;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
 import Juego.Nivel.Nivel;
+import Utilities.Pair;
 import Visitor.MovibleColisionante;
 
 public class PlataformaMovil extends Plataforma implements MovibleColisionante {
-    protected static final float velocidad = (float) 0.2;
-    protected String estado;//???
+    protected String estado;
+    protected Pair<Integer, Integer> velocidad;
 
     public PlataformaMovil(int x, int y, Skin skin, Nivel nivel){
         super(x,y,skin,nivel);
+        velocidad = new Pair<>(1,1);
     }
 
     public void accept(MovibleColisionante colisionante) {
@@ -66,7 +68,7 @@ public class PlataformaMovil extends Plataforma implements MovibleColisionante {
 
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {}
 
-    public void moverse(float velocidad){//la velocidad esta no sirve xq es constante xd
+    public void moverse(){
         switch (direccion){
             case 'r':{moverADere(); break;}
             case 'l':{moverAIzq(); break;}
@@ -75,5 +77,16 @@ public class PlataformaMovil extends Plataforma implements MovibleColisionante {
     
     protected void moverADere(){}//TODO
     protected void moverAIzq(){}//TODO
+
+    @Override
+    public void setVelocidad(int vx, int vy) {
+        velocidad.setFirst(vx);
+        velocidad.setSecond(vy);
+    }
+
+    @Override
+    public Pair<Integer, Integer> getVelocidad() {
+        return velocidad;
+    }
 
 }

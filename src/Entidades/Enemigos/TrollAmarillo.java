@@ -27,7 +27,7 @@ public class TrollAmarillo extends EnemigoCongelable {
 
     public void accionar(){
         // TODO: cambiar esto
-        moverse(1);
+        moverse();
         observer.actualizar();
         int r = RandomGenerator.getDefault().nextInt();
         if (r % 3 == 1) setDireccion('r');
@@ -42,9 +42,10 @@ public class TrollAmarillo extends EnemigoCongelable {
         colisionante.visitEnemigo(this);
     }
 
-    public void moverse(float velocidad) {
-        if (direccion=='r') xyposition.setFirst((int)(xyposition.getFirst()+velocidad));
-        else xyposition.setFirst((int)(xyposition.getFirst()-velocidad));
+    public void moverse() {
+        if (direccion=='r') xyposition.setFirst((int)(xyposition.getFirst()+velocidadActual.getFirst()));
+        else xyposition.setFirst((int)(xyposition.getFirst()-velocidadActual.getFirst()));
+        xyposition.setSecond(xyposition.getSecond()-velocidadActual.getSecond());
         nivel.chequearColisiones();
     }
 

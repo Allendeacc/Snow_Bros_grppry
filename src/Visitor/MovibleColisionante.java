@@ -17,6 +17,7 @@ import Entidades.PowerUps.PowerUp;
 import Entidades.Bro.Bro;
 
 import Entidades.Proyectiles.Proyectil;
+import Utilities.Pair;
 
 public interface MovibleColisionante {
     public void visitPowerUp(PowerUp powerUp);
@@ -32,6 +33,7 @@ public interface MovibleColisionante {
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica);
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza);
     public void visitProyectil(Proyectil proyectil);
-    public void moverse(float velocidad);
-    public float getVelocidad(); // un vector podria ser
+    public void moverse();
+    public void setVelocidad(int vx, int vy);
+    public Pair<Integer,Integer> getVelocidad();
 }

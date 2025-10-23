@@ -26,7 +26,7 @@ public class ObserverEntidad extends ObserverGrafico{
 		String texturaActual = entidadObservada.getSkin().getTexturas(clave); // TODO PONE EL GIF
 
         if (texturaActual != texturaPrevia){
-            ImageIcon icono = new ImageIcon(getClass().getClassLoader().getResource(texturaActual)); //puede ser un metodo privado
+            ImageIcon icono = new ImageIcon(texturaActual); //puede ser un metodo privado
             Image imagenEscalada = icono.getImage().getScaledInstance(ConstantesVista.TAMANIO_TILES, ConstantesVista.TAMANIO_TILES, Image.SCALE_DEFAULT); //la relacion esta gaga, no sabemos cual es pero funciona
             Icon iconoImagenEscalada = new ImageIcon(imagenEscalada);
             setIcon(iconoImagenEscalada);

@@ -29,7 +29,7 @@ public class Kamakichi extends Jefe {
     }
 
     @Override
-    public void moverse(float velocidad) {
+    public void moverse() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'moverse'");
     }
