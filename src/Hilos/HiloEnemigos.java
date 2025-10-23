@@ -18,7 +18,7 @@ public class HiloEnemigos extends Thread{
                 enemigo.accionar();
             }
             try {
-                sleep(100); // TODO: ver valores
+                sleep(1000); // TODO: ver valores
             } catch (InterruptedException ex) {
             }
         }
