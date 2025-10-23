@@ -90,7 +90,8 @@ public class Bro extends Entidad implements MovibleColisionante {
             case 'r': {nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()+6,xyposition.getSecond()+6); break;}
             case 'l': {nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()-6,xyposition.getSecond()+6); break;}
         }
-    }//lo apropiado seria trabajar la invocacion de la bola de nieve usando la hitbox de bro?
+        setEstado("attacking");
+    }
 
     public Pair<Integer,Integer> getVelocidad(){
         return velocidadActual;
