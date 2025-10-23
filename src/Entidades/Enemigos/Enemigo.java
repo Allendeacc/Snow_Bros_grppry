@@ -14,7 +14,7 @@ public abstract class Enemigo extends Entidad implements MovibleColisionante{
 
     public Enemigo(int x, int y, Skin skin, Nivel nivel){
         super(x, y, skin, nivel);
-        velocidadActual = new Pair<>(2, 0);
+        velocidadActual = new Pair<>(3, 1);
     }
 
     public int getPuntaje(){

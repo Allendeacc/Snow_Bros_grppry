@@ -46,7 +46,7 @@ public class TrollAmarillo extends EnemigoCongelable {
         if (direccion=='r') xyposition.setFirst((int)(xyposition.getFirst()+velocidadActual.getFirst()));
         else xyposition.setFirst((int)(xyposition.getFirst()-velocidadActual.getFirst()));
         xyposition.setSecond(xyposition.getSecond()-velocidadActual.getSecond());
-        nivel.chequearColisiones();
+        nivel.chequearColisiones(this);
     }
 
     public void updateEstado() {
@@ -58,7 +58,7 @@ public class TrollAmarillo extends EnemigoCongelable {
     }
 
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {
-        if (plataformaEstatica.getPosition().getSecond()<xyposition.getSecond()) xyposition.setSecond(xyposition.getSecond()+1);
+        if (plataformaEstatica.getPosition().getSecond()<xyposition.getSecond()) velocidadActual.setSecond(0);
     }
 
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {
