@@ -24,8 +24,6 @@ public class TrollAmarillo extends EnemigoCongelable {
     public TrollAmarillo(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
     }
-    
-    //TODO
 
     public void accionar(){
         // TODO: cambiar esto
@@ -36,24 +34,26 @@ public class TrollAmarillo extends EnemigoCongelable {
         else if(r % 3 == 2) setDireccion('l');
     }
 
+    public void setDireccion(char nuevaDireccion) {
+        direccion = nuevaDireccion;
+    }
+
     public void accept(MovibleColisionante colisionante) {
         colisionante.visitEnemigo(this);
     }
 
     public void moverse(float velocidad) {
-        if (direccionActual=='r') xyposition.setFirst((int)(xyposition.getFirst()+velocidad));
+        if (direccion=='r') xyposition.setFirst((int)(xyposition.getFirst()+velocidad));
         else xyposition.setFirst((int)(xyposition.getFirst()-velocidad));
         nivel.chequearColisiones();
     }
 
     public void updateEstado() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'updateEstado'");
+        // TODO
     }
 
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitPlataformaMovil'");
+        // TODO
     }
 
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {
@@ -61,45 +61,37 @@ public class TrollAmarillo extends EnemigoCongelable {
     }
 
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitPlataformaQuebradiza'");
+        // TODO
     }
 
     public void visitPowerUp(PowerUp powerUp) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitPowerUp'");
+        // TODO
     }
 
     public void visitEnemigo(Enemigo enemigo) {}
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitBolaDeNieve'");
+        // TODO
     }
 
     public void visitBro(Bro bro) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitBro'");
+        // TODO
     }
 
     public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitSueloResbaladizo'");
+        // TODO
     }
 
     public void visitParedDestructible(ParedDestructible paredDestructible) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitParedDestructible'");
+        // TODO
     }
 
     public void visitTrampa(Trampa trampa) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitTrampa'");
+        // TODO
     }
 
     public void visitEscalera(Escalera escalera) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitEscalera'");
+        // TODO
     }
 
     public void visitPared(Pared pared) {
@@ -108,8 +100,7 @@ public class TrollAmarillo extends EnemigoCongelable {
     }
 
     public void visitProyectil(Proyectil proyectil) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitProyectil'");
+        // TODO
     }
     
 }

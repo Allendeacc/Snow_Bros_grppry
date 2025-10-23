@@ -16,7 +16,8 @@ public class HiloJugador extends Thread{
     public void run(){
         while(true){
                 try {
-                    sleep(100);
+                    bro.moverse(1);
+                    sleep(50);
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }

@@ -21,7 +21,7 @@ public class BaseSkinFactory implements SkinFactory{
     public Skin crearSkinTrollAmarillo(){
         Skin res = new Skin();
         res.setTexturas("static-l", raiz+"trollAmarillo/static_left.png");
-        res.setTexturas("static-r", raiz+"trollAmarillo/static-right.png");
+        res.setTexturas("static-r", raiz+"trollAmarillo/static_right.png");
         return res;
     }
 
@@ -74,6 +74,8 @@ public class BaseSkinFactory implements SkinFactory{
         Skin res = new Skin();
         res.setTexturas("static-l", raiz+"bro/static_left.gif");
         res.setTexturas("static-r", raiz+"bro/static_left.gif");
+        res.setTexturas("walking-l", raiz+"bro/walking_left.gif");
+        res.setTexturas("walking-r", raiz+"bro/walking_right.gif");
         return res;
     }
 

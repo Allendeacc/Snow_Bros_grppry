@@ -9,7 +9,6 @@ import Visitor.MovibleColisionante;
 public abstract class Enemigo extends Entidad implements MovibleColisionante{
     protected float velocidad;
     protected int puntaje;
-    protected char direccionActual;
     protected EstadoEnemigo estadoActual;
 
     public Enemigo(int x, int y, Skin skin, Nivel nivel){
@@ -26,14 +25,6 @@ public abstract class Enemigo extends Entidad implements MovibleColisionante{
 
     public void setVelocidad(float velocidad){
         this.velocidad=velocidad;
-    }
-
-    public char getDireccion(){
-        return direccionActual;
-    }
-
-    public void setDireccion(char direccion){
-        this.direccionActual=direccion;
     }
  
     public abstract void moverse(float velocidad);
