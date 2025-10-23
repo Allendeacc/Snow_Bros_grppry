@@ -4,19 +4,16 @@ import java.util.Collection;
 import java.util.LinkedList;
 
 import Efectos.Efecto;
-import Juego.Nivel.Nivel;
 
 public class HiloEfectos extends Thread{
 
     private static final long sleepTimeInMilliSeconds = 1000;
 
-    private Nivel nivel;
     private Collection<Efecto> efectos;
     private boolean durmiendo;
 
-    public HiloEfectos(Nivel nivel){
+    public HiloEfectos(){
         durmiendo = true;
-        this.nivel = nivel;
         efectos = new LinkedList<>();
     }
 

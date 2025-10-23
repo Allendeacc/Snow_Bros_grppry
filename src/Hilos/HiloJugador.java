@@ -13,14 +13,13 @@ public class HiloJugador extends Thread{
         this.bro = bro;
     }
 
-    @Override
     public void run(){
         while(true){
             synchronized(this){
+                bro.moverse(1);
                 try {
                     sleep(100);
                 } catch (InterruptedException e) {
-                    // TODO Auto-generated catch block
                     e.printStackTrace();
                 }
             }

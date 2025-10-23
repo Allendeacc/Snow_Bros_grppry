@@ -44,7 +44,7 @@ public class Nivel {
         moviblesColisionantes = new LinkedList<>(); // TODO: podriamos usar un hashmap + ids
         enemigos = new LinkedList<>(); // TODO: podriamos usar un hashmap + ids
         enemigosMatables = new LinkedList<>(); // TODO: podriamos usar un hashmap + ids
-        hiloEfectos = new HiloEfectos(this);
+        hiloEfectos = new HiloEfectos();
         hiloEnemigos = new HiloEnemigos(this);
         sisColisiones = new SistemaDeColisiones(moviblesColisionantes);
 
@@ -121,7 +121,8 @@ public class Nivel {
         for (int i = 0; i < mapaPisoActual.length; i++){
             for(int j = 0; j < mapaPisoActual[0].length; j++){
                 char entidad = mapaPisoActual[i][j];
-                if (entidad != ' ') creadorEntidades.createEntity(entidad, j*ConstantesVista.PANEL_ANCHO/mapaPisoActual[0].length, (mapaPisoActual.length-i)*ConstantesVista.PANEL_ALTO/mapaPisoActual.length); //aca hay cuestiones de acomodamiento
+                // TODO: acomodar las posiciones teniendo en cuenta que las coordenadas xy representan la esquina superior derecha de su hitbox
+                if (entidad != ' ') creadorEntidades.createEntity(entidad, j*ConstantesVista.PANEL_ANCHO/mapaPisoActual[0].length, (mapaPisoActual.length-i)*ConstantesVista.PANEL_ALTO/mapaPisoActual.length);
             }
         }
         indicePiso++;
@@ -139,8 +140,7 @@ public class Nivel {
         return creadorEntidades;
     }
 
-    public Pair<Integer, Integer> calcularSpawn(){ //creo q deberia ser fijo x piso
-        // no se si es necesario esto igual
+    public Pair<Integer, Integer> calcularSpawnDePowerUp(){
         // TODO: armar o bien un algoritmo de spawn random o que lo releve de piso
         int spawnX = 0;
         int spawnY = 0;

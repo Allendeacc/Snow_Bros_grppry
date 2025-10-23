@@ -34,18 +34,16 @@ public class Juego implements ControladorJuego{
 
     public void iniciar() {
         modoDeJuegoActual.getNivelActual().iniciarNivel();
-
         hiloJugador.setBro(jugadorActual.getBro());
         hiloJugador.start();
     }
 
     public void configurar(){
-        
+        //TODO: creo que no hace falta este metodo ya pero por si
     }
 
     public void reiniciar() {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'reiniciar'");
     }
 
     public void cambiarModoDeJuego(int modo) {
@@ -58,7 +56,6 @@ public class Juego implements ControladorJuego{
 
     public void cambiarPosicionBro(char d) {
         jugadorActual.getBro().setDireccion(d);
-        jugadorActual.getBro().moverse(jugadorActual.getBro().getVelocidad()); //mover al hiljugador segun sea necesario
     }
 
     public void atacar() {
