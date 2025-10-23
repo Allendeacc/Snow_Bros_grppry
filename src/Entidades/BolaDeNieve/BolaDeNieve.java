@@ -1,5 +1,6 @@
 package Entidades.BolaDeNieve;
 
+import Juego.ConstantesJuego;
 import Entidades.Entidad;
 import Entidades.Skin;
 import Entidades.Bro.Bro;
@@ -73,14 +74,14 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
     }
 
     public void moverse(){ //TODO: arreglar este bolonqui
-        int nuevaY = (int)(xyposition.getSecond() + ConstantesJuego.GRAVEDAD/this.velocidad);
+        int nuevaY = (int)(xyposition.getSecond() + ConstantesJuego.GRAVEDAD/this.velocidadActual.getSecond());
         if (direccion == 'r'){
-            int nuevaX = (int)(xyposition.getFirst() + velocidad);
-            this.velocidad = velocidad - 0.1f;
+            int nuevaX = (int)(xyposition.getFirst() + velocidadActual.getFirst());
+            velocidadActual.setFirst((Integer)velocidadActual.getFirst() + 1);
             xyposition = new Pair<Integer,Integer>(nuevaX, nuevaY);
         }else{
-            int nuevaX = (int)(xyposition.getFirst() - velocidad);
-            this.velocidad = velocidad - 0.1f;
+            int nuevaX = (int)(xyposition.getFirst() - velocidadActual.getFirst());
+            this.velocidadActual.setFirst(velocidadActual.getFirst() - 1);
             xyposition = new Pair<Integer,Integer>(nuevaX, nuevaY);
         }
     }
