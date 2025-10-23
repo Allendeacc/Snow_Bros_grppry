@@ -16,7 +16,7 @@ public class SistemaDeColisiones {
         this.colisionantes = colisionantes;
     }
 
-    public Collection<Pair<Colisionable, MovibleColisionante>> detectCollisions(List<Entidad> entidades){
+    /*public Collection<Pair<Colisionable, MovibleColisionante>> detectCollisions(List<Entidad> entidades){
         Collection<Pair<Colisionable, MovibleColisionante>> colisiones = new LinkedList<>();
         List<Entidad> chequeados = new LinkedList<>();
         for (MovibleColisionante colisionante : colisionantes) {
@@ -47,7 +47,7 @@ public class SistemaDeColisiones {
             else if ( posicionColisionable[1]-hitboxColisionable[1]>=posicionColisionante[1]) superposicion = false; 
         }
         return superposicion;
-    }
+    }*/
 
     // toca experimentar mas con esto
 

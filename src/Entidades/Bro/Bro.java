@@ -34,6 +34,7 @@ public class Bro extends Entidad implements MovibleColisionante {
         super(x,y,skin,nivel);
         danio = DANIO_BASE;
         velocidadActual = new Pair<>(VELOCIDAD_BASE_X, 1);
+        hitbox = new int[]{44, 48};
     }
 
     public void setJugadorActual(Jugador jugadorActual){
@@ -138,7 +139,7 @@ public class Bro extends Entidad implements MovibleColisionante {
     }
 
     public void visitPared(Pared pared) {
-        velocidadActual.setFirst(0);;
+        velocidadActual.setFirst(0);
     }
 
 
