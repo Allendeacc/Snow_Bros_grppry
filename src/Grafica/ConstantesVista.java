@@ -1,7 +1,7 @@
 package Grafica;
 
 public class ConstantesVista {
-    public static final int FPS = 30;
+    public static final int FPS = 60;
 
     public static final int TAMANIO_ESTANDAR_TILES = 16;
     public static final int ESCALADO_TILES = 3;

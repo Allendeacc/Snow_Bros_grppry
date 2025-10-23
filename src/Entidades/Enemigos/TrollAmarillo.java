@@ -23,6 +23,7 @@ public class TrollAmarillo extends EnemigoCongelable {
 
     public TrollAmarillo(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
+        hitbox = new int[]{44,48};
     }
 
     public void accionar(){
@@ -43,10 +44,11 @@ public class TrollAmarillo extends EnemigoCongelable {
     }
 
     public void moverse() {
+        nivel.chequearColisiones(this);
         if (direccion=='r') xyposition.setFirst((int)(xyposition.getFirst()+velocidadActual.getFirst()));
         else xyposition.setFirst((int)(xyposition.getFirst()-velocidadActual.getFirst()));
         xyposition.setSecond(xyposition.getSecond()-velocidadActual.getSecond());
-        nivel.chequearColisiones(this);
+        velocidadActual.setSecond(1);
     }
 
     public void updateEstado() {
@@ -58,7 +60,7 @@ public class TrollAmarillo extends EnemigoCongelable {
     }
 
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {
-        if (plataformaEstatica.getPosition().getSecond()<xyposition.getSecond()) velocidadActual.setSecond(0);
+        if (plataformaEstatica.getPosition().getSecond()<=xyposition.getSecond()-hitbox[1]+1) velocidadActual.setSecond(0);
     }
 
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {
