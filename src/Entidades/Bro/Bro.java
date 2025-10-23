@@ -53,14 +53,14 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     public void moverse(){
         nivel.chequearColisiones(this);
-         switch (direccion){
+        switch (direccion){
             case 'r':{moverADere(); break;}
             case 'l':{moverAIzq(); break;}
             case 'u':{saltar(); break;}
             case 'd':{bajar(); break;}
         }
-       nivel.chequearColisiones();
-       observer.actualizar();
+        resetarVelocidad();
+        observer.actualizar();
     }
 
     private void moverAIzq(){
