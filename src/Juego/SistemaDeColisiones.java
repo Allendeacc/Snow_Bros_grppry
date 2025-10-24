@@ -93,10 +93,10 @@ public class SistemaDeColisiones {
         // Comprobación de solapamiento con la hitbox proyectada
         boolean superposicion = true;
 
-        if (xCol + hitboxColisionable[0] < xFuturo) superposicion = false;
-        else if (xCol > xFuturo + hitboxColisionante[0]) superposicion = false;
-        else if (yCol < yFuturo - hitboxColisionante[1]) superposicion = false;
-        else if (yCol - hitboxColisionable[1] > yFuturo) superposicion = false;
+        if (xCol + hitboxColisionable[0] <= xFuturo) superposicion = false;
+        else if (xCol >= xFuturo + hitboxColisionante[0]) superposicion = false;
+        else if (yCol <= yFuturo - hitboxColisionante[1]) superposicion = false;
+        else if (yCol - hitboxColisionable[1] >= yFuturo) superposicion = false;
 
         return superposicion;
     } //
