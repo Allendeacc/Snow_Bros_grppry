@@ -20,6 +20,10 @@ public class BaseSkinFactory implements SkinFactory{
         res.setTexturas("walking-r", raiz+"bro/walking_right.gif");
         res.setTexturas("attacking-l", raiz+"bro/attacking_left.gif");
         res.setTexturas("attacking-r", raiz+"bro/attacking_right.gif");
+        res.setTexturas("jumping-l-u", raiz+"bro/jumping_left.png");
+        res.setTexturas("jumping-r-u", raiz+"bro/jumping_right.png");
+        res.setTexturas("falling-l-d", raiz+"bro/jumping_left.png");
+        res.setTexturas("falling-r-d", raiz+"bro/jumping_right.png");
         return res;
     }
 

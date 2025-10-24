@@ -26,6 +26,8 @@ public class Bro extends Entidad implements MovibleColisionante {
     private static final int DANIO_BASE = 1;
     private static final int VELOCIDAD_BASE_X = 2;
 
+    private static char ultDir = 'r';
+
     protected int danio;
     protected Pair<Integer,Integer> velocidadActual;
     protected Pair<Integer,Integer> checkpoint;
@@ -52,11 +54,13 @@ public class Bro extends Entidad implements MovibleColisionante {
         if (jugador.getVidas() == 0) eliminarse();
     }
 
+
+    
     public void moverse(){
         nivel.chequearColisiones(this);
         switch (direccion){
-            case 'r':{moverADere(); break;}
-            case 'l':{moverAIzq(); break;}
+            case 'r':{moverADere(); ultDir = 'r'; break;}
+            case 'l':{moverAIzq(); ultDir = 'l'; break;}
             case 'u':{saltar(); break;}
             case 'd':{bajar(); break;}
         }
@@ -78,12 +82,18 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     private void saltar(){
         xyposition.setSecond(xyposition.getSecond()+velocidadActual.getSecond());
-        setEstado("jumping");
+        if(ultDir == 'r')    
+            setEstado("jumping-r");
+        else 
+            setEstado("jumping-l");
     }
 
     private void bajar(){
         xyposition.setSecond(xyposition.getSecond()-velocidadActual.getSecond());
-        setEstado("falling");
+        if(ultDir == 'r')    
+            setEstado("falling-r");
+        else 
+            setEstado("falling-l");
     }
 
     public void invocar(){
@@ -94,6 +104,8 @@ public class Bro extends Entidad implements MovibleColisionante {
         setEstado("attacking");
         observer.actualizar();
     }
+
+
 
     public Pair<Integer,Integer> getVelocidad(){
         return velocidadActual;
