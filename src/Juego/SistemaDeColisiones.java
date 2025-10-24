@@ -95,6 +95,13 @@ public class SistemaDeColisiones {
             yFuturo < yCol + hitboxColisionable[1] &&
             yFuturo + hitboxColisionante[1] > yCol;
 
+        /* Antiguo metodo por si fallo el nuevo 
+        if (xCol + hitboxColisionable[0] <= xFuturo) superposicion = false;
+        else if (xCol >= xFuturo + hitboxColisionante[0]) superposicion = false;
+        else if (yCol <= yFuturo - hitboxColisionante[1]) superposicion = false;
+        else if (yCol - hitboxColisionable[1] >= yFuturo) superposicion = false;
+        */
+
         return superposicion;
     } 
 

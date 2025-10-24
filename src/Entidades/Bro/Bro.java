@@ -60,7 +60,7 @@ public class Bro extends Entidad implements MovibleColisionante {
             case 'u':{saltar(); break;}
             case 'd':{bajar(); break;}
         }
-        resetarVelocidad();
+        //resetarVelocidad();
         observer.actualizar();
     }
 
