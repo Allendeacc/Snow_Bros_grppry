@@ -48,6 +48,10 @@ public class BaseSkinFactory implements SkinFactory{
         Skin res = new Skin();
         res.setTexturas("static-l", raiz+"trollAmarillo/static_left.png");
         res.setTexturas("static-r", raiz+"trollAmarillo/static_right.png");
+        res.setTexturas("walking-l", raiz+"trollAmarillo/walking_left.gif");
+        res.setTexturas("walking-r", raiz+"trollAmarillo/walking_right.gif");
+        res.setTexturas("jumping-r", raiz+"trollAmarillo/jumping_right1.png");
+        res.setTexturas("jumping-l", raiz+"trollAmarillo/jumping_left1.png");
         return res;
     }
 

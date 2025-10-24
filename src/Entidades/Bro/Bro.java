@@ -141,8 +141,10 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     public void visitPared(Pared pared) {
         //velocidadActual.setFirst(0);
-        if (pared.getPosition().getFirst()>xyposition.getFirst()) xyposition.setFirst(xyposition.getFirst()-1);
-        else xyposition.setFirst(xyposition.getFirst()+1);
+        if (pared.getPosition().getFirst()>xyposition.getFirst()) 
+            xyposition.setFirst(xyposition.getFirst()-1);
+        else 
+            xyposition.setFirst(xyposition.getFirst()+1);
     }
 
 
@@ -151,7 +153,8 @@ public class Bro extends Entidad implements MovibleColisionante {
     }
 
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {
-        if (plataformaEstatica.getPosition().getSecond()<=xyposition.getSecond()-hitbox[1]+1) xyposition.setSecond(xyposition.getSecond()+1);
+        if (plataformaEstatica.getPosition().getSecond()<=xyposition.getSecond()-hitbox[1]+1) 
+            xyposition.setSecond(xyposition.getSecond()+1);
     }
 
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {
