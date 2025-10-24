@@ -6,7 +6,7 @@ import Juego.Nivel.Nivel;
 
 public class HiloEnemigos extends Thread{
     
-    private final Nivel nivel;
+    private Nivel nivel;
 
     public HiloEnemigos(Nivel nivel){
         this.nivel = nivel;

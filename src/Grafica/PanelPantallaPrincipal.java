@@ -30,10 +30,10 @@ public class PanelPantallaPrincipal extends PanelVista {
     protected void agregarImagenFondo(){
         fondo = new JLabel();
         ImageIcon iconoImagen = new ImageIcon(getClass().getResource("/Assets/img/fondo_pantalla_principal.png"));
-        Image imagenEscalada = iconoImagen.getImage().getScaledInstance(ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO, Image.SCALE_SMOOTH);
+        Image imagenEscalada = iconoImagen.getImage().getScaledInstance(ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO, Image.SCALE_DEFAULT);
         Icon iconoImagenEscalada = new ImageIcon(imagenEscalada);
         fondo.setIcon(iconoImagenEscalada);
-        fondo.setBounds(0, 0, ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO);
+        fondo.setBounds(-14, 0, ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO); // esta en -14 xq el fondo se bugea por alguna razon si no
         add(fondo);
     }
 
@@ -60,12 +60,12 @@ public class PanelPantallaPrincipal extends PanelVista {
     
     protected void decorarBotonElegirNivel(){
         transparentarBoton(botonElegirNivel); 
-        botonElegirNivel.setBounds((ConstantesVista.PANEL_ANCHO / 4) - 130 ,ConstantesVista.PANEL_ALTO - 90, 260 , 50);
+        botonElegirNivel.setBounds((ConstantesVista.PANEL_ANCHO / 3)-20,(5*ConstantesVista.PANEL_ALTO/6)-15 , 305 , 40); // estos parametros me funcionaron a mi, no se si les sirvan a todos
     }
 
     protected void decorarBotonPuntajes(){
         transparentarBoton(botonPuntajes);
-        botonPuntajes.setBounds(2*(ConstantesVista.PANEL_ANCHO / 4) - 130 ,ConstantesVista.PANEL_ALTO - 90, 260 , 50);
+        botonPuntajes.setBounds((ConstantesVista.PANEL_ANCHO / 3)-15,(7*ConstantesVista.PANEL_ALTO/8)-5, 275 , 40); // estos parametros me funcionaron a mi, no se si les sirvan a todos
     }
 
     protected void decorarBotonCambiarDominio(){
@@ -104,8 +104,8 @@ public class PanelPantallaPrincipal extends PanelVista {
     }
 
     protected void transparentarBoton(JButton boton){
-        //boton.setOpaque(false);
-		//boton.setContentAreaFilled(false);
-		//boton.setBorderPainted(false);
+        boton.setOpaque(false);
+		boton.setContentAreaFilled(false);
+		boton.setBorderPainted(false);
     }
 }
