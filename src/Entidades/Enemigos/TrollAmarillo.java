@@ -43,9 +43,17 @@ public class TrollAmarillo extends EnemigoCongelable {
     }
 
     public void moverse() {
-        if (direccion=='r') xyposition.setFirst((int)(xyposition.getFirst()+velocidadActual.getFirst()));
-        else xyposition.setFirst((int)(xyposition.getFirst()-velocidadActual.getFirst()));
+        if (direccion=='r'){
+            xyposition.setFirst((int)(xyposition.getFirst()+velocidadActual.getFirst()));
+        } 
+        else {
+            xyposition.setFirst((int)(xyposition.getFirst()-velocidadActual.getFirst()));
+        }
+        // para aplicar la gravedad
         xyposition.setSecond(xyposition.getSecond()-velocidadActual.getSecond());
+        updateEstado();
+        resetarVelocidad();
+        observer.actualizar();
         nivel.chequearColisiones(this);
     }
 
@@ -55,53 +63,58 @@ public class TrollAmarillo extends EnemigoCongelable {
 
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
         // TODO
+        plataformaMovil.visitEnemigo(this);
     }
 
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {
-        if (plataformaEstatica.getPosition().getSecond()<xyposition.getSecond()) velocidadActual.setSecond(0);
+        if (plataformaEstatica.getPosition().getSecond()<=xyposition.getSecond()-hitbox[1]+1) {
+            velocidadActual.setSecond(0);
+        }    
     }
 
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {
         // TODO
+        nivel.eliminarEntidad(plataformaQuebradiza);
+        moverse();
     }
 
-    public void visitPowerUp(PowerUp powerUp) {
-        // TODO
-    }
+    public void visitPowerUp(PowerUp powerUp) {}
 
     public void visitEnemigo(Enemigo enemigo) {}
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
-        // TODO
+        updateEstado(); //todo 
     }
 
     public void visitBro(Bro bro) {
         // TODO
+        bro.visitEnemigo(this);
     }
 
-    public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {
-        // TODO
-    }
+    public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {}
 
     public void visitParedDestructible(ParedDestructible paredDestructible) {
-        // TODO
+        if (paredDestructible.getPosition().getFirst()>xyposition.getFirst()){
+            xyposition.setFirst(xyposition.getFirst()-1);
+        }
+        else xyposition.setFirst(xyposition.getFirst()+1);
     }
 
-    public void visitTrampa(Trampa trampa) {
-        // TODO
-    }
+    public void visitTrampa(Trampa trampa) {}
 
     public void visitEscalera(Escalera escalera) {
         // TODO
-    }
+        int numeroAleatorio = (int) (Math.random() * 2) + 1;
+        if(numeroAleatorio==1){
+            //todo subirEscalera();
+        }
+    } 
 
     public void visitPared(Pared pared) {
         if (pared.getPosition().getFirst()>xyposition.getFirst()) xyposition.setFirst(xyposition.getFirst()-1);
         else xyposition.setFirst(xyposition.getFirst()+1);
     }
 
-    public void visitProyectil(Proyectil proyectil) {
-        // TODO
-    }
+    public void visitProyectil(Proyectil proyectil) {}
     
 }

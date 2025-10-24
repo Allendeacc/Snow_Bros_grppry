@@ -29,6 +29,11 @@ public abstract class Enemigo extends Entidad implements MovibleColisionante{
         velocidadActual.setFirst(vx);
         velocidadActual.setSecond(vy);
     }
+
+    public void resetarVelocidad(){
+        velocidadActual.setFirst(3);
+        velocidadActual.setSecond(1);
+    }
  
     public abstract void moverse();
 

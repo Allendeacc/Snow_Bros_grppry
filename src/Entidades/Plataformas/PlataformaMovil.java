@@ -43,7 +43,9 @@ public class PlataformaMovil extends Plataforma implements MovibleColisionante {
         if(enemigo.getPosition().getSecond()<this.getPosition().getSecond()){
             enemigo.getPosition().setSecond(enemigo.getPosition().getSecond()+1);
         }
-        else {enemigo.getPosition().setSecond(this.getPosition().getSecond());}
+        else {
+            enemigo.getPosition().setSecond(this.getPosition().getSecond());
+        }
     }
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
