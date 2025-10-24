@@ -18,7 +18,10 @@ public class PanelPantallaPuntaje extends PanelVista{
     private JLabel fondo;
     private Ranking[] ranking;
     private JButton botonVolverAlInicio;
-    private JLabel informacion;
+    private JLabel labelClasico;
+    private JLabel labelSupervivencia;
+    private JLabel labelContrarreloj;
+
 
     // TODO: revisar como arreglar las posiciones del ranking
     public PanelPantallaPuntaje(ControladorVistas controladorVista) {
@@ -29,38 +32,56 @@ public class PanelPantallaPuntaje extends PanelVista{
         ranking[0] = new Ranking("src/Assets/rankings/clasico.txt");
         ranking[1] = new Ranking("src/Assets/rankings/supervivencia.txt");
         ranking[2] = new Ranking("src/Assets/rankings/contrarreloj.txt");
-        informacion = new JLabel(); 
+        labelClasico = new JLabel(); 
+        labelSupervivencia = new JLabel();
+        labelContrarreloj = new JLabel();
         cargarRankingActual();
-        informacion.setVisible(true);
-        informacion.setBounds(0, 0, ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO);
-        add(informacion);
+        configurarLabels();
         agregarBotonVolverAlInicio();
         agregarImagenFondo();
  
     }
 
-    protected void cargarRankingActual(){
+    private void configurarLabels(){
+        labelClasico.setVisible(true);
+        labelSupervivencia.setVisible(true);
+        labelContrarreloj.setVisible(true);
+        //
+        labelClasico.setBounds(0, 0, ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO);
+        labelSupervivencia.setBounds(0, 0, ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO);
+        labelContrarreloj.setBounds(0, 0, ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO);
+        add(labelClasico);
+        add(labelSupervivencia);
+        add(labelContrarreloj);
+    }
+
+    private void cargarRankingActual(){
         Pair<String, Integer>[] rankingClasico = ranking[0].getTopHighScore();
         Pair<String, Integer>[] rankingSupervivencia = ranking[0].getTopHighScore();
         Pair<String, Integer>[] rankingContrarreloj = ranking[0].getTopHighScore();
-        informacion.setText("Ranking Clasico: \n"+
-                            rankingClasico[0].getFirst()+" - "+rankingClasico[0].getSecond()+"\n"+
-                            rankingClasico[1].getFirst()+" - "+rankingClasico[1].getSecond()+"\n"+
-                            rankingClasico[2].getFirst()+" - "+rankingClasico[2].getSecond()+"\n"+
-                            rankingClasico[3].getFirst()+" - "+rankingClasico[3].getSecond()+"\n"+
-                            rankingClasico[4].getFirst()+" - "+rankingClasico[4].getSecond()+"\n"+
-                            "Ranking Supervivencia: \n"+
-                            rankingSupervivencia[0].getFirst()+" - "+rankingSupervivencia[0].getSecond()+"\n"+
-                            rankingSupervivencia[1].getFirst()+" - "+rankingSupervivencia[1].getSecond()+"\n"+
-                            rankingSupervivencia[2].getFirst()+" - "+rankingSupervivencia[2].getSecond()+"\n"+
-                            rankingSupervivencia[3].getFirst()+" - "+rankingSupervivencia[3].getSecond()+"\n"+
-                            rankingSupervivencia[4].getFirst()+" - "+rankingSupervivencia[4].getSecond()+"\n"+
-                            "Ranking Contrarreloj: \n"+
-                            rankingContrarreloj[0].getFirst()+" - "+rankingContrarreloj[0].getSecond()+"\n"+
-                            rankingContrarreloj[1].getFirst()+" - "+rankingContrarreloj[1].getSecond()+"\n"+
-                            rankingContrarreloj[2].getFirst()+" - "+rankingContrarreloj[2].getSecond()+"\n"+
-                            rankingContrarreloj[3].getFirst()+" - "+rankingContrarreloj[3].getSecond()+"\n"+
-                            rankingContrarreloj[4].getFirst()+" - "+rankingContrarreloj[4].getSecond()+"\n");
+        labelClasico.setText(
+                            "1. "+rankingClasico[0].getFirst()+" - "+rankingClasico[0].getSecond()+"\n"+
+                            "2. "+rankingClasico[1].getFirst()+" - "+rankingClasico[1].getSecond()+"\n"+
+                            "3. "+rankingClasico[2].getFirst()+" - "+rankingClasico[2].getSecond()+"\n"+
+                            "4. "+rankingClasico[3].getFirst()+" - "+rankingClasico[3].getSecond()+"\n"+
+                            "5. "+rankingClasico[4].getFirst()+" - "+rankingClasico[4].getSecond()+"\n"
+        );
+        labelSupervivencia.setText(
+                            "1. "+rankingSupervivencia[0].getFirst()+" - "+rankingSupervivencia[0].getSecond()+"\n"+
+                            "2. "+rankingSupervivencia[1].getFirst()+" - "+rankingSupervivencia[1].getSecond()+"\n"+
+                            "3. "+rankingSupervivencia[2].getFirst()+" - "+rankingSupervivencia[2].getSecond()+"\n"+
+                            "4. "+rankingSupervivencia[3].getFirst()+" - "+rankingSupervivencia[3].getSecond()+"\n"+
+                            "5. "+rankingSupervivencia[4].getFirst()+" - "+rankingSupervivencia[4].getSecond()+"\n"
+        );
+        labelContrarreloj.setText(
+                            "1. "+rankingContrarreloj[0].getFirst()+" - "+rankingContrarreloj[0].getSecond()+"\n"+
+                            "2. "+rankingContrarreloj[1].getFirst()+" - "+rankingContrarreloj[1].getSecond()+"\n"+
+                            "3. "+rankingContrarreloj[2].getFirst()+" - "+rankingContrarreloj[2].getSecond()+"\n"+
+                            "4. "+rankingContrarreloj[3].getFirst()+" - "+rankingContrarreloj[3].getSecond()+"\n"+
+                            "5. "+rankingContrarreloj[4].getFirst()+" - "+rankingContrarreloj[4].getSecond()+"\n"
+        );
+
+
     }
 
     public void actualizarRanking(int modo, Jugador jugador){
@@ -68,7 +89,7 @@ public class PanelPantallaPuntaje extends PanelVista{
         cargarRankingActual();
     }
 
-    protected void agregarImagenFondo(){
+    private void agregarImagenFondo(){
         fondo = new JLabel();
         ImageIcon iconoImagen = new ImageIcon(getClass().getResource("/Assets/img/fondo_pantalla_puntaje.png"));
         Image imagenEscalada = iconoImagen.getImage().getScaledInstance(ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO, Image.SCALE_SMOOTH);
@@ -78,19 +99,19 @@ public class PanelPantallaPuntaje extends PanelVista{
         add(fondo);
     }
 
-    protected void agregarBotonVolverAlInicio(){
+    private void agregarBotonVolverAlInicio(){
         botonVolverAlInicio = new JButton();
         decorarBotonVolverAlInicio();
         registrarOyenteBotonVolverAlInicio();
         add(botonVolverAlInicio);
     }
 
-    protected void decorarBotonVolverAlInicio(){
+    private void decorarBotonVolverAlInicio(){
         transparentarBoton(botonVolverAlInicio);
-        botonVolverAlInicio.setBounds((ConstantesVista.PANEL_ANCHO / 2) - 130 ,ConstantesVista.PANEL_ALTO - 90, 260 , 50);
+        botonVolverAlInicio.setBounds((ConstantesVista.PANEL_ANCHO - 50), 10, 30 , 30);
     }
 
-    protected void registrarOyenteBotonVolverAlInicio(){
+    private void registrarOyenteBotonVolverAlInicio(){
         botonVolverAlInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				controladorVista.accionarPantallaPrincipal();
@@ -98,10 +119,10 @@ public class PanelPantallaPuntaje extends PanelVista{
 		});
     }
 
-    protected void transparentarBoton(JButton boton){
-        //boton.setOpaque(false);
-		//boton.setContentAreaFilled(false);
-		//boton.setBorderPainted(false);
+    private void transparentarBoton(JButton boton){
+        boton.setOpaque(false);
+		boton.setContentAreaFilled(false);
+		boton.setBorderPainted(false);
     }
 
 }
