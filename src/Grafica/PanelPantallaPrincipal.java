@@ -33,7 +33,7 @@ public class PanelPantallaPrincipal extends PanelVista {
         Image imagenEscalada = iconoImagen.getImage().getScaledInstance(ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO, Image.SCALE_DEFAULT);
         Icon iconoImagenEscalada = new ImageIcon(imagenEscalada);
         fondo.setIcon(iconoImagenEscalada);
-        fondo.setBounds(-14, 0, ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO); // esta en -14 xq el fondo se bugea por alguna razon si no
+        fondo.setBounds(0, 0, ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO); // esta en -14 xq el fondo se bugea por alguna razon si no
         add(fondo);
     }
 
@@ -60,12 +60,12 @@ public class PanelPantallaPrincipal extends PanelVista {
     
     protected void decorarBotonElegirNivel(){
         transparentarBoton(botonElegirNivel); 
-        botonElegirNivel.setBounds((ConstantesVista.PANEL_ANCHO / 3)-20,(5*ConstantesVista.PANEL_ALTO/6)-15 , 305 , 40); // estos parametros me funcionaron a mi, no se si les sirvan a todos
+        botonElegirNivel.setBounds((ConstantesVista.PANEL_ANCHO / 3)-15,(5*ConstantesVista.PANEL_ALTO/6)-15 , 305 , 40); // estos parametros me funcionaron a mi, no se si les sirvan a todos
     }
 
     protected void decorarBotonPuntajes(){
         transparentarBoton(botonPuntajes);
-        botonPuntajes.setBounds((ConstantesVista.PANEL_ANCHO / 3)-15,(7*ConstantesVista.PANEL_ALTO/8)-5, 275 , 40); // estos parametros me funcionaron a mi, no se si les sirvan a todos
+        botonPuntajes.setBounds((ConstantesVista.PANEL_ANCHO / 3)-5,(7*ConstantesVista.PANEL_ALTO/8)-5, 275 , 40); // estos parametros me funcionaron a mi, no se si les sirvan a todos
     }
 
     protected void decorarBotonCambiarDominio(){
