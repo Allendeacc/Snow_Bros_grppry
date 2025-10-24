@@ -5,7 +5,6 @@ import Juego.ControladorJuego;
 import Juego.Jugador;
 import Observers.Observer;
 import Observers.ObserverEntidad;
-
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import javax.swing.JFrame;
@@ -52,9 +51,11 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
                     if (e.getKeyCode() == KeyEvent.VK_A || e.getKeyCode() == KeyEvent.VK_LEFT){
                         juego.cambiarPosicionBro(ConstantesTeclado.IZQUIERDA);
                     }
+                    /* TODO ESTO LO COMENTE PORQUE LA VDD NO CREO QUE DEBERIAS PODER IR HACIA ABAJO FUERA DE UNA ESCALERA
                     if (e.getKeyCode() == KeyEvent.VK_S || e.getKeyCode() == KeyEvent.VK_DOWN){
                         juego.cambiarPosicionBro(ConstantesTeclado.ABAJO);
-                    }    
+                    }   
+                    */ 
                     if (e.getKeyCode() == KeyEvent.VK_D || e.getKeyCode() == KeyEvent.VK_RIGHT){
                         juego.cambiarPosicionBro(ConstantesTeclado.DERECHA);
                     }

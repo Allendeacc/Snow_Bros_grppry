@@ -3,6 +3,7 @@ package Entidades;
 import Grafica.ConstantesVista;
 import Juego.Nivel.Nivel;
 import Observers.ObserverEntidad;
+import States.EstadoEntidad;
 import Utilities.Pair;
 import Visitor.Colisionable;
 
@@ -14,6 +15,7 @@ public abstract class Entidad implements Colisionable {
     protected ObserverEntidad observer;
     protected char direccion;
     protected String estado;
+    protected EstadoEntidad estadoActual;
 
     public Entidad(int x, int y, Skin skin, Nivel nivel){
         xyposition = new Pair<>(x,y);

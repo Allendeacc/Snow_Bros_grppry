@@ -1,15 +1,20 @@
 package States;
 
-import Entidades.Enemigos.Enemigo;
+import Entidades.Enemigos.EnemigoCongelable;
 
-public class EstadoCongelado implements EstadoEnemigo{
-    private Enemigo enemigo;
+public class EstadoCongelado implements EstadoEntidad{
+    private EnemigoCongelable enemigo;
 
-    public EstadoCongelado(Enemigo enemigo){
+    public EstadoCongelado(EnemigoCongelable enemigo){
         this.enemigo = enemigo;
     }
 
     public void accionar(){
-        enemigo.moverse(enemigo.getVelocidad());
+        enemigo.moverse();
+    }
+
+    @Override
+    public String getClaveState() {
+        return "frozen";
     }
 }

@@ -1,14 +1,20 @@
 package States;
 
-import Entidades.Enemigos.Enemigo;
+import Entidades.Enemigos.EnemigoNoCongelable;
 
-public class EstadoAturdido implements EstadoEnemigo {
-    private Enemigo enemigo;
-    public EstadoAturdido(Enemigo enemigo){
+public class EstadoAturdido implements EstadoEntidad {
+    private EnemigoNoCongelable enemigo;
+    
+    public EstadoAturdido(EnemigoNoCongelable enemigo){
         this.enemigo = enemigo;
     }
 
     public void accionar(){
-        enemigo.moverse(enemigo.getVelocidad());
+        enemigo.moverse();
+    }
+
+    @Override
+    public String getClaveState() {
+        return "stunned";
     }
 }
