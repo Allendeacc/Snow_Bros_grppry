@@ -1,13 +1,11 @@
 package Juego;
 
+import Entidades.Entidad;
+import Utilities.Pair;
+import Visitor.*;
 import java.util.Collection;
 import java.util.LinkedList;
 import java.util.List;
-
-import Entidades.Entidad;
-import Grafica.ConstantesTeclado;
-import Utilities.Pair;
-import Visitor.*;
 
 public class SistemaDeColisiones {
     private Collection<MovibleColisionante> colisionantes;
@@ -59,7 +57,7 @@ public class SistemaDeColisiones {
         solveCollisions(colisiones);
         return colisiones;
     }
-
+    
     private boolean seSuperponenAnticipado(Entidad colisionable, MovibleColisionante colisionante){
         if (colisionable == colisionante) return false;
 
@@ -79,10 +77,10 @@ public class SistemaDeColisiones {
         int xFuturo = x ;
         int yFuturo = y;
 
-        switch (colisionable.getDireccion()){
+        switch (entidadColisionante.getDireccion()){
             case 'r': {xFuturo += vx;break;} 
             case 'l': {xFuturo -= vx;break;}
-            case 'u': {yFuturo += vy;break;} 
+            case 'u': {yFuturo -= vy;break;} 
             case 'd': {yFuturo += vy;break;}
         }
 
@@ -91,15 +89,14 @@ public class SistemaDeColisiones {
         int yCol = colisionable.getPosition().getSecond();
 
         // Comprobación de solapamiento con la hitbox proyectada
-        boolean superposicion = true;
-
-        if (xCol + hitboxColisionable[0] <= xFuturo) superposicion = false;
-        else if (xCol >= xFuturo + hitboxColisionante[0]) superposicion = false;
-        else if (yCol <= yFuturo - hitboxColisionante[1]) superposicion = false;
-        else if (yCol - hitboxColisionable[1] >= yFuturo) superposicion = false;
+        boolean superposicion = 
+            xFuturo < xCol + hitboxColisionable[0] &&
+            xFuturo + hitboxColisionante[0] > xCol &&
+            yFuturo < yCol + hitboxColisionable[1] &&
+            yFuturo + hitboxColisionante[1] > yCol;
 
         return superposicion;
-    } //
+    } 
 
 
     protected void solveCollisions(Collection<Pair<Colisionable, MovibleColisionante>> colisiones){
