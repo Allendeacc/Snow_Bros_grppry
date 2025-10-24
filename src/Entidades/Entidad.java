@@ -53,6 +53,10 @@ public abstract class Entidad implements Colisionable {
         this.observer = observer;
     }
 
+    public ObserverEntidad getObserver(){
+        return observer;
+    }
+
     public char getDireccion(){
         return direccion;
     }

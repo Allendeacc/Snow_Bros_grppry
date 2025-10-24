@@ -37,7 +37,7 @@ public class CreadorEntidades {
             case ConstanteEntidades.bolaDeNieve:{
                 entidadCreada = new BolaDeNieve(x,y,skinFactory.crearSkinBolaDeNieve(),nivel);
                 nivel.agregarEntidad(entidadCreada);
-                nivel.agregarMovibleColisionante((BolaDeNieve)entidadCreada); 
+                nivel.agregarMovibleColisionante((BolaDeNieve)entidadCreada);
                 break;
             }
 

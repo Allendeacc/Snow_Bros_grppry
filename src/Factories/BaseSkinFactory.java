@@ -76,14 +76,16 @@ public class BaseSkinFactory implements SkinFactory{
         res.setTexturas("static-r", raiz+"bro/static_left.png");
         res.setTexturas("walking-l", raiz+"bro/walking_left.gif");
         res.setTexturas("walking-r", raiz+"bro/walking_right.gif");
-
+        res.setTexturas("attacking-l", raiz+"bro/attacking_left.gif");
+        res.setTexturas("attacking-r", raiz+"bro/attacking_right.gif");
         return res;
     }
 
     @Override
     public Skin crearSkinBolaDeNieve() {
         Skin res = new Skin();
-        res.setTexturas("static-l",raiz+"boladenieve/static_left.png");
+        res.setTexturas("static-l",raiz+"boladenieve/static_left.gif");
+        res.setTexturas("static-r",raiz+"boladenieve/static_right.gif");
         return res;
     }
 

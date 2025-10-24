@@ -88,10 +88,11 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     public void invocar(){
         switch (direccion){
-            case 'r': {nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()+6,xyposition.getSecond()+6); break;}
-            case 'l': {nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()-6,xyposition.getSecond()+6); break;}
+            case 'r': {nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()+1,xyposition.getSecond()+1); break;}
+            case 'l': {nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()-1,xyposition.getSecond()+1); break;}
         }
         setEstado("attacking");
+        observer.actualizar();
     }
 
     public Pair<Integer,Integer> getVelocidad(){
