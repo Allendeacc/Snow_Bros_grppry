@@ -36,7 +36,7 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
     }
     
     protected void configurarVentana(){
-        ventana = new JFrame("Snow Bros?");
+        ventana = new JFrame("Snow Bros");
         ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         ventana.setResizable(false);
         ventana.setSize(ConstantesVista.VENTANA_ANCHO, ConstantesVista.VENTANA_ALTO);
