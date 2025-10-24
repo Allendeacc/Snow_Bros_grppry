@@ -84,8 +84,8 @@ public class BaseSkinFactory implements SkinFactory{
     @Override
     public Skin crearSkinBolaDeNieve() {
         Skin res = new Skin();
-        res.setTexturas("static-l",raiz+"boladenieve/static_left.gif");
-        res.setTexturas("static-r",raiz+"boladenieve/static_right.gif");
+        res.setTexturas("static-l",raiz+"boladenieve/snowball_left.gif");
+        res.setTexturas("static-r",raiz+"boladenieve/snowball_right.gif");
         return res;
     }
 

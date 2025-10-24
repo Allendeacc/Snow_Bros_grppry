@@ -99,7 +99,7 @@ public class SistemaDeColisiones {
         else if (yCol - hitboxColisionable[1] >= yFuturo) superposicion = false;
 
         return superposicion;
-    } //
+    } 
 
 
     protected void solveCollisions(Collection<Pair<Colisionable, MovibleColisionante>> colisiones){

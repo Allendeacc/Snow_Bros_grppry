@@ -49,7 +49,7 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
     public void visitPowerUp(PowerUp powerUp){}
 
     public void visitEnemigo(Enemigo enemigo){
-        enemigo.visitBolaDeNieve(this);
+        enemigo.visitBolaDeNieve(this); //muy bien no parece esto
         eliminarse();
     }
 
