@@ -6,18 +6,22 @@ import Grafica.ConstantesVista;
 import java.awt.Image;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
+import javax.swing.JPanel;
+
 
 public class ObserverEntidad extends ObserverGrafico{
 
     private String texturaPrevia;
+    private JPanel panelNivel;
 
     protected Entidad entidadObservada;
 
-    public ObserverEntidad(Entidad entidadObservada){
+    public ObserverEntidad(Entidad entidadObservada, JPanel panelNivel){
         super();
         this.entidadObservada = entidadObservada;
         actualizar();
         texturaPrevia = "";
+        this.panelNivel = panelNivel;
     }
 
     public void actualizar() {
@@ -43,6 +47,7 @@ public class ObserverEntidad extends ObserverGrafico{
 	}
 
     public void eliminarse(){
-        getParent().remove(this);
+        setIcon(new ImageIcon());
+        panelNivel.remove(this);
     }
 }

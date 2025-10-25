@@ -30,7 +30,6 @@ public class CreadorEntidades {
                 entidadCreada = new Bro(x,y,skinFactory.crearSkinBro(),nivel); 
                 nivel.agregarEntidad(entidadCreada);
                 nivel.setBro((Bro)entidadCreada);
-                nivel.agregarMovibleColisionante((Bro)entidadCreada);
                 break;
             }
 

@@ -27,6 +27,7 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
         super(x, y, skin, nivel);
         velocidadActual = new Pair<Integer,Integer>(2, 0);
         danio = 1;
+        hitbox = new int[]{2,2};
     }
 
     public int getDanio(){
@@ -74,16 +75,20 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
     }
 
     public void moverse(){ //TODO: arreglar este bolonqui
-        int nuevaY = (int)(xyposition.getSecond() + ConstantesJuego.GRAVEDAD/this.velocidadActual.getSecond());
+        nivel.chequearColisiones(this);
+        int nuevaX = 0;
+        
+        double nuevaVelY = velocidadActual.getSecond();
         if (direccion == 'r'){
-            int nuevaX = (int)(xyposition.getFirst() + velocidadActual.getFirst());
-            velocidadActual.setFirst((Integer)velocidadActual.getFirst() + 1);
-            xyposition = new Pair<Integer,Integer>(nuevaX, nuevaY);
-        }else{
-            int nuevaX = (int)(xyposition.getFirst() - velocidadActual.getFirst());
-            this.velocidadActual.setFirst(velocidadActual.getFirst() - 1);
-            xyposition = new Pair<Integer,Integer>(nuevaX, nuevaY);
+            nuevaX = (int) (xyposition.getFirst() + velocidadActual.getFirst());
+        } else {
+            nuevaX = (int) (xyposition.getFirst() - velocidadActual.getFirst());
         }
+        
+        int nuevaY = (int)(xyposition.getSecond() + nuevaVelY);
+
+        velocidadActual.setSecond((int)nuevaVelY);
+        xyposition = new Pair<>(nuevaX, nuevaY);
     }
 
     public void accept(MovibleColisionante colisionante) {
@@ -107,5 +112,16 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
 
     public void visitPared(Pared pared) {
         eliminarse();
+    }
+
+    public void accionar(){
+        this.moverse();
+        observer.actualizar();
+    }
+
+    public void eliminarse(){
+        observer.eliminarse();
+        nivel.eliminarEntidad(this);
+        nivel.eliminarMovibleColisionante(this);
     }
 }

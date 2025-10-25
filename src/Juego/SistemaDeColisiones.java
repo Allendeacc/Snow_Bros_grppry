@@ -89,18 +89,18 @@ public class SistemaDeColisiones {
         int yCol = colisionable.getPosition().getSecond();
 
         // Comprobación de solapamiento con la hitbox proyectada
-        boolean superposicion = 
-            xFuturo < xCol + hitboxColisionable[0] &&
-            xFuturo + hitboxColisionante[0] > xCol &&
-            yFuturo < yCol + hitboxColisionable[1] &&
-            yFuturo + hitboxColisionante[1] > yCol;
+         boolean superposicion =
+             xFuturo < xCol + hitboxColisionable[0] &&
+             xFuturo + hitboxColisionante[0] > xCol &&
+             yFuturo < yCol + hitboxColisionable[1] &&
+             yFuturo + hitboxColisionante[1] > yCol;
 
-        /* Antiguo metodo por si fallo el nuevo 
+        /* Antiguo metodo por si fallo el nuevo */
         if (xCol + hitboxColisionable[0] <= xFuturo) superposicion = false;
         else if (xCol >= xFuturo + hitboxColisionante[0]) superposicion = false;
         else if (yCol <= yFuturo - hitboxColisionante[1]) superposicion = false;
         else if (yCol - hitboxColisionable[1] >= yFuturo) superposicion = false;
-        */
+        
 
         return superposicion;
     } 

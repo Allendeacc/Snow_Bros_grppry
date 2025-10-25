@@ -7,6 +7,7 @@ import Entidades.Entidad;
 import Grafica.ConstantesVista;
 import Hilos.HiloEfectos;
 import Hilos.HiloEnemigos;
+import Hilos.HiloMoviblesColisionantes;
 import Juego.Jugador;
 import Juego.ModosDeJuego.ModoDeJuego;
 import Juego.SistemaDeColisiones;
@@ -26,11 +27,12 @@ public class Nivel {
     private Collection<Enemigo> enemigos;
     private Collection<Enemigo> enemigosMatables;
     private CreadorEntidades creadorEntidades;
-    private HiloEnemigos hiloEnemigos;
+    private HiloMoviblesColisionantes hiloMoviblesColisionantes;
     private HiloEfectos hiloEfectos;
     private Jugador jugadorActual;
     private int pisoActual;
     private ModoDeJuego modoDeJuego;
+    private HiloEnemigos hiloEnemigos;
 
     public Nivel(Piso[] pisos, CreadorEntidades creadorEntidades){
         pisoActual = 0;
@@ -43,6 +45,7 @@ public class Nivel {
         enemigos = new LinkedList<>(); // TODO: podriamos usar un hashmap + ids
         enemigosMatables = new LinkedList<>(); // TODO: podriamos usar un hashmap + ids
         hiloEfectos = new HiloEfectos();
+        hiloMoviblesColisionantes = new HiloMoviblesColisionantes(this);
         hiloEnemigos = new HiloEnemigos(this);
         sisColisiones = new SistemaDeColisiones(moviblesColisionantes);
 
@@ -64,9 +67,9 @@ public class Nivel {
     public void eliminarEnemigo(Enemigo enemigo){
         enemigos.remove(enemigo);
         enemigosMatables.remove(enemigo);
-        if (enemigos.isEmpty()) // si la coleccion se vacio, duerme al hiloEnemigos
+        if (enemigos.isEmpty()) // si la coleccion se vacio, duerme al hiloMoviblesColisionantes (la parte que maneja enemigos)
             try{
-                hiloEnemigos.wait();
+                hiloMoviblesColisionantes.wait();
             }catch(InterruptedException e){
                 e.printStackTrace();
             } 
@@ -146,10 +149,6 @@ public class Nivel {
     public void chequearColisiones(Entidad colisionante){
         sisColisiones.detectCollisions(entidadesActivas, colisionante);
     }
-
-    public void actualizarEntidades(){
-        // TODO: creo que esto ya no va pero lo dejo por si acaso
-    }   
     
     public void setModoDeJuego(ModoDeJuego modoDeJuego){
         this.modoDeJuego = modoDeJuego;
@@ -157,8 +156,9 @@ public class Nivel {
 
     public void iniciarNivel(){
         cargarPiso(0);
-        hiloEnemigos.start();
+        hiloMoviblesColisionantes.start();
         hiloEfectos.start();
+        hiloEnemigos.start();
     }
 
     public void setJugadorActual(Jugador jugador){
@@ -171,15 +171,19 @@ public class Nivel {
         bro.setCheckpoint(bro.getPosition().clonePair());
     }
 
-    public void detenerHiloEnemigos(){
+    public void detenerHiloMoviblesColisionantes(){
         try {
-            hiloEnemigos.wait();
+            hiloMoviblesColisionantes.wait();
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
     }
 
-    public void renaudarHiloEnemigos(){
-        hiloEnemigos.notify();
+    public void renaudarHiloMoviblesColisionantes(){
+        hiloMoviblesColisionantes.notify();
+    }
+
+    public Collection<MovibleColisionante> getMovibleColisionantes(){
+        return moviblesColisionantes;
     }
 }

@@ -12,9 +12,9 @@ public class BolaDeFuego extends Proyectil  {
         super(x,y,skin,nivel);
     }
 
-     public void moverse(float velocidad){
+    public void moverse(float velocidad){
         this.velocidad= velocidad;
-        if(direccion== 'l'){
+        if(direccion == 'l'){
             xyposition.setFirst(xyposition.getFirst()-(int)velocidad);
         }
         else{
@@ -22,6 +22,10 @@ public class BolaDeFuego extends Proyectil  {
         }
         
        observer.actualizar();
+    }
+
+    public void accionar(){
+        //TODO
     }
 }
 
