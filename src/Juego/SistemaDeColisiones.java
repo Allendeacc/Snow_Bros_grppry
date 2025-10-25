@@ -1,7 +1,6 @@
 package Juego;
 
 import Entidades.Entidad;
-import Entidades.Enemigos.Enemigo;
 import Utilities.Pair;
 import Visitor.*;
 import java.util.Collection;
@@ -62,50 +61,36 @@ public class SistemaDeColisiones {
     
     private boolean seSuperponenAnticipado(Entidad colisionable, MovibleColisionante colisionante){
         if (colisionable == colisionante) return false;
-
+    
         Entidad entidadColisionante = (Entidad) colisionante;
-
+    
         int[] hitboxColisionable = colisionable.getHitBox();
         int[] hitboxColisionante = entidadColisionante.getHitBox();
-
-        // Posición actual del colisionante
+    
+        // Posición actual
         int x = entidadColisionante.getPosition().getFirst();
         int y = entidadColisionante.getPosition().getSecond();
-
-        // Posición futura del colisionante (predicha)
-        int vx = (int) colisionante.getVelocidad().getFirst();
-        int vy = (int) colisionante.getVelocidad().getSecond();
-
-        int xFuturo = x ;
-        int yFuturo = y;
-
-        switch (entidadColisionante.getDireccion()){
-            case 'r': {xFuturo += vx;break;} 
-            case 'l': {xFuturo -= vx;break;}
-            case 'u': {yFuturo -= vy;break;} 
-            case 'd': {yFuturo += vy;break;}
-        }
-
-        // Posición actual del colisionable (estático o movible)
+    
+        // Velocidades (redondeadas a int para proyección)
+        int vx = (int) Math.round(colisionante.getVelocidad().getFirst());
+        int vy = (int) Math.round(colisionante.getVelocidad().getSecond());
+    
+        // Proyección simple (suma de vx, vy)
+        int xFuturo = x + vx;
+        int yFuturo = y + vy;
+    
+        // Posición del otro
         int xCol = colisionable.getPosition().getFirst();
         int yCol = colisionable.getPosition().getSecond();
-
-        // Comprobación de solapamiento con la hitbox proyectada
-         boolean superposicion =
-             xFuturo < xCol + hitboxColisionable[0] &&
-             xFuturo + hitboxColisionante[0] > xCol &&
-             yFuturo < yCol + hitboxColisionable[1] &&
-             yFuturo + hitboxColisionante[1] > yCol;
-
-        /* Antiguo metodo por si fallo el nuevo */
-        if (xCol + hitboxColisionable[0] <= xFuturo) superposicion = false;
-        else if (xCol >= xFuturo + hitboxColisionante[0]) superposicion = false;
-        else if (yCol <= yFuturo - hitboxColisionante[1]) superposicion = false;
-        else if (yCol - hitboxColisionable[1] >= yFuturo) superposicion = false;
+    
+        boolean superposicion = 
+            xFuturo < xCol + hitboxColisionable[0] &&
+            xFuturo + hitboxColisionante[0] > xCol &&
+            yFuturo < yCol + hitboxColisionable[1] &&
+            yFuturo + hitboxColisionante[1] > yCol;
         
-
         return superposicion;
-    } 
+    }
 
 
     protected void solveCollisions(Collection<Pair<Colisionable, MovibleColisionante>> colisiones){

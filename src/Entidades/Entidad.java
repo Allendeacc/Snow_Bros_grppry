@@ -16,6 +16,7 @@ public abstract class Entidad implements Colisionable {
     protected ObserverEntidad observer;
     protected char direccion;
     protected EstadoEntidad estadoActual;
+    protected boolean tocandoPiso;
 
     public Entidad(int x, int y, Skin skin, Nivel nivel){
         xyposition = new Pair<>(x,y);
@@ -25,6 +26,7 @@ public abstract class Entidad implements Colisionable {
         direccion = 'l'; //se redefine por entidad
 
         estadoActual = new EstadoEstatico(this);
+        tocandoPiso = false;
     }
 
     public Pair<Integer,Integer> getPosition() {
@@ -70,5 +72,9 @@ public abstract class Entidad implements Colisionable {
 
     public void setEstado(EstadoEntidad estado){
         this.estadoActual = estado;
+    }
+
+    public void setTocandoPiso(boolean tocandoPiso){
+        this.tocandoPiso = tocandoPiso;
     }
 }

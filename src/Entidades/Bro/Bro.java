@@ -31,14 +31,12 @@ public class Bro extends Entidad implements MovibleColisionante {
     protected int danio;
     protected Pair<Integer,Integer> velocidadActual;
     protected Pair<Integer,Integer> checkpoint;
-    protected boolean tocandoPiso;
 
     public Bro (int x, int y, Skin skin, Nivel nivel){
         super(x,y,skin,nivel);
         danio = DANIO_BASE;
         velocidadActual = new Pair<>(VELOCIDAD_BASE_X, 0);
         hitbox = new int[]{44, 48};
-        tocandoPiso=true;
     }
 
     public void setJugadorActual(Jugador jugadorActual){
@@ -167,11 +165,16 @@ public class Bro extends Entidad implements MovibleColisionante {
         plataformaMovil.accept(this);
     }
 
-    public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) { 
-        if (plataformaEstatica.getPosition().getSecond()<=xyposition.getSecond()-hitbox[1]+1){ 
-            xyposition.setSecond(xyposition.getSecond()+1); 
-            tocandoPiso=true; 
-        } 
+    public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {
+        int yPlataforma = plataformaEstatica.getPosition().getSecond();
+        int basePersonaje = xyposition.getSecond() - hitbox[1];
+    
+        // Si viene cayendo y su base cruza la plataforma
+        if (velocidadActual.getSecond() < 0 && basePersonaje <= yPlataforma && basePersonaje >= yPlataforma - 10) {
+            xyposition.setSecond(yPlataforma + hitbox[1]);
+            velocidadActual.setSecond(0);
+            tocandoPiso = true;
+        }
     }
 
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {
@@ -227,8 +230,8 @@ public class Bro extends Entidad implements MovibleColisionante {
     @Override
     public void aplicarGravedad() {
         if(!tocandoPiso){
-            velocidadActual.setSecond(velocidadActual.getSecond() + ConstantesJuego.GRAVEDAD);
+            velocidadActual.setSecond(velocidadActual.getSecond() - ConstantesJuego.GRAVEDAD);
             xyposition.setSecond(xyposition.getSecond() + velocidadActual.getSecond());
-        }
+        } 
     }
 }
