@@ -135,9 +135,7 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     public void visitEnemigo(Enemigo enemigo){
         restarVida();
-        System.out.println(jugador.getVidas());
-        //xyposition.setFirst(checkpoint.getFirst());
-        //xyposition.setSecond(checkpoint.getSecond());
+        System.out.println(jugador.getVidas()); //TODO: eliminar esta linea en versiones futuras
     }
 
     public void visitBolaDeNieve(BolaDeNieve boladenieve){}
