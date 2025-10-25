@@ -134,7 +134,21 @@ public class PanelPantallaPuntaje extends PanelVista{
 
     private void decorarBotonVolverAlInicio(){
         transparentarBoton(botonVolverAlInicio);
-        botonVolverAlInicio.setBounds((ConstantesVista.PANEL_ANCHO - 50), 10, 30 , 30);
+        botonVolverAlInicio.setBounds((ConstantesVista.PANEL_ANCHO - 60), 5, 40 , 40);
+        ImageIcon iconoImagenVolverAlInicioNoSeleccionado = 
+            new ImageIcon("src/Assets/img/botones/boton_volver_al_inicio_sin_seleccionar.png");
+        Image imagenEscaladaVolverAlInicioNoSeleccionado = 
+            iconoImagenVolverAlInicioNoSeleccionado.getImage().getScaledInstance(30, 30, 1);
+        Icon iconoImagenEscaladaVolverAlInicioNoSeleccionado = 
+            new ImageIcon(imagenEscaladaVolverAlInicioNoSeleccionado);
+        botonVolverAlInicio.setIcon(iconoImagenEscaladaVolverAlInicioNoSeleccionado);
+        ImageIcon iconoImagenVolverAlInicioSeleccionado = 
+            new ImageIcon("src/Assets/img/botones/boton_volver_al_inicio_seleccionado.png");
+        Image imagenEscaladaVolverAlInicioSeleccionado = 
+            iconoImagenVolverAlInicioSeleccionado.getImage().getScaledInstance(30, 30, 1);
+        Icon iconoImagenEscaladaVolverAlInicioSeleccionado = 
+            new ImageIcon(imagenEscaladaVolverAlInicioSeleccionado);
+        botonVolverAlInicio.setRolloverIcon(iconoImagenEscaladaVolverAlInicioSeleccionado);
     }
 
     private void registrarOyenteBotonVolverAlInicio(){
