@@ -1,6 +1,8 @@
 package Grafica;
 
 import java.awt.event.ActionListener;
+import java.awt.Color;
+import java.awt.Font;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
 
@@ -8,6 +10,7 @@ import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JTextArea;
 
 import Juego.Jugador;
 import Parser.Ranking;
@@ -15,15 +18,17 @@ import Utilities.Pair;
 
 public class PanelPantallaPuntaje extends PanelVista{
 
+    private static final String nombreFuente = "Serif";
+    private static final int tamanioFuente = 20;
+    private static final Color colorFuente =  Color.GRAY;
+
     private JLabel fondo;
     private Ranking[] ranking;
     private JButton botonVolverAlInicio;
-    private JLabel labelClasico;
-    private JLabel labelSupervivencia;
-    private JLabel labelContrarreloj;
+    private JTextArea labelClasico;
+    private JTextArea labelSupervivencia;
+    private JTextArea labelContrarreloj;
 
-
-    // TODO: revisar como arreglar las posiciones del ranking
     public PanelPantallaPuntaje(ControladorVistas controladorVista) {
         super(controladorVista);
         setSize(ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO);
@@ -32,9 +37,9 @@ public class PanelPantallaPuntaje extends PanelVista{
         ranking[0] = new Ranking("src/Assets/rankings/clasico.txt");
         ranking[1] = new Ranking("src/Assets/rankings/supervivencia.txt");
         ranking[2] = new Ranking("src/Assets/rankings/contrarreloj.txt");
-        labelClasico = new JLabel(); 
-        labelSupervivencia = new JLabel();
-        labelContrarreloj = new JLabel();
+        labelClasico = new JTextArea(); 
+        labelSupervivencia = new JTextArea();
+        labelContrarreloj = new JTextArea();
         cargarRankingActual();
         configurarLabels();
         agregarBotonVolverAlInicio();
@@ -46,10 +51,33 @@ public class PanelPantallaPuntaje extends PanelVista{
         labelClasico.setVisible(true);
         labelSupervivencia.setVisible(true);
         labelContrarreloj.setVisible(true);
-        //
-        labelClasico.setBounds(0, 0, ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO);
-        labelSupervivencia.setBounds(0, 0, ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO);
-        labelContrarreloj.setBounds(0, 0, ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO);
+        
+        labelClasico.setBounds(20, 100, ConstantesVista.PANEL_ANCHO, 200);
+        labelSupervivencia.setBounds(20, 300, ConstantesVista.PANEL_ANCHO, 200);
+        labelContrarreloj.setBounds(20, 520, ConstantesVista.PANEL_ANCHO, 200);
+
+        Font fuenteLabels = new Font(nombreFuente, Font.BOLD, tamanioFuente);
+
+        labelClasico.setFont(fuenteLabels);
+        labelSupervivencia.setFont(fuenteLabels);
+        labelContrarreloj.setFont(fuenteLabels);
+
+        labelClasico.setOpaque(false);
+        labelSupervivencia.setOpaque(false);
+        labelContrarreloj.setOpaque(false);
+
+        labelClasico.setForeground(colorFuente);
+        labelSupervivencia.setForeground(colorFuente);
+        labelContrarreloj.setForeground(colorFuente);
+
+        labelClasico.setEditable(false);
+        labelSupervivencia.setEditable(false);
+        labelContrarreloj.setEditable(false);
+
+        labelClasico.setLineWrap(true);
+        labelSupervivencia.setLineWrap(true);
+        labelContrarreloj.setLineWrap(true);
+
         add(labelClasico);
         add(labelSupervivencia);
         add(labelContrarreloj);
@@ -80,8 +108,6 @@ public class PanelPantallaPuntaje extends PanelVista{
                             "4. "+rankingContrarreloj[3].getFirst()+" - "+rankingContrarreloj[3].getSecond()+"\n"+
                             "5. "+rankingContrarreloj[4].getFirst()+" - "+rankingContrarreloj[4].getSecond()+"\n"
         );
-
-
     }
 
     public void actualizarRanking(int modo, Jugador jugador){
