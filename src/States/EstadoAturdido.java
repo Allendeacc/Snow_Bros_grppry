@@ -10,7 +10,7 @@ public class EstadoAturdido implements EstadoEntidad {
     }
 
     public void accionar(){
-        enemigo.moverse();
+        //TODO supongo que necesitamos un método desaturdirse o algo asi
     }
 
     @Override

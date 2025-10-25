@@ -7,4 +7,5 @@ public class ConstantesJuego {
 
     // Constantes para mecanicas del juego
     public final static float GRAVEDAD = 1.5f;
+    public final static int ALTURA_SALTO = 20;
 }

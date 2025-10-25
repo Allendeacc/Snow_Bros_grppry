@@ -1,10 +1,17 @@
 package States;
 
+import Visitor.MovibleColisionante;
+
 public class EstadoCayendo implements EstadoEntidad{
+    private MovibleColisionante entidad;
+
+    public EstadoCayendo(MovibleColisionante entidad){
+        this.entidad = entidad;
+    }
 
     @Override
     public void accionar() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        entidad.moverse(); //??'?'
     }
 
     @Override
