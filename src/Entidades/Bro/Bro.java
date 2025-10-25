@@ -90,6 +90,7 @@ public class Bro extends Entidad implements MovibleColisionante {
             velocidadActual.setSecond(ConstantesJuego.ALTURA_SALTO);
             tocandoPiso = false;
             estadoActual = new EstadoSaltando(this);
+            System.out.println(direccion);
         }
     }
 

@@ -16,7 +16,7 @@ public class EstadoSaltando implements EstadoEntidad{
 
     @Override
     public String getClaveState() {
-        return "static";
+        return "jumping";
     }
 
 }
