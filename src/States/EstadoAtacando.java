@@ -10,7 +10,7 @@ public class EstadoAtacando implements EstadoEntidad {
     }
 
     public void accionar(){
-        entidad.moverse();
+        //TODO
     }
 
     @Override

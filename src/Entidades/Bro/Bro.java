@@ -3,19 +3,19 @@ package Entidades.Bro;
 import Entidades.BolaDeNieve.BolaDeNieve;
 import Entidades.Enemigos.Enemigo;
 import Entidades.Entidad;
-import Entidades.Obstaculos.Escalera;
-import Entidades.Obstaculos.Pared;
-import Entidades.Obstaculos.ParedDestructible;
-import Entidades.Obstaculos.SueloResbaladizo;
-import Entidades.Obstaculos.Trampa;
+import Entidades.Obstaculos.*;
 import Entidades.Plataformas.PlataformaEstatica;
 import Entidades.Plataformas.PlataformaMovil;
 import Entidades.Plataformas.PlataformaQuebradiza;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
 import Entidades.Skin;
+import Juego.ConstantesJuego;
 import Juego.Jugador;
 import Juego.Nivel.Nivel;
+import States.EstadoCaminando;
+import States.EstadoCayendo;
+import States.EstadoSaltando;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
 
@@ -26,11 +26,10 @@ public class Bro extends Entidad implements MovibleColisionante {
     private static final int DANIO_BASE = 1;
     private static final int VELOCIDAD_BASE_X = 2;
 
-    private static char ultDir = 'r';
-
     protected int danio;
     protected Pair<Integer,Integer> velocidadActual;
     protected Pair<Integer,Integer> checkpoint;
+    protected boolean broTocandoPiso;
 
     public Bro (int x, int y, Skin skin, Nivel nivel){
         super(x,y,skin,nivel);
@@ -54,38 +53,47 @@ public class Bro extends Entidad implements MovibleColisionante {
         if (jugador.getVidas() == 0) eliminarse();
     }
 
-
-    
     public void moverse(){
         nivel.chequearColisiones(this);
         switch (direccion){
-            case 'r':{moverADere(); ultDir = 'r'; break;}
-            case 'l':{moverAIzq(); ultDir = 'l'; break;}
-            case 'u':{saltar(); break;}
-            case 'd':{bajar(); break;}
+            case 'r':{moverADere(); break;}
+            case 'l':{moverAIzq(); break;}
+            // case 'u':{saltar(); break;} no tienen logica direcciones hacia arriba y abajo, estamos hablando del direccionamiento horizontal
+            // case 'd':{bajar(); break;}
         }
         //resetarVelocidad();
         observer.actualizar();
+
+        if(estadoActual.getClaveState()!="jumping"){
+            estadoActual = new EstadoCayendo(this);
+        }
     }
 
     private void moverAIzq(){
         xyposition.setFirst(xyposition.getFirst()-velocidadActual.getFirst());
-        xyposition.setSecond(xyposition.getSecond()-velocidadActual.getSecond());
-        setEstado("walking");
+        if(!broTocandoPiso){
+            xyposition.setSecond(xyposition.getSecond()-velocidadActual.getSecond());
+        } else{
+            setEstado(new EstadoCaminando(this));
+        }
     }
 
     private void moverADere(){
         xyposition.setFirst(xyposition.getFirst()+velocidadActual.getFirst());
         xyposition.setSecond(xyposition.getSecond()-velocidadActual.getSecond());
-        setEstado("walking");
+
+        if(!broTocandoPiso){
+            xyposition.setSecond(xyposition.getSecond()-velocidadActual.getSecond());
+        } else{
+            setEstado(new EstadoCaminando(this));
+        }
     }
 
     private void saltar(){
-        xyposition.setSecond(xyposition.getSecond()+velocidadActual.getSecond());
-        if(ultDir == 'r')    
-            setEstado("jumping-r");
-        else 
-            setEstado("jumping-l");
+        if(broTocandoPiso){
+            int velocidadVerticalActual = velocidadActual.getSecond()+ConstantesJuego.ALTURA_SALTO;
+            setEstado(new EstadoSaltando(this));
+        } 
     }
 
     private void bajar(){
@@ -104,8 +112,6 @@ public class Bro extends Entidad implements MovibleColisionante {
         setEstado("attacking");
         observer.actualizar();
     }
-
-
 
     public Pair<Integer,Integer> getVelocidad(){
         return velocidadActual;
@@ -217,5 +223,9 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     public void accionar(){
         //TODO
+    }
+
+    public void setBroTocandoPiso(boolean tocandoPiso){
+        broTocandoPiso = tocandoPiso;
     }
 }

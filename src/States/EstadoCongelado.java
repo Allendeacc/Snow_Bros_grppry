@@ -10,7 +10,7 @@ public class EstadoCongelado implements EstadoEntidad{
     }
 
     public void accionar(){
-        enemigo.moverse();
+        enemigo.descongelarse();
     }
 
     @Override
