@@ -120,7 +120,7 @@ public class Nivel {
             for(int j = 0; j < mapaPisoActual[0].length; j++){
                 char entidad = mapaPisoActual[i][j];
                 // TODO: acomodar las posiciones teniendo en cuenta que las coordenadas xy representan la esquina superior derecha de su hitbox
-                if (entidad != ' ') creadorEntidades.createEntity(entidad, j*ConstantesVista.PANEL_ANCHO/mapaPisoActual[0].length, (mapaPisoActual.length-i)*ConstantesVista.PANEL_ALTO/mapaPisoActual.length);
+                if (entidad != ' ') creadorEntidades.createEntity(entidad, j*ConstantesVista.PANEL_ANCHO/mapaPisoActual[0].length, (mapaPisoActual.length-i)*ConstantesVista.PANEL_ALTO/mapaPisoActual.length,'l');
             }
         }
         indicePiso++;

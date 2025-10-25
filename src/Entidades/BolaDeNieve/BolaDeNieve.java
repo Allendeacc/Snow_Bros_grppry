@@ -23,11 +23,12 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
     protected int danio;
     protected Pair<Integer, Integer> velocidadActual;
 
-    public BolaDeNieve(int x, int y, Skin skin, Nivel nivel){
+    public BolaDeNieve(int x, int y, Skin skin, Nivel nivel, char direccion){
         super(x, y, skin, nivel);
         velocidadActual = new Pair<Integer,Integer>(2, 0);
         danio = 1;
         hitbox = new int[]{2,2};
+        this.direccion = direccion;
     }
 
     public int getDanio(){
