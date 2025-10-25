@@ -7,7 +7,6 @@ import Factories.SkinFactory;
 import Grafica.ControladorGrafica;
 import Hilos.HiloJugador;
 import Juego.ModosDeJuego.*;
-import Observers.Observer;
 import Observers.ObserverEntidad;
 import Sonido.ReproductorDeSonido;
 
@@ -88,5 +87,13 @@ public class Juego implements ControladorJuego{
 
     public void mostrarSePerdio(){
         // llama a la grafica para q muestre la pantalla de game over
+    }
+
+    public void addATeclas(char c){
+        hiloJugador.addATeclas((Character)c);
+    }
+
+    public void removeATeclas(char c){
+        hiloJugador.removeATeclas((Character)c);
     }
 }

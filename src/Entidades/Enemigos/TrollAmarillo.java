@@ -1,5 +1,7 @@
 package Entidades.Enemigos;
 
+import Entidades.BolaDeNieve.BolaDeNieve;
+import Entidades.Bro.Bro;
 import Entidades.Obstaculos.Escalera;
 import Entidades.Obstaculos.Pared;
 import Entidades.Obstaculos.ParedDestructible;
@@ -10,14 +12,12 @@ import Entidades.Plataformas.PlataformaMovil;
 import Entidades.Plataformas.PlataformaQuebradiza;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
-
-import java.util.random.RandomGenerator;
-
 import Entidades.Skin;
-import Entidades.BolaDeNieve.BolaDeNieve;
-import Entidades.Bro.Bro;
+import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
+import States.EstadoCaminando;
 import Visitor.MovibleColisionante;
+import java.util.random.RandomGenerator;
 
 public class TrollAmarillo extends EnemigoCongelable {
 
@@ -64,13 +64,13 @@ public class TrollAmarillo extends EnemigoCongelable {
     private void moverAIzq(){
         xyposition.setFirst(xyposition.getFirst()-velocidadActual.getFirst());
         xyposition.setSecond(xyposition.getSecond()-velocidadActual.getSecond());
-        setEstado("walking");
+        setEstado(new EstadoCaminando(this));
     }
 
     private void moverADere(){
         xyposition.setFirst(xyposition.getFirst()+velocidadActual.getFirst());
         xyposition.setSecond(xyposition.getSecond()-velocidadActual.getSecond());
-        setEstado("walking");
+        setEstado(new EstadoCaminando(this));
     }
 
     public void updateEstado() {
@@ -129,6 +129,13 @@ public class TrollAmarillo extends EnemigoCongelable {
 
     public void visitProyectil(Proyectil proyectil) {
         // TODO
+    }
+
+    @Override
+    public void aplicarGravedad() {
+        if(velocidadActual.getSecond()>0){
+            velocidadActual.setSecond(velocidadActual.getSecond()-ConstantesJuego.GRAVEDAD);
+        }
     }
     
 }

@@ -2,9 +2,12 @@ package Hilos;
 
 import Entidades.Bro.Bro;
 import Grafica.ConstantesVista;
+import java.util.HashSet;
+import java.util.Set;
 
 public class HiloJugador extends Thread{
     private Bro bro;
+    private Set<Character> teclasPresionadas;
 
     public HiloJugador(){
         bro = null;
@@ -12,6 +15,7 @@ public class HiloJugador extends Thread{
 
     public void setBro(Bro bro){
         this.bro = bro;
+        teclasPresionadas = new HashSet<>();
     }
 
     public void run(){
@@ -19,7 +23,9 @@ public class HiloJugador extends Thread{
         double proximoIntervaloAccion = System.nanoTime() + intervaloAccion;
         while(true){
             try {
-                bro.moverse();
+                bro.aplicarGravedad();
+                bro.moverse(teclasPresionadas);
+
                 sleep(obtenerTiempoRestante(proximoIntervaloAccion));
                 proximoIntervaloAccion += intervaloAccion;
             } catch (InterruptedException e) {
@@ -37,5 +43,13 @@ public class HiloJugador extends Thread{
         }
 
         return (long) tiempoRestante;
+    }
+
+    public void addATeclas(Character c){
+        teclasPresionadas.add(c);
+    }
+
+    public void removeATeclas(Character c){
+        teclasPresionadas.remove(c);
     }
 }

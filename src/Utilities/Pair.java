@@ -18,4 +18,6 @@ public class Pair<T1, T2> {
     public T2 getSecond(){return segundoElemento;} 
 
     public Pair<T1,T2> clonePair(){return new Pair<>(primerElemento, segundoElemento);}
+
+    public String toString(){return "<"+primerElemento+","+segundoElemento+">";}
 }

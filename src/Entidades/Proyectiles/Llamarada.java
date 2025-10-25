@@ -2,6 +2,7 @@ package Entidades.Proyectiles;
 
 import Entidades.Skin;
 import Entidades.Obstaculos.Pared;
+import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
 import Visitor.MovibleColisionante;
 
@@ -25,5 +26,10 @@ public class Llamarada extends Proyectil {
 
     public void accionar(){
         //TODO
+    }
+
+    @Override
+    public void aplicarGravedad() {
+        //no aplica
     }
 }

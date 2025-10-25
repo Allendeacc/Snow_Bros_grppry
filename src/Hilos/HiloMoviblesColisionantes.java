@@ -1,13 +1,9 @@
 package Hilos;
 
-import Entidades.Enemigos.Enemigo;
-
-import java.util.Collection;
-
-import Entidades.Entidad;
 import Grafica.ConstantesVista;
 import Juego.Nivel.Nivel;
 import Visitor.MovibleColisionante;
+import java.util.Collection;
 
 public class HiloMoviblesColisionantes extends Thread{
     
@@ -24,6 +20,7 @@ public class HiloMoviblesColisionantes extends Thread{
             for (MovibleColisionante movibleColisionante : movibles){
                 if(!nivel.getEnemigos().contains(movibleColisionante)){
                     movibleColisionante.accionar();
+                    movibleColisionante.aplicarGravedad();
                 }
             }
             double intervaloAccion = 1000000000/ConstantesVista.FPS;

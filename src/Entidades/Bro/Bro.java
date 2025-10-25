@@ -10,6 +10,7 @@ import Entidades.Plataformas.PlataformaQuebradiza;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
 import Entidades.Skin;
+import Grafica.ConstantesTeclado;
 import Juego.ConstantesJuego;
 import Juego.Jugador;
 import Juego.Nivel.Nivel;
@@ -18,6 +19,7 @@ import States.EstadoCayendo;
 import States.EstadoSaltando;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
+import java.util.Set;
 
 public class Bro extends Entidad implements MovibleColisionante {
 
@@ -29,13 +31,14 @@ public class Bro extends Entidad implements MovibleColisionante {
     protected int danio;
     protected Pair<Integer,Integer> velocidadActual;
     protected Pair<Integer,Integer> checkpoint;
-    protected boolean broTocandoPiso;
+    protected boolean tocandoPiso;
 
     public Bro (int x, int y, Skin skin, Nivel nivel){
         super(x,y,skin,nivel);
         danio = DANIO_BASE;
-        velocidadActual = new Pair<>(VELOCIDAD_BASE_X, 1);
+        velocidadActual = new Pair<>(VELOCIDAD_BASE_X, 0);
         hitbox = new int[]{44, 48};
+        tocandoPiso=true;
     }
 
     public void setJugadorActual(Jugador jugadorActual){
@@ -53,47 +56,43 @@ public class Bro extends Entidad implements MovibleColisionante {
         if (jugador.getVidas() == 0) eliminarse();
     }
 
-    public void moverse(){
+    public void moverse(Set<Character> teclasPresionadas){
         nivel.chequearColisiones(this);
-        switch (direccion){
-            case 'r':{moverADere(); break;}
-            case 'l':{moverAIzq(); break;}
-            // case 'u':{saltar(); break;} no tienen logica direcciones hacia arriba y abajo, estamos hablando del direccionamiento horizontal
-            // case 'd':{bajar(); break;}
-        }
-        //resetarVelocidad();
+        if(teclasPresionadas.contains(ConstantesTeclado.IZQUIERDA)) moverAIzq();
+        if(teclasPresionadas.contains(ConstantesTeclado.DERECHA)) moverADere();
+
+        xyposition.setSecond(xyposition.getSecond()+velocidadActual.getSecond());
+
         observer.actualizar();
 
-        if(estadoActual.getClaveState()!="jumping"){
+        if(velocidadActual.getSecond() > 0){
             estadoActual = new EstadoCayendo(this);
         }
     }
 
     private void moverAIzq(){
         xyposition.setFirst(xyposition.getFirst()-velocidadActual.getFirst());
-        if(!broTocandoPiso){
-            xyposition.setSecond(xyposition.getSecond()-velocidadActual.getSecond());
-        } else{
+        if(tocandoPiso){
             setEstado(new EstadoCaminando(this));
+            direccion = ConstantesTeclado.IZQUIERDA;
         }
     }
 
     private void moverADere(){
         xyposition.setFirst(xyposition.getFirst()+velocidadActual.getFirst());
-        xyposition.setSecond(xyposition.getSecond()-velocidadActual.getSecond());
 
-        if(!broTocandoPiso){
-            xyposition.setSecond(xyposition.getSecond()-velocidadActual.getSecond());
-        } else{
+        if(tocandoPiso){
             setEstado(new EstadoCaminando(this));
+            direccion = ConstantesTeclado.DERECHA;
         }
     }
 
-    private void saltar(){
-        if(broTocandoPiso){
-            int velocidadVerticalActual = velocidadActual.getSecond()+ConstantesJuego.ALTURA_SALTO;
-            setEstado(new EstadoSaltando(this));
-        } 
+    public void saltar(){
+        if(tocandoPiso){
+            velocidadActual.setSecond(ConstantesJuego.ALTURA_SALTO);
+            tocandoPiso = false;
+            estadoActual = new EstadoSaltando(this);
+        }
     }
 
     private void bajar(){
@@ -170,9 +169,11 @@ public class Bro extends Entidad implements MovibleColisionante {
         plataformaMovil.accept(this);
     }
 
-    public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {
-        if (plataformaEstatica.getPosition().getSecond()<=xyposition.getSecond()-hitbox[1]+1) 
-            xyposition.setSecond(xyposition.getSecond()+1);
+    public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) { 
+        if (plataformaEstatica.getPosition().getSecond()<=xyposition.getSecond()-hitbox[1]+1){ 
+            xyposition.setSecond(xyposition.getSecond()+1); 
+            tocandoPiso=true; 
+        } 
     }
 
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {
@@ -221,11 +222,15 @@ public class Bro extends Entidad implements MovibleColisionante {
         colisionante.visitBro(this);
     }
 
-    public void accionar(){
+    public void accionar(){ 
         //TODO
     }
 
-    public void setBroTocandoPiso(boolean tocandoPiso){
-        broTocandoPiso = tocandoPiso;
+    @Override
+    public void aplicarGravedad() {
+        if(!tocandoPiso){
+            velocidadActual.setSecond(velocidadActual.getSecond() + ConstantesJuego.GRAVEDAD);
+            xyposition.setSecond(xyposition.getSecond() + velocidadActual.getSecond());
+        }
     }
 }

@@ -1,6 +1,5 @@
 package Entidades.Enemigos;
 
-import Entidades.Skin;
 import Entidades.BolaDeNieve.BolaDeNieve;
 import Entidades.Bro.Bro;
 import Entidades.Obstaculos.Escalera;
@@ -13,6 +12,8 @@ import Entidades.Plataformas.PlataformaMovil;
 import Entidades.Plataformas.PlataformaQuebradiza;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
+import Entidades.Skin;
+import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
 import Visitor.MovibleColisionante;
 
@@ -90,6 +91,13 @@ public class DemonioRojo extends EnemigoCongelable {
 
     public void visitProyectil(Proyectil proyectil) {
         // TODO
+    }
+
+    @Override
+    public void aplicarGravedad() {
+        if(velocidadActual.getSecond()>0){
+            velocidadActual.setSecond(velocidadActual.getSecond()-ConstantesJuego.GRAVEDAD);
+        }
     }
     
 }

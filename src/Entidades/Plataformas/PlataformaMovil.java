@@ -93,4 +93,9 @@ public class PlataformaMovil extends Plataforma implements MovibleColisionante {
         this.moverse();
         observer.actualizar();
     }
+
+    @Override
+    public void aplicarGravedad() {
+        //no aplica
+    }
 }

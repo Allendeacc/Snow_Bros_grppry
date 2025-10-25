@@ -1,5 +1,7 @@
 package Entidades.Enemigos;
 
+import Entidades.BolaDeNieve.BolaDeNieve;
+import Entidades.Bro.Bro;
 import Entidades.Obstaculos.Escalera;
 import Entidades.Obstaculos.Pared;
 import Entidades.Obstaculos.ParedDestructible;
@@ -11,8 +13,6 @@ import Entidades.Plataformas.PlataformaQuebradiza;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
 import Entidades.Skin;
-import Entidades.BolaDeNieve.BolaDeNieve;
-import Entidades.Bro.Bro;
 import Juego.Nivel.Nivel;
 import Visitor.MovibleColisionante;
 
@@ -89,6 +89,11 @@ public class Fantasma extends EnemigoNoCongelable{
 
     public void visitProyectil(Proyectil proyectil) {
         // TODO
+    }
+
+    @Override
+    public void aplicarGravedad() {
+        //no se aplica gravedad aca
     }
     
 }

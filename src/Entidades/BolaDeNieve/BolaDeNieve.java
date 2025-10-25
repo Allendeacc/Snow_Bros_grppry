@@ -125,4 +125,11 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
         nivel.eliminarEntidad(this);
         nivel.eliminarMovibleColisionante(this);
     }
+
+    @Override
+    public void aplicarGravedad() { // TODO aca la gravedad es algo más parabólico
+        if(velocidadActual.getSecond()>0){
+            velocidadActual.setSecond(velocidadActual.getSecond()-ConstantesJuego.GRAVEDAD);
+        }
+    }
 }

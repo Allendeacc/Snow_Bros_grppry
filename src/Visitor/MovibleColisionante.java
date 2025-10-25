@@ -1,21 +1,17 @@
 package Visitor;
 
-import Entidades.Obstaculos.SueloResbaladizo;
+import Entidades.BolaDeNieve.BolaDeNieve;
+import Entidades.Bro.Bro;
+import Entidades.Enemigos.Enemigo;
+import Entidades.Obstaculos.Escalera;
 import Entidades.Obstaculos.Pared;
 import Entidades.Obstaculos.ParedDestructible;
-import Entidades.Obstaculos.Escalera;
+import Entidades.Obstaculos.SueloResbaladizo;
 import Entidades.Obstaculos.Trampa;
 import Entidades.Plataformas.PlataformaEstatica;
 import Entidades.Plataformas.PlataformaMovil;
 import Entidades.Plataformas.PlataformaQuebradiza;
-import Entidades.Enemigos.Enemigo;
-
-import Entidades.BolaDeNieve.BolaDeNieve;
-
 import Entidades.PowerUps.PowerUp;
-
-import Entidades.Bro.Bro;
-
 import Entidades.Proyectiles.Proyectil;
 import Utilities.Pair;
 
@@ -33,8 +29,8 @@ public interface MovibleColisionante {
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica);
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza);
     public void visitProyectil(Proyectil proyectil);
-    public void moverse();
     public void setVelocidad(int vx, int vy);
     public Pair<Integer,Integer> getVelocidad();
     public void accionar();
+    public void aplicarGravedad();
 }
