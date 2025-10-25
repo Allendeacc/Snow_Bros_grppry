@@ -89,4 +89,8 @@ public class PlataformaMovil extends Plataforma implements MovibleColisionante {
         return velocidad;
     }
 
+    public void accionar(){
+        this.moverse();
+        observer.actualizar();
+    }
 }

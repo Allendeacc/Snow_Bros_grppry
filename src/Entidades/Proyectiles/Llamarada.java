@@ -22,4 +22,8 @@ public class Llamarada extends Proyectil {
         
        observer.actualizar();
     }
+
+    public void accionar(){
+        //TODO
+    }
 }

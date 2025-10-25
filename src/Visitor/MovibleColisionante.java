@@ -36,4 +36,5 @@ public interface MovibleColisionante {
     public void moverse();
     public void setVelocidad(int vx, int vy);
     public Pair<Integer,Integer> getVelocidad();
+    public void accionar();
 }

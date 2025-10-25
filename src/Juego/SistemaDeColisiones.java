@@ -1,6 +1,7 @@
 package Juego;
 
 import Entidades.Entidad;
+import Entidades.Enemigos.Enemigo;
 import Utilities.Pair;
 import Visitor.*;
 import java.util.Collection;
@@ -50,8 +51,9 @@ public class SistemaDeColisiones {
     // toca experimentar mas con esto
 
     public Collection<Pair<Colisionable, MovibleColisionante>> detectCollisions(List<Entidad> entidades, Entidad colisionante){
+        Collection<Entidad> entidadesClonada = new java.util.ArrayList<>(entidades);
         Collection<Pair<Colisionable, MovibleColisionante>> colisiones = new LinkedList<>();
-        for (Entidad entidad : entidades) {
+        for (Entidad entidad : entidadesClonada) {
             if (entidad!=colisionante && seSuperponenAnticipado(entidad, (MovibleColisionante)colisionante)) colisiones.add(new Pair<>((Colisionable) entidad, (MovibleColisionante)colisionante));
         }
         solveCollisions(colisiones);
@@ -89,18 +91,18 @@ public class SistemaDeColisiones {
         int yCol = colisionable.getPosition().getSecond();
 
         // Comprobación de solapamiento con la hitbox proyectada
-        boolean superposicion = 
-            xFuturo < xCol + hitboxColisionable[0] &&
-            xFuturo + hitboxColisionante[0] > xCol &&
-            yFuturo < yCol + hitboxColisionable[1] &&
-            yFuturo + hitboxColisionante[1] > yCol;
+         boolean superposicion =
+             xFuturo < xCol + hitboxColisionable[0] &&
+             xFuturo + hitboxColisionante[0] > xCol &&
+             yFuturo < yCol + hitboxColisionable[1] &&
+             yFuturo + hitboxColisionante[1] > yCol;
 
-        /* Antiguo metodo por si fallo el nuevo 
+        /* Antiguo metodo por si fallo el nuevo */
         if (xCol + hitboxColisionable[0] <= xFuturo) superposicion = false;
         else if (xCol >= xFuturo + hitboxColisionante[0]) superposicion = false;
         else if (yCol <= yFuturo - hitboxColisionante[1]) superposicion = false;
         else if (yCol - hitboxColisionable[1] >= yFuturo) superposicion = false;
-        */
+        
 
         return superposicion;
     } 

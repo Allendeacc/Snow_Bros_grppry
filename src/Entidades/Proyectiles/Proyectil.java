@@ -79,4 +79,6 @@ public abstract class Proyectil extends Entidad implements MovibleColisionante{
     public void accept(MovibleColisionante colisionante){
         colisionante.visitProyectil(this);
     }
+
+    public abstract void accionar();
 }

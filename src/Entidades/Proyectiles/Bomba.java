@@ -26,4 +26,8 @@ public class Bomba extends Proyectil{
         
        observer.actualizar();
     }
+
+    public void accionar(){
+        //TODO
+    }
 }

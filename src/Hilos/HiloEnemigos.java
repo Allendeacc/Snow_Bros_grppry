@@ -1,8 +1,13 @@
 package Hilos;
 
 import Entidades.Enemigos.Enemigo;
+
+import java.util.Collection;
+
+import Entidades.Entidad;
 import Grafica.ConstantesVista;
 import Juego.Nivel.Nivel;
+import Visitor.MovibleColisionante;
 
 public class HiloEnemigos extends Thread{
     
@@ -14,12 +19,13 @@ public class HiloEnemigos extends Thread{
 
     @Override
     public void run(){
-        double intervaloAccion = 1000000000/ConstantesVista.FPS;
-        double proximoIntervaloAccion = System.nanoTime() + intervaloAccion;
+        Collection<Enemigo> enemigos = new java.util.ArrayList<>(nivel.getEnemigos());
         while(true){
-            for (Enemigo enemigo : nivel.getEnemigos()) {
+            for(Enemigo enemigo : enemigos){
                 enemigo.accionar();
             }
+            double intervaloAccion = 1000000000/ConstantesVista.FPS;
+            double proximoIntervaloAccion = System.nanoTime() + intervaloAccion;
             try {
                 sleep(obtenerTiempoRestante(proximoIntervaloAccion));
                 proximoIntervaloAccion += intervaloAccion;
