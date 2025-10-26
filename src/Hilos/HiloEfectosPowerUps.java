@@ -1,17 +1,20 @@
 package Hilos;
 
 import Efectos.Efecto;
+import Entidades.PowerUps.PowerUp;
 import Grafica.ConstantesVista;
 import java.util.Collection;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-public class HiloEfectos extends Thread{
+public class HiloEfectosPowerUps extends Thread{
     private Collection<Efecto> efectos;
+    private Collection<PowerUp> powerUps;
     private boolean durmiendo;
 
-    public HiloEfectos(){
+    public HiloEfectosPowerUps(){
         durmiendo = true;
         efectos = new CopyOnWriteArrayList<>();
+        powerUps = new CopyOnWriteArrayList<>();
     }
 
     public void run(){
@@ -19,18 +22,21 @@ public class HiloEfectos extends Thread{
         double proximoIntervaloAccion = System.nanoTime() + intervaloAccion;
         while(true){
             try {
-                if (efectos.isEmpty()) {
+                if (efectos.isEmpty() && powerUps.isEmpty()) {
                     durmiendo = true; 
                     synchronized (this) {
-                        wait(); // pausar si no hay efectos
+                        wait(); // pausar hilo si no hay efectos ni powerUps
                     }
+                } else {
+                    for (Efecto efecto : efectos) {
+                        efecto.decrementarTiempo();
+                    }
+                    for(PowerUp powerUp : powerUps){
+                        powerUp.decrementarTiempo();
+                    }
+                    sleep(obtenerTiempoRestante(proximoIntervaloAccion));
+                    proximoIntervaloAccion += intervaloAccion;
                 }
-
-                for (Efecto efecto : efectos) {
-                    efecto.decrementarTiempo();
-                }
-                sleep(obtenerTiempoRestante(proximoIntervaloAccion));
-                proximoIntervaloAccion += intervaloAccion;
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
@@ -40,7 +46,7 @@ public class HiloEfectos extends Thread{
     public void agregarEfecto(Efecto efecto){
         efectos.add(efecto);
         efecto.aplicarEfecto();
-        efecto.agregarHiloEfectos(this);
+        efecto.agregarHiloEfectosPowerUps(this);
         if (durmiendo) {
             durmiendo = false; 
             synchronized (this) {
@@ -49,9 +55,26 @@ public class HiloEfectos extends Thread{
         }
     }
 
+    public void agregarPowerUp(PowerUp powerUp){
+        powerUps.add(powerUp);
+        powerUp.agregarHiloEfectosPowerUps(this);
+        if (durmiendo) {
+            durmiendo = false; 
+            synchronized (this) {
+                notify(); //despertar hilo en caso de estar durmiendo
+            }
+        }
+
+    }
+
     public void eliminarEfecto(Efecto efecto){
         efectos.remove(efecto);
         efecto.eliminarEfecto();
+    }
+
+    public void eliminarPowerUp(PowerUp powerUp){
+        powerUps.remove(powerUp);
+        powerUp.eliminarse();
     }
 
     private long obtenerTiempoRestante(double proximoIntervaloAccion){

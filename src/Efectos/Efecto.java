@@ -1,22 +1,25 @@
 package Efectos;
 
-import Hilos.HiloEfectos;
+import Hilos.HiloEfectosPowerUps;
 
 public abstract class Efecto {
 
-    protected HiloEfectos hiloEfectos;
+    protected HiloEfectosPowerUps hiloEfectosPowerUps;
     protected long tiempoDeDuracionEnMilisegundos;
+    
+    
     
     public void decrementarTiempo(){
         tiempoDeDuracionEnMilisegundos--;
-        if (tiempoDeDuracionEnMilisegundos == 0) hiloEfectos.eliminarEfecto(this);
+        if (tiempoDeDuracionEnMilisegundos == 0){
+            hiloEfectosPowerUps.eliminarEfecto(this);
+        }
+    }
+
+    public void agregarHiloEfectosPowerUps(HiloEfectosPowerUps hiloEfectosPowerUps){
+        this.hiloEfectosPowerUps = hiloEfectosPowerUps;
     }
 
     public abstract void eliminarEfecto();
-
     public abstract void aplicarEfecto();
-
-    public void agregarHiloEfectos(HiloEfectos hiloEfectos){
-        this.hiloEfectos = hiloEfectos;
-    }
 }

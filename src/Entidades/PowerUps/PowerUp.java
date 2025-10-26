@@ -2,9 +2,12 @@ package Entidades.PowerUps;
 
 import Entidades.Entidad;
 import Entidades.Skin;
+import Hilos.HiloEfectosPowerUps;
 import Juego.Nivel.Nivel;
 
-public abstract class PowerUp extends Entidad{  
+public abstract class PowerUp extends Entidad {  
+
+    protected HiloEfectosPowerUps hiloEfectosPowerUps;
     protected final int puntajeObtenido = 300;
     protected final int tiempoEnPantalla = 10;
     protected int tiempoRestanteEnPantalla;   
@@ -18,10 +21,15 @@ public abstract class PowerUp extends Entidad{
         return puntajeObtenido;
     }
 
-    public void restarTiempo(){
-        if (tiempoRestanteEnPantalla > 0) {
-            tiempoRestanteEnPantalla--;
+    public void decrementarTiempo(){
+        tiempoRestanteEnPantalla--;
+        if (tiempoRestanteEnPantalla == 0){
+            hiloEfectosPowerUps.eliminarPowerUp(this);
         }
+    }
+
+    public void agregarHiloEfectosPowerUps(HiloEfectosPowerUps hiloEfectosPowerUps){
+        this.hiloEfectosPowerUps = hiloEfectosPowerUps;
     }
 
     public abstract void aplicarEfecto();

@@ -5,7 +5,7 @@ import Entidades.Bro.Bro;
 import Entidades.Enemigos.Enemigo;
 import Entidades.Entidad;
 import Grafica.ConstantesVista;
-import Hilos.HiloEfectos;
+import Hilos.HiloEfectosPowerUps;
 import Hilos.HiloEnemigos;
 import Hilos.HiloMoviblesColisionantes;
 import Juego.Jugador;
@@ -28,7 +28,7 @@ public class Nivel {
     private Collection<Enemigo> enemigosMatables;
     private CreadorEntidades creadorEntidades;
     private HiloMoviblesColisionantes hiloMoviblesColisionantes;
-    private HiloEfectos hiloEfectos;
+    private HiloEfectosPowerUps hiloEfectos;
     private Jugador jugadorActual;
     private int pisoActual;
     private ModoDeJuego modoDeJuego;
@@ -44,7 +44,7 @@ public class Nivel {
         moviblesColisionantes = new LinkedList<>(); // TODO: podriamos usar un hashmap + ids
         enemigos = new LinkedList<>(); // TODO: podriamos usar un hashmap + ids
         enemigosMatables = new LinkedList<>(); // TODO: podriamos usar un hashmap + ids
-        hiloEfectos = new HiloEfectos();
+        hiloEfectos = new HiloEfectosPowerUps();
         hiloMoviblesColisionantes = new HiloMoviblesColisionantes(this);
         hiloEnemigos = new HiloEnemigos(this);
         sisColisiones = new SistemaDeColisiones();
