@@ -12,6 +12,9 @@ import Entidades.Plataformas.PlataformaMovil;
 import Entidades.Plataformas.PlataformaQuebradiza;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
+
+import java.util.random.RandomGenerator;
+
 import Entidades.Skin;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
@@ -26,103 +29,102 @@ public class RanaDeFuego extends EnemigoCongelable {
     //TODO
 
     public void accionar(){
-
+        // TODO: cambiar esto
+        moverse();
+        observer.actualizar();
+        int r = RandomGenerator.getDefault().nextInt();
+        if (r % 3 == 1) setDireccion('r');
+        else if(r % 3 == 2) setDireccion('l');
+    }
+    
+    //a eliminar  copy paste troll amarillo
+    public void setDireccion(char nuevaDireccion) {
+        direccion = nuevaDireccion;
     }
 
-    @Override
     public void accept(MovibleColisionante colisionante) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'accept'");
+        colisionante.visitEnemigo(this);
     }
 
-    @Override
     public void moverse() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'moverse'");
+        // TODO
+        if (direccion=='r'){
+            xyposition.setFirst((int)(xyposition.getFirst()+velocidadActual.getFirst()));
+        } 
+        else {
+            xyposition.setFirst((int)(xyposition.getFirst()-velocidadActual.getFirst()));
+        }
+        // para aplicar la gravedad
+        xyposition.setSecond(xyposition.getSecond()-velocidadActual.getSecond());
+        updateEstado();
+        resetarVelocidad();
+        observer.actualizar();
+        nivel.chequearColisiones(this);
     }
 
-    @Override
     public void updateEstado() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'updateEstado'");
+        //todo
     }
 
-    @Override
-    public void visitPowerUp(PowerUp powerUp) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitPowerUp'");
-    }
+    //visits que no son necesarios implementar 
+    public void visitPowerUp(PowerUp powerUp){}
 
-    @Override
-    public void visitEnemigo(Enemigo enemigo) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitEnemigo'");
-    }
+    public void visitEnemigo(Enemigo enemigo){}
 
-    @Override
+    public void visitProyectil(Proyectil proyectil){}
+
+    public void visitTrampa(Trampa trampa){}
+
+    public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo){}
+
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitBolaDeNieve'");
+        // TODO
     }
 
-    @Override
     public void visitBro(Bro bro) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitBro'");
+        bro.visitEnemigo(this);
     }
 
-    @Override
-    public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitSueloResbaladizo'");
-    }
-
-    @Override
     public void visitParedDestructible(ParedDestructible paredDestructible) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitParedDestructible'");
+        // TODO
+        if (paredDestructible.getPosition().getFirst()>xyposition.getFirst()){
+            xyposition.setFirst(xyposition.getFirst()-1);
+        }
+        else xyposition.setFirst(xyposition.getFirst()+1);    
     }
 
-    @Override
-    public void visitTrampa(Trampa trampa) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitTrampa'");
-    }
-
-    @Override
     public void visitEscalera(Escalera escalera) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitEscalera'");
+        // TODO
+        int numeroAleatorio = (int) (Math.random() * 2) + 1;
+        if(numeroAleatorio==1){
+            //todo subirEscalera();
+        }
     }
 
-    @Override
     public void visitPared(Pared pared) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitPared'");
+        // TODO
+        if (pared.getPosition().getFirst()>xyposition.getFirst()){
+            xyposition.setFirst(xyposition.getFirst()-1);
+        }
+        else xyposition.setFirst(xyposition.getFirst()+1);
     }
 
-    @Override
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitPlataformaMovil'");
+        // TODO
+        plataformaMovil.visitEnemigo(this);
     }
 
-    @Override
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitPlataformaEstatica'");
+        // TODO
+        if (plataformaEstatica.getPosition().getSecond()<=xyposition.getSecond()-hitbox[1]+1) {
+            velocidadActual.setSecond(0);
+        } 
     }
 
-    @Override
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitPlataformaQuebradiza'");
-    }
-
-    @Override
-    public void visitProyectil(Proyectil proyectil) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitProyectil'");
+        // TODO
+        nivel.eliminarEntidad(plataformaQuebradiza);
+        moverse();
     }
 
     @Override
