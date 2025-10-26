@@ -147,7 +147,6 @@ public class Nivel {
     }
 
     public void chequearColisiones(Entidad colisionante){
-        colisionante.setTocandoPiso(false);
         sisColisiones.detectCollisions(entidadesActivas, colisionante);
     }
     

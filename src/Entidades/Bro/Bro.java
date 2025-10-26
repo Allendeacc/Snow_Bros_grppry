@@ -28,7 +28,7 @@ public class Bro extends Entidad implements MovibleColisionante {
     protected Jugador jugador;
 
     private static final int DANIO_BASE = 1;
-    private static final int VELOCIDAD_BASE_X = 2;
+    private static final int VELOCIDAD_BASE_X = 3;
     private static final int VELOCIDAD_BASE_Y = 1;
 
     protected int danio;
@@ -60,15 +60,16 @@ public class Bro extends Entidad implements MovibleColisionante {
     }
 
     public void moverse(Set<Character> teclasPresionadas){
+        tocandoPiso = false;
         nivel.chequearColisiones(this);
         if(teclasPresionadas.contains(ConstantesTeclado.IZQUIERDA)) moverAIzq();
         if(teclasPresionadas.contains(ConstantesTeclado.DERECHA)) moverADere();
-
+        if(teclasPresionadas.contains(ConstantesTeclado.ARRIBA)) saltar();
         xyposition.setSecond(xyposition.getSecond()+velocidadActual.getSecond());
 
         observer.actualizar();
-
-        if(velocidadActual.getSecond() > 0){
+        
+        if(velocidadActual.getSecond() < 0){
             estadoActual = new EstadoCayendo(this);
         }
     }
@@ -95,7 +96,6 @@ public class Bro extends Entidad implements MovibleColisionante {
             velocidadActual.setSecond(ConstantesJuego.ALTURA_SALTO);
             tocandoPiso = false;
             estadoActual = new EstadoSaltando(this);
-            System.out.println(direccion);
         }
     }
 
@@ -176,10 +176,10 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {
         int yPlataforma = plataformaEstatica.getPosition().getSecond();
-        int basePersonaje = xyposition.getSecond() - hitbox[1];
-    
+        
         // Si viene cayendo y su base cruza la plataforma
-        if (velocidadActual.getSecond() < 0 && basePersonaje <= yPlataforma && basePersonaje >= yPlataforma - 10) {
+        if (velocidadActual.getSecond() < 0 && xyposition.getSecond()> yPlataforma+20) {
+
             xyposition.setSecond(yPlataforma + hitbox[1]);
             velocidadActual.setSecond(0);
             tocandoPiso = true;

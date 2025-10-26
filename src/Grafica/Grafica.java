@@ -52,7 +52,7 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
             public void keyPressed(KeyEvent e){
                 if (panelActual == panelNivel){
                     if (e.getKeyCode() == KeyEvent.VK_A || e.getKeyCode() == KeyEvent.VK_LEFT){
-                        ((Juego) juego).addATeclas(ConstantesTeclado.IZQUIERDA);
+                        juego.addTecla(ConstantesTeclado.IZQUIERDA);
                     }
                     /* TODO ESTO LO COMENTE PORQUE LA VDD NO CREO QUE DEBERIAS PODER IR HACIA ABAJO FUERA DE UNA ESCALERA
                     if (e.getKeyCode() == KeyEvent.VK_S || e.getKeyCode() == KeyEvent.VK_DOWN){
@@ -60,10 +60,10 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
                     }   
                     */ 
                     if (e.getKeyCode() == KeyEvent.VK_D || e.getKeyCode() == KeyEvent.VK_RIGHT){
-                        ((Juego) juego).addATeclas(ConstantesTeclado.DERECHA);
+                        juego.addTecla(ConstantesTeclado.DERECHA);
                     }
                     if (e.getKeyCode() == KeyEvent.VK_W || e.getKeyCode() == KeyEvent.VK_UP){
-                        ((Juego) juego).getJugadorActual().getBro().saltar();
+                        juego.addTecla(ConstantesTeclado.ARRIBA);
                     }
                     if (e.getKeyCode() == KeyEvent.VK_SPACE){
                         juego.atacar();
@@ -74,10 +74,13 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
             public void keyReleased(KeyEvent e){
                 if(panelActual==panelNivel){
                     if(e.getKeyCode()==KeyEvent.VK_A|| e.getKeyCode() == KeyEvent.VK_LEFT){
-                        ((Juego) juego).removeATeclas(ConstantesTeclado.IZQUIERDA);
+                        ((Juego) juego).removeTecla(ConstantesTeclado.IZQUIERDA);
                     }
                     if (e.getKeyCode() == KeyEvent.VK_D || e.getKeyCode() == KeyEvent.VK_RIGHT){
-                        ((Juego) juego).removeATeclas(ConstantesTeclado.DERECHA);
+                        ((Juego) juego).removeTecla(ConstantesTeclado.DERECHA);
+                    }
+                    if (e.getKeyCode() == KeyEvent.VK_W || e.getKeyCode() == KeyEvent.VK_UP){
+                        juego.removeTecla(ConstantesTeclado.ARRIBA);
                     }
                 }
             }

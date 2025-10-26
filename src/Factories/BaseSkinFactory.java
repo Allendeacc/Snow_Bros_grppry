@@ -122,7 +122,7 @@ public class BaseSkinFactory implements SkinFactory{
     public Skin crearSkinBomba() {
         Skin res = new Skin();
         res.setTexturas("static-l", raiz+"bomba/static_left.png");
-        res.setTexturas("static-r", raiz+"bomba/static-right.png");
+        res.setTexturas("static-r", raiz+"bomba/static_right.png");
         res.setTexturas("explosion", raiz+"bomba/explosion.png");
         return res;
     }
@@ -132,35 +132,35 @@ public class BaseSkinFactory implements SkinFactory{
     @Override
     public Skin crearSkinPocionAzul() {
         Skin res = new Skin();
-        res.setTexturas("static-l", raiz+"poweUps/pocionAzul.png");
+        res.setTexturas("static-l", raiz+"powerUps/pocion_azul.png");
         return res;
     }
 
     @Override
     public Skin crearSkinPocionRoja() {
         Skin res = new Skin();
-        res.setTexturas("static", raiz+"poweUps/pocionRoja.png");
+        res.setTexturas("static-l", raiz+"powerUps/pocion_roja.png");
         return res;
     }
 
     @Override
     public Skin crearSkinPocionVerde() {
         Skin res = new Skin();
-        res.setTexturas("static", raiz+"poweUps/pocionVerde.png");
+        res.setTexturas("static-l", raiz+"powerUps/pocion_verde.png");
         return res;
     }
 
     @Override
     public Skin crearSkinFruta() {
         Skin res = new Skin();
-        res.setTexturas("static", raiz+"poweUps/fruta.png");
+        res.setTexturas("static-l", raiz+"powerUps/fruta.png");
         return res;
     }
 
     @Override
     public Skin crearSkinVidaExtra() {
         Skin res = new Skin();
-        res.setTexturas("static", raiz+"poweUps/vidaExtra.png");
+        res.setTexturas("static-l", raiz+"powerUps/vida_extra.png");
         return res;
     }
 

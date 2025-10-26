@@ -50,7 +50,7 @@ public class SistemaDeColisiones {
     // toca experimentar mas con esto
 
     public Collection<Pair<Colisionable, MovibleColisionante>> detectCollisions(List<Entidad> entidades, Entidad colisionante){
-        Collection<Entidad> entidadesClonada = new java.util.ArrayList<>(entidades);
+        Collection<Entidad> entidadesClonada = new java.util.LinkedList<>(entidades);
         Collection<Pair<Colisionable, MovibleColisionante>> colisiones = new LinkedList<>();
         for (Entidad entidad : entidadesClonada) {
             if (entidad!=colisionante && seSuperponenAnticipado(entidad, (MovibleColisionante)colisionante)) colisiones.add(new Pair<>((Colisionable) entidad, (MovibleColisionante)colisionante));

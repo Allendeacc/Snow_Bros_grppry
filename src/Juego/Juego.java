@@ -89,11 +89,11 @@ public class Juego implements ControladorJuego{
         // llama a la grafica para q muestre la pantalla de game over
     }
 
-    public void addATeclas(char c){
-        hiloJugador.addATeclas((Character)c);
+    public void addTecla(char tecla){
+        hiloJugador.addATeclas(tecla);
     }
 
-    public void removeATeclas(char c){
-        hiloJugador.removeATeclas((Character)c);
+    public void removeTecla(char tecla){
+        hiloJugador.removeATeclas(tecla);
     }
 }

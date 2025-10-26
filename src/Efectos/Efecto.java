@@ -5,7 +5,7 @@ import Hilos.HiloEfectos;
 public abstract class Efecto {
 
     protected HiloEfectos hiloEfectos;
-    protected int tiempoDeDuracionEnMilisegundos;
+    protected long tiempoDeDuracionEnMilisegundos;
     
     public void decrementarTiempo(){
         tiempoDeDuracionEnMilisegundos--;

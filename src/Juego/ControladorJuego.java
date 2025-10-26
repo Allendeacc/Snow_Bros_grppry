@@ -9,5 +9,6 @@ public interface ControladorJuego {
     public void atacar(); //????????
     public void cambiarDominio(String dominio);
     public void seleccionarNivel(int nivel);
-
+    public void addTecla(char tecla);
+    public void removeTecla(char tecla);
 }
