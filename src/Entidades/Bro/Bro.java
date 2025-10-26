@@ -14,6 +14,7 @@ import Grafica.ConstantesTeclado;
 import Juego.ConstantesJuego;
 import Juego.Jugador;
 import Juego.Nivel.Nivel;
+import States.EstadoAtacando;
 import States.EstadoCaminando;
 import States.EstadoCayendo;
 import States.EstadoSaltando;
@@ -103,11 +104,12 @@ public class Bro extends Entidad implements MovibleColisionante {
     }
 
     public void invocar(){
+        // TODO: arreglar esto generalizando el atacar
+        setEstado(new EstadoAtacando(this));
         switch (direccion){
             case 'r': {nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()+1,xyposition.getSecond()-3,direccion); break;}
             case 'l': {nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()-1,xyposition.getSecond()-3,direccion); break;}
         }
-        setEstado("attacking");
         observer.actualizar();
     }
 

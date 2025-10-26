@@ -163,6 +163,7 @@ public class PanelPantallaPuntaje extends PanelVista{
         boton.setOpaque(false);
 		boton.setContentAreaFilled(false);
 		boton.setBorderPainted(false);
+        boton.setFocusPainted(false);
     }
 
 }

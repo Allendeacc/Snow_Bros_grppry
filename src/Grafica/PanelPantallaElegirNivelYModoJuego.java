@@ -83,6 +83,7 @@ public class PanelPantallaElegirNivelYModoJuego extends PanelVista{
         botonesModoJuego[0].setPressedIcon(iconoImagenEscaladaClasicoSeleccionado);
         botonesModoJuego[0].setSelectedIcon(iconoImagenEscaladaClasicoSeleccionado);
         botonesModoJuego[0].setRolloverIcon(iconoImagenEscaladaClasicoSeleccionado);
+        botonesModoJuego[0].setSelected(true);
 
         // Configuracion boton Modo Supervivencia
 
@@ -224,10 +225,12 @@ public class PanelPantallaElegirNivelYModoJuego extends PanelVista{
         boton.setOpaque(false);
 		boton.setContentAreaFilled(false);
 		boton.setBorderPainted(false);
+        boton.setFocusPainted(false);
     }
     protected void transparentarBoton(JButton boton){
         boton.setOpaque(false);
 		boton.setContentAreaFilled(false);
 		boton.setBorderPainted(false);
+        boton.setFocusPainted(false);
     }
 }
