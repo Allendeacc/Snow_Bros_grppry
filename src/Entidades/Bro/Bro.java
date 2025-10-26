@@ -28,6 +28,7 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     private static final int DANIO_BASE = 1;
     private static final int VELOCIDAD_BASE_X = 2;
+    private static final int VELOCIDAD_BASE_Y = 1;
 
     protected int danio;
     protected Pair<Integer,Integer> velocidadActual;
@@ -149,23 +150,25 @@ public class Bro extends Entidad implements MovibleColisionante {
         xyposition.setSecond(checkpoint.getSecond());
     }
 
-    public void visitParedDestructible(ParedDestructible plataforma){}
+    public void visitParedDestructible(ParedDestructible plataforma){
+        // TODO: una vez implementado correctamente el visitPared, copiar y pegar aca
+    }
 
     public void visitEscalera(Escalera escalera){
-        escalera.visitBro(this);
+        // TODO
     }
 
     public void visitPared(Pared pared) {
-        //velocidadActual.setFirst(0);
+        // TODO: ver si se puede implementar de una mejor manera (evitar rebotes), quizas anulando la velocidad por un instante
         if (pared.getPosition().getFirst()>xyposition.getFirst()) 
-            xyposition.setFirst(xyposition.getFirst()-1);
+            xyposition.setFirst(xyposition.getFirst()-velocidadActual.getFirst());
         else 
-            xyposition.setFirst(xyposition.getFirst()+1);
+            xyposition.setFirst(xyposition.getFirst()+velocidadActual.getFirst());
     }
 
 
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
-        plataformaMovil.accept(this);
+        // TODO: implementar igual que PlataformaEstatica, sumando el comportamiento unico de la movil
     }
 
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {
@@ -181,7 +184,7 @@ public class Bro extends Entidad implements MovibleColisionante {
     }
 
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {
-        plataformaQuebradiza.accept(this);
+        // TODO: implementar igual que PlataformaEstatica
     }
 
     public void visitProyectil(Proyectil proyectil) {
@@ -207,7 +210,7 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     public void resetarVelocidad(){
         velocidadActual.setFirst(VELOCIDAD_BASE_X);
-        velocidadActual.setSecond(1);
+        velocidadActual.setSecond(VELOCIDAD_BASE_Y);
     }
 
     public void resetearDanio(){
@@ -230,7 +233,6 @@ public class Bro extends Entidad implements MovibleColisionante {
         //TODO
     }
 
-    @Override
     public void aplicarGravedad() {
         if(!tocandoPiso){
             velocidadActual.setSecond(velocidadActual.getSecond() - ConstantesJuego.GRAVEDAD);
