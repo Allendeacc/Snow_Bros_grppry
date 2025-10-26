@@ -102,11 +102,7 @@ public class Bro extends Entidad implements MovibleColisionante {
     }
 
     private void bajar(){
-        xyposition.setSecond(xyposition.getSecond()-velocidadActual.getSecond());
-        if(ultDir == 'r')    
-            setEstado("falling-r");
-        else 
-            setEstado("falling-l");
+        //TODO
     }
 
     public void invocar(){

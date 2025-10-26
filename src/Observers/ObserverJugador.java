@@ -1,5 +1,7 @@
 package Observers;
 
+import javax.swing.ImageIcon;
+
 import Grafica.PanelPantallaNivel;
 import Juego.Jugador;
 
@@ -16,6 +18,11 @@ public class ObserverJugador extends ObserverGrafico{
 	}
 	
 	public void actualizar() {
-		setText("Vidas: "+jugadorObservado.getVidas()+"\nPuntaje: "+jugadorObservado.getPuntaje());
+		setText("Vidas: "+jugadorObservado.getVidas()+"\n Puntaje: "+jugadorObservado.getPuntaje());
 	}
+
+	public void eliminarse(){
+        setIcon(new ImageIcon());
+        panelPantallaNivel.remove(this);
+    }
 }

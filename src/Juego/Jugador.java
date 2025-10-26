@@ -19,7 +19,6 @@ public class Jugador{
         vidas = 3;
         puntaje = 0;
         observerVida = new ObserverVida(this);
-        //observerJugador = new ObserverJugador(); TODO
     }
     /*cuando se crea el jugador, el bro se lo tengo que pedir a nivel
     el nivel sabe donde ubicarlo*/
@@ -42,6 +41,7 @@ public class Jugador{
 
     public void sumarPuntaje(int n){
         puntaje += n;
+        observerJugador.actualizar();
     }
 
     public void sumarVida(){
@@ -53,6 +53,7 @@ public class Jugador{
         if(vidas == 10){
             observerVida.actualizar();
         }
+        observerJugador.actualizar();
     }
 
     public void cambiarDireccion(char direccion){
@@ -62,5 +63,9 @@ public class Jugador{
     public void setBro(Bro bro){
         this.bro = bro;
         bro.setJugadorActual(this);
+    }
+
+    public void setObserverJugador(ObserverJugador observerJugador){
+        this.observerJugador = observerJugador;
     }
 }

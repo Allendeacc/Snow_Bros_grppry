@@ -33,6 +33,10 @@ public class Juego implements ControladorJuego{
 
     public void iniciar() {
         modoDeJuegoActual.getNivelActual().iniciarNivel();
+
+        modoDeJuegoActual.getNivelActual().setJugadorActual(jugadorActual);
+        controladorGrafica.registrarJugador(jugadorActual);
+        
         hiloJugador.setBro(jugadorActual.getBro());
         hiloJugador.start();
     }

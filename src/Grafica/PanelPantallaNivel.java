@@ -2,7 +2,6 @@ package Grafica;
 
 import Entidades.Entidad;
 import Juego.Jugador;
-import Observers.Observer;
 import Observers.ObserverEntidad;
 import Observers.ObserverJugador;
 import java.awt.BorderLayout;
@@ -37,17 +36,18 @@ public class PanelPantallaNivel extends PanelVista {
 	
     public ObserverEntidad incorporarEntidad(Entidad entidad){
         ObserverEntidad observerGrafico = new ObserverEntidad(entidad,this);
-        fondoPanelNivel.add(observerGrafico,-1);
+        fondoPanelNivel.add(observerGrafico, -1);
 		entidad.setObserver(observerGrafico);
         return observerGrafico;
     }
 
     public ObserverJugador incorporarJugador(Jugador jugador){
         ObserverJugador observerJugador = new ObserverJugador(this, jugador);
-        add(observerJugador);
-        infoJugador = observerJugador;
+		infoJugador = observerJugador;
+		jugador.setObserverJugador(observerJugador);
+        fondoPanelNivel.add(infoJugador, -1);
         decorarInfoJugador();
-        return observerJugador;
+        return (ObserverJugador) infoJugador;
     }
 
     public void setNivelActual(int nivel){
@@ -90,9 +90,13 @@ public class PanelPantallaNivel extends PanelVista {
 	}
 	
 	protected void decorarInfoJugador() {
-		infoJugador.setBounds(0, 0, 150, 50); // parametros a chequear
+		infoJugador.setBounds(0, 0, ConstantesVista.PANEL_ANCHO, ConstantesVista.TAMANIO_TILES*2);
 		infoJugador.setForeground(Color.WHITE);
-		infoJugador.setFont(new Font(label_puntaje.getFont().getName(), Font.BOLD, 24));
+
+		infoJugador.setBackground(Color.BLACK);
+		infoJugador.setOpaque(true);
+
+		infoJugador.setFont(new Font("fuentejugador:cambiar", Font.BOLD, 24)); //TODO CORREGIR NOMBRE WTF
 	}
 
     protected void agregarImagenFondo(){
