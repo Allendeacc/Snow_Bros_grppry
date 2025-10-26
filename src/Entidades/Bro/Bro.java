@@ -160,11 +160,10 @@ public class Bro extends Entidad implements MovibleColisionante {
     }
 
     public void visitPared(Pared pared) {
-        // TODO: ver si se puede implementar de una mejor manera (evitar rebotes), quizas anulando la velocidad por un instante
         if (pared.getPosition().getFirst()>xyposition.getFirst()) 
-            xyposition.setFirst(xyposition.getFirst()-velocidadActual.getFirst());
+            xyposition.setFirst(pared.getPosition().getFirst()-hitbox[0]);
         else 
-            xyposition.setFirst(xyposition.getFirst()+velocidadActual.getFirst());
+            xyposition.setFirst(pared.getPosition().getFirst()+hitbox[0]);
     }
 
 
