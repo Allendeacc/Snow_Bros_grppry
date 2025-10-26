@@ -8,16 +8,15 @@ public class EfectoVelocidad extends Efecto{
 
     public EfectoVelocidad(Bro bro){
         sujetoAfectado = bro;
+        tiempoDeDuracionEnSegundos = 10;
     }
 
-    @Override
     public void eliminarEfecto() {
         sujetoAfectado.resetarVelocidad();
     }
 
-    @Override
     public void aplicarEfecto() {
-        sujetoAfectado.alterarVelocidad(10);
+        sujetoAfectado.alterarVelocidad(10,0);
     }
 
     

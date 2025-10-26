@@ -132,7 +132,7 @@ public class BaseSkinFactory implements SkinFactory{
     @Override
     public Skin crearSkinPocionAzul() {
         Skin res = new Skin();
-        res.setTexturas("static", raiz+"poweUps/pocionAzul.png");
+        res.setTexturas("static-l", raiz+"poweUps/pocionAzul.png");
         return res;
     }
 

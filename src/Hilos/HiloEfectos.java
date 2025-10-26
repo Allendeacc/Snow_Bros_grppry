@@ -40,7 +40,7 @@ public class HiloEfectos extends Thread{
     public void agregarEfecto(Efecto efecto){
         efectos.add(efecto);
         efecto.aplicarEfecto();
-        
+        efecto.agregarHiloEfectos(this);
         if (durmiendo) {
             durmiendo = false; 
             synchronized (this) {
