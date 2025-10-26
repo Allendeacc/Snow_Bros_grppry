@@ -16,5 +16,4 @@ public class Skin {
     public String getTexturas(String accion){
         return texturas.get(accion);
     }
-    //cambie de arreglo de strings a solo uno por el tema de que vamos a usar GIF
 }

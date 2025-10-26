@@ -1,10 +1,8 @@
 package Entidades.BolaDeNieve;
 
-import Juego.ConstantesJuego;
-import Entidades.Entidad;
-import Entidades.Skin;
 import Entidades.Bro.Bro;
 import Entidades.Enemigos.Enemigo;
+import Entidades.Entidad;
 import Entidades.Obstaculos.Escalera;
 import Entidades.Obstaculos.Pared;
 import Entidades.Obstaculos.ParedDestructible;
@@ -15,6 +13,8 @@ import Entidades.Plataformas.PlataformaMovil;
 import Entidades.Plataformas.PlataformaQuebradiza;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
+import Entidades.Skin;
+import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
@@ -25,7 +25,7 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
 
     public BolaDeNieve(int x, int y, Skin skin, Nivel nivel, char direccion){
         super(x, y, skin, nivel);
-        velocidadActual = new Pair<Integer,Integer>(2, 0);
+        velocidadActual = new Pair<>(2, 0);
         danio = 1;
         hitbox = new int[]{2,2};
         this.direccion = direccion;
