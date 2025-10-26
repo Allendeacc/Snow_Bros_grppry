@@ -28,8 +28,8 @@ public class Bro extends Entidad implements MovibleColisionante {
     protected Jugador jugador;
 
     private static final int DANIO_BASE = 1;
-    private static final int VELOCIDAD_BASE_X = 3;
-    private static final int VELOCIDAD_BASE_Y = 1;
+    private static final int VELOCIDAD_BASE_X = 4;
+    private static final int VELOCIDAD_BASE_Y = 0;
 
     protected int danio;
     protected Pair<Integer,Integer> velocidadActual;
@@ -38,7 +38,7 @@ public class Bro extends Entidad implements MovibleColisionante {
     public Bro (int x, int y, Skin skin, Nivel nivel){
         super(x,y,skin,nivel);
         danio = DANIO_BASE;
-        velocidadActual = new Pair<>(VELOCIDAD_BASE_X, 0);
+        velocidadActual = new Pair<>(VELOCIDAD_BASE_X, VELOCIDAD_BASE_Y);
         hitbox = new int[]{44, 48};
     }
 
@@ -65,6 +65,8 @@ public class Bro extends Entidad implements MovibleColisionante {
         if(teclasPresionadas.contains(ConstantesTeclado.IZQUIERDA)) moverAIzq();
         if(teclasPresionadas.contains(ConstantesTeclado.DERECHA)) moverADere();
         if(teclasPresionadas.contains(ConstantesTeclado.ARRIBA)) saltar();
+        if(teclasPresionadas.isEmpty()&&tocandoPiso) estadoActual = new EstadoEstatico(this);
+
         xyposition.setSecond(xyposition.getSecond()+velocidadActual.getSecond());
 
         observer.actualizar();
@@ -78,8 +80,8 @@ public class Bro extends Entidad implements MovibleColisionante {
         xyposition.setFirst(xyposition.getFirst()-velocidadActual.getFirst());
         if(tocandoPiso){
             setEstado(new EstadoCaminando(this));
-            direccion = ConstantesTeclado.IZQUIERDA;
         }
+        direccion = ConstantesTeclado.IZQUIERDA;
     }
 
     private void moverADere(){
@@ -87,8 +89,8 @@ public class Bro extends Entidad implements MovibleColisionante {
 
         if(tocandoPiso){
             setEstado(new EstadoCaminando(this));
-            direccion = ConstantesTeclado.DERECHA;
         }
+        direccion = ConstantesTeclado.DERECHA;
     }
 
     public void saltar(){
@@ -111,8 +113,8 @@ public class Bro extends Entidad implements MovibleColisionante {
         // TODO: arreglar esto generalizando el atacar
         setEstado(new EstadoAtacando(this));
         switch (direccion){
-            case 'r': {nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()+1,xyposition.getSecond()-3,direccion); break;}
-            case 'l': {nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()-1,xyposition.getSecond()-3,direccion); break;}
+            case 'r': {nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()+1,xyposition.getSecond(),direccion); break;}
+            case 'l': {nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()-1,xyposition.getSecond(),direccion); break;}
         }
         observer.actualizar();
     }
@@ -213,7 +215,6 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     public void resetarVelocidad(){
         velocidadActual.setFirst(VELOCIDAD_BASE_X);
-        velocidadActual.setSecond(VELOCIDAD_BASE_Y);
     }
 
     public void resetearDanio(){

@@ -47,7 +47,7 @@ public class Nivel {
         hiloEfectos = new HiloEfectos();
         hiloMoviblesColisionantes = new HiloMoviblesColisionantes(this);
         hiloEnemigos = new HiloEnemigos(this);
-        sisColisiones = new SistemaDeColisiones(moviblesColisionantes);
+        sisColisiones = new SistemaDeColisiones();
 
         // quizas se deberia registrar aca el observer (no me acuerdo)
     }

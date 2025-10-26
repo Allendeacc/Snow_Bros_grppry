@@ -15,7 +15,7 @@ public class BaseSkinFactory implements SkinFactory{
     public Skin crearSkinBro() {
         Skin res = new Skin();
         res.setTexturas("static-l", raiz+"bro/static_left.png");
-        res.setTexturas("static-r", raiz+"bro/static_left.png");
+        res.setTexturas("static-r", raiz+"bro/static_right.png");
         res.setTexturas("walking-l", raiz+"bro/walking_left.gif");
         res.setTexturas("walking-r", raiz+"bro/walking_right.gif");
         res.setTexturas("attacking-l", raiz+"bro/attacking_left.gif");
