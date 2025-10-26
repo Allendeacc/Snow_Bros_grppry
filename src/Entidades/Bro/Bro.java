@@ -17,6 +17,7 @@ import Juego.Nivel.Nivel;
 import States.EstadoAtacando;
 import States.EstadoCaminando;
 import States.EstadoCayendo;
+import States.EstadoEstatico;
 import States.EstadoSaltando;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
@@ -51,9 +52,11 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     public void restarVida(){
         xyposition = checkpoint.clonePair();
-        observer.actualizar();
         jugador.restarVida();
         if (jugador.getVidas() == 0) eliminarse();
+        else estadoActual = new EstadoEstatico(this);
+        observer.actualizar();
+        
     }
 
     public void moverse(Set<Character> teclasPresionadas){

@@ -3,7 +3,7 @@ package Hilos;
 import Efectos.Efecto;
 import Grafica.ConstantesVista;
 import java.util.Collection;
-import java.util.LinkedList;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 public class HiloEfectos extends Thread{
     private Collection<Efecto> efectos;
@@ -11,7 +11,7 @@ public class HiloEfectos extends Thread{
 
     public HiloEfectos(){
         durmiendo = true;
-        efectos = new LinkedList<>();
+        efectos = new CopyOnWriteArrayList<>();
     }
 
     public void run(){

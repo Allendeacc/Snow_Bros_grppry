@@ -8,7 +8,7 @@ public class EfectoVelocidad extends Efecto{
 
     public EfectoVelocidad(Bro bro){
         sujetoAfectado = bro;
-        tiempoDeDuracionEnSegundos = 10;
+        tiempoDeDuracionEnMilisegundos = 100;
     }
 
     public void eliminarEfecto() {
@@ -16,7 +16,7 @@ public class EfectoVelocidad extends Efecto{
     }
 
     public void aplicarEfecto() {
-        sujetoAfectado.alterarVelocidad(10,0);
+        sujetoAfectado.alterarVelocidad(4,0);
     }
 
     
