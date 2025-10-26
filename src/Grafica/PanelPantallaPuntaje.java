@@ -78,6 +78,10 @@ public class PanelPantallaPuntaje extends PanelVista{
         labelSupervivencia.setLineWrap(true);
         labelContrarreloj.setLineWrap(true);
 
+        labelClasico.setFocusable(false);
+        labelSupervivencia.setFocusable(false);
+        labelContrarreloj.setFocusable(false);
+
         add(labelClasico);
         add(labelSupervivencia);
         add(labelContrarreloj);
