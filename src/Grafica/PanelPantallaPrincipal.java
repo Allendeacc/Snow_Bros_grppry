@@ -29,7 +29,7 @@ public class PanelPantallaPrincipal extends PanelVista {
 
     protected void agregarImagenFondo(){
         fondo = new JLabel();
-        ImageIcon iconoImagen = new ImageIcon(getClass().getResource("/Assets/img/fondos/fondo_pantalla_principal.gif"));
+        ImageIcon iconoImagen = new ImageIcon("src/Assets/img/fondos/fondo_pantalla_principal.gif");
         Image imagenEscalada = iconoImagen.getImage().getScaledInstance(ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO, Image.SCALE_DEFAULT);
         Icon iconoImagenEscalada = new ImageIcon(imagenEscalada);
         fondo.setIcon(iconoImagenEscalada);
