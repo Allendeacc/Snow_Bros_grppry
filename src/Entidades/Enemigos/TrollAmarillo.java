@@ -144,6 +144,7 @@ public class TrollAmarillo extends EnemigoCongelable {
     public void visitEnemigo(Enemigo enemigo) {}
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
+        eliminarse();
         updateEstado(); //todo 
     }
 
