@@ -47,7 +47,7 @@ public class PanelPantallaPrincipal extends PanelVista {
         Image imagenEscalada = iconoImagen.getImage().getScaledInstance(ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO, Image.SCALE_DEFAULT);
         Icon iconoImagenEscalada = new ImageIcon(imagenEscalada);
         fondo.setIcon(iconoImagenEscalada);
-        fondo.setBounds(0, 0, ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO); // esta en -14 xq el fondo se bugea por alguna razon si no
+        fondo.setBounds(0, 0, ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO);
         add(fondo);
     }
 
