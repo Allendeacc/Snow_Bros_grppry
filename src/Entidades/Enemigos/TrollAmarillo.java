@@ -25,7 +25,6 @@ public class TrollAmarillo extends EnemigoCongelable {
 
     private int contadorAcciones;
     private static final int INTERVALO_CAMBIO_DIR = 90; 
-    private boolean eliminado = false;
 
     public TrollAmarillo(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
@@ -33,25 +32,23 @@ public class TrollAmarillo extends EnemigoCongelable {
     }
 
     public void accionar() {
-        if(!eliminado){
-            aplicarGravedad();
-            moverse();
-            observer.actualizar();
+        aplicarGravedad();
+        moverse();
+        observer.actualizar();
 
-            contadorAcciones++;
+        contadorAcciones++;
 
-            // Lógica para cambiar de dirección cada INTERVALO_CAMBIO_DIR ticks
-            if (contadorAcciones >= INTERVALO_CAMBIO_DIR) {
-                contadorAcciones = 0; 
-                
-                int r = RandomGenerator.getDefault().nextInt(2); // 0,1,2
+        // Lógica para cambiar de dirección cada INTERVALO_CAMBIO_DIR ticks
+        if (contadorAcciones >= INTERVALO_CAMBIO_DIR) {
+            contadorAcciones = 0; 
+            
+            int r = RandomGenerator.getDefault().nextInt(2); // 0,1,2
 
-                switch(r) {
-                    case 0: setDireccion('r'); break;
-                    case 1: setDireccion('l'); break;
-                    //case 2: setDireccion('u'); break;
-                    //case 3: setDireccion('d'); break;
-                }
+            switch(r) {
+                case 0: setDireccion('r'); break;
+                case 1: setDireccion('l'); break;
+                //case 2: setDireccion('u'); break;
+                //case 3: setDireccion('d'); break;
             }
         }
     }
@@ -79,6 +76,7 @@ public class TrollAmarillo extends EnemigoCongelable {
         xyposition.setSecond(xyposition.getSecond()+velocidadActual.getSecond());
         observer.actualizar();
         aplicarGravedad();
+        updateEstado();
         resetarVelocidad();
     }
     
@@ -109,6 +107,10 @@ public class TrollAmarillo extends EnemigoCongelable {
 
     private void bajar(){
         //TODO
+    }
+
+    public void updateEstado() {
+        // TODO
     }
 
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
@@ -145,7 +147,7 @@ public class TrollAmarillo extends EnemigoCongelable {
         eliminarse();
         nivel.eliminarEnemigo(this);
         nivel.eliminarMovibleColisionante(this);
-        eliminado = true;
+        updateEstado(); //todo 
     }
 
     public void visitBro(Bro bro) {
