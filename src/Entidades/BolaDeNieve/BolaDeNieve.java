@@ -25,7 +25,7 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
 
     public BolaDeNieve(int x, int y, Skin skin, Nivel nivel, char direccion){
         super(x, y, skin, nivel);
-        velocidadActual = new Pair<>(2, 0);
+        velocidadActual = new Pair<>(8, 0);
         danio = 1;
         hitbox = new int[]{2,2};
         this.direccion = direccion;
