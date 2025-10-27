@@ -1,10 +1,8 @@
 package Entidades.Proyectiles;
 
 import Entidades.Skin;
-import Entidades.Obstaculos.Pared;
-import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
-import Visitor.MovibleColisionante;
+import Utilities.Pair;
 
 public class Bomba extends Proyectil{
 
@@ -35,5 +33,17 @@ public class Bomba extends Proyectil{
     @Override
     public void aplicarGravedad() {
         //TODO
+    }
+
+    @Override
+    public void setVelocidad(int vx, int vy) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'setVelocidad'");
+    }
+
+    @Override
+    public Pair<Integer, Integer> getVelocidad() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getVelocidad'");
     }
 }

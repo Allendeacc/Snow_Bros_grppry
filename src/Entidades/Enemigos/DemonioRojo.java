@@ -123,5 +123,11 @@ public class DemonioRojo extends EnemigoCongelable {
         nivel.eliminarEntidad(plataformaQuebradiza);
         moverse();
     }
+
+    @Override
+    public void aplicarGravedad() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'aplicarGravedad'");
+    }
     
 }

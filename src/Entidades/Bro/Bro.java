@@ -28,7 +28,7 @@ public class Bro extends Entidad implements MovibleColisionante {
     protected Jugador jugador;
 
     private static final int DANIO_BASE = 1;
-    private static final int VELOCIDAD_BASE_X = 4;
+    private static final int VELOCIDAD_BASE_X = 5;
     private static final int VELOCIDAD_BASE_Y = 0;
 
     protected int danio;
@@ -160,10 +160,12 @@ public class Bro extends Entidad implements MovibleColisionante {
     }
 
     public void visitPared(Pared pared) {
-        if (pared.getPosition().getFirst()>xyposition.getFirst()) 
+        if (pared.getPosition().getFirst()>xyposition.getFirst()) {
             xyposition.setFirst(pared.getPosition().getFirst()-hitbox[0]);
-        else 
+        } 
+        else {
             xyposition.setFirst(pared.getPosition().getFirst()+hitbox[0]);
+        }
     }
 
 

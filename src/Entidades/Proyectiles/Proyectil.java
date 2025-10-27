@@ -10,7 +10,6 @@ import Entidades.Obstaculos.Pared;
 import Entidades.Obstaculos.ParedDestructible;
 import Entidades.Obstaculos.SueloResbaladizo;
 import Entidades.Obstaculos.Trampa;
-import Entidades.Plataformas.Plataforma;
 import Entidades.Plataformas.PlataformaEstatica;
 import Entidades.Plataformas.PlataformaMovil;
 import Entidades.Plataformas.PlataformaQuebradiza;
