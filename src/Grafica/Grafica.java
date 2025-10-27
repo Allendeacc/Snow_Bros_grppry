@@ -2,14 +2,11 @@ package Grafica;
 
 import Entidades.Entidad;
 import Juego.ControladorJuego;
-import Juego.Juego;
 import Juego.Jugador;
 import Observers.Observer;
 import Observers.ObserverEntidad;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
-import java.util.HashSet;
-import java.util.Set;
 import javax.swing.JFrame;
 
 public class Grafica implements ControladorVistas, ControladorGrafica{
@@ -66,7 +63,7 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
                         juego.addTecla(ConstantesTeclado.ARRIBA);
                     }
                     if (e.getKeyCode() == KeyEvent.VK_SPACE){
-                        juego.atacar();
+                        juego.addTecla(ConstantesTeclado.ATAQUE);
                     }
                 }
             }
@@ -74,14 +71,18 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
             public void keyReleased(KeyEvent e){
                 if(panelActual==panelNivel){
                     if(e.getKeyCode()==KeyEvent.VK_A|| e.getKeyCode() == KeyEvent.VK_LEFT){
-                        ((Juego) juego).removeTecla(ConstantesTeclado.IZQUIERDA);
+                        juego.removeTecla(ConstantesTeclado.IZQUIERDA);
                     }
                     if (e.getKeyCode() == KeyEvent.VK_D || e.getKeyCode() == KeyEvent.VK_RIGHT){
-                        ((Juego) juego).removeTecla(ConstantesTeclado.DERECHA);
+                        juego.removeTecla(ConstantesTeclado.DERECHA);
                     }
                     if (e.getKeyCode() == KeyEvent.VK_W || e.getKeyCode() == KeyEvent.VK_UP){
                         juego.removeTecla(ConstantesTeclado.ARRIBA);
                     }
+                    if (e.getKeyCode() == KeyEvent.VK_SPACE){
+                        juego.removeTecla(ConstantesTeclado.ATAQUE);
+                    }
+                    
                 }
             }
         });

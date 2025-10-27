@@ -60,10 +60,6 @@ public class Juego implements ControladorJuego{
     public void cambiarPosicionBro(char d) {
         jugadorActual.getBro().setDireccion(d);
     }
-
-    public void atacar() {
-        jugadorActual.getBro().invocar();
-    }
     
     public void cambiarDominio(String dominio) {
         switch (dominio) {

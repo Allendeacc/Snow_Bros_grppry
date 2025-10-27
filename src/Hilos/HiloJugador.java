@@ -8,6 +8,7 @@ import java.util.Set;
 public class HiloJugador extends Thread{
     private Bro bro;
     private Set<Character> teclasPresionadas;
+    private Set<Character> teclasUnicas;
 
     public HiloJugador(){
         bro = null;
@@ -16,6 +17,7 @@ public class HiloJugador extends Thread{
     public void setBro(Bro bro){
         this.bro = bro;
         teclasPresionadas = new HashSet<>();
+        teclasUnicas = new HashSet<>();
     }
 
     public void run(){
@@ -24,7 +26,7 @@ public class HiloJugador extends Thread{
         while(true){
             try {
                 bro.aplicarGravedad();
-                bro.moverse(teclasPresionadas);
+                bro.moverse(teclasPresionadas,teclasUnicas);
 
                 sleep(obtenerTiempoRestante(proximoIntervaloAccion));
                 proximoIntervaloAccion += intervaloAccion;
@@ -46,10 +48,14 @@ public class HiloJugador extends Thread{
     }
 
     public void addATeclas(Character c){
+        if(!teclasPresionadas.contains(c)){
+            teclasUnicas.add(c);
+        }
         teclasPresionadas.add(c);
     }
 
     public void removeATeclas(Character c){
         teclasPresionadas.remove(c);
+        teclasUnicas.remove(c);
     }
 }
