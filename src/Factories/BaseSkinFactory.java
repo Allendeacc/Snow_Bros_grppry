@@ -170,7 +170,7 @@ public class BaseSkinFactory implements SkinFactory{
     public Skin crearSkinPlataformaEstatica() {
         Skin res = new Skin();
         res.setTexturas("static-l",raiz+"plataformaEstatica/plataformaEstatica1.png"); // TODO implementar static-u 
-        res.setTexturas("static-l",raiz+"plataformaEstatica/plataformaEstatica2.png");
+        res.setTexturas("static-u",raiz+"plataformaEstatica/plataformaEstatica2.png");
         res.setTexturas("static-r",raiz+"plataformaEstatica/plataformaEstatica3.png");
         return res;
     }
