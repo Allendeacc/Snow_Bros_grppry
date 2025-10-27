@@ -169,22 +169,25 @@ public class BaseSkinFactory implements SkinFactory{
     @Override
     public Skin crearSkinPlataformaEstatica() {
         Skin res = new Skin();
-        res.setTexturas("static-l",raiz+"plataformaEstatica/plataforma1.png");
+        res.setTexturas("static-l",raiz+"plataformaEstatica/plataformaEstatica1.png"); // TODO implementar static-u 
+        res.setTexturas("static-l",raiz+"plataformaEstatica/plataformaEstatica2.png");
+        res.setTexturas("static-r",raiz+"plataformaEstatica/plataformaEstatica3.png");
         return res;
-        
     }
 
     @Override
     public Skin crearSkinPlataformaMovible() {
         Skin res = new Skin();
-        //TODO
+        res.setTexturas("static-u",raiz+"plataformaMovible/plataformaMovible.png");
         return res;
     }
 
     @Override
     public Skin crearSkinPlataformaQuebradiza() {
         Skin res = new Skin();
-        //TODO
+        res.setTexturas("static-u",raiz+"plataformaQuebradiza/plataformaQuebradiza1.png");
+        res.setTexturas("static-l",raiz+"plataformaQuebradiza/plataformaQuebradiza2.png");
+        res.setTexturas("static-r",raiz+"plataformaQuebradiza/plataformaQuebradiza3.png");
         return res;
     }
 
@@ -193,35 +196,35 @@ public class BaseSkinFactory implements SkinFactory{
     @Override
     public Skin crearSkinPared() {
         Skin res = new Skin();
-        res.setTexturas("static-l", raiz+"pared/pared1.png");
+        res.setTexturas("static-l", raiz+"pared/pared.png");
         return res;
     }
 
     @Override
     public Skin crearSkinEscalera() {
         Skin res = new Skin();
-        //TODO
+        res.setTexturas("static-l", raiz+"escalera/escalera.png");
         return res;
     }
 
     @Override
     public Skin crearSkinSueloResbaladizo() {
         Skin res = new Skin();
-        //TODO
+        res.setTexturas("static-u",raiz+"sueloResbaladizo/sueloResbaladizo.png");
         return res;
     }
 
     @Override
     public Skin crearSkinTrampa() {
         Skin res = new Skin();
-        //TODO
+        res.setTexturas("static-l", raiz+"trampa/trampa.png");
         return res;
     }
 
     @Override
     public Skin crearSkinParedDestructible() {
         Skin res = new Skin();
-        //TODO
+        res.setTexturas("static-l", raiz+"paredDestructible/paredDestructible.png");
         return res;
     }
 
