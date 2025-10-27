@@ -10,4 +10,12 @@ public abstract class EnemigoNoCongelable extends Enemigo{
     public EnemigoNoCongelable(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
     }
+
+    public void setAturdido(){
+        aturdido = true;
+    }
+
+    public boolean getAturdido(){
+        return aturdido;
+    }
 }

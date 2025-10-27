@@ -6,7 +6,8 @@ import States.EstadoEnemigos.EstadoEnemigo;
 public class EstadoCongelado extends EstadoEnemigo{
 
     public EstadoCongelado(EnemigoCongelable enemigo){
-        super(enemigo, "frozen");
+        super(enemigo);
+        claveState = "frozen";
     }
 
     public void accionar(){

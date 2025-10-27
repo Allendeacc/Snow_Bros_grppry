@@ -37,8 +37,6 @@ public abstract class Enemigo extends Entidad implements MovibleColisionante{
  
     public abstract void moverse();
 
-    public abstract void updateEstado();
-
     public abstract void accionar(); //a chequear si debe ser abstracto
 
     public void accept(MovibleColisionante colisionante){

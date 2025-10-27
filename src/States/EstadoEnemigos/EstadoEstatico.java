@@ -5,7 +5,8 @@ import Entidades.Enemigos.Enemigo;
 public class EstadoEstatico extends EstadoEnemigo {
 
     public EstadoEstatico(Enemigo enemigo) {
-        super(enemigo, "static");
+        super(enemigo);
+        claveState = "static";
     }
 
     @Override

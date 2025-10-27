@@ -1,14 +1,14 @@
 package States.EstadoEnemigos;
 
 import Entidades.Enemigos.Enemigo;
+import States.EstadoEntidad;
 
-public abstract class EstadoEnemigo {
+public abstract class EstadoEnemigo implements EstadoEntidad{
     protected Enemigo enemigo;
     protected String claveState;
 
-    public EstadoEnemigo(Enemigo enemigo, String clave) {
+    public EstadoEnemigo(Enemigo enemigo) {
         this.enemigo = enemigo;
-        this.claveState = clave;
     }
 
     public String getClaveState() { 
