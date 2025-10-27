@@ -9,7 +9,7 @@ public class EfectoVelocidad extends Efecto{
 
     public EfectoVelocidad(Bro bro){
         sujetoAfectado = bro;
-        tiempoDeDuracionEnMilisegundos = (int)(ConstantesVista.FPS*5);
+        tiempoDeDuracionEnIntervalosDeActualizacion = ConstantesVista.FPS * 5;
     }
 
     public void eliminarEfecto() {
@@ -17,7 +17,7 @@ public class EfectoVelocidad extends Efecto{
     }
 
     public void aplicarEfecto() {
-        sujetoAfectado.alterarVelocidad(4,0);
+        sujetoAfectado.alterarVelocidad(7,0);
     }
 
     

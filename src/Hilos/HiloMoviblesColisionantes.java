@@ -8,9 +8,11 @@ import java.util.Collection;
 public class HiloMoviblesColisionantes extends Thread{
     
     private Nivel nivel;
+    private boolean durmiendo;
 
     public HiloMoviblesColisionantes(Nivel nivel){
         this.nivel = nivel;
+        durmiendo = false;
     }
 
     @Override
@@ -18,7 +20,7 @@ public class HiloMoviblesColisionantes extends Thread{
         while(true){
             Collection<MovibleColisionante> movibles = new java.util.ArrayList<>(nivel.getMovibleColisionantes());
             for (MovibleColisionante movibleColisionante : movibles){
-                if(!nivel.getEnemigos().contains(movibleColisionante)){
+                if(!nivel.getEnemigos().contains(movibleColisionante) && !durmiendo){
                     movibleColisionante.accionar();
                     movibleColisionante.aplicarGravedad();
                 }
@@ -44,4 +46,7 @@ public class HiloMoviblesColisionantes extends Thread{
         return (long) tiempoRestante;
     }
     
+    public void pausar(){ durmiendo = true;}
+
+    public void reanudar(){ durmiendo = false;}
 }

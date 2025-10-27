@@ -51,10 +51,11 @@ public class Bro extends Entidad implements MovibleColisionante {
     }
 
     public void restarVida(){
-        xyposition = checkpoint.clonePair();
         jugador.restarVida();
-        if (jugador.getVidas() == 0) eliminarse();
-        else estadoActual = new EstadoEstatico(this);
+        if (jugador.getVidas() == 0) eliminarse(); // TODO: implementar bien
+        else {
+            volverAlCheckpoint();
+        }
         observer.actualizar();
         
     }
@@ -138,7 +139,6 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     public void visitEnemigo(Enemigo enemigo){
         restarVida();
-        System.out.println(jugador.getVidas()); //TODO: eliminar esta linea en versiones futuras
     }
 
     public void visitBolaDeNieve(BolaDeNieve boladenieve){}
@@ -146,9 +146,7 @@ public class Bro extends Entidad implements MovibleColisionante {
     public void visitBro(Bro bro){}
 
     public void visitTrampa(Trampa trampa){
-        jugador.restarVida();
-        xyposition.setFirst(checkpoint.getFirst());
-        xyposition.setSecond(checkpoint.getSecond());
+        restarVida();
     }
 
     public void visitParedDestructible(ParedDestructible plataforma){
@@ -191,8 +189,7 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     public void visitProyectil(Proyectil proyectil) {
         jugador.restarVida();
-        xyposition.setFirst(checkpoint.getFirst());
-        xyposition.setSecond(checkpoint.getSecond());
+        volverAlCheckpoint();
     }
 
     public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {
@@ -223,6 +220,7 @@ public class Bro extends Entidad implements MovibleColisionante {
     }
 
     public void setCheckpoint(Pair<Integer,Integer> nuevoCheckpointXY){
+        nuevoCheckpointXY.setSecond(nuevoCheckpointXY.getSecond()+5);
         checkpoint = nuevoCheckpointXY;
     }
 
@@ -232,6 +230,12 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     public void accionar(){ 
         //TODO
+    }
+
+    private void volverAlCheckpoint(){
+        xyposition = checkpoint.clonePair();
+        estadoActual = new EstadoEstatico(this);
+        tocandoPiso = true;
     }
 
     public void aplicarGravedad() {

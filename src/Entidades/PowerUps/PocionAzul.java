@@ -14,7 +14,8 @@ public class PocionAzul extends PowerUp{
     @Override
     public void aplicarEfecto() {
         nivel.agregarEfecto(new EfectoVelocidad(nivel.getBro()));
-        eliminarse();
+        nivel.agregarPuntaje(puntajeObtenido);
+        nivel.eliminarPowerUp(this);
     }
 
     public void accept(MovibleColisionante colisionante) {

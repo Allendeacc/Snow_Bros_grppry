@@ -1,6 +1,7 @@
 package Efectos;
 
 import Entidades.Bro.Bro;
+import Grafica.ConstantesVista;
 
 public class EfectoMasDanio extends Efecto {
 
@@ -8,16 +9,15 @@ public class EfectoMasDanio extends Efecto {
 
     public EfectoMasDanio(Bro bro){
         sujetoAfectado = bro;
+        tiempoDeDuracionEnIntervalosDeActualizacion = ConstantesVista.FPS * 4;
     }
 
-    @Override
     public void eliminarEfecto() {
         sujetoAfectado.resetearDanio();
     }
 
-    @Override
     public void aplicarEfecto() {
-        sujetoAfectado.alterarDanio(10);
+        sujetoAfectado.alterarDanio(2);
     }
     
 }
