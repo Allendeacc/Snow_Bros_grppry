@@ -14,7 +14,7 @@ import javax.swing.Timer;
 
 public class PanelPantallaPrincipal extends PanelVista {
     
-    private static final int delayBotones = 1250; // delay con el que aparecen los botones para concordar con la animacion del fondo
+    private static final int delayBotones = 1500; // delay con el que aparecen los botones para concordar con la animacion del fondo
     
     private JLabel fondo;
     private JButton botonElegirNivel;
