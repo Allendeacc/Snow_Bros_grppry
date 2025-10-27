@@ -19,11 +19,13 @@ public class HiloEnemigos extends Thread{
 
     @Override
     public void run(){
-        Collection<Enemigo> enemigos = new java.util.ArrayList<>(nivel.getEnemigos());
         while(true){
-            for(Enemigo enemigo : enemigos){
-                if (!durmiendo) enemigo.accionar();
-            }
+                if (!durmiendo) {
+                    Collection<Enemigo> enemigos = new java.util.ArrayList<>(nivel.getEnemigos());
+                    for(Enemigo enemigo : enemigos){
+                        enemigo.accionar();
+                    }
+                }
             double intervaloAccion = 1000000000/ConstantesVista.FPS;
             double proximoIntervaloAccion = System.nanoTime() + intervaloAccion;
             try {
