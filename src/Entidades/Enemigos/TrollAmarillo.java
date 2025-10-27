@@ -11,6 +11,8 @@ import Entidades.Plataformas.PlataformaQuebradiza;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
 import Grafica.ConstantesTeclado;
+import Grafica.ConstantesVista;
+
 import java.util.random.RandomGenerator;
 import Entidades.Skin;
 import Entidades.BolaDeNieve.BolaDeNieve;
@@ -18,13 +20,18 @@ import Entidades.Bro.Bro;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
 import States.EstadoCaminando;
+import States.EstadoCayendo;
+import States.EstadoCongelado;
+import States.EstadoEstatico;
 import States.EstadoSaltando;
 import Visitor.MovibleColisionante;
 
 public class TrollAmarillo extends EnemigoCongelable {
 
     private int contadorAcciones;
-    private static final int INTERVALO_CAMBIO_DIR = 90; 
+    private static final int INTERVALO_CAMBIO_DIR = ConstantesVista.FPS*2;
+    
+    private int movimientosPendientes = 0; //para saber cuando se va a poner en estado estatico
 
     public TrollAmarillo(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
@@ -37,11 +44,12 @@ public class TrollAmarillo extends EnemigoCongelable {
         observer.actualizar();
 
         contadorAcciones++;
+        movimientosPendientes = contadorAcciones;
 
         // Lógica para cambiar de dirección cada INTERVALO_CAMBIO_DIR ticks
         if (contadorAcciones >= INTERVALO_CAMBIO_DIR) {
-            contadorAcciones = 0; 
-            
+            contadorAcciones = 0;
+
             int r = RandomGenerator.getDefault().nextInt(2); // 0,1,2
 
             switch(r) {
@@ -62,6 +70,7 @@ public class TrollAmarillo extends EnemigoCongelable {
     }
 
     public void moverse() {
+        System.out.println("estado actual: "+estadoActual.getClaveState());
         tocandoPiso = false;
         nivel.chequearColisiones(this);
         // Movimiento horizontal y vertical según la dirección
@@ -76,14 +85,14 @@ public class TrollAmarillo extends EnemigoCongelable {
         xyposition.setSecond(xyposition.getSecond()+velocidadActual.getSecond());
         observer.actualizar();
         aplicarGravedad();
-        updateEstado();
+        
         resetarVelocidad();
     }
-    
+
     private void moverAIzq(){
         xyposition.setFirst(xyposition.getFirst()-velocidadActual.getFirst());
         if(tocandoPiso){
-            setEstado(new EstadoCaminando(this));
+            
         }
         direccion = ConstantesTeclado.IZQUIERDA;
     }
@@ -92,7 +101,6 @@ public class TrollAmarillo extends EnemigoCongelable {
         xyposition.setFirst(xyposition.getFirst()+velocidadActual.getFirst());
 
         if(tocandoPiso){
-            setEstado(new EstadoCaminando(this));
         }
         direccion = ConstantesTeclado.DERECHA;
     }
@@ -101,16 +109,11 @@ public class TrollAmarillo extends EnemigoCongelable {
         if(tocandoPiso){
             velocidadActual.setSecond(ConstantesJuego.ALTURA_SALTO);
             tocandoPiso = false;
-            estadoActual = new EstadoSaltando(this);
         }
     }
 
     private void bajar(){
         //TODO
-    }
-
-    public void updateEstado() {
-        // TODO
     }
 
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
@@ -144,7 +147,8 @@ public class TrollAmarillo extends EnemigoCongelable {
     public void visitEnemigo(Enemigo enemigo) {}
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
-        updateEstado(); //todo 
+        setNivelDeCongelamiento(getNivelDeCongelamiento() + 1);
+        observer.actualizar();
     }
 
     public void visitBro(Bro bro) {
@@ -169,13 +173,13 @@ public class TrollAmarillo extends EnemigoCongelable {
         if(numeroAleatorio==1){
             //TODO subirEscalera();
         }
-    } 
+    }
 
     public void visitPared(Pared pared) {
         if (pared.getPosition().getFirst()>xyposition.getFirst()){
             xyposition.setFirst(xyposition.getFirst()-1);
         }
-        else { 
+        else {
             xyposition.setFirst(xyposition.getFirst()+1);
         }
     }
@@ -187,6 +191,6 @@ public class TrollAmarillo extends EnemigoCongelable {
         if(!tocandoPiso){
             velocidadActual.setSecond(velocidadActual.getSecond() - ConstantesJuego.GRAVEDAD);
             xyposition.setSecond(xyposition.getSecond() + velocidadActual.getSecond());
-        } 
+        }
     }
 }

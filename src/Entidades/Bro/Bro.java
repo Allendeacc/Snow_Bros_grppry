@@ -17,8 +17,8 @@ import Juego.Nivel.Nivel;
 import States.EstadoAtacando;
 import States.EstadoCaminando;
 import States.EstadoCayendo;
-import States.EstadoEstatico;
 import States.EstadoSaltando;
+import States.EstadoEstatico;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
 import java.util.Set;
@@ -60,12 +60,12 @@ public class Bro extends Entidad implements MovibleColisionante {
         
     }
 
-    public void moverse(Set<Character> teclasPresionadas, Set<Character> teclasUnicas){
+    public void moverse(Set<Character> teclasPresionadas){
+        tocandoPiso = false;
         nivel.chequearColisiones(this);
         if(teclasPresionadas.contains(ConstantesTeclado.IZQUIERDA)) moverAIzq();
         if(teclasPresionadas.contains(ConstantesTeclado.DERECHA)) moverADere();
-        if(teclasUnicas.contains(ConstantesTeclado.ARRIBA)) saltar();
-        if(teclasUnicas.contains(ConstantesTeclado.ATAQUE)) invocar();
+        if(teclasPresionadas.contains(ConstantesTeclado.ARRIBA)) saltar();
         if(teclasPresionadas.isEmpty()&&tocandoPiso) estadoActual = new EstadoEstatico(this);
 
         xyposition.setSecond(xyposition.getSecond()+velocidadActual.getSecond());
@@ -75,9 +75,6 @@ public class Bro extends Entidad implements MovibleColisionante {
         if(velocidadActual.getSecond() < 0){
             estadoActual = new EstadoCayendo(this);
         }
-
-        tocandoPiso = false;
-        teclasUnicas.clear();
     }
 
     private void moverAIzq(){

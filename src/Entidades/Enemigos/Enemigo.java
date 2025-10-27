@@ -44,4 +44,8 @@ public abstract class Enemigo extends Entidad implements MovibleColisionante{
     public void accept(MovibleColisionante colisionante){
         colisionante.visitEnemigo(this);
     }
+
+    public boolean getTocandoPiso(){
+        return tocandoPiso;
+    }
 }
