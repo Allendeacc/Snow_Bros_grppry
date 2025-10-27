@@ -4,17 +4,17 @@ import Entidades.Enemigos.Enemigo;
 
 import java.util.Collection;
 
-import Entidades.Entidad;
 import Grafica.ConstantesVista;
 import Juego.Nivel.Nivel;
-import Visitor.MovibleColisionante;
 
 public class HiloEnemigos extends Thread{
     
     private Nivel nivel;
+    private boolean durmiendo;
 
     public HiloEnemigos(Nivel nivel){
         this.nivel = nivel;
+        durmiendo = false;
     }
 
     @Override
@@ -22,7 +22,7 @@ public class HiloEnemigos extends Thread{
         Collection<Enemigo> enemigos = new java.util.ArrayList<>(nivel.getEnemigos());
         while(true){
             for(Enemigo enemigo : enemigos){
-                enemigo.accionar();
+                if (!durmiendo) enemigo.accionar();
             }
             double intervaloAccion = 1000000000/ConstantesVista.FPS;
             double proximoIntervaloAccion = System.nanoTime() + intervaloAccion;
@@ -44,5 +44,9 @@ public class HiloEnemigos extends Thread{
 
         return (long) tiempoRestante;
     }
+
+    public void pausar(){ durmiendo = true;}
+
+    public void reanudar(){ durmiendo = false;}
     
 }

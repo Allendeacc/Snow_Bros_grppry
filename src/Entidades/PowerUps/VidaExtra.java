@@ -13,6 +13,8 @@ public class VidaExtra extends PowerUp{
     @Override
     public void aplicarEfecto() {
         nivel.getBro().agregarVida();
+        nivel.agregarPuntaje(puntajeObtenido);
+        nivel.eliminarPowerUp(this);
     }
 
     public void accept(MovibleColisionante colisionante) {

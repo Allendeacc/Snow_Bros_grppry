@@ -135,30 +135,35 @@ public class CreadorEntidades {
             case ConstanteEntidades.pocionAzul:{
                 entidadCreada = new PocionAzul(x,y,skinFactory.crearSkinPocionAzul(),nivel); 
                 nivel.agregarEntidad(entidadCreada);
+                nivel.agregarPowerUp((PowerUp) entidadCreada);
                 break;
             }
 
             case ConstanteEntidades.pocionRoja:{
                 entidadCreada = new PocionRoja(x,y,skinFactory.crearSkinPocionRoja(),nivel); 
                 nivel.agregarEntidad(entidadCreada);
+                nivel.agregarPowerUp((PowerUp) entidadCreada);
                 break;
             }
 
             case ConstanteEntidades.pocionVerde:{
                 entidadCreada = new PocionVerde(x,y,skinFactory.crearSkinPocionVerde(),nivel); 
                 nivel.agregarEntidad(entidadCreada);
+                nivel.agregarPowerUp((PowerUp) entidadCreada);
                 break;
             }
 
             case ConstanteEntidades.fruta:{
                 entidadCreada = new Fruta(x,y,skinFactory.crearSkinFruta(),nivel); 
                 nivel.agregarEntidad(entidadCreada);
+                nivel.agregarPowerUp((PowerUp) entidadCreada);
                 break;
             }
 
             case ConstanteEntidades.vidaExtra:{
                 entidadCreada = new VidaExtra(x,y,skinFactory.crearSkinVidaExtra(),nivel); 
                 nivel.agregarEntidad(entidadCreada);
+                nivel.agregarPowerUp((PowerUp) entidadCreada);
                 break;
             }
 

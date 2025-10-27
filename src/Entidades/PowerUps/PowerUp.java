@@ -2,6 +2,7 @@ package Entidades.PowerUps;
 
 import Entidades.Entidad;
 import Entidades.Skin;
+import Grafica.ConstantesVista;
 import Hilos.HiloEfectosPowerUps;
 import Juego.Nivel.Nivel;
 
@@ -9,7 +10,7 @@ public abstract class PowerUp extends Entidad {
 
     protected HiloEfectosPowerUps hiloEfectosPowerUps;
     protected final int puntajeObtenido = 300;
-    protected final int tiempoEnPantalla = 10;
+    protected final int tiempoEnPantalla = ConstantesVista.FPS * 10;
     protected int tiempoRestanteEnPantalla;   
 
     public PowerUp(int x, int y, Skin skin, Nivel nivel){
@@ -33,4 +34,5 @@ public abstract class PowerUp extends Entidad {
     }
 
     public abstract void aplicarEfecto();
+    
 }

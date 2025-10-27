@@ -46,6 +46,7 @@ public class Jugador{
 
     public void sumarVida(){
         vidas++;
+        observerJugador.actualizar();
     }
 
     public void restarVida(){
