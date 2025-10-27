@@ -17,6 +17,8 @@ import javax.swing.JScrollPane;
 
 public class PanelPantallaNivel extends PanelVista {
 
+	private static final int tamanioFuente = 24;
+
     private int nivelActual;
     private JLabel infoJugador;
 	private JPanel panelNivel;
@@ -96,7 +98,7 @@ public class PanelPantallaNivel extends PanelVista {
 		infoJugador.setBackground(Color.BLACK);
 		infoJugador.setOpaque(true);
 
-		infoJugador.setFont(new Font("fuentejugador:cambiar", Font.BOLD, 24)); //TODO CORREGIR NOMBRE WTF
+		infoJugador.setFont(new Font(ConstantesVista.NOMBRE_FUENTE_LABELS, 0, tamanioFuente));
 	}
 
     protected void agregarImagenFondo(){

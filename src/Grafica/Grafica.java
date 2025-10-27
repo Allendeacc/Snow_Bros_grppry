@@ -5,8 +5,15 @@ import Juego.ControladorJuego;
 import Juego.Jugador;
 import Observers.Observer;
 import Observers.ObserverEntidad;
+
+import java.awt.Font;
+import java.awt.FontFormatException;
+import java.awt.GraphicsEnvironment;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.io.File;
+import java.io.IOException;
+
 import javax.swing.JFrame;
 
 public class Grafica implements ControladorVistas, ControladorGrafica{
@@ -32,6 +39,16 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
         configurarVentana();
         registrarOyenteVentana();
         accionarPantallaPrincipal();
+
+        GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
+        try {
+            ge.registerFont(Font.createFont(Font.TRUETYPE_FONT, new File("src/Assets/fonts/edit-undo/editundo.ttf")));
+        } catch (FontFormatException e) {
+            e.printStackTrace();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
     }
     
     protected void configurarVentana(){
