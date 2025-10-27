@@ -76,7 +76,6 @@ public class TrollAmarillo extends EnemigoCongelable {
         xyposition.setSecond(xyposition.getSecond()+velocidadActual.getSecond());
         observer.actualizar();
         aplicarGravedad();
-        updateEstado();
         resetarVelocidad();
     }
     
@@ -107,10 +106,6 @@ public class TrollAmarillo extends EnemigoCongelable {
 
     private void bajar(){
         //TODO
-    }
-
-    public void updateEstado() {
-        // TODO
     }
 
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
@@ -144,10 +139,9 @@ public class TrollAmarillo extends EnemigoCongelable {
     public void visitEnemigo(Enemigo enemigo) {}
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
-        eliminarse();
+        this.eliminarse();
         nivel.eliminarEnemigo(this);
         nivel.eliminarMovibleColisionante(this);
-        updateEstado(); //todo 
     }
 
     public void visitBro(Bro bro) {
