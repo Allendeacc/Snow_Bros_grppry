@@ -18,6 +18,7 @@ public class PocionRoja extends PowerUp {
 
     public void accept(MovibleColisionante colisionante) {
         colisionante.visitPowerUp(this);
+        nivel.eliminarPowerUp(this);
     }
     
 }

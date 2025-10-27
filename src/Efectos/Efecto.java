@@ -5,13 +5,13 @@ import Hilos.HiloEfectosPowerUps;
 public abstract class Efecto {
 
     protected HiloEfectosPowerUps hiloEfectosPowerUps;
-    protected long tiempoDeDuracionEnMilisegundos;
+    protected long tiempoDeDuracionEnIntervalosDeActualizacion;
     
     
     
     public void decrementarTiempo(){
-        tiempoDeDuracionEnMilisegundos--;
-        if (tiempoDeDuracionEnMilisegundos == 0){
+        tiempoDeDuracionEnIntervalosDeActualizacion--;
+        if (tiempoDeDuracionEnIntervalosDeActualizacion == 0){
             hiloEfectosPowerUps.eliminarEfecto(this);
         }
     }

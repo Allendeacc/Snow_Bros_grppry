@@ -3,6 +3,7 @@ package Juego.Nivel;
 import Efectos.Efecto;
 import Entidades.Bro.Bro;
 import Entidades.Enemigos.Enemigo;
+import Entidades.PowerUps.PowerUp;
 import Entidades.Entidad;
 import Grafica.ConstantesVista;
 import Hilos.HiloEfectosPowerUps;
@@ -28,7 +29,7 @@ public class Nivel {
     private Collection<Enemigo> enemigosMatables;
     private CreadorEntidades creadorEntidades;
     private HiloMoviblesColisionantes hiloMoviblesColisionantes;
-    private HiloEfectosPowerUps hiloEfectos;
+    private HiloEfectosPowerUps hiloEfectosYPowerUps;
     private Jugador jugadorActual;
     private int pisoActual;
     private ModoDeJuego modoDeJuego;
@@ -44,7 +45,7 @@ public class Nivel {
         moviblesColisionantes = new LinkedList<>(); // TODO: podriamos usar un hashmap + ids
         enemigos = new LinkedList<>(); // TODO: podriamos usar un hashmap + ids
         enemigosMatables = new LinkedList<>(); // TODO: podriamos usar un hashmap + ids
-        hiloEfectos = new HiloEfectosPowerUps();
+        hiloEfectosYPowerUps = new HiloEfectosPowerUps();
         hiloMoviblesColisionantes = new HiloMoviblesColisionantes(this);
         hiloEnemigos = new HiloEnemigos(this);
         sisColisiones = new SistemaDeColisiones();
@@ -96,7 +97,7 @@ public class Nivel {
     }
 
     public void agregarEfecto(Efecto efecto){
-        hiloEfectos.agregarEfecto(efecto);
+        hiloEfectosYPowerUps.agregarEfecto(efecto);
     }
 
     public void agregarPuntaje(int puntaje){
@@ -157,7 +158,7 @@ public class Nivel {
     public void iniciarNivel(){
         cargarPiso(0);
         hiloMoviblesColisionantes.start();
-        hiloEfectos.start();
+        hiloEfectosYPowerUps.start();
         hiloEnemigos.start();
     }
 
@@ -171,19 +172,31 @@ public class Nivel {
         bro.setCheckpoint(bro.getPosition().clonePair());
     }
 
-    public void detenerHiloMoviblesColisionantes(){
-        try {
-            hiloMoviblesColisionantes.wait();
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
+    public void detenerHiloEnemigos(){
+        hiloEnemigos.pausar();
     }
 
-    public void renaudarHiloMoviblesColisionantes(){
-        hiloMoviblesColisionantes.notify();
+    public void reanudarHiloEnemigos(){
+        hiloEnemigos.reanudar();
+    }
+
+    public void detenerHiloMoviblesColisionantes(){
+        hiloMoviblesColisionantes.pausar();
+    }
+
+    public void reanudarHiloMoviblesColisionantes(){
+        hiloMoviblesColisionantes.reanudar();
     }
 
     public Collection<MovibleColisionante> getMovibleColisionantes(){
         return moviblesColisionantes;
+    }
+
+    public void agregarPowerUp(PowerUp pU){
+        hiloEfectosYPowerUps.agregarPowerUp(pU);
+    }
+
+    public void eliminarPowerUp(PowerUp pU){
+        hiloEfectosYPowerUps.eliminarPowerUp(pU);
     }
 }
