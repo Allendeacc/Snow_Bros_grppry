@@ -10,7 +10,8 @@ public class Fruta extends PowerUp {
     }
     
     public void aplicarEfecto() {
-        
+        nivel.agregarPuntaje(puntajeObtenido);
+        nivel.eliminarPowerUp(this);
     }
 
     public void accept(MovibleColisionante colisionante) {

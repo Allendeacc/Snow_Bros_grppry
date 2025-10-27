@@ -14,11 +14,12 @@ public class PocionRoja extends PowerUp {
     @Override
     public void aplicarEfecto() {
         nivel.agregarEfecto(new EfectoMasDanio(nivel.getBro()));
+        nivel.agregarPuntaje(puntajeObtenido);
+        nivel.eliminarPowerUp(this);
     }
 
     public void accept(MovibleColisionante colisionante) {
         colisionante.visitPowerUp(this);
-        nivel.eliminarPowerUp(this);
     }
     
 }
