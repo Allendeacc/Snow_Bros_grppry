@@ -18,8 +18,7 @@ import Utilities.Pair;
 
 public class PanelPantallaPuntaje extends PanelVista{
 
-    private static final String nombreFuente = "Serif";
-    private static final int tamanioFuente = 20;
+    private static final int tamanioFuente = 24;
     private static final Color colorFuente =  Color.GRAY;
 
     private JLabel fondo;
@@ -55,8 +54,8 @@ public class PanelPantallaPuntaje extends PanelVista{
         labelClasico.setBounds(20, 100, ConstantesVista.PANEL_ANCHO, 200);
         labelSupervivencia.setBounds(20, 300, ConstantesVista.PANEL_ANCHO, 200);
         labelContrarreloj.setBounds(20, 520, ConstantesVista.PANEL_ANCHO, 200);
-
-        Font fuenteLabels = new Font(nombreFuente, Font.BOLD, tamanioFuente);
+    
+        Font fuenteLabels = new Font(ConstantesVista.NOMBRE_FUENTE_LABELS, 0, tamanioFuente);
 
         labelClasico.setFont(fuenteLabels);
         labelSupervivencia.setFont(fuenteLabels);

@@ -1,5 +1,7 @@
 package Observers;
 
+import java.awt.Font;
+
 import javax.swing.ImageIcon;
 
 import Grafica.PanelPantallaNivel;
