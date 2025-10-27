@@ -6,6 +6,7 @@ import Juego.Jugador;
 import Observers.Observer;
 import Observers.ObserverEntidad;
 
+import java.awt.Color;
 import java.awt.Font;
 import java.awt.FontFormatException;
 import java.awt.GraphicsEnvironment;
@@ -54,11 +55,12 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
     protected void configurarVentana(){
         ventana = new JFrame("Snow Bros");
         ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        ventana.setResizable(false);
+        ventana.setResizable(true);
         ventana.setSize(ConstantesVista.VENTANA_ANCHO, ConstantesVista.VENTANA_ALTO);
         ventana.setLocationRelativeTo(null);
         ventana.setVisible(true);
         ventana.setFocusable(true);
+        ventana.setBackground(Color.BLACK);
     }
 
     protected void registrarOyenteVentana(){

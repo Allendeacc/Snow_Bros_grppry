@@ -30,7 +30,7 @@ public class PanelPantallaElegirNivelYModoJuego extends PanelVista{
     protected void agregarImagenFondo(){
         fondo = new JLabel();
         ImageIcon iconoImagen = new ImageIcon("src/Assets/img/fondos/fondo_pantalla_elegir_nivel_y_modo_juego.gif");
-        Image imagenEscalada = iconoImagen.getImage().getScaledInstance(ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO, 0);
+        Image imagenEscalada = iconoImagen.getImage().getScaledInstance(ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO, 1);
         Icon iconoImagenEscalada = new ImageIcon(imagenEscalada);
         fondo.setIcon(iconoImagenEscalada);
         fondo.setBounds(0, 0, ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO);

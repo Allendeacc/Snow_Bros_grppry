@@ -9,8 +9,8 @@ public class ConstantesVista {
     public static final int MAX_COL_PANTALLA = 16;
 
     public static final int TAMANIO_TILES = TAMANIO_ESTANDAR_TILES * ESCALADO_TILES;
-    public static final int VENTANA_ALTO = TAMANIO_TILES * MAX_FILAS_PANTALLA;
-    public static final int VENTANA_ANCHO = TAMANIO_TILES * MAX_COL_PANTALLA;
+    public static final int VENTANA_ALTO = TAMANIO_TILES * MAX_FILAS_PANTALLA + 36;
+    public static final int VENTANA_ANCHO = TAMANIO_TILES * MAX_COL_PANTALLA + 10;
     public static final int PANEL_ALTO = TAMANIO_TILES * MAX_FILAS_PANTALLA; //TODO cambiar despues para reflejar la torre entera, o sea * cantpisosNivel
     public static final int PANEL_ANCHO = TAMANIO_TILES * MAX_COL_PANTALLA;
 
