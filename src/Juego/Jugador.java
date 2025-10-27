@@ -50,7 +50,7 @@ public class Jugador{
 
     public void restarVida(){
         vidas--;
-        if(vidas == 10){
+        if(vidas == 10){ //TODO jasdjjasd
             observerVida.actualizar();
         }
         observerJugador.actualizar();
