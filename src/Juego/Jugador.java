@@ -6,7 +6,6 @@ import Observers.ObserverVida;
 
 public class Jugador{
 
-    protected static int MIN_VIDAS = 0;
     private Bro bro;
     private int vidas;
     private int puntaje;
