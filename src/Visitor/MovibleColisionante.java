@@ -29,7 +29,7 @@ public interface MovibleColisionante {
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica);
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza);
     public void visitProyectil(Proyectil proyectil);
-    public void setVelocidad(int vx, int vy);
+    public void setVelocidad(int velocidadX, int velocidadY);
     public Pair<Integer,Integer> getVelocidad();
     public void accionar();
     public void aplicarGravedad();

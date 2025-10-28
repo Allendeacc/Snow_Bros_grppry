@@ -26,6 +26,7 @@ public abstract class Proyectil extends Entidad implements MovibleColisionante{
     }
 
     public abstract void moverse(float velocidad);
+    
     public void visitPowerUp(PowerUp powerUp){
         powerUp.aplicarEfecto();
     }
