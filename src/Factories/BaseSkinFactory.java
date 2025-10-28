@@ -43,6 +43,7 @@ public class BaseSkinFactory implements SkinFactory{
     public Skin crearSkinDemonioRojo() {
         Skin res = new Skin();
         res.setTexturas("static-l", raiz+"demonioRojo/static_left.png");
+        res.setTexturas("static-r", raiz+"demonioRojo/static_right.png");
         // TODO: res.setTexturas("congelado", raiz+"congelamiento/congelado1.png");
         return res;
     }

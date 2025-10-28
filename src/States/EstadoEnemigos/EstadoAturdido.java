@@ -1,6 +1,7 @@
-package States;
+package States.EstadoEnemigos;
 
 import Entidades.Enemigos.EnemigoNoCongelable;
+import States.EstadoEntidad;
 
 public class EstadoAturdido implements EstadoEntidad {
     private EnemigoNoCongelable enemigo;

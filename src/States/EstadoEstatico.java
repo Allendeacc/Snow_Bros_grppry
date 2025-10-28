@@ -10,11 +10,6 @@ public class EstadoEstatico implements EstadoEntidad{
     }
 
     @Override
-    public void accionar() {
-        //TODO , aunque creo que no debería hacer nada
-    }
-
-    @Override
     public String getClaveState() {
         return "static";
     }

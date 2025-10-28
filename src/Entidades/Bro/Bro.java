@@ -14,11 +14,11 @@ import Grafica.ConstantesTeclado;
 import Juego.ConstantesJuego;
 import Juego.Jugador;
 import Juego.Nivel.Nivel;
-import States.EstadoAtacando;
 import States.EstadoCaminando;
-import States.EstadoCayendo;
 import States.EstadoEstatico;
 import States.EstadoSaltando;
+import States.EstadoBro.EstadoBroAtacando;
+import States.EstadoBro.EstadoBroCayendo;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
 import java.util.Set;
@@ -83,7 +83,7 @@ public class Bro extends Entidad implements MovibleColisionante {
         observer.actualizar();
         
         if(velocidadActual.getSecond() < 0){
-            estadoActual = new EstadoCayendo(this);
+            estadoActual = new EstadoBroCayendo(this);
         }
 
         tocandoPiso = false;
@@ -93,7 +93,7 @@ public class Bro extends Entidad implements MovibleColisionante {
     private void moverAIzq(){
         xyposition.setFirst(xyposition.getFirst()-velocidadActual.getFirst());
         if(tocandoPiso){
-            setEstado(new EstadoCaminando(this));
+            setEstado(new EstadoBroCaminando(this));
         }
         direccion = ConstantesTeclado.IZQUIERDA;
     }
@@ -102,7 +102,7 @@ public class Bro extends Entidad implements MovibleColisionante {
         xyposition.setFirst(xyposition.getFirst()+velocidadActual.getFirst());
 
         if(tocandoPiso){
-            setEstado(new EstadoCaminando(this));
+            setEstado(new EstadoBroCaminando(this));
         }
         direccion = ConstantesTeclado.DERECHA;
     }
@@ -111,7 +111,7 @@ public class Bro extends Entidad implements MovibleColisionante {
         if(tocandoPiso){
             velocidadActual.setSecond(ConstantesJuego.ALTURA_SALTO);
             tocandoPiso = false;
-            estadoActual = new EstadoSaltando(this);
+            estadoActual = new EstadoBroSaltando(this);
         }
     }
 
@@ -121,7 +121,7 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     public void invocar(){
         // TODO: arreglar esto generalizando el atacar
-        setEstado(new EstadoAtacando(this));
+        setEstado(new EstadoBroAtacando(this));
         switch (direccion){
             case 'r': {nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()+1,xyposition.getSecond(),direccion); break;}
             case 'l': {nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()-1,xyposition.getSecond(),direccion); break;}
