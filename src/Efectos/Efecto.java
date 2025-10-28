@@ -7,8 +7,6 @@ public abstract class Efecto {
     protected HiloEfectosPowerUps hiloEfectosPowerUps;
     protected long tiempoDeDuracionEnIntervalosDeActualizacion;
     
-    
-    
     public void decrementarTiempo(){
         tiempoDeDuracionEnIntervalosDeActualizacion--;
         if (tiempoDeDuracionEnIntervalosDeActualizacion == 0){

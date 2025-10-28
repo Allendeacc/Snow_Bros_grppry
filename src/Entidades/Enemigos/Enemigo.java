@@ -3,14 +3,12 @@ package Entidades.Enemigos;
 import Entidades.Entidad;
 import Entidades.Skin;
 import Juego.Nivel.Nivel;
-import States.EstadoEntidad;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
 
 public abstract class Enemigo extends Entidad implements MovibleColisionante{
     protected Pair<Integer,Integer> velocidadActual;
     protected int puntaje;
-    protected EstadoEntidad estadoActual;
 
     public Enemigo(int x, int y, Skin skin, Nivel nivel){
         super(x, y, skin, nivel);
