@@ -1,7 +1,6 @@
 package Launcher;
 
 import java.awt.EventQueue;
-
 import Grafica.Grafica;
 import Grafica.ControladorGrafica;
 import Juego.Juego;

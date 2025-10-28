@@ -161,7 +161,9 @@ public class TrollAmarillo extends EnemigoCongelable {
         if (paredDestructible.getPosition().getFirst()>xyposition.getFirst()){
             xyposition.setFirst(xyposition.getFirst()-1);
         }
-        else xyposition.setFirst(xyposition.getFirst()+1);
+        else {
+            xyposition.setFirst(xyposition.getFirst()+1);
+        }
     }
 
     public void visitTrampa(Trampa trampa) {}

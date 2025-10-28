@@ -52,24 +52,34 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     public void restarVida(){
         jugador.restarVida();
-        if (jugador.getVidas() == 0) eliminarse(); // TODO: implementar bien
+        if (jugador.getVidas() == 0) {
+            eliminarse(); // TODO: implementar bien
+        }
         else {
             volverAlCheckpoint();
         }
         observer.actualizar();
-        
     }
 
     public void moverse(Set<Character> teclasPresionadas, Set<Character> teclasUnicas){
         nivel.chequearColisiones(this);
-        if(teclasPresionadas.contains(ConstantesTeclado.IZQUIERDA)) moverAIzq();
-        if(teclasPresionadas.contains(ConstantesTeclado.DERECHA)) moverADere();
-        if(teclasUnicas.contains(ConstantesTeclado.ARRIBA)) saltar();
-        if(teclasUnicas.contains(ConstantesTeclado.ATAQUE)) invocar();
-        if(teclasPresionadas.isEmpty()&&tocandoPiso) estadoActual = new EstadoEstatico(this);
+        if(teclasPresionadas.contains(ConstantesTeclado.IZQUIERDA)) {
+            moverAIzq();
+        }
+        if(teclasPresionadas.contains(ConstantesTeclado.DERECHA)) {
+            moverADere();
+        }
+        if(teclasUnicas.contains(ConstantesTeclado.ARRIBA)) {
+            saltar();
+        }
+        if(teclasUnicas.contains(ConstantesTeclado.ATAQUE)) {
+            invocar();
+        }
+        if(teclasPresionadas.isEmpty()&&tocandoPiso) {
+            estadoActual = new EstadoEstatico(this);
+        }
 
         xyposition.setSecond(xyposition.getSecond()+velocidadActual.getSecond());
-
         observer.actualizar();
         
         if(velocidadActual.getSecond() < 0){
@@ -182,7 +192,6 @@ public class Bro extends Entidad implements MovibleColisionante {
         
         // Si viene cayendo y su base cruza la plataforma
         if (velocidadActual.getSecond() < 0 && xyposition.getSecond()> yPlataforma+20) {
-
             xyposition.setSecond(yPlataforma + hitbox[1]);
             velocidadActual.setSecond(0);
             tocandoPiso = true;
@@ -195,7 +204,6 @@ public class Bro extends Entidad implements MovibleColisionante {
         
         // Si viene cayendo y su base cruza la plataforma
         if (velocidadActual.getSecond() < 0 && xyposition.getSecond()> yPlataforma+20) {
-
             xyposition.setSecond(yPlataforma + hitbox[1]);
             velocidadActual.setSecond(0);
             tocandoPiso = true;
@@ -207,7 +215,6 @@ public class Bro extends Entidad implements MovibleColisionante {
         
         // Si viene cayendo y su base cruza la plataforma
         if (velocidadActual.getSecond() < 0 && xyposition.getSecond()> yPlataforma+20) {
-
             xyposition.setSecond(yPlataforma + hitbox[1]);
             velocidadActual.setSecond(0);
             tocandoPiso = true;
@@ -228,8 +235,12 @@ public class Bro extends Entidad implements MovibleColisionante {
             velocidadActual.setSecond(0);
             tocandoPiso = true;
 
-            if (direccion == ConstantesTeclado.DERECHA) xyposition.setFirst(xyposition.getFirst()+2); // si va derecha, lo mueve adicionalmente otras 2 unidades
-            else xyposition.setFirst(xyposition.getFirst()-2); // si va izquierda, lo mueve adicionalmente otras 2 unidades
+            if (direccion == ConstantesTeclado.DERECHA) {
+                xyposition.setFirst(xyposition.getFirst()+2); // si va derecha, lo mueve adicionalmente otras 2 unidades
+            }
+            else {
+                xyposition.setFirst(xyposition.getFirst()-2); // si va izquierda, lo mueve adicionalmente otras 2 unidades
+            }
         }
     }
 

@@ -11,7 +11,7 @@ public class EstadoCayendo implements EstadoEntidad{
 
     @Override
     public void accionar() {
-        entidad.moverse(); //??'?'
+        entidad.aplicarGravedad(); //??'?'
     }
 
     @Override
