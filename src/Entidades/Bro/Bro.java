@@ -203,9 +203,9 @@ public class Bro extends Entidad implements MovibleColisionante {
         this.danio += danio;
     }
 
-    public void alterarVelocidad(int vx, int vy){
-        int velocidadNuevaX = velocidadActual.getFirst()+vx;
-        int velocidadNuevaY = velocidadActual.getSecond()+vy;
+    public void alterarVelocidad(int velocidadX, int velocidadY){
+        int velocidadNuevaX = velocidadActual.getFirst()+velocidadX;
+        int velocidadNuevaY = velocidadActual.getSecond()+velocidadY;
         velocidadActual.setFirst(velocidadNuevaX);
         velocidadActual.setSecond(velocidadNuevaY);
     }
