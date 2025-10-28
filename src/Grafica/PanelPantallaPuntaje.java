@@ -18,8 +18,8 @@ import Utilities.Pair;
 
 public class PanelPantallaPuntaje extends PanelVista{
 
-    private static final int tamanioFuente = 24;
-    private static final Color colorFuente =  Color.GRAY;
+    private static final int TAMANIO_FUENTE = 24;
+    private static final Color COLOR_FUENTE =  Color.GRAY;
 
     private JLabel fondo;
     private Ranking[] ranking;
@@ -55,7 +55,7 @@ public class PanelPantallaPuntaje extends PanelVista{
         labelSupervivencia.setBounds(20, 300, ConstantesVista.PANEL_ANCHO, 200);
         labelContrarreloj.setBounds(20, 520, ConstantesVista.PANEL_ANCHO, 200);
     
-        Font fuenteLabels = new Font(ConstantesVista.NOMBRE_FUENTE_LABELS, 0, tamanioFuente);
+        Font fuenteLabels = new Font(ConstantesVista.NOMBRE_FUENTE_LABELS, 0, TAMANIO_FUENTE);
 
         labelClasico.setFont(fuenteLabels);
         labelSupervivencia.setFont(fuenteLabels);
@@ -65,9 +65,9 @@ public class PanelPantallaPuntaje extends PanelVista{
         labelSupervivencia.setOpaque(false);
         labelContrarreloj.setOpaque(false);
 
-        labelClasico.setForeground(colorFuente);
-        labelSupervivencia.setForeground(colorFuente);
-        labelContrarreloj.setForeground(colorFuente);
+        labelClasico.setForeground(COLOR_FUENTE);
+        labelSupervivencia.setForeground(COLOR_FUENTE);
+        labelContrarreloj.setForeground(COLOR_FUENTE);
 
         labelClasico.setEditable(false);
         labelSupervivencia.setEditable(false);
