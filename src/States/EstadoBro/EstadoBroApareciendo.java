@@ -1,5 +1,7 @@
 package States.EstadoBro;
 
+import java.util.Set;
+
 import Entidades.Bro.Bro;
 
 public class EstadoBroApareciendo extends EstadoBro{
@@ -13,7 +15,19 @@ public class EstadoBroApareciendo extends EstadoBro{
     }
 
     public void accionar() {
-        bro.moverse();
+        // TODO:
+    }
+
+    public void onEnter() {
+        
+    }
+
+    public void onExit() {
+        
+    }
+
+    public void manejarTeclas(Set<Character> teclasPresionadas, Set<Character> teclasUnicas) {
+        
     }
 
 

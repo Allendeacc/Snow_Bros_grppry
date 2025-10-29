@@ -4,6 +4,7 @@ import java.util.Set;
 
 import Entidades.Bro.Bro;
 import Grafica.ConstantesTeclado;
+import Utilities.Pair;
 
 public class EstadoBroCayendo extends EstadoBro{
 
@@ -20,9 +21,16 @@ public class EstadoBroCayendo extends EstadoBro{
 
         if (bro.getTeclasPresionadas().contains(ConstantesTeclado.IZQUIERDA)) bro.moverAIzquierda();
         if (bro.getTeclasPresionadas().contains(ConstantesTeclado.DERECHA)) bro.moverADerecha();
+        if (bro.getTeclasPresionadas().contains(ConstantesTeclado.ATAQUE)) bro.invocar();
         if (bro.getTocandoPiso()) bro.setEstado(new EstadoBroEstatico(bro));
 
+        Pair<Integer,Integer> nuevaPosicion = bro.getPosition();
+        nuevaPosicion.setSecond(nuevaPosicion.getSecond()+bro.getVelocidad().getSecond());
+        bro.setPosition(nuevaPosicion);
         bro.getObserver().actualizar();
+
+        bro.setTocandoPiso(false);
+        bro.getTeclasUnicas().clear();
     }
 
     public void onEnter() {
