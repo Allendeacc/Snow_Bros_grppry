@@ -14,13 +14,12 @@ import Grafica.ConstantesTeclado;
 import Juego.ConstantesJuego;
 import Juego.Jugador;
 import Juego.Nivel.Nivel;
-import States.EstadoCaminando;
 import States.EstadoEstatico;
-import States.EstadoSaltando;
-import States.EstadoBro.EstadoBroAtacando;
-import States.EstadoBro.EstadoBroCayendo;
+import States.EstadoBro.*;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
+
+import java.util.HashSet;
 import java.util.Set;
 
 public class Bro extends Entidad implements MovibleColisionante {
@@ -35,11 +34,17 @@ public class Bro extends Entidad implements MovibleColisionante {
     protected Pair<Integer,Integer> velocidadActual;
     protected Pair<Integer,Integer> checkpoint;
 
+    private Set<Character> teclasPresionadas;
+    private Set<Character> teclasUnicas;
+
     public Bro (int x, int y, Skin skin, Nivel nivel){
         super(x,y,skin,nivel);
         danio = DANIO_BASE;
         velocidadActual = new Pair<>(VELOCIDAD_BASE_X, VELOCIDAD_BASE_Y);
         hitbox = new int[]{44, 48};
+        teclasPresionadas = new HashSet<>();
+        teclasUnicas = new HashSet<>();
+        estadoActual = new EstadoBroEstatico(this);
     }
 
     public void setJugadorActual(Jugador jugadorActual){
@@ -61,13 +66,17 @@ public class Bro extends Entidad implements MovibleColisionante {
         observer.actualizar();
     }
 
-    public void moverse(Set<Character> teclasPresionadas, Set<Character> teclasUnicas){
+    public void accionar(){ 
+        ((EstadoBro) estadoActual).accionar();
+    }
+
+    public void moverse(){
         nivel.chequearColisiones(this);
         if(teclasPresionadas.contains(ConstantesTeclado.IZQUIERDA)) {
-            moverAIzq();
+            moverAIzquierda();
         }
         if(teclasPresionadas.contains(ConstantesTeclado.DERECHA)) {
-            moverADere();
+            moverADerecha();
         }
         if(teclasUnicas.contains(ConstantesTeclado.ARRIBA)) {
             saltar();
@@ -76,7 +85,7 @@ public class Bro extends Entidad implements MovibleColisionante {
             invocar();
         }
         if(teclasPresionadas.isEmpty()&&tocandoPiso) {
-            estadoActual = new EstadoEstatico(this);
+            estadoActual = new EstadoBroEstatico(this);
         }
 
         xyposition.setSecond(xyposition.getSecond()+velocidadActual.getSecond());
@@ -90,16 +99,16 @@ public class Bro extends Entidad implements MovibleColisionante {
         teclasUnicas.clear();
     }
 
-    private void moverAIzq(){
-        xyposition.setFirst(xyposition.getFirst()-velocidadActual.getFirst());
+    public void moverAIzquierda(){
+        xyposition.setFirst(xyposition.getFirst() - velocidadActual.getFirst());
         if(tocandoPiso){
             setEstado(new EstadoBroCaminando(this));
         }
         direccion = ConstantesTeclado.IZQUIERDA;
     }
 
-    private void moverADere(){
-        xyposition.setFirst(xyposition.getFirst()+velocidadActual.getFirst());
+    public void moverADerecha(){
+        xyposition.setFirst(xyposition.getFirst() + velocidadActual.getFirst());
 
         if(tocandoPiso){
             setEstado(new EstadoBroCaminando(this));
@@ -120,7 +129,6 @@ public class Bro extends Entidad implements MovibleColisionante {
     }
 
     public void invocar(){
-        // TODO: arreglar esto generalizando el atacar
         setEstado(new EstadoBroAtacando(this));
         switch (direccion){
             case 'r': {nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()+1,xyposition.getSecond(),direccion); break;}
@@ -185,7 +193,6 @@ public class Bro extends Entidad implements MovibleColisionante {
             xyposition.setFirst(pared.getPosition().getFirst()+hitbox[0]);
         }
     }
-
 
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
         int yPlataforma = plataformaMovil.getPosition().getSecond();
@@ -276,10 +283,6 @@ public class Bro extends Entidad implements MovibleColisionante {
         colisionante.visitBro(this);
     }
 
-    public void accionar(){ 
-        //TODO
-    }
-
     private void volverAlCheckpoint(){
         xyposition = checkpoint.clonePair();
         estadoActual = new EstadoEstatico(this);
@@ -291,5 +294,24 @@ public class Bro extends Entidad implements MovibleColisionante {
             velocidadActual.setSecond(velocidadActual.getSecond() - ConstantesJuego.GRAVEDAD);
             xyposition.setSecond(xyposition.getSecond() + velocidadActual.getSecond());
         } 
+        nivel.chequearColisiones(this);
     }
+
+    public void addATeclas(Character c){
+        if(!teclasPresionadas.contains(c)){
+            teclasUnicas.add(c);
+        }
+        teclasPresionadas.add(c);
+    }
+
+    public void removeATeclas(Character c){
+        teclasPresionadas.remove(c);
+        teclasUnicas.remove(c);
+    }
+
+    public Set<Character> getTeclasPresionadas(){return teclasPresionadas;}
+
+    public Set<Character> getTeclasUnicas(){return teclasUnicas;}
+
+    public boolean getTocandoPiso(){return tocandoPiso;}
 }

@@ -13,7 +13,7 @@ public class EstadoBroMuriendo extends EstadoBro{
     }
 
     public void accionar() {
-        
+        //TODO: a implementar bien 
     }
 
 

@@ -12,7 +12,8 @@ public class EstadoBroApareciendo extends EstadoBro{
         return "spawning";
     }
 
-    public void accionar() {        
+    public void accionar() {
+        bro.moverse();
     }
 
 

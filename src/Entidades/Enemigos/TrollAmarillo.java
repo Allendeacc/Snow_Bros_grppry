@@ -83,7 +83,7 @@ public class TrollAmarillo extends EnemigoCongelable {
     private void moverAIzq(){
         xyposition.setFirst(xyposition.getFirst()-velocidadActual.getFirst());
         if(tocandoPiso){
-            setEstado(new EstadoBroCaminando(this));
+            setEstado(new EstadoCaminando(this));
         }
         direccion = ConstantesTeclado.IZQUIERDA;
     }
@@ -92,7 +92,7 @@ public class TrollAmarillo extends EnemigoCongelable {
         xyposition.setFirst(xyposition.getFirst()+velocidadActual.getFirst());
 
         if(tocandoPiso){
-            setEstado(new EstadoBroCaminando(this));
+            setEstado(new EstadoCaminando(this));
         }
         direccion = ConstantesTeclado.DERECHA;
     }
@@ -101,7 +101,7 @@ public class TrollAmarillo extends EnemigoCongelable {
         if(tocandoPiso){
             velocidadActual.setSecond(ConstantesJuego.ALTURA_SALTO);
             tocandoPiso = false;
-            estadoActual = new EstadoBroSaltando(this);
+            estadoActual = new EstadoSaltando(this);
         }
     }
 
