@@ -70,35 +70,6 @@ public class Bro extends Entidad implements MovibleColisionante {
         ((EstadoBro) estadoActual).accionar();
     }
 
-    public void moverse(){
-        nivel.chequearColisiones(this);
-        if(teclasPresionadas.contains(ConstantesTeclado.IZQUIERDA)) {
-            moverAIzquierda();
-        }
-        if(teclasPresionadas.contains(ConstantesTeclado.DERECHA)) {
-            moverADerecha();
-        }
-        if(teclasUnicas.contains(ConstantesTeclado.ARRIBA)) {
-            saltar();
-        }
-        if(teclasUnicas.contains(ConstantesTeclado.ATAQUE)) {
-            invocar();
-        }
-        if(teclasPresionadas.isEmpty()&&tocandoPiso) {
-            estadoActual = new EstadoBroEstatico(this);
-        }
-
-        xyposition.setSecond(xyposition.getSecond()+velocidadActual.getSecond());
-        observer.actualizar();
-        
-        if(velocidadActual.getSecond() < 0){
-            estadoActual = new EstadoBroCayendo(this);
-        }
-
-        tocandoPiso = false;
-        teclasUnicas.clear();
-    }
-
     public void moverAIzquierda(){
         xyposition.setFirst(xyposition.getFirst() - velocidadActual.getFirst());
         if(tocandoPiso){

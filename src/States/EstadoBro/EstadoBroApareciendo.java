@@ -5,6 +5,7 @@ import java.util.Set;
 import Entidades.Bro.Bro;
 
 public class EstadoBroApareciendo extends EstadoBro{
+    // TODO: implementar haciendo que se quede en este modo hasta que pasen tantos frames como requiere la animacion
 
     public EstadoBroApareciendo(Bro bro) {
         super(bro);

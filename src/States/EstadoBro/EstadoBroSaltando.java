@@ -7,7 +7,8 @@ import Grafica.ConstantesTeclado;
 import Utilities.Pair;
 
 public class EstadoBroSaltando extends EstadoBro{
-
+    // TODO: implementar haciendo que se quede en este modo hasta que pasen tantos frames como requiere la animacion
+    
     public EstadoBroSaltando(Bro bro) {
         super(bro);
     }
@@ -24,7 +25,7 @@ public class EstadoBroSaltando extends EstadoBro{
 
         if (bro.getTeclasPresionadas().contains(ConstantesTeclado.IZQUIERDA)) bro.moverAIzquierda();
         if (bro.getTeclasPresionadas().contains(ConstantesTeclado.DERECHA)) bro.moverADerecha();
-        if (bro.getTeclasPresionadas().contains(ConstantesTeclado.ATAQUE)) bro.invocar();
+        if (bro.getTeclasUnicas().contains(ConstantesTeclado.ATAQUE)) bro.invocar();
 
         Pair<Integer,Integer> nuevaPosicion = bro.getPosition();
         nuevaPosicion.setSecond(nuevaPosicion.getSecond()+bro.getVelocidad().getSecond());
