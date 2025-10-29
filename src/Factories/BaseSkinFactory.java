@@ -24,6 +24,8 @@ public class BaseSkinFactory implements SkinFactory{
         res.setTexturas("jumping-r", raiz+"bro/jumping_right.gif");
         res.setTexturas("falling-l", raiz+"bro/jumping_left_1.png");
         res.setTexturas("falling-r", raiz+"bro/jumping_right_1.png");
+        res.setTexturas("spawning-l", raiz+"bro/jumping_left.gif"); //TODO: hacer animacion de spawn y ponerla
+        res.setTexturas("spawning-r", raiz+"bro/jumping_right.gif"); //TODO: hacer animacion de spawn y ponerla
         return res;
     }
 

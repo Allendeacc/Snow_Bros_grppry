@@ -29,7 +29,7 @@ public class EstadoBroCayendo extends EstadoBro{
         bro.setPosition(nuevaPosicion);
         bro.getObserver().actualizar();
 
-        bro.setTocandoPiso(false);
+        // bro.setTocandoPiso(false);
         bro.getTeclasUnicas().clear();
     }
 

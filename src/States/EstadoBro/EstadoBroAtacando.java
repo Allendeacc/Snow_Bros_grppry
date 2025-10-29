@@ -4,7 +4,6 @@ import java.util.Set;
 
 import Entidades.Bro.Bro;
 import Grafica.ConstantesTeclado;
-import States.EstadoEstatico;
 import Utilities.Pair;
 
 public class EstadoBroAtacando extends EstadoBro {

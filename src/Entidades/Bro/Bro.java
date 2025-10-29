@@ -30,6 +30,7 @@ public class Bro extends Entidad implements MovibleColisionante {
     private static final int VELOCIDAD_BASE_X = 5;
     private static final int VELOCIDAD_BASE_Y = 0;
 
+    private boolean invulnerable;
     protected int danio;
     protected Pair<Integer,Integer> velocidadActual;
     protected Pair<Integer,Integer> checkpoint;
@@ -44,7 +45,8 @@ public class Bro extends Entidad implements MovibleColisionante {
         hitbox = new int[]{44, 48};
         teclasPresionadas = new HashSet<>();
         teclasUnicas = new HashSet<>();
-        estadoActual = new EstadoBroEstatico(this);
+        estadoActual = new EstadoBroApareciendo(this);
+        invulnerable = false;
     }
 
     public void setJugadorActual(Jugador jugadorActual){
@@ -56,14 +58,19 @@ public class Bro extends Entidad implements MovibleColisionante {
     }
 
     public void restarVida(){
-        jugador.restarVida();
-        if (jugador.getVidas() == 0) {
+        if (!invulnerable){
+            setEstado(new EstadoBroMuriendo(this));
+            jugador.restarVida();
+            invulnerable = true;
+            if (jugador.getVidas() == 0) {
             eliminarse(); // TODO: implementar bien
+            }
+            else {
+                volverAlCheckpoint();
+            }
+            observer.actualizar();
         }
-        else {
-            volverAlCheckpoint();
-        }
-        observer.actualizar();
+        
     }
 
     public void accionar(){ 
@@ -285,4 +292,8 @@ public class Bro extends Entidad implements MovibleColisionante {
     public Set<Character> getTeclasUnicas(){return teclasUnicas;}
 
     public boolean getTocandoPiso(){return tocandoPiso;}
+
+    public void setInvulnerable(boolean invulnerable){
+        this.invulnerable = invulnerable;
+    }
 }

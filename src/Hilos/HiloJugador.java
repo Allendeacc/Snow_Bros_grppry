@@ -21,7 +21,7 @@ public class HiloJugador extends Thread{
         while(true){
             try {
                 bro.accionar();
-                
+                //bro.getObserver().actualizar();
                 sleep(obtenerTiempoRestante(proximoIntervaloAccion));
                 proximoIntervaloAccion += intervaloAccion;
             } catch (InterruptedException e) {
