@@ -90,10 +90,12 @@ public class Juego implements ControladorJuego{
     }
 
     public void addTecla(char tecla){
-        hiloJugador.addATeclas(tecla);
+        //hiloJugador.addATeclas(tecla);
+        jugadorActual.getBro().addATeclas(tecla);
     }
 
     public void removeTecla(char tecla){
-        hiloJugador.removeATeclas(tecla);
+        //hiloJugador.removeATeclas(tecla);
+        jugadorActual.getBro().removeATeclas(tecla);
     }
 }
