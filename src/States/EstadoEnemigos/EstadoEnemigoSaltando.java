@@ -9,7 +9,6 @@ public class EstadoEnemigoSaltando extends EstadoEnemigo{
     }
 
     public void accionar() {
-        enemigo.aplicarGravedad();
         enemigo.accionar();
     }
 

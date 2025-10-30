@@ -42,24 +42,23 @@ public class TrollAmarillo extends EnemigoCongelable {
 
     public void accionar() {
         tocandoPiso=false;
-        System.out.println(estadoActual.getClaveState());
         contadorAcciones++;
         // Lógica para cambiar de dirección cada INTERVALO_CAMBIO_DIR ticks
-        if (contadorAcciones >= INTERVALO_CAMBIO_DIR) {
+        if (contadorAcciones >= INTERVALO_CAMBIO_DIR ) {
             contadorAcciones = 0;
-
+            
             setEstado(new EstadoEnemigoEstatico(this));
             
-            int r = RandomGenerator.getDefault().nextInt(2); // 0,1,2
-
+            int r = RandomGenerator.getDefault().nextInt(3); // 0,1,2
+            System.out.println(r);
             switch(r) {
                 case 0: setDireccion('r'); break;
                 case 1: setDireccion('l'); break;
-                //case 2: setDireccion('u'); break;
+                case 2: setDireccion('u'); break;
                 //case 3: setDireccion('d'); break;
             }
+            
         }
-        
         aplicarGravedad();
         moverse();
         observer.actualizar();
@@ -72,11 +71,19 @@ public class TrollAmarillo extends EnemigoCongelable {
     public void moverse() {
         // Movimiento horizontal y vertical según la dirección
         if(tocandoPiso){
-            setEstado(new EstadoEnemigoCaminando(this));
             switch(direccion) {
-                case 'r': moverADere(); break;
-                case 'l': moverAIzq(); break;
-                // case 'u': saltar(); break;
+                case 'r': 
+                    setEstado(new EstadoEnemigoCaminando(this));
+                    moverADere(); 
+                    break;
+                case 'l':
+                    setEstado(new EstadoEnemigoCaminando(this)); 
+                    moverAIzq(); 
+                    break;
+                case 'u': 
+                    setEstado(new EstadoEnemigoSaltando(this));
+                    saltar();
+                    break;
                 // case 'd': 
             }
         }
@@ -94,20 +101,19 @@ public class TrollAmarillo extends EnemigoCongelable {
     
     private void moverAIzq(){
         xyposition.setFirst(xyposition.getFirst()-velocidadActual.getFirst());
-        direccion = ConstantesTeclado.IZQUIERDA;
     }
 
     private void moverADere(){
         xyposition.setFirst(xyposition.getFirst()+velocidadActual.getFirst());
-        direccion = ConstantesTeclado.DERECHA;
     }
 
     public void saltar(){
-        if(tocandoPiso){
-            velocidadActual.setSecond(ConstantesJuego.ALTURA_SALTO);
-            tocandoPiso = false;
-            setEstado(new EstadoEnemigoSaltando(this));
-        }
+        velocidadActual.setSecond(ConstantesJuego.ALTURA_SALTO);
+        tocandoPiso = false;
+    }
+
+    public void resetarVelocidad() {
+        //todo
     }
 
     // public void updateEstado() {
@@ -120,11 +126,23 @@ public class TrollAmarillo extends EnemigoCongelable {
 
     // visits que no son necesarios implementar
     public void visitPowerUp(PowerUp powerUp) {}
-    public void visitEnemigo(Enemigo enemigo) {}
+    
     public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {}
     public void visitTrampa(Trampa trampa) {}
     public void visitProyectil(Proyectil proyectil) {}
 
+    public void visitEnemigo(Enemigo enemigo) {
+        if (enemigo.getPosition().getFirst()>xyposition.getFirst()){
+            xyposition.setFirst(xyposition.getFirst()-1);
+            setDireccion('l');
+            moverse();
+        }
+        else {
+            xyposition.setFirst(xyposition.getFirst()+1);
+            setDireccion('r');
+            moverse();
+        }
+    }
 
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
         // TODO
@@ -141,7 +159,7 @@ public class TrollAmarillo extends EnemigoCongelable {
             xyposition.setSecond(yPlataforma + alturaTroll);
             velocidadActual.setSecond(0);
             tocandoPiso = true;
-        }    
+        }  
         
     }
 
