@@ -77,13 +77,13 @@ public class PanelPantallaPrincipal extends PanelVista {
     
     protected void decorarBotonElegirNivel(){
         transparentarBoton(botonElegirNivel); 
-        botonElegirNivel.setBounds((ConstantesVista.PANEL_ANCHO / 3)-15,(5*ConstantesVista.PANEL_ALTO/6)-20 , 305 , 40); // estos parametros me funcionaron a mi, no se si les sirvan a todos
+        botonElegirNivel.setBounds((ConstantesVista.PANEL_ANCHO / 3)-15,(5*ConstantesVista.PANEL_ALTO/6)-20 , 305 , 50); // estos parametros me funcionaron a mi, no se si les sirvan a todos
         botonElegirNivel.setFocusable(false);
 
         ImageIcon iconoImagenElegirNivelNoSeleccionado = 
             new ImageIcon("src/Assets/img/botones/boton_elegir_nivel_sin_seleccionar.png");
         Image imagenEscaladaElegirNivelNoSeleccionado = 
-            iconoImagenElegirNivelNoSeleccionado.getImage().getScaledInstance(295, 35, 0);
+            iconoImagenElegirNivelNoSeleccionado.getImage().getScaledInstance(295, 45, 0);
         Icon iconoImagenEscaladaElegirNivelNoSeleccionado = 
             new ImageIcon(imagenEscaladaElegirNivelNoSeleccionado);
         botonElegirNivel.setIcon(iconoImagenEscaladaElegirNivelNoSeleccionado);
@@ -91,7 +91,7 @@ public class PanelPantallaPrincipal extends PanelVista {
         ImageIcon iconoImagenElegirNivelSeleccionado = 
             new ImageIcon("src/Assets/img/botones/boton_elegir_nivel_seleccionado.png");
         Image imagenEscaladaElegirNivelSeleccionado = 
-            iconoImagenElegirNivelSeleccionado.getImage().getScaledInstance(295, 35, 0);
+            iconoImagenElegirNivelSeleccionado.getImage().getScaledInstance(295, 45, 0);
         Icon iconoImagenEscaladaElegirNivelSeleccionado = 
             new ImageIcon(imagenEscaladaElegirNivelSeleccionado);
         botonElegirNivel.setRolloverIcon(iconoImagenEscaladaElegirNivelSeleccionado);
@@ -99,13 +99,13 @@ public class PanelPantallaPrincipal extends PanelVista {
 
     protected void decorarBotonPuntajes(){
         transparentarBoton(botonPuntajes);
-        botonPuntajes.setBounds((ConstantesVista.PANEL_ANCHO / 3),(7*ConstantesVista.PANEL_ALTO/8)-5, 275 , 40); // estos parametros me funcionaron a mi, no se si les sirvan a todos
+        botonPuntajes.setBounds((ConstantesVista.PANEL_ANCHO / 3),(7*ConstantesVista.PANEL_ALTO/8)-5, 275 , 45); // estos parametros me funcionaron a mi, no se si les sirvan a todos
         botonPuntajes.setFocusable(false);
 
         ImageIcon iconoImagenPuntajesNoSeleccionado = 
             new ImageIcon("src/Assets/img/botones/boton_puntajes_sin_seleccionar.png");
         Image imagenEscaladaPuntajesNoSeleccionado = 
-            iconoImagenPuntajesNoSeleccionado.getImage().getScaledInstance(295, 25, 0);
+            iconoImagenPuntajesNoSeleccionado.getImage().getScaledInstance(275, 40, 0);
         Icon iconoImagenEscaladaPuntajesNoSeleccionado = 
             new ImageIcon(imagenEscaladaPuntajesNoSeleccionado);
         botonPuntajes.setIcon(iconoImagenEscaladaPuntajesNoSeleccionado);
@@ -113,7 +113,7 @@ public class PanelPantallaPrincipal extends PanelVista {
         ImageIcon iconoImagenPuntajesSeleccionado = 
             new ImageIcon("src/Assets/img/botones/boton_puntajes_seleccionado.png");
         Image imagenEscaladaPuntajesSeleccionado = 
-            iconoImagenPuntajesSeleccionado.getImage().getScaledInstance(295, 25, 0);
+            iconoImagenPuntajesSeleccionado.getImage().getScaledInstance(275, 40, 0);
         Icon iconoImagenEscaladaPuntajesSeleccionado = 
             new ImageIcon(imagenEscaladaPuntajesSeleccionado);
         botonPuntajes.setRolloverIcon(iconoImagenEscaladaPuntajesSeleccionado);

@@ -263,7 +263,7 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     private void volverAlCheckpoint(){
         xyposition = checkpoint.clonePair();
-        estadoActual = new EstadoEstatico(this);
+        estadoActual = new EstadoBroEstatico(this);
         tocandoPiso = true;
     }
 
