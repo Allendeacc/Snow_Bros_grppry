@@ -11,7 +11,6 @@ public class EstadoEnemigoCaminando extends EstadoEnemigo{
     }
 
     public void accionar(){
-        enemigo.aplicarGravedad();
         entidad.accionar();
     }
 

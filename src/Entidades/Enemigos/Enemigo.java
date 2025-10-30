@@ -2,6 +2,7 @@ package Entidades.Enemigos;
 
 import Entidades.Entidad;
 import Entidades.Skin;
+import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
@@ -12,7 +13,7 @@ public abstract class Enemigo extends Entidad implements MovibleColisionante{
 
     public Enemigo(int x, int y, Skin skin, Nivel nivel){
         super(x, y, skin, nivel);
-        velocidadActual = new Pair<>(2, 1);
+        velocidadActual = new Pair<>(2, 0);
     }
 
     public int getPuntaje(){
@@ -37,7 +38,10 @@ public abstract class Enemigo extends Entidad implements MovibleColisionante{
 
     public abstract void accionar(); //a chequear si debe ser abstracto
 
+    public abstract void aplicarGravedad();
+
     public void accept(MovibleColisionante colisionante){
         colisionante.visitEnemigo(this);
     }
+
 }
