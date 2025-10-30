@@ -50,7 +50,7 @@ public class TrollAmarillo extends EnemigoCongelable {
 
             setEstado(new EstadoEnemigoEstatico(this));
             
-            int r = RandomGenerator.getDefault().nextInt(2); // 0,1 lo acorte para probar
+            int r = RandomGenerator.getDefault().nextInt(2); // 0,1,2
 
             switch(r) {
                 case 0: setDireccion('r'); break;
@@ -59,8 +59,9 @@ public class TrollAmarillo extends EnemigoCongelable {
                 //case 3: setDireccion('d'); break;
             }
         }
-        moverse();
+        
         aplicarGravedad();
+        moverse();
         observer.actualizar();
     }
 
@@ -69,9 +70,9 @@ public class TrollAmarillo extends EnemigoCongelable {
     }
 
     public void moverse() {
-        nivel.chequearColisiones(this);
         // Movimiento horizontal y vertical según la dirección
         if(tocandoPiso){
+            setEstado(new EstadoEnemigoCaminando(this));
             switch(direccion) {
                 case 'r': moverADere(); break;
                 case 'l': moverAIzq(); break;
@@ -80,8 +81,7 @@ public class TrollAmarillo extends EnemigoCongelable {
             }
         }
         observer.actualizar();
-        aplicarGravedad();
-        resetarVelocidad();
+        //resetarVelocidad();
     }
 
     public void aplicarGravedad() {
@@ -94,17 +94,11 @@ public class TrollAmarillo extends EnemigoCongelable {
     
     private void moverAIzq(){
         xyposition.setFirst(xyposition.getFirst()-velocidadActual.getFirst());
-        if(tocandoPiso){
-            setEstado(new EstadoEnemigoCaminando(this));
-        }
         direccion = ConstantesTeclado.IZQUIERDA;
     }
 
     private void moverADere(){
         xyposition.setFirst(xyposition.getFirst()+velocidadActual.getFirst());
-        if(tocandoPiso){
-            setEstado(new EstadoEnemigoCaminando(this));
-        }
         direccion = ConstantesTeclado.DERECHA;
     }
 
@@ -142,22 +136,12 @@ public class TrollAmarillo extends EnemigoCongelable {
         int alturaTroll = hitbox[1];
 
         // Si viene cayendo y toca la parte superior de la plataforma
-        if (velocidadActual.getSecond() < 0 && xyposition.getSecond() >= yPlataforma) {
+        if (velocidadActual.getSecond() < 0 && xyposition.getSecond() >= yPlataforma+20) {
             // Alinear con la plataforma
             xyposition.setSecond(yPlataforma + alturaTroll);
             velocidadActual.setSecond(0);
             tocandoPiso = true;
-        }
-        else{
-            if(velocidadActual.getSecond()==0){
-                tocandoPiso= true;
-                System.out.println("llegue");
-            }
-            else{
-                tocandoPiso= false;
-            }
-        }   
-        
+        }    
         
     }
 

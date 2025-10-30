@@ -28,7 +28,7 @@ public class PanelPantallaPrincipal extends PanelVista {
         setSize(ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO);
         setLayout(null);
         
-        agregarImagenFondo();
+       
 
         // retrasa la aparicion de los botones para permitir la correcta visualizacion de la animacion inicial
         new Timer(DELAY_BOTONES, new ActionListener() {
@@ -38,6 +38,8 @@ public class PanelPantallaPrincipal extends PanelVista {
                 agregarBotonCambiarDominio();
             }
         }).start();
+
+        agregarImagenFondo();
     
     }
 
