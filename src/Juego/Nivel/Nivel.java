@@ -3,8 +3,8 @@ package Juego.Nivel;
 import Efectos.Efecto;
 import Entidades.Bro.Bro;
 import Entidades.Enemigos.Enemigo;
-import Entidades.PowerUps.PowerUp;
 import Entidades.Entidad;
+import Entidades.PowerUps.PowerUp;
 import Grafica.ConstantesVista;
 import Hilos.HiloEfectosPowerUps;
 import Hilos.HiloEnemigos;
@@ -14,8 +14,6 @@ import Juego.ModosDeJuego.ModoDeJuego;
 import Juego.SistemaDeColisiones;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
-
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedList;
 import java.util.List;
@@ -113,15 +111,20 @@ public class Nivel {
         pisoActual++;
         if (pisoActual < pisos.length){
             bro.eliminarse();
-            cargarPiso(pisoActual);
+
             entidadesActivas = new LinkedList<>(); 
             moviblesColisionantes = new LinkedList<>(); 
             enemigos = new LinkedList<>(); 
             enemigosMatables = new LinkedList<>(); 
+
             hiloEfectosYPowerUps = new HiloEfectosPowerUps();
             hiloMoviblesColisionantes = new HiloMoviblesColisionantes(this);
             hiloEnemigos = new HiloEnemigos(this);
+
             sisColisiones = new SistemaDeColisiones();
+
+            cargarPiso(pisoActual);
+
             hiloMoviblesColisionantes.start();
             hiloEfectosYPowerUps.start();
             hiloEnemigos.start();

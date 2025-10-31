@@ -25,7 +25,6 @@ public class ModoClasico extends ModoDeJuego{
     @Override
     public void noQuedanEnemigosVivos() {
         nivelActual.siguientePiso();
-        juego.iniciar();
         System.out.println("siguiente piso");
     }
     
