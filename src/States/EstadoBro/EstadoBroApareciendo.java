@@ -7,7 +7,7 @@ import Grafica.ConstantesVista;
 
 public class EstadoBroApareciendo extends EstadoBro{
 
-    private static final int duracionEnFramesDeLaAnimacion = ConstantesVista.FPS*2; // ver bien que multiplicador poner para la correcta duracion de la animacion
+    private static final int duracionEnFramesDeLaAnimacion = ConstantesVista.FPS*1; // ver bien que multiplicador poner para la correcta duracion de la animacion
     
     private int contadorDeFramesTranscurridos;
 
@@ -25,6 +25,7 @@ public class EstadoBroApareciendo extends EstadoBro{
         contadorDeFramesTranscurridos++;
         if (contadorDeFramesTranscurridos==duracionEnFramesDeLaAnimacion){
             bro.setEstado(new EstadoBroEstatico(bro));
+            bro.setInvulnerable(false);
         }
         bro.getObserver().actualizar();
     }
