@@ -172,8 +172,10 @@ public class TrollAmarillo extends EnemigoCongelable {
         nivel.eliminarMovibleColisionante(this);
         if(getNivelDeCongelamiento()>=5){
             setEstado(new EstadoEnemigoCongelado(this));           
-        } else {setEstado(new EstadoEnemigoSemiCongelado(this));}
-        //updateEstado(); //todo 
+        } else {
+            setEstado(new EstadoEnemigoSemiCongelado(this));
+        }
+        //updateEstado(); //TODO
     }
 
     public void visitBro(Bro bro) {
