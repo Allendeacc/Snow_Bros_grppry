@@ -11,6 +11,8 @@ public class ModoClasico extends ModoDeJuego{
     @Override
     public void seGano() {
         juego.mostrarSeGano();
+        nivelActual.detenerHiloEnemigos();
+        nivelActual.detenerHiloMoviblesColisionantes();
     }
 
     @Override
@@ -22,7 +24,9 @@ public class ModoClasico extends ModoDeJuego{
 
     @Override
     public void noQuedanEnemigosVivos() {
-        //TO DO
+        nivelActual.siguientePiso();
+        juego.iniciar();
+        System.out.println("siguiente piso");
     }
     
 }

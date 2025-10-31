@@ -45,10 +45,10 @@ public class Nivel {
         this.creadorEntidades = creadorEntidades;
         creadorEntidades.setNivel(this);
 
-        entidadesActivas = new LinkedList<>(); // TODO: podriamos usar un hashmap + ids
-        moviblesColisionantes = new LinkedList<>(); // TODO: podriamos usar un hashmap + ids
-        enemigos = new LinkedList<>(); // TODO: podriamos usar un hashmap + ids
-        enemigosMatables = new LinkedList<>(); // TODO: podriamos usar un hashmap + ids
+        entidadesActivas = new LinkedList<>(); 
+        moviblesColisionantes = new LinkedList<>(); 
+        enemigos = new LinkedList<>(); 
+        enemigosMatables = new LinkedList<>(); 
         hiloEfectosYPowerUps = new HiloEfectosPowerUps();
         hiloMoviblesColisionantes = new HiloMoviblesColisionantes(this);
         hiloEnemigos = new HiloEnemigos(this);
@@ -75,6 +75,9 @@ public class Nivel {
             enemigos.remove(enemigo);
             enemigosMatables.remove(enemigo);
             lock.notifyAll();
+        }
+        if(enemigos.isEmpty()){
+            modoDeJuego.noQuedanEnemigosVivos();
         }
     }
 
@@ -107,13 +110,23 @@ public class Nivel {
     }
 
     public void siguientePiso(){
-        if (pisoActual<pisos.length){
+        pisoActual++;
+        if (pisoActual < pisos.length){
+            bro.eliminarse();
             cargarPiso(pisoActual);
-            enemigos = new LinkedList<>();
-            entidadesActivas = new LinkedList<>();
-            moviblesColisionantes = new LinkedList<>();
+            entidadesActivas = new LinkedList<>(); 
+            moviblesColisionantes = new LinkedList<>(); 
+            enemigos = new LinkedList<>(); 
+            enemigosMatables = new LinkedList<>(); 
+            hiloEfectosYPowerUps = new HiloEfectosPowerUps();
+            hiloMoviblesColisionantes = new HiloMoviblesColisionantes(this);
+            hiloEnemigos = new HiloEnemigos(this);
+            sisColisiones = new SistemaDeColisiones();
+            hiloMoviblesColisionantes.start();
+            hiloEfectosYPowerUps.start();
+            hiloEnemigos.start();
         } else {
-            //TODO: seGano
+            modoDeJuego.seGano();
         }
     }
 
@@ -122,8 +135,12 @@ public class Nivel {
         for (int i = 0; i < mapaPisoActual.length; i++){
             for(int j = 0; j < mapaPisoActual[0].length; j++){
                 char entidad = mapaPisoActual[i][j];
+
                 // TODO: acomodar las posiciones teniendo en cuenta que las coordenadas xy representan la esquina superior derecha de su hitbox
-                if (entidad != ' ') creadorEntidades.createEntity(entidad, j*ConstantesVista.PANEL_ANCHO/mapaPisoActual[0].length, (mapaPisoActual.length-i)*ConstantesVista.PANEL_ALTO/mapaPisoActual.length,'l');
+
+                if (entidad != ' ') {
+                    creadorEntidades.createEntity(entidad, j*ConstantesVista.PANEL_ANCHO/mapaPisoActual[0].length, (mapaPisoActual.length-i)*ConstantesVista.PANEL_ALTO/mapaPisoActual.length,'l');
+                }
             }
         }
         indicePiso++;
