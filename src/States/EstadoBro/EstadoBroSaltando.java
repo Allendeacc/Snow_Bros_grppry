@@ -20,13 +20,22 @@ public class EstadoBroSaltando extends EstadoBro{
     public void accionar() {
         bro.aplicarGravedad();
 
-        if (bro.getVelocidad().getSecond()<0) bro.setEstado(new EstadoBroCayendo(bro));
-        if (bro.getTocandoPiso()) bro.setEstado(new EstadoBroEstatico(bro));
-
-        if (bro.getTeclasPresionadas().contains(ConstantesTeclado.IZQUIERDA)) bro.moverAIzquierda();
-        if (bro.getTeclasPresionadas().contains(ConstantesTeclado.DERECHA)) bro.moverADerecha();
-        if (bro.getTeclasUnicas().contains(ConstantesTeclado.ATAQUE)) bro.invocar();
-
+        if (bro.getVelocidad().getSecond()<0) {
+            bro.setEstado(new EstadoBroCayendo(bro));
+        }
+        if (bro.getTocandoPiso()) { 
+            bro.setEstado(new EstadoBroEstatico(bro));
+        }
+        if (bro.getTeclasPresionadas().contains(ConstantesTeclado.IZQUIERDA)) {
+            bro.moverAIzquierda();
+        }
+        if (bro.getTeclasPresionadas().contains(ConstantesTeclado.DERECHA)) {
+            bro.moverADerecha();
+        }
+        if (bro.getTeclasUnicas().contains(ConstantesTeclado.ATAQUE)) {
+            bro.invocar();
+        }
+        
         Pair<Integer,Integer> nuevaPosicion = bro.getPosition();
         nuevaPosicion.setSecond(nuevaPosicion.getSecond()+bro.getVelocidad().getSecond());
         bro.setPosition(nuevaPosicion);
