@@ -42,7 +42,7 @@ public class TrollAmarillo extends EnemigoCongelable {
     }
 
     public void accionar() {
-        aplicarGravedad();
+        
         tocandoPiso = false;
         contadorAcciones++;
         // Lógica para cambiar de dirección cada INTERVALO_CAMBIO_DIR ticks
@@ -51,15 +51,16 @@ public class TrollAmarillo extends EnemigoCongelable {
             
             setEstado(new EstadoEnemigoEstatico(this));
             
-            int r = RandomGenerator.getDefault().nextInt(3); // 0,1,2
+            int r = RandomGenerator.getDefault().nextInt(2); // 0,1
             System.out.println(r);
             switch(r) {
                 case 0: setDireccion('r'); break;
                 case 1: setDireccion('l'); break;
-                //case 3: setDireccion('d'); break;
+                //case 2: setDireccion('d'); break;
             }
             
         }
+        aplicarGravedad();
         moverse();
         observer.actualizar();
     }
@@ -69,8 +70,6 @@ public class TrollAmarillo extends EnemigoCongelable {
     }
 
     public void moverse() {
-        // Movimiento horizontal y vertical según la dirección
-        setEstado(new EstadoEnemigoCaminando(this));
         if(tocandoPiso){
             switch(direccion) {
                 case 'r':{
@@ -82,6 +81,9 @@ public class TrollAmarillo extends EnemigoCongelable {
                     break;
                 }
             }
+            setEstado(new EstadoEnemigoCaminando(this));
+        } else{
+            setEstado(new EstadoEnemigoCayendo(this));
         }
         observer.actualizar();
         //resetarVelocidad();
@@ -90,7 +92,7 @@ public class TrollAmarillo extends EnemigoCongelable {
     public void aplicarGravedad() {
         if(!tocandoPiso){
             velocidadActual.setSecond(velocidadActual.getSecond() - ConstantesJuego.GRAVEDAD);
-            //xyposition.setSecond(xyposition.getSecond() + velocidadActual.getSecond());
+            xyposition.setSecond(xyposition.getSecond() + velocidadActual.getSecond());
         } 
         nivel.chequearColisiones(this);
     }
