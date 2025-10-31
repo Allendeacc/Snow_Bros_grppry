@@ -114,10 +114,6 @@ public class TrollAmarillo extends EnemigoCongelable {
     public void resetarVelocidad() {
         //todo
     }
-
-    // public void updateEstado() {
-    //     // TODO
-    // }
     
     public void accept(MovibleColisionante colisionante) {
         colisionante.visitEnemigo(this);
@@ -175,7 +171,6 @@ public class TrollAmarillo extends EnemigoCongelable {
         } else {
             setEstado(new EstadoEnemigoSemiCongelado(this));
         }
-        //updateEstado(); //TODO
     }
 
     public void visitBro(Bro bro) {
