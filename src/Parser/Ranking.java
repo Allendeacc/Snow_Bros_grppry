@@ -37,14 +37,25 @@ public class Ranking {
     public void cargarHighScore(String nombre, int puntaje){
         if (puntaje>topHighScore[4].getSecond()){
             try{
+
                 Pair<String, Integer> nuevoHighScore = new Pair<String,Integer>(nombre, puntaje);
                 int posicionNuevoHighScore;
+
                 for (posicionNuevoHighScore = 0; 0<topHighScore.length && puntaje<topHighScore[posicionNuevoHighScore].getSecond(); posicionNuevoHighScore++);
-                for (int index = topHighScore.length - 1; index>posicionNuevoHighScore;) topHighScore[index+1] = topHighScore[index];
+
+                for (int index = topHighScore.length - 1; index>posicionNuevoHighScore;) {
+                    topHighScore[index+1] = topHighScore[index];
+                }
+
                 topHighScore[posicionNuevoHighScore] = nuevoHighScore;
                 FileWriter writer = new FileWriter(archivo, false);
-                for (Pair<String,Integer> highScore : topHighScore) writer.write("Nombre: "+highScore.getFirst()+" - "+"Puntaje: "+highScore.getSecond()+"\n");
+
+                for (Pair<String,Integer> highScore : topHighScore) {
+                    writer.write("Nombre: "+highScore.getFirst()+" - "+"Puntaje: "+highScore.getSecond()+"\n");
+                }
+                
                 writer.close();
+
             }catch(IOException e){
               e.printStackTrace();
             }
