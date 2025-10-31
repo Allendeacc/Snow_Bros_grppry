@@ -21,7 +21,8 @@ import Entidades.Bro.Bro;
 
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
-
+import States.EstadoBro.EstadoBro;
+import States.EstadoEnemigos.EstadoEnemigo;
 import States.EstadoEnemigos.EstadoEnemigoCaminando;
 import States.EstadoEnemigos.EstadoEnemigoCongelado;
 import States.EstadoEnemigos.EstadoEnemigoEstatico;
@@ -32,64 +33,64 @@ import Visitor.MovibleColisionante;
 
 public class TrollAmarillo extends EnemigoCongelable {
 
-    private int contadorAcciones;
-    private static final int INTERVALO_CAMBIO_DIR = 90; 
+    // private int contadorAcciones;
+    // private static final int INTERVALO_CAMBIO_DIR = 90; 
 
     public TrollAmarillo(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
-        contadorAcciones = 0;
+        setEstado(new EstadoEnemigoCaminando(this));
+
+        //contadorAcciones = 0;
     }
 
     public void accionar() {
-        tocandoPiso=false;
-        contadorAcciones++;
-        // Lógica para cambiar de dirección cada INTERVALO_CAMBIO_DIR ticks
-        if (contadorAcciones >= INTERVALO_CAMBIO_DIR ) {
-            contadorAcciones = 0;
+            ((EstadoEnemigo) estadoActual).accionar();
+
+        // tocandoPiso=false;
+        // contadorAcciones++;
+        // // Lógica para cambiar de dirección cada INTERVALO_CAMBIO_DIR ticks
+        // if (contadorAcciones >= INTERVALO_CAMBIO_DIR ) {
+        //     contadorAcciones = 0;
             
-            setEstado(new EstadoEnemigoEstatico(this));
+        //     setEstado(new EstadoEnemigoEstatico(this));
             
-            int r = RandomGenerator.getDefault().nextInt(3); // 0,1,2
-            System.out.println(r);
-            switch(r) {
-                case 0: setDireccion('r'); break;
-                case 1: setDireccion('l'); break;
-                case 2: setDireccion('u'); break;
-                //case 3: setDireccion('d'); break;
-            }
+        //     int r = RandomGenerator.getDefault().nextInt(3); // 0,1,2
+        //     System.out.println(r);
+        //     switch(r) {
+        //         case 0: setDireccion('r'); break;
+        //         case 1: setDireccion('l'); break;
+        //         case 2: setDireccion('u'); break;
+        //         //case 3: setDireccion('d'); break;
+        //     }
             
-        }
-        aplicarGravedad();
-        moverse();
-        observer.actualizar();
+        // }
+        // aplicarGravedad();
+        // moverse();
+        // observer.actualizar();
     }
 
-    public void setDireccion(char nuevaDireccion) {
-        direccion = nuevaDireccion;
-    }
-
-    public void moverse() {
-        // Movimiento horizontal y vertical según la dirección
-        if(tocandoPiso){
-            switch(direccion) {
-                case 'r': 
-                    setEstado(new EstadoEnemigoCaminando(this));
-                    moverADere(); 
-                    break;
-                case 'l':
-                    setEstado(new EstadoEnemigoCaminando(this)); 
-                    moverAIzq(); 
-                    break;
-                case 'u': 
-                    setEstado(new EstadoEnemigoSaltando(this));
-                    saltar();
-                    break;
-                // case 'd': 
-            }
-        }
-        observer.actualizar();
-        //resetarVelocidad();
-    }
+    // public void moverse() {
+    //     // Movimiento horizontal y vertical según la dirección
+    //     if(tocandoPiso){
+    //         switch(direccion) {
+    //             case 'r': 
+    //                 setEstado(new EstadoEnemigoCaminando(this));
+    //                 moverADere(); 
+    //                 break;
+    //             case 'l':
+    //                 setEstado(new EstadoEnemigoCaminando(this)); 
+    //                 moverAIzq(); 
+    //                 break;
+    //             case 'u': 
+    //                 setEstado(new EstadoEnemigoSaltando(this));
+    //                 saltar();
+    //                 break;
+    //             // case 'd': 
+    //         }
+    //     }
+    //     observer.actualizar();
+    //     //resetarVelocidad();
+    // }
 
     public void aplicarGravedad() {
         if(!tocandoPiso){
@@ -99,13 +100,16 @@ public class TrollAmarillo extends EnemigoCongelable {
         nivel.chequearColisiones(this);
     }
     
-    private void moverAIzq(){
+    public void moverseIzq(){
         xyposition.setFirst(xyposition.getFirst()-velocidadActual.getFirst());
     }
 
-    private void moverADere(){
+    public void moverseDere(){
         xyposition.setFirst(xyposition.getFirst()+velocidadActual.getFirst());
     }
+    public void moverseAbajo(){}
+
+    public void moverseArriba(){}
 
     public void saltar(){
         velocidadActual.setSecond(ConstantesJuego.ALTURA_SALTO);
@@ -126,23 +130,12 @@ public class TrollAmarillo extends EnemigoCongelable {
 
     // visits que no son necesarios implementar
     public void visitPowerUp(PowerUp powerUp) {}
-    
+    public void visitEnemigo(Enemigo enemigo) {}
     public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {}
     public void visitTrampa(Trampa trampa) {}
     public void visitProyectil(Proyectil proyectil) {}
 
-    public void visitEnemigo(Enemigo enemigo) {
-        if (enemigo.getPosition().getFirst()>xyposition.getFirst()){
-            xyposition.setFirst(xyposition.getFirst()-1);
-            setDireccion('l');
-            moverse();
-        }
-        else {
-            xyposition.setFirst(xyposition.getFirst()+1);
-            setDireccion('r');
-            moverse();
-        }
-    }
+    
 
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
         // TODO
@@ -166,7 +159,6 @@ public class TrollAmarillo extends EnemigoCongelable {
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {
         // TODO
         nivel.eliminarEntidad(plataformaQuebradiza);
-        moverse();
     }
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
@@ -188,12 +180,10 @@ public class TrollAmarillo extends EnemigoCongelable {
         if (paredDestructible.getPosition().getFirst()>xyposition.getFirst()){
             xyposition.setFirst(xyposition.getFirst()-1);
             setDireccion('l');
-            moverse();
         }
         else {
             xyposition.setFirst(xyposition.getFirst()+1);
             setDireccion('r');
-            moverse();
         }
     }
 
@@ -210,12 +200,10 @@ public class TrollAmarillo extends EnemigoCongelable {
         if (pared.getPosition().getFirst()>xyposition.getFirst()){
             xyposition.setFirst(xyposition.getFirst()-1);
             setDireccion('l');
-            moverse();
         }
         else { 
             xyposition.setFirst(xyposition.getFirst()+1);
             setDireccion('r');
-            moverse();
         }
     }
 

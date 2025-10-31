@@ -62,6 +62,10 @@ public abstract class Entidad implements Colisionable {
         return observer;
     }
 
+    public void setDireccion(char nuevaDireccion) {
+        direccion = nuevaDireccion;
+    }
+
     public char getDireccion(){
         return direccion;
     }
