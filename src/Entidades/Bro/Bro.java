@@ -65,9 +65,9 @@ public class Bro extends Entidad implements MovibleColisionante {
             if (jugador.getVidas() == 0) {
             eliminarse(); // TODO: implementar bien
             }
-            else {
-                volverAlCheckpoint();
-            }
+            
+            volverAlCheckpoint();
+            
             observer.actualizar();
         }
         
@@ -263,7 +263,7 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     private void volverAlCheckpoint(){
         xyposition = checkpoint.clonePair();
-        estadoActual = new EstadoBroEstatico(this);
+        estadoActual = new EstadoBroApareciendo(this);
         tocandoPiso = true;
     }
 
