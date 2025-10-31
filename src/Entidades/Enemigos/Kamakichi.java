@@ -137,5 +137,11 @@ public class Kamakichi extends Jefe {
             velocidadActual.setSecond(velocidadActual.getSecond()-ConstantesJuego.GRAVEDAD);
         }
     }
+
+    @Override
+    public void resetarVelocidad() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'resetarVelocidad'");
+    }
     
 }

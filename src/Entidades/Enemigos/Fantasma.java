@@ -95,5 +95,12 @@ public class Fantasma extends EnemigoNoCongelable{
     public void aplicarGravedad() {
         //no se aplica gravedad aca
     }
+
+
+    @Override
+    public void resetarVelocidad() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'resetarVelocidad'");
+    }
     
 }

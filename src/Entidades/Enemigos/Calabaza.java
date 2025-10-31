@@ -109,4 +109,11 @@ public class Calabaza extends EnemigoNoCongelable{
             velocidadActual.setSecond(velocidadActual.getSecond()-ConstantesJuego.GRAVEDAD);
         }
     }
+
+
+    @Override
+    public void resetarVelocidad() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'resetarVelocidad'");
+    }
 }
