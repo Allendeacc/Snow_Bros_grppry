@@ -14,6 +14,8 @@ import Juego.ModosDeJuego.ModoDeJuego;
 import Juego.SistemaDeColisiones;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
+
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedList;
 import java.util.List;
@@ -34,6 +36,8 @@ public class Nivel {
     private int pisoActual;
     private ModoDeJuego modoDeJuego;
     private HiloEnemigos hiloEnemigos;
+
+    private final Object lock = new Object();
 
     public Nivel(Piso[] pisos, CreadorEntidades creadorEntidades){
         pisoActual = 0;
@@ -66,14 +70,12 @@ public class Nivel {
     }
 
     public void eliminarEnemigo(Enemigo enemigo){
-        enemigos.remove(enemigo);
-        enemigosMatables.remove(enemigo);
-        if (enemigos.isEmpty()) // si la coleccion se vacio, duerme al hiloMoviblesColisionantes (la parte que maneja enemigos)
-            try{
-                hiloMoviblesColisionantes.wait();
-            }catch(InterruptedException e){
-                e.printStackTrace();
-            } 
+        // Si tenemos multiples hilos que se ejecutan (movibles y enemigos) para eliminar un enemigo (sin importar que sea el ultimo que lo comunique)
+        synchronized(lock){
+            enemigos.remove(enemigo);
+            enemigosMatables.remove(enemigo);
+            lock.notifyAll();
+        }
     }
 
     public void agregarMovibleColisionante(MovibleColisionante movibleColisionante){
