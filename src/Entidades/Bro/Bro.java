@@ -253,8 +253,7 @@ public class Bro extends Entidad implements MovibleColisionante {
     }
 
     public void setCheckpoint(Pair<Integer,Integer> nuevoCheckpointXY){
-        nuevoCheckpointXY.setSecond(nuevoCheckpointXY.getSecond()+5);
-        checkpoint = nuevoCheckpointXY;
+        checkpoint = nuevoCheckpointXY.clonePair();
     }
 
     public void accept(MovibleColisionante colisionante){
@@ -262,9 +261,8 @@ public class Bro extends Entidad implements MovibleColisionante {
     }
 
     private void volverAlCheckpoint(){
-        xyposition = checkpoint.clonePair();
-        estadoActual = new EstadoBroApareciendo(this);
         tocandoPiso = true;
+        observer.actualizar();
     }
 
     public void aplicarGravedad() {
@@ -296,4 +294,9 @@ public class Bro extends Entidad implements MovibleColisionante {
     public void setInvulnerable(boolean invulnerable){
         this.invulnerable = invulnerable;
     }
+
+    public boolean getInvulnerable() {return invulnerable; }
+
+    public Pair<Integer,Integer> getCheckpoint(){return checkpoint;}
+
 }

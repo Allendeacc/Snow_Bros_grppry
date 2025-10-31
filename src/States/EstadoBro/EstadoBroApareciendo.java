@@ -23,6 +23,7 @@ public class EstadoBroApareciendo extends EstadoBro{
     public void accionar() {
         // TODO: chequear que funcione
         contadorDeFramesTranscurridos++;
+        bro.setPosition(bro.getCheckpoint().clonePair());
         if (contadorDeFramesTranscurridos==duracionEnFramesDeLaAnimacion){
             bro.setEstado(new EstadoBroEstatico(bro));
             bro.setInvulnerable(false);

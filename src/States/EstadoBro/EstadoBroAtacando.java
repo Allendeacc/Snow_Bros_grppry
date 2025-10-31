@@ -34,6 +34,9 @@ public class EstadoBroAtacando extends EstadoBro {
 
         bro.setTocandoPiso(false);
         bro.getTeclasUnicas().clear();
+        if (bro.getInvulnerable()){
+            bro.setEstado(new EstadoBroApareciendo(bro));
+        }
     }
 
     public void onEnter() {

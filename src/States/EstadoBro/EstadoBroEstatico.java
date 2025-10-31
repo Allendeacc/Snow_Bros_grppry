@@ -22,6 +22,10 @@ public class EstadoBroEstatico extends EstadoBro{
         }
         if (bro.getTeclasUnicas().contains(ConstantesTeclado.ATAQUE)) bro.invocar();
         if (bro.getTeclasUnicas().contains(ConstantesTeclado.ARRIBA)) bro.saltar();
+
+        if (bro.getInvulnerable()){
+            bro.setEstado(new EstadoBroApareciendo(bro));
+        }
     }
 
     public String getClaveState() {
