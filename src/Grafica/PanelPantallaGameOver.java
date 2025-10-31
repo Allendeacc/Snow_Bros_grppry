@@ -26,10 +26,10 @@ public class PanelPantallaGameOver extends PanelVista {
     
     protected void agregarImagenFondo(){
         fondo = new JLabel();
-        ImageIcon iconoImagen = new ImageIcon("src/Assets/img/fondos/fondo_pantalla_game_over.png");
-        Image imagenEscalada = iconoImagen.getImage().getScaledInstance(ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO, Image.SCALE_SMOOTH);
-        Icon iconoImagenEscalada = new ImageIcon(imagenEscalada);
-        fondo.setIcon(iconoImagenEscalada);
+        ImageIcon iconoImagen = new ImageIcon("src/Assets/img/fondos/fondo_pantalla_game_over.gif");
+        // Image imagenEscalada = iconoImagen.getImage().getScaledInstance(ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO, Image.SCALE_SMOOTH);
+        // Icon iconoImagenEscalada = new ImageIcon(imagenEscalada);
+        fondo.setIcon(iconoImagen);
         fondo.setBounds(0, 0, ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO);
         add(fondo);
     }

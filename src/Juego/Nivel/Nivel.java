@@ -44,11 +44,11 @@ public class Nivel {
         this.pisos = pisos;
         this.creadorEntidades = creadorEntidades;
         creadorEntidades.setNivel(this);
-
-        entidadesActivas = new LinkedList<>(); 
-        moviblesColisionantes = new LinkedList<>(); 
-        enemigos = new LinkedList<>(); 
-        enemigosMatables = new LinkedList<>(); 
+        // DUVI NO ME SAQUES LOS TODO's
+        entidadesActivas = new LinkedList<>(); //TODO: charlar sobre si implementar con un HashMap + id para tener O(1) en busquedas y eliminaciones
+        moviblesColisionantes = new LinkedList<>(); //TODO: charlar sobre si implementar con un HashMap + id para tener O(1) en busquedas y eliminaciones
+        enemigos = new LinkedList<>(); //TODO: charlar sobre si implementar con un HashMap + id para tener O(1) en busquedas y eliminaciones
+        enemigosMatables = new LinkedList<>(); //TODO: charlar sobre si implementar con un HashMap + id para tener O(1) en busquedas y eliminaciones
         hiloEfectosYPowerUps = new HiloEfectosPowerUps();
         hiloMoviblesColisionantes = new HiloMoviblesColisionantes(this);
         hiloEnemigos = new HiloEnemigos(this);
