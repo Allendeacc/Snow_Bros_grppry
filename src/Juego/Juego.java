@@ -86,7 +86,13 @@ public class Juego implements ControladorJuego{
     }
 
     public void mostrarSePerdio(){
-        // llama a la grafica para q muestre la pantalla de game over
+        controladorGrafica.mostrarPantallaGameOver();
+        try {
+            hiloJugador.wait(100);
+        } catch (InterruptedException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
     }
 
     public void addTecla(char tecla){

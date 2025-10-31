@@ -16,6 +16,8 @@ public class ModoClasico extends ModoDeJuego{
     @Override
     public void sePerdio() {
         juego.mostrarSePerdio();
+        nivelActual.detenerHiloEnemigos();
+        nivelActual.detenerHiloMoviblesColisionantes();
     }
 
     @Override

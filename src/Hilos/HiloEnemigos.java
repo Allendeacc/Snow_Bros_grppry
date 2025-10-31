@@ -47,8 +47,12 @@ public class HiloEnemigos extends Thread{
         return (long) tiempoRestante;
     }
 
-    public void pausar(){ durmiendo = true;}
+    public void pausar(){ 
+        durmiendo = true;
+    }
 
-    public void reanudar(){ durmiendo = false;}
+    public void reanudar(){ 
+        durmiendo = false;
+    }
     
 }

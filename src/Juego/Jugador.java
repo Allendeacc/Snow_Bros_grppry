@@ -50,10 +50,12 @@ public class Jugador{
 
     public void restarVida(){
         vidas--;
-        if(vidas == 10){ //TODO jasdjjasd
+        if(vidas == 0){
             observerVida.actualizar();
+            observerJugador.eliminarse();
         }
         observerJugador.actualizar();
+        
     }
 
     public void cambiarDireccion(char direccion){
