@@ -173,6 +173,7 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
     public void mostrarPantallaGameOver(){
         panelActual = panelPantallaGameOver;
         ventana.setContentPane(panelPantallaGameOver);
+        
         refrescar();
     }
 

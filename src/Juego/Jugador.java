@@ -11,12 +11,15 @@ public class Jugador{
     private int puntaje;
     private String nombre;
     
+    private Juego juego;
+
     private ObserverJugador observerJugador;
     private ObserverVida observerVida;
 
-    public Jugador() {
+    public Jugador(Juego juego) {
         vidas = 3;
         puntaje = 0;
+        this.juego = juego;
         observerVida = new ObserverVida(this);
     }
     /*cuando se crea el jugador, el bro se lo tengo que pedir a nivel
@@ -28,6 +31,10 @@ public class Jugador{
 
     public int getPuntaje(){
         return puntaje;
+    }
+
+    public Juego getJuego(){
+        return juego;
     }
 
     public String getNombre(){

@@ -26,7 +26,7 @@ public class Juego implements ControladorJuego{
         modoDeJuegoActual.getCargadorDeNivel().setSkinFactory(dominioTexturas);
 
         hiloJugador = new HiloJugador();
-        jugadorActual = new Jugador();
+        jugadorActual = new Jugador(this);
 
         reproductorDeSonido = new ReproductorDeSonido();
     }
@@ -81,18 +81,17 @@ public class Juego implements ControladorJuego{
         return jugadorActual;
     }
 
+    public ModoDeJuego getModoDeJuegoActual(){
+        return modoDeJuegoActual;
+    }
+
     public void mostrarSeGano(){
         // llama a la grafica para q muestre la pantalla de cuando se gana
     }
 
     public void mostrarSePerdio(){
         controladorGrafica.mostrarPantallaGameOver();
-        try {
-            hiloJugador.wait(100);
-        } catch (InterruptedException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-        }
+        System.out.println("perdio");
     }
 
     public void addTecla(char tecla){
