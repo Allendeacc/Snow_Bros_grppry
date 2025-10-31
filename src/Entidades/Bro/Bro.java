@@ -63,7 +63,7 @@ public class Bro extends Entidad implements MovibleColisionante {
             jugador.restarVida();
             invulnerable = true;
             if (jugador.getVidas() == 0) {
-            eliminarse(); // TODO: implementar bien
+                eliminarse(); // TODO: implementar bien
             }
             
             volverAlCheckpoint();
@@ -109,8 +109,14 @@ public class Bro extends Entidad implements MovibleColisionante {
     public void invocar(){
         setEstado(new EstadoBroAtacando(this));
         switch (direccion){
-            case 'r': {nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()+1,xyposition.getSecond(),direccion); break;}
-            case 'l': {nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()-1,xyposition.getSecond(),direccion); break;}
+            case 'r': {
+                nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()+1,xyposition.getSecond(),direccion); 
+                break;
+            }
+            case 'l': {
+                nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()-1,xyposition.getSecond(),direccion); 
+                break;
+            }
         }
         observer.actualizar();
     }
