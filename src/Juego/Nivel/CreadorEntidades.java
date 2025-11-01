@@ -103,31 +103,31 @@ public class CreadorEntidades {
             }
             
             case ConstanteEntidades.trampa:{
-                entidadCreada = new Trampa(x,y,skinFactory.crearSkinTrampa(),nivel); 
+                entidadCreada = new Trampa(x,y,skinFactory.crearSkinTrampa(),nivel,direccion); 
                 nivel.agregarEntidad(entidadCreada);
                 break;
             }
 
             case ConstanteEntidades.pared:{
-                entidadCreada = new Pared(x,y,skinFactory.crearSkinPared(),nivel);
+                entidadCreada = new Pared(x,y,skinFactory.crearSkinPared(),nivel, direccion);
                 nivel.agregarEntidad(entidadCreada);
                 break;
             }
 
             case ConstanteEntidades.paredDestructible:{
-                entidadCreada = new ParedDestructible(x,y,skinFactory.crearSkinParedDestructible(),nivel); 
+                entidadCreada = new ParedDestructible(x,y,skinFactory.crearSkinParedDestructible(),nivel, direccion); 
                 nivel.agregarEntidad(entidadCreada);
                 break;
             }
 
             case ConstanteEntidades.escalera:{
-                entidadCreada = new Escalera(x,y,skinFactory.crearSkinEscalera(),nivel); 
+                entidadCreada = new Escalera(x,y,skinFactory.crearSkinEscalera(),nivel, direccion); 
                 nivel.agregarEntidad(entidadCreada);
                 break;
             }
 
             case ConstanteEntidades.sueloResbaladizo:{
-                entidadCreada = new SueloResbaladizo(x,y,skinFactory.crearSkinSueloResbaladizo(),nivel); 
+                entidadCreada = new SueloResbaladizo(x,y,skinFactory.crearSkinSueloResbaladizo(),nivel, direccion); 
                 nivel.agregarEntidad(entidadCreada);
                 break;
             }
