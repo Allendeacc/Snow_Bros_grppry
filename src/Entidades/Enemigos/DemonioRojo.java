@@ -44,7 +44,7 @@ public class DemonioRojo extends EnemigoCongelable {
 
             setEstado(new EstadoEnemigoEstatico(this));
             
-            int r = RandomGenerator.getDefault().nextInt(2); // 0,1,2
+            int r = RandomGenerator.getDefault().nextInt(2); // 0,1
 
             switch(r) {
                 case 0: setDireccion('r'); break;

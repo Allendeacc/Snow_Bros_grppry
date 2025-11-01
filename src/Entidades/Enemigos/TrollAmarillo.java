@@ -34,7 +34,7 @@ import Visitor.MovibleColisionante;
 public class TrollAmarillo extends EnemigoCongelable {
 
     private int contadorAcciones;
-    private static final int INTERVALO_CAMBIO_DIR = 90; 
+    private static final int INTERVALO_CAMBIO_DIR = 50; 
 
     public TrollAmarillo(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
@@ -132,7 +132,6 @@ public class TrollAmarillo extends EnemigoCongelable {
 
     // visits que no son necesarios implementar
     public void visitPowerUp(PowerUp powerUp) {}
-    
     public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {}
     public void visitTrampa(Trampa trampa) {}
     public void visitProyectil(Proyectil proyectil) {}
