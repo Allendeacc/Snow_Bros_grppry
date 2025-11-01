@@ -1,16 +1,29 @@
 package States.EstadoEnemigos;
 
+import Entidades.Enemigos.Enemigo;
 import Entidades.Enemigos.EnemigoCongelable;
 
 public class EstadoEnemigoSemiCongelado extends EstadoEnemigo{
 
-    public EstadoEnemigoSemiCongelado(EnemigoCongelable enemigo){
+    private long tiempoUltimoTick;
+
+    public EstadoEnemigoSemiCongelado(Enemigo enemigo){
         super(enemigo);
+        tiempoUltimoTick = System.currentTimeMillis();
     }
 
     public void accionar(){
-        enemigo.aplicarGravedad();
-        ((EnemigoCongelable)enemigo).descongelarse();
+        long ahora = System.currentTimeMillis();
+
+        // cada 100 ms reducimos el nivel de congelado
+        if (ahora - tiempoUltimoTick >= 100) {
+            tiempoUltimoTick = ahora;
+            ((EnemigoCongelable)enemigo).descongelarse();
+
+            if (((EnemigoCongelable)enemigo).getNivelDeCongelamiento() <= 0) {
+                enemigo.setEstado(new EstadoEnemigoEstatico(enemigo));
+            }
+        }
     }
 
     public String getClaveState() {

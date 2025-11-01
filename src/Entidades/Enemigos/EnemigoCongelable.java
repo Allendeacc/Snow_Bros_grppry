@@ -2,7 +2,9 @@ package Entidades.Enemigos;
 
 import Entidades.Skin;
 import Juego.Nivel.Nivel;
+import States.EstadoEnemigos.EstadoEnemigo;
 import States.EstadoEnemigos.EstadoEnemigoAtacando;
+import States.EstadoEnemigos.EstadoEnemigoCongelado;
 import States.EstadoEnemigos.EstadoEnemigoEstatico;
 import States.EstadoEnemigos.EstadoEnemigoSemiCongelado;
 
@@ -29,5 +31,9 @@ public abstract class EnemigoCongelable extends Enemigo{
         } else if(estadoActual.getClaveState() == "frozen"){
             setEstado(new EstadoEnemigoSemiCongelado(this));
         }
+    }
+
+    public EstadoEnemigoCongelado getEstado(){
+        return (EstadoEnemigoCongelado)estadoActual;
     }
 }

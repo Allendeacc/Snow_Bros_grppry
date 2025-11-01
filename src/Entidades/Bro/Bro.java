@@ -2,6 +2,7 @@ package Entidades.Bro;
 
 import Entidades.BolaDeNieve.BolaDeNieve;
 import Entidades.Enemigos.Enemigo;
+import Entidades.Enemigos.EnemigoCongelable;
 import Entidades.Entidad;
 import Entidades.Obstaculos.*;
 import Entidades.Plataformas.PlataformaEstatica;
@@ -15,6 +16,7 @@ import Juego.ConstantesJuego;
 import Juego.Jugador;
 import Juego.Nivel.ConstanteEntidades;
 import Juego.Nivel.Nivel;
+import States.EstadoEntidad;
 import States.EstadoEstatico;
 import States.EstadoBro.*;
 import Utilities.Pair;
@@ -146,6 +148,7 @@ public class Bro extends Entidad implements MovibleColisionante {
             // Si el bro choca con el enemigo congelado sale para la direccion donde mira el bro
             enemigo.setDireccion(this.getDireccion());
             enemigo.setVelocidad(ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_X, ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_Y);
+            ((EnemigoCongelable)enemigo).getEstado().moverEnemigoCongelado();
         } else if (enemigo.getClaveEstado() != "semi-frozen"){
             restarVida();
         }

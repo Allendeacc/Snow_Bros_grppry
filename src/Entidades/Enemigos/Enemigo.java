@@ -2,8 +2,8 @@ package Entidades.Enemigos;
 
 import Entidades.Entidad;
 import Entidades.Skin;
-import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
+import States.EstadoEnemigos.EstadoEnemigo;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
 
