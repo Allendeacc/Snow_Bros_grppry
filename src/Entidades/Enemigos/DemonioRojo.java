@@ -141,19 +141,19 @@ public class DemonioRojo extends EnemigoCongelable {
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {
         int yPlataforma = plataformaEstatica.getPosition().getSecond();
         int xPlataforma = plataformaEstatica.getPosition().getFirst();
-        int alturademonio = hitbox[1];
+        int alturaDemonio = hitbox[1];
 
         // Si viene cayendo y toca la parte superior de la plataforma
         if (velocidadActual.getSecond() < 0 && xyposition.getSecond() >= yPlataforma+20) {
             // Alinear con la plataforma
-            xyposition.setSecond(yPlataforma + alturademonio);
+            xyposition.setSecond(yPlataforma + alturaDemonio);
             velocidadActual.setSecond(0);
             tocandoPiso = true;
         }
         // Como la velocidad en y es >0 esta saltando
         else if(velocidadActual.getSecond() > 0 && xyposition.getSecond() == yPlataforma){
             // Alineo con la plataforma
-            xyposition.setSecond(yPlataforma + alturademonio);
+            xyposition.setSecond(yPlataforma + alturaDemonio);
             xyposition.setFirst(xPlataforma); //tendria que preguntar de que lado se hace xq alineo
             velocidadActual.setSecond(0);
             tocandoPiso = true;

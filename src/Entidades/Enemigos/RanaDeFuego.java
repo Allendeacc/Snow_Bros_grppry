@@ -18,126 +18,204 @@ import java.util.random.RandomGenerator;
 import Entidades.Skin;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
+import States.EstadoEnemigos.EstadoEnemigoCaminando;
+import States.EstadoEnemigos.EstadoEnemigoCayendo;
+import States.EstadoEnemigos.EstadoEnemigoCongelado;
+import States.EstadoEnemigos.EstadoEnemigoEstatico;
+import States.EstadoEnemigos.EstadoEnemigoSemiCongelado;
 import Visitor.MovibleColisionante;
 
 public class RanaDeFuego extends EnemigoCongelable {
 
+    private int contadorAcciones;
+    private static final int INTERVALO_CAMBIO_DIR = 50; 
+
     public RanaDeFuego(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
+        contadorAcciones = 0;
     }
     
-    //TODO
-
-    public void accionar(){
-        // TODO: cambiar esto
+    public void accionar() {
+        
+        tocandoPiso = false;
+        contadorAcciones++;
+        // Lógica para cambiar de dirección cada INTERVALO_CAMBIO_DIR ticks
+        if (contadorAcciones >= INTERVALO_CAMBIO_DIR ) {
+            contadorAcciones = 0;
+            
+            setEstado(new EstadoEnemigoEstatico(this));
+            
+            int r = RandomGenerator.getDefault().nextInt(2); // 0,1
+            System.out.println(r);
+            switch(r) {
+                case 0: setDireccion('r'); break;
+                case 1: setDireccion('l'); break;
+                //case 2: setDireccion('d'); break;
+            }
+            
+        }
+        aplicarGravedad();
         moverse();
         observer.actualizar();
-        int r = RandomGenerator.getDefault().nextInt();
-        if (r % 3 == 1) setDireccion('r');
-        else if(r % 3 == 2) setDireccion('l');
-    }
-    
-    //a eliminar  copy paste troll amarillo
-    public void setDireccion(char nuevaDireccion) {
-        direccion = nuevaDireccion;
     }
 
+    public void moverse() {
+        if(tocandoPiso && estadoActual.getClaveState() != "frozen"){
+            switch(direccion) {
+                case 'r':{
+                    moverADere();
+                    break;
+                }
+                case 'l':{
+                    moverAIzq();
+                    break;
+                }
+            }
+            setEstado(new EstadoEnemigoCaminando(this));
+        } else if(!tocandoPiso){
+            setEstado(new EstadoEnemigoCayendo(this));
+        }
+        //Si esta hecho bola de nieve no quiero que me cambie el estado nunca, ya que sigue en estado bola de nieve
+            else if(estadoActual.getClaveState() == "frozen"){
+                switch(direccion) {
+                case 'r':{
+                    moverADere();
+                    break;
+                }
+                case 'l':{
+                    moverAIzq();
+                    break;
+                }
+                }
+            } 
+        observer.actualizar();
+        //resetarVelocidad();
+    }
+
+    public void aplicarGravedad() {
+        if(!tocandoPiso){
+            velocidadActual.setSecond(velocidadActual.getSecond() - ConstantesJuego.GRAVEDAD);
+            xyposition.setSecond(xyposition.getSecond() + velocidadActual.getSecond());
+        } 
+        nivel.chequearColisiones(this);
+    }
+    
+    private void moverAIzq(){
+        xyposition.setFirst(xyposition.getFirst()-velocidadActual.getFirst());
+    }
+
+    private void moverADere(){
+        xyposition.setFirst(xyposition.getFirst()+velocidadActual.getFirst());
+    }
+
+    public void saltar(){
+        //puedeSaltar();
+        velocidadActual.setSecond(ConstantesJuego.ALTURA_SALTO);
+        tocandoPiso = false;
+    }
+
+    //private boolean puedeSaltar(){} ESTA COMPLICADO :SKULL
+
+    public void resetarVelocidad() {
+        //todo
+    }
+    
     public void accept(MovibleColisionante colisionante) {
         colisionante.visitEnemigo(this);
     }
 
-    public void moverse() {
-        // TODO
-        if (direccion=='r'){
-            xyposition.setFirst((int)(xyposition.getFirst()+velocidadActual.getFirst()));
-        } 
-        else {
-            xyposition.setFirst((int)(xyposition.getFirst()-velocidadActual.getFirst()));
-        }
-        // para aplicar la gravedad
-        xyposition.setSecond(xyposition.getSecond()-velocidadActual.getSecond());
-        updateEstado();
-        resetarVelocidad();
-        observer.actualizar();
-        nivel.chequearColisiones(this);
-    }
-
-    public void updateEstado() {
-        //todo
-    }
-
-    //visits que no son necesarios implementar 
-    public void visitPowerUp(PowerUp powerUp){}
-
-    public void visitEnemigo(Enemigo enemigo){}
-
-    public void visitProyectil(Proyectil proyectil){}
-
-    public void visitTrampa(Trampa trampa){}
-
-    public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo){}
-
-    public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
-        // TODO
-    }
-
-    public void visitBro(Bro bro) {
-        bro.visitEnemigo(this);
-    }
-
-    public void visitParedDestructible(ParedDestructible paredDestructible) {
-        // TODO
-        if (paredDestructible.getPosition().getFirst()>xyposition.getFirst()){
-            xyposition.setFirst(xyposition.getFirst()-1);
-        }
-        else xyposition.setFirst(xyposition.getFirst()+1);    
-    }
-
-    public void visitEscalera(Escalera escalera) {
-        // TODO
-        int numeroAleatorio = (int) (Math.random() * 2) + 1;
-        if(numeroAleatorio==1){
-            //todo subirEscalera();
-        }
-    }
-
-    public void visitPared(Pared pared) {
-        // TODO
-        if (pared.getPosition().getFirst()>xyposition.getFirst()){
-            xyposition.setFirst(xyposition.getFirst()-1);
-        }
-        else xyposition.setFirst(xyposition.getFirst()+1);
-    }
+    // visits que no son necesarios implementar
+    public void visitPowerUp(PowerUp powerUp) {}
+    public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {}
+    public void visitTrampa(Trampa trampa) {}
+    public void visitProyectil(Proyectil proyectil) {}
+    public void visitEnemigo(Enemigo enemigo) {}
 
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
         // TODO
         plataformaMovil.visitEnemigo(this);
+        tocandoPiso = true;
     }
 
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {
-        // TODO
-        if (plataformaEstatica.getPosition().getSecond()<=xyposition.getSecond()-hitbox[1]+1) {
+        int yPlataforma = plataformaEstatica.getPosition().getSecond();
+        int xPlataforma = plataformaEstatica.getPosition().getFirst();
+        int alturaRana = hitbox[1];
+
+        // Si viene cayendo y toca la parte superior de la plataforma
+        if (velocidadActual.getSecond() < 0 && xyposition.getSecond() >= yPlataforma+20) {
+            // Alinear con la plataforma
+            xyposition.setSecond(yPlataforma + alturaRana);
             velocidadActual.setSecond(0);
-        } 
+            tocandoPiso = true;
+        }
+        // Como la velocidad en y es >0 esta saltando
+        else if(velocidadActual.getSecond() > 0 && xyposition.getSecond() == yPlataforma){
+            // Alineo con la plataforma
+            xyposition.setSecond(yPlataforma + alturaRana);
+            xyposition.setFirst(xPlataforma); //tendria que preguntar de que lado se hace xq alineo
+            velocidadActual.setSecond(0);
+            tocandoPiso = true;
+        }
     }
 
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {
         // TODO
         nivel.eliminarEntidad(plataformaQuebradiza);
+        tocandoPiso = true;
         moverse();
     }
 
-    @Override
-    public void aplicarGravedad() {
-        if(velocidadActual.getSecond()>0){
-            velocidadActual.setSecond(velocidadActual.getSecond()-ConstantesJuego.GRAVEDAD);
+    public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
+        eliminarse();
+        nivel.eliminarEnemigo(this);
+        nivel.eliminarMovibleColisionante(this);
+        //todo lo que involucra ELIMINARSE no corresponde, en todo caso 
+        if(getNivelDeCongelamiento()>=5){
+            setEstado(new EstadoEnemigoCongelado(this));          
+        } else {
+            setEstado(new EstadoEnemigoSemiCongelado(this));
         }
     }
 
-    @Override
-    public void resetarVelocidad() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'resetarVelocidad'");
+    public void visitBro(Bro bro) {
+        // TODO
+        bro.visitEnemigo(this);
+    }
+
+    public void visitParedDestructible(ParedDestructible paredDestructible) {
+        if (paredDestructible.getPosition().getFirst()>xyposition.getFirst()){
+            xyposition.setFirst(xyposition.getFirst()-1);
+            setDireccion('l');
+            moverse();
+        }
+        else {
+            xyposition.setFirst(xyposition.getFirst()+1);
+            setDireccion('r');
+            moverse();
+        }
+    }
+
+ 
+    public void visitEscalera(Escalera escalera) {
+        // TODO
+        int numeroAleatorio = (int) (Math.random() * 2) + 1;
+        if(numeroAleatorio==1){
+            //TODO subirEscalera();
+        }
+    } 
+
+    public void visitPared(Pared pared) {
+        if (pared.getPosition().getFirst()>xyposition.getFirst()){
+            xyposition.setFirst(xyposition.getFirst()-1);
+            setDireccion('l');
+            moverse();
+        }
+        else { 
+            xyposition.setFirst(xyposition.getFirst()+1);
+            setDireccion('r');
+            moverse();
+        }
     }
     
 }
