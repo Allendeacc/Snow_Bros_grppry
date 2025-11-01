@@ -65,12 +65,8 @@ public class TrollAmarillo extends EnemigoCongelable {
         observer.actualizar();
     }
 
-    private void setDireccion(char nuevaDireccion) {
-        direccion = nuevaDireccion;
-    }
-
     public void moverse() {
-        if(tocandoPiso){
+        if(tocandoPiso && estadoActual.getClaveState() != "frozen"){
             switch(direccion) {
                 case 'r':{
                     moverADere();
@@ -82,9 +78,22 @@ public class TrollAmarillo extends EnemigoCongelable {
                 }
             }
             setEstado(new EstadoEnemigoCaminando(this));
-        } else{
+        } else if(!tocandoPiso){
             setEstado(new EstadoEnemigoCayendo(this));
         }
+        //Si esta hecho bola de nieve no quiero que me cambie el estado nunca, ya que sigue en estado bola de nieve
+            else if(estadoActual.getClaveState() == "frozen"){
+                switch(direccion) {
+                case 'r':{
+                    moverADere();
+                    break;
+                }
+                case 'l':{
+                    moverAIzq();
+                    break;
+                }
+                }
+            } 
         observer.actualizar();
         //resetarVelocidad();
     }
@@ -168,8 +177,9 @@ public class TrollAmarillo extends EnemigoCongelable {
         eliminarse();
         nivel.eliminarEnemigo(this);
         nivel.eliminarMovibleColisionante(this);
+        //todo lo que involucra ELIMINARSE no corresponde, en todo caso 
         if(getNivelDeCongelamiento()>=5){
-            setEstado(new EstadoEnemigoCongelado(this));           
+            setEstado(new EstadoEnemigoCongelado(this));          
         } else {
             setEstado(new EstadoEnemigoSemiCongelado(this));
         }

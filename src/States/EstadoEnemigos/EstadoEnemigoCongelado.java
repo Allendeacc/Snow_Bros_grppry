@@ -9,8 +9,12 @@ public class EstadoEnemigoCongelado extends EstadoEnemigo{
     }
 
     public void accionar(){
-        enemigo.aplicarGravedad();
         ((EnemigoCongelable)enemigo).descongelarse();
+    }
+
+    public void moverEnemigoCongelado(){
+        enemigo.aplicarGravedad();
+        enemigo.moverse();
     }
 
     public String getClaveState() {
