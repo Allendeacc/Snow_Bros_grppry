@@ -19,6 +19,7 @@ import Grafica.ConstantesTeclado;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigos.EstadoEnemigoCaminando;
+import States.EstadoEnemigos.EstadoEnemigoCayendo;
 import States.EstadoEnemigos.EstadoEnemigoCongelado;
 import States.EstadoEnemigos.EstadoEnemigoEstatico;
 import States.EstadoEnemigos.EstadoEnemigoSaltando;
@@ -36,44 +37,58 @@ public class DemonioRojo extends EnemigoCongelable {
     }
 
     public void accionar() {
-        tocandoPiso=false;
+        
+        tocandoPiso = false;
         contadorAcciones++;
         // Lógica para cambiar de dirección cada INTERVALO_CAMBIO_DIR ticks
-        if (contadorAcciones >= INTERVALO_CAMBIO_DIR) {
+        if (contadorAcciones >= INTERVALO_CAMBIO_DIR ) {
             contadorAcciones = 0;
-
+            
             setEstado(new EstadoEnemigoEstatico(this));
             
             int r = RandomGenerator.getDefault().nextInt(2); // 0,1
-
+            System.out.println(r);
             switch(r) {
                 case 0: setDireccion('r'); break;
                 case 1: setDireccion('l'); break;
-                //case 2: setDireccion('u'); break;
-                //case 3: setDireccion('d'); break;
+                //case 2: setDireccion('d'); break;
             }
+            
         }
-        
         aplicarGravedad();
         moverse();
         observer.actualizar();
     }
 
-    public void setDireccion(char nuevaDireccion) {
-        direccion = nuevaDireccion;
-    }
-
     public void moverse() {
-        // Movimiento horizontal y vertical según la dirección
-        if(tocandoPiso){
-            setEstado(new EstadoEnemigoCaminando(this));
+        if(tocandoPiso && estadoActual.getClaveState() != "frozen"){
             switch(direccion) {
-                case 'r': moverADere(); break;
-                case 'l': moverAIzq(); break;
-                // case 'u': saltar(); break;
-                // case 'd': 
+                case 'r':{
+                    moverADere();
+                    break;
+                }
+                case 'l':{
+                    moverAIzq();
+                    break;
+                }
             }
+            setEstado(new EstadoEnemigoCaminando(this));
+        } else if(!tocandoPiso){
+            setEstado(new EstadoEnemigoCayendo(this));
         }
+        //Si esta hecho bola de nieve no quiero que me cambie el estado nunca, ya que sigue en estado bola de nieve
+            else if(estadoActual.getClaveState() == "frozen"){
+                switch(direccion) {
+                case 'r':{
+                    moverADere();
+                    break;
+                }
+                case 'l':{
+                    moverAIzq();
+                    break;
+                }
+                }
+            } 
         observer.actualizar();
         //resetarVelocidad();
     }
@@ -88,29 +103,23 @@ public class DemonioRojo extends EnemigoCongelable {
     
     private void moverAIzq(){
         xyposition.setFirst(xyposition.getFirst()-velocidadActual.getFirst());
-        direccion = ConstantesTeclado.IZQUIERDA;
     }
 
     private void moverADere(){
         xyposition.setFirst(xyposition.getFirst()+velocidadActual.getFirst());
-        direccion = ConstantesTeclado.DERECHA;
     }
 
     public void saltar(){
-        if(tocandoPiso){
-            velocidadActual.setSecond(ConstantesJuego.ALTURA_SALTO);
-            tocandoPiso = false;
-            setEstado(new EstadoEnemigoSaltando(this));
-        }
+        //puedeSaltar();
+        velocidadActual.setSecond(ConstantesJuego.ALTURA_SALTO);
+        tocandoPiso = false;
     }
+
+    //private boolean puedeSaltar(){} ESTA COMPLICADO :SKULL
 
     public void resetarVelocidad() {
         //todo
     }
-
-    // public void updateEstado() {
-    //     // TODO
-    // }
     
     public void accept(MovibleColisionante colisionante) {
         colisionante.visitEnemigo(this);
@@ -121,42 +130,40 @@ public class DemonioRojo extends EnemigoCongelable {
     public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {}
     public void visitTrampa(Trampa trampa) {}
     public void visitProyectil(Proyectil proyectil) {}
-
-    public void visitEnemigo(Enemigo enemigo) {
-        if (enemigo.getPosition().getFirst()>xyposition.getFirst()){
-            xyposition.setFirst(xyposition.getFirst()-1);
-            setDireccion('l');
-            moverse();
-        }
-        else {
-            xyposition.setFirst(xyposition.getFirst()+1);
-            setDireccion('r');
-            moverse();
-        }
-    }
+    public void visitEnemigo(Enemigo enemigo) {}
 
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
         // TODO
         plataformaMovil.visitEnemigo(this);
+        tocandoPiso = true;
     }
 
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {
         int yPlataforma = plataformaEstatica.getPosition().getSecond();
-        int alturaTroll = hitbox[1];
+        int xPlataforma = plataformaEstatica.getPosition().getFirst();
+        int alturademonio = hitbox[1];
 
         // Si viene cayendo y toca la parte superior de la plataforma
         if (velocidadActual.getSecond() < 0 && xyposition.getSecond() >= yPlataforma+20) {
             // Alinear con la plataforma
-            xyposition.setSecond(yPlataforma + alturaTroll);
+            xyposition.setSecond(yPlataforma + alturademonio);
             velocidadActual.setSecond(0);
             tocandoPiso = true;
-        }    
-        
+        }
+        // Como la velocidad en y es >0 esta saltando
+        else if(velocidadActual.getSecond() > 0 && xyposition.getSecond() == yPlataforma){
+            // Alineo con la plataforma
+            xyposition.setSecond(yPlataforma + alturademonio);
+            xyposition.setFirst(xPlataforma); //tendria que preguntar de que lado se hace xq alineo
+            velocidadActual.setSecond(0);
+            tocandoPiso = true;
+        }
     }
 
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {
         // TODO
         nivel.eliminarEntidad(plataformaQuebradiza);
+        tocandoPiso = true;
         moverse();
     }
 
@@ -164,10 +171,12 @@ public class DemonioRojo extends EnemigoCongelable {
         eliminarse();
         nivel.eliminarEnemigo(this);
         nivel.eliminarMovibleColisionante(this);
+        //todo lo que involucra ELIMINARSE no corresponde, en todo caso 
         if(getNivelDeCongelamiento()>=5){
-            setEstado(new EstadoEnemigoCongelado(this));           
-        } else {setEstado(new EstadoEnemigoSemiCongelado(this));}
-        //updateEstado(); //todo 
+            setEstado(new EstadoEnemigoCongelado(this));          
+        } else {
+            setEstado(new EstadoEnemigoSemiCongelado(this));
+        }
     }
 
     public void visitBro(Bro bro) {
