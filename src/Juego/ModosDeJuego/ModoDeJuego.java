@@ -40,6 +40,7 @@ public abstract class ModoDeJuego{
     }
 
     public void reiniciarHiloJugador(Bro bro){
+        hiloJugador.destruir();
         hiloJugador = new HiloJugador();
         hiloJugador.setBro(juego.getJugadorActual().getBro());
         hiloJugador.start();

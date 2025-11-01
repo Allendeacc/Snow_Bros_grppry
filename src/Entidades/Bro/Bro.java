@@ -66,8 +66,6 @@ public class Bro extends Entidad implements MovibleColisionante {
                 eliminarse();
             }
             
-            volverAlCheckpoint();
-            
             observer.actualizar();
         }
         
@@ -268,8 +266,9 @@ public class Bro extends Entidad implements MovibleColisionante {
         colisionante.visitBro(this);
     }
 
-    private void volverAlCheckpoint(){
+    public void volverAlCheckpoint(){
         tocandoPiso = true;
+        xyposition = checkpoint.clonePair();
         observer.actualizar();
     }
 
@@ -306,4 +305,5 @@ public class Bro extends Entidad implements MovibleColisionante {
     public boolean getInvulnerable() {return invulnerable; }
 
     public Pair<Integer,Integer> getCheckpoint(){return checkpoint;}
+
 }

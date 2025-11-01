@@ -6,9 +6,11 @@ import Grafica.ConstantesVista;
 public class HiloJugador extends Thread{
 
     private Bro bro;
+    private boolean destruir;
 
     public HiloJugador(){
         bro = null;
+        destruir = false;
     }
 
     public void setBro(Bro bro){
@@ -18,7 +20,7 @@ public class HiloJugador extends Thread{
     public void run(){
         double intervaloAccion = 1000000000/ConstantesVista.FPS;
         double proximoIntervaloAccion = System.nanoTime() + intervaloAccion;
-        while(true){
+        while(!destruir){
             try {
                 bro.accionar();
                 sleep(obtenerTiempoRestante(proximoIntervaloAccion));
@@ -38,5 +40,9 @@ public class HiloJugador extends Thread{
         }
 
         return (long) tiempoRestante;
+    }
+
+    public void destruir(){
+        destruir = true;
     }
 }
