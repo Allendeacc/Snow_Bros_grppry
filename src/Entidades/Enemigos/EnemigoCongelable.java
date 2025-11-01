@@ -2,6 +2,9 @@ package Entidades.Enemigos;
 
 import Entidades.Skin;
 import Juego.Nivel.Nivel;
+import States.EstadoEnemigos.EstadoEnemigoAtacando;
+import States.EstadoEnemigos.EstadoEnemigoEstatico;
+import States.EstadoEnemigos.EstadoEnemigoSemiCongelado;
 
 public abstract class EnemigoCongelable extends Enemigo{
     protected  int nivelDeCongelamiento;
@@ -19,6 +22,12 @@ public abstract class EnemigoCongelable extends Enemigo{
     }
 
     public void descongelarse(){
-        //TODO
+        //FALTA la parte del Timer ...
+        nivelDeCongelamiento --;
+        if(nivelDeCongelamiento == 0){
+            setEstado(new EstadoEnemigoEstatico(this));
+        } else if(estadoActual.getClaveState() == "frozen"){
+            setEstado(new EstadoEnemigoSemiCongelado(this));
+        }
     }
 }

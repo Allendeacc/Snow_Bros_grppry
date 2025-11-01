@@ -1,6 +1,7 @@
 package Juego.Nivel;
 
 public class ConstanteEntidades {
+    //identificadores en algunos casos para nada significativos
     public static final char bro = 'b';
     public static final char bolaDeNieve = 's';
     public static final char demonioRojo = 'd';
@@ -26,4 +27,8 @@ public class ConstanteEntidades {
     public static final char bolaDeFuego = 'g';
     public static final char llamarada = 'l';
     public static final char bomba = 'j';
-}//identificadores en algunos casos para nada significativos
+
+    //constantes para cuando un enemigo es congelado completamente y lo moves con el bro
+    public static final int VELOCIDAD_BOLA_NIEVE_X = 8;
+    public static final int VELOCIDAD_BOLA_NIEVE_Y = 2;
+}

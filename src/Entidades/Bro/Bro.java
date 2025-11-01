@@ -13,6 +13,7 @@ import Entidades.Skin;
 import Grafica.ConstantesTeclado;
 import Juego.ConstantesJuego;
 import Juego.Jugador;
+import Juego.Nivel.ConstanteEntidades;
 import Juego.Nivel.Nivel;
 import States.EstadoEstatico;
 import States.EstadoBro.*;
@@ -141,7 +142,13 @@ public class Bro extends Entidad implements MovibleColisionante {
     }
 
     public void visitEnemigo(Enemigo enemigo){
-        restarVida();
+        if(enemigo.getClaveEstado() == "frozen"){
+            // Si el bro choca con el enemigo congelado sale para la direccion donde mira el bro
+            enemigo.setDireccion(this.getDireccion());
+            enemigo.setVelocidad(ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_X, ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_Y);
+        } else if (enemigo.getClaveEstado() != "semi-frozen"){
+            restarVida();
+        }
     }
 
     public void visitBolaDeNieve(BolaDeNieve boladenieve){}
