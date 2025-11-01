@@ -5,18 +5,26 @@ import Entidades.Skin;
 import Juego.Nivel.Nivel;
 import Visitor.MovibleColisionante;
 
-public class ParedDestructible extends Entidad {
-    //private int vida; TODO
+public class ParedDestructible extends Obstaculo {
+    private int vida; 
 
     public ParedDestructible(int x, int y, Skin skin, Nivel nivel){
         super(x, y, skin, nivel);
-        //vida=3; TODO
+        vida=3; 
     }
 
-    @Override
+    public void restarVida(){
+        if(vida!=0){
+            vida--;
+        }
+    }
+
+    public int getVida(){
+        return vida;
+    }
+
     public void accept(MovibleColisionante colisionante) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'accept'");
+        colisionante.visitParedDestructible(this);
     }
 
 }
