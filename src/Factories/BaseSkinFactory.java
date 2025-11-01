@@ -71,6 +71,8 @@ public class BaseSkinFactory implements SkinFactory{
         Skin res = new Skin();
         res.setTexturas("static-l", raiz+"ranaDeFuego/static_left.png");
         res.setTexturas("static-r", raiz+"ranaDeFuego/static_right.png");
+        res.setTexturas("walking-l", raiz+"ranaDeFuego/walking_left.gif");
+        res.setTexturas("walking-r", raiz+"ranaDeFuego/walking_right.gif");
         return res;
     }
 
@@ -79,6 +81,8 @@ public class BaseSkinFactory implements SkinFactory{
         Skin res = new Skin();
         res.setTexturas("static-l", raiz+"fantasma/static_left.png");
         res.setTexturas("static-r", raiz+"fantasma/static_right.png");
+        res.setTexturas("walking-l", raiz+"fantasma/walking_left.gif");
+        res.setTexturas("walking-r", raiz+"fantsma/walking_right.gif");
         return res;
     }
 
@@ -87,6 +91,8 @@ public class BaseSkinFactory implements SkinFactory{
         Skin res = new Skin();
         res.setTexturas("static-l", raiz+"calabaza/static_left.png");
         res.setTexturas("static-r", raiz+"calabaza/static_right.png");
+        res.setTexturas("walking-l", raiz+"calabaza/walking_left.gif");
+        res.setTexturas("walking-r", raiz+"calabaza/walking_right.gif");
         return res;
     }
 
