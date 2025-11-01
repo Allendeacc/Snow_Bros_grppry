@@ -22,7 +22,7 @@ public class Nivel {
 
     private Bro bro;
     private Piso[] pisos;
-    private List<Entidad> entidadesActivas;
+    private Collection<Entidad> entidadesActivas;
     private SistemaDeColisiones sisColisiones;
     private Collection<MovibleColisionante> moviblesColisionantes;
     private Collection<Enemigo> enemigos;
@@ -42,17 +42,10 @@ public class Nivel {
         this.pisos = pisos;
         this.creadorEntidades = creadorEntidades;
         creadorEntidades.setNivel(this);
-        // DUVI NO ME SAQUES LOS TODO's
         entidadesActivas = new LinkedList<>(); //TODO: charlar sobre si implementar con un HashMap + id para tener O(1) en busquedas y eliminaciones
         moviblesColisionantes = new LinkedList<>(); //TODO: charlar sobre si implementar con un HashMap + id para tener O(1) en busquedas y eliminaciones
         enemigos = new LinkedList<>(); //TODO: charlar sobre si implementar con un HashMap + id para tener O(1) en busquedas y eliminaciones
         enemigosMatables = new LinkedList<>(); //TODO: charlar sobre si implementar con un HashMap + id para tener O(1) en busquedas y eliminaciones
-        hiloEfectosYPowerUps = new HiloEfectosPowerUps();
-        hiloMoviblesColisionantes = new HiloMoviblesColisionantes(this);
-        hiloEnemigos = new HiloEnemigos(this);
-        sisColisiones = new SistemaDeColisiones();
-
-        // quizas se deberia registrar aca el observer (no me acuerdo)
     }
 
     public Bro getBro(){
@@ -112,17 +105,6 @@ public class Nivel {
         if (pisoActual < pisos.length){
             bro.eliminarse();
 
-            entidadesActivas = new LinkedList<>(); 
-            moviblesColisionantes = new LinkedList<>(); 
-            enemigos = new LinkedList<>(); 
-            enemigosMatables = new LinkedList<>(); 
-
-            hiloEfectosYPowerUps = new HiloEfectosPowerUps();
-            hiloMoviblesColisionantes = new HiloMoviblesColisionantes(this);
-            hiloEnemigos = new HiloEnemigos(this);
-
-            sisColisiones = new SistemaDeColisiones();
-
             cargarPiso(pisoActual);
 
             hiloMoviblesColisionantes.start();
@@ -134,6 +116,8 @@ public class Nivel {
     }
 
     private void cargarPiso(int indicePiso){
+        restaurarSistemasPiso();
+
         char[][] mapaPisoActual = pisos[indicePiso].getMapa();
         for (int i = 0; i < mapaPisoActual.length; i++){
             for(int j = 0; j < mapaPisoActual[0].length; j++){
@@ -146,6 +130,7 @@ public class Nivel {
                 }
             }
         }
+        modoDeJuego.reiniciarHiloJugador(bro);
         indicePiso++;
     }
 
@@ -220,5 +205,22 @@ public class Nivel {
 
     public void eliminarPowerUp(PowerUp pU){
         hiloEfectosYPowerUps.eliminarPowerUp(pU);
+    }
+
+    private void restaurarSistemasPiso(){
+        hiloEfectosYPowerUps = new HiloEfectosPowerUps();
+        hiloMoviblesColisionantes = new HiloMoviblesColisionantes(this);
+        hiloEnemigos = new HiloEnemigos(this);
+
+        for (Entidad entidad : entidadesActivas) {
+            entidad.getObserver().eliminarse();
+        }        
+
+        entidadesActivas = new LinkedList<>(); 
+        moviblesColisionantes = new LinkedList<>(); 
+        enemigos = new LinkedList<>(); 
+        enemigosMatables = new LinkedList<>(); 
+
+        sisColisiones = new SistemaDeColisiones();
     }
 }

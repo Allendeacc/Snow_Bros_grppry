@@ -1,6 +1,8 @@
 package Juego.ModosDeJuego;
 
+import Entidades.Bro.Bro;
 import Entidades.Entidad;
+import Hilos.HiloJugador;
 import Juego.*;
 import Juego.Nivel.Nivel;
 import Observers.ObserverEntidad;
@@ -10,10 +12,12 @@ public abstract class ModoDeJuego{
     protected Nivel nivelActual;
     protected CargadorDeNivel cargNivel;
     protected Juego juego;
+    protected HiloJugador hiloJugador;
 
     public ModoDeJuego(Juego juego){
         this.juego=juego;
         cargNivel = new CargadorDeNivel();
+        hiloJugador = new HiloJugador();
     }
 
     public Nivel getNivelActual(){
@@ -33,6 +37,12 @@ public abstract class ModoDeJuego{
 
     public ObserverEntidad registrarEntidad(Entidad entidad){
         return juego.registrarEntidad(entidad);
+    }
+
+    public void reiniciarHiloJugador(Bro bro){
+        hiloJugador = new HiloJugador();
+        hiloJugador.setBro(juego.getJugadorActual().getBro());
+        hiloJugador.start();
     }
 
     public abstract void seGano();

@@ -5,13 +5,12 @@ import Utilities.Pair;
 import Visitor.*;
 import java.util.Collection;
 import java.util.LinkedList;
-import java.util.List;
 
 public class SistemaDeColisiones {
     
     public SistemaDeColisiones(){}
 
-    public Collection<Pair<Colisionable, MovibleColisionante>> detectCollisions(List<Entidad> entidades, Entidad colisionante){
+    public Collection<Pair<Colisionable, MovibleColisionante>> detectCollisions(Collection<Entidad> entidades, Entidad colisionante){
         Collection<Entidad> entidadesClonada = new java.util.LinkedList<>(entidades);
         Collection<Pair<Colisionable, MovibleColisionante>> colisiones = new LinkedList<>();
         for (Entidad entidad : entidadesClonada) {

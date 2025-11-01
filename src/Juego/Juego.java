@@ -5,7 +5,6 @@ import Factories.Alternative1SkinFactory;
 import Factories.BaseSkinFactory;
 import Factories.SkinFactory;
 import Grafica.ControladorGrafica;
-import Hilos.HiloJugador;
 import Juego.ModosDeJuego.*;
 import Observers.ObserverEntidad;
 import Sonido.ReproductorDeSonido;
@@ -15,7 +14,6 @@ public class Juego implements ControladorJuego{
     private ReproductorDeSonido reproductorDeSonido;
     private ModoDeJuego modoDeJuegoActual;
     private Jugador jugadorActual;
-    private HiloJugador hiloJugador;
     private SkinFactory dominioTexturas;
 
     public Juego(ControladorGrafica controladorGrafica){
@@ -25,7 +23,6 @@ public class Juego implements ControladorJuego{
         modoDeJuegoActual = new ModoClasico(this);
         modoDeJuegoActual.getCargadorDeNivel().setSkinFactory(dominioTexturas);
 
-        hiloJugador = new HiloJugador();
         jugadorActual = new Jugador(this);
 
         reproductorDeSonido = new ReproductorDeSonido();
@@ -36,9 +33,6 @@ public class Juego implements ControladorJuego{
 
         modoDeJuegoActual.getNivelActual().setJugadorActual(jugadorActual);
         controladorGrafica.registrarJugador(jugadorActual);
-        
-        hiloJugador.setBro(jugadorActual.getBro());
-        hiloJugador.start();
     }
 
     public void configurar(){
