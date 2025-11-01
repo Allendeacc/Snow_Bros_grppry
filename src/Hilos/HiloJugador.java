@@ -29,6 +29,7 @@ public class HiloJugador extends Thread{
                 e.printStackTrace();
             }
         }
+        bro.eliminarse();
     }
 
     private long obtenerTiempoRestante(double proximoIntervaloAccion){
