@@ -63,7 +63,7 @@ public class Bro extends Entidad implements MovibleColisionante {
             jugador.restarVida();
             invulnerable = true;
             if (jugador.getVidas() == 0) {
-                eliminarse(); // TODO: implementar bien
+                eliminarse();
             }
             
             volverAlCheckpoint();
@@ -148,7 +148,9 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     public void visitBolaDeNieve(BolaDeNieve boladenieve){}
 
-    public void visitBro(Bro bro){}
+    public void visitBro(Bro bro){
+
+    }
 
     public void visitTrampa(Trampa trampa){
         restarVida();
@@ -304,5 +306,4 @@ public class Bro extends Entidad implements MovibleColisionante {
     public boolean getInvulnerable() {return invulnerable; }
 
     public Pair<Integer,Integer> getCheckpoint(){return checkpoint;}
-
 }

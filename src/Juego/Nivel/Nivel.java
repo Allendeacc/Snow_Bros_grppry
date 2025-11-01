@@ -214,7 +214,7 @@ public class Nivel {
 
         for (Entidad entidad : entidadesActivas) {
             entidad.getObserver().eliminarse();
-        }        
+        }
 
         entidadesActivas = new LinkedList<>(); 
         moviblesColisionantes = new LinkedList<>(); 
