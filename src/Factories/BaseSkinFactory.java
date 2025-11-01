@@ -223,7 +223,7 @@ public class BaseSkinFactory implements SkinFactory{
     @Override
     public Skin crearSkinSueloResbaladizo() {
         Skin res = new Skin();
-        res.setTexturas("static-u",raiz+"sueloResbaladizo/sueloResbaladizo.png");
+        res.setTexturas("static-l",raiz+"sueloResbaladizo/sueloResbaladizo.png");
         return res;
     }
 

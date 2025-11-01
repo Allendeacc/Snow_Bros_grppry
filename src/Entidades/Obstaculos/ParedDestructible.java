@@ -1,6 +1,4 @@
 package Entidades.Obstaculos;
-
-import Entidades.Entidad;
 import Entidades.Skin;
 import Juego.Nivel.Nivel;
 import Visitor.MovibleColisionante;
@@ -8,8 +6,8 @@ import Visitor.MovibleColisionante;
 public class ParedDestructible extends Obstaculo {
     private int vida; 
 
-    public ParedDestructible(int x, int y, Skin skin, Nivel nivel){
-        super(x, y, skin, nivel);
+    public ParedDestructible(int x, int y, Skin skin, Nivel nivel, char direccion){
+        super(x, y, skin, nivel, direccion);
         vida=3; 
     }
 
