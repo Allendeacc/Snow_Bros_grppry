@@ -15,6 +15,7 @@ public class EstadoEnemigoSaltando extends EstadoEnemigo{
     public void accionar() {
        if (primero && !enemigo.getTocandoPiso()) {//implementar getTOcandoPiso en enemigos
             enemigo.saltar();//implementar metodo en enemigos
+            primero= false;
         }
         else{
             if(enemigo.getVelocidad().getSecond()<0){
