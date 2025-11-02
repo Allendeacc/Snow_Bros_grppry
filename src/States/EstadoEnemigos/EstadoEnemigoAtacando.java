@@ -1,16 +1,26 @@
 package States.EstadoEnemigos;
 
 import Entidades.Enemigos.Enemigo;
+import Entidades.Enemigos.EnemigoNoCongelable;
 
 public class EstadoEnemigoAtacando extends EstadoEnemigo {
+    private int contadorAcciones;
+    private static final int INTERVALO_CAMBIO_ESTADO = 45; 
     
     public EstadoEnemigoAtacando(Enemigo enemigo){
         super(enemigo);
     }
 
     public void accionar(){
-        enemigo.aplicarGravedad();
-        enemigo.setEstado(new EstadoEnemigoEstatico(enemigo));
+        contadorAcciones++;
+        if (contadorAcciones == 1) {
+            ((EnemigoNoCongelable) enemigo).atacando();//implementar metodo en enemigos q pueden atacar, ver de implementer interfaz
+        }
+        else{
+            if(contadorAcciones>= INTERVALO_CAMBIO_ESTADO){ 
+                enemigo.actualizarEstado();
+            }
+        }
     }
 
     public String getClaveState() {
