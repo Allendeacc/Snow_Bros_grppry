@@ -46,7 +46,7 @@ public class RanaDeFuego extends EnemigoCongelable {
             setEstado(new EstadoEnemigoEstatico(this));
             
             int r = RandomGenerator.getDefault().nextInt(2); // 0,1
-            System.out.println(r);
+            
             switch(r) {
                 case 0: setDireccion('r'); break;
                 case 1: setDireccion('l'); break;

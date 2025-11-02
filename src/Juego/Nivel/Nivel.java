@@ -131,7 +131,6 @@ public class Nivel {
 
                 if (entidad != ' ') {
                     creadorEntidades.createEntity(entidad, j*ConstantesVista.PANEL_ANCHO/mapaPisoActual[0].length, (mapaPisoActual.length-i)*ConstantesVista.PANEL_ALTO/mapaPisoActual.length,'l');
-                    System.out.println(entidad);
                 }
             }
         }
