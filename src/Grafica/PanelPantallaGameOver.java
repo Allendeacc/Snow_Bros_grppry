@@ -29,18 +29,20 @@ public class PanelPantallaGameOver extends PanelVista {
         setSize(ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO);
         setLayout(null);
 
+        
+
         agregarBotonInicio();
         agregarBotonReintentar();
         agregarCampoNombre();
     }
     
     protected void agregarImagenFondo(boolean gano){
-        fondo = new JLabel();
+        if (fondo != null) remove(fondo);
+        
         String motivo = gano ? "gano" : "perdio";
         ImageIcon iconoImagen = new ImageIcon("src/Assets/img/fondos/fondo_pantalla_game_over_"+motivo+".gif");
-        // Image imagenEscalada = iconoImagen.getImage().getScaledInstance(ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO, Image.SCALE_SMOOTH);
-        // Icon iconoImagenEscalada = new ImageIcon(imagenEscalada);
-        fondo.setIcon(iconoImagen);
+        
+        fondo = new JLabel(iconoImagen);
         fondo.setBounds(0, 0, ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO);
         add(fondo);
     }
@@ -175,23 +177,32 @@ public class PanelPantallaGameOver extends PanelVista {
 
     public void displayCondition(boolean gano) {
 
-    // TODO: ingresar un Timer para que los botones aparezcan despues de la animacion
+        // Resetear visibilidad
+        botonInicio.setVisible(false);
+        botonReintentar.setVisible(false);
+        campoNombre.setVisible(false);
 
-    new Timer(DELAY_BOTONES_Y_CAMPO_NOMBRE, new ActionListener() {
-        public void actionPerformed(ActionEvent e) {
-            if (gano) {
-                botonInicio.setBounds((ConstantesVista.PANEL_ANCHO / 2) - 100 ,ConstantesVista.PANEL_ALTO - 90, 200 , 50);
-            } else {
-                botonReintentar.setVisible(true);
+        Timer delayBotones = new Timer(DELAY_BOTONES_Y_CAMPO_NOMBRE, new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                if (gano) {
+                    botonInicio.setBounds((ConstantesVista.PANEL_ANCHO / 2) - 100 ,ConstantesVista.PANEL_ALTO - 90, 200 , 50);
+                    botonReintentar.setVisible(false);
+                } else {
+                    botonReintentar.setVisible(true);
+                    botonInicio.setBounds((ConstantesVista.PANEL_ANCHO / 2) - 200 ,ConstantesVista.PANEL_ALTO - 90, 200 , 50);
+                }
+                if (fondo != null) {
+                    remove(fondo);
+                }
+                botonInicio.setVisible(true);
+                campoNombre.setVisible(true);       
             }
-            if (fondo != null) {
-                remove(fondo);
-            }
-            botonInicio.setVisible(true);
-            campoNombre.setVisible(true);
-        }
-    }).start();
-        // TODO-FIX: si el gif ya fue cargado, no se reinicia su animacion; buscar solucion 
+        });
+        delayBotones.setRepeats(false);
+        delayBotones.start();
+        
+        // TODO: Solucionar el problema de que el fondo no se actualiza correctamente al volver a cargar una pantalla de game over
         agregarImagenFondo(gano);
+
     }
 }

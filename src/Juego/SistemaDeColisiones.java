@@ -3,15 +3,18 @@ package Juego;
 import Entidades.Entidad;
 import Utilities.Pair;
 import Visitor.*;
+
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedList;
+import java.util.Map;
 
 public class SistemaDeColisiones {
     
     public SistemaDeColisiones(){}
 
-    public Collection<Pair<Colisionable, MovibleColisionante>> detectCollisions(Collection<Entidad> entidades, Entidad colisionante){
-        Collection<Entidad> entidadesClonada = new java.util.LinkedList<>(entidades);
+    public Collection<Pair<Colisionable, MovibleColisionante>> detectCollisions(Map<Integer,Entidad> entidades, Entidad colisionante){
+        Collection<Entidad> entidadesClonada = new ArrayList<>(entidades.values());
         Collection<Pair<Colisionable, MovibleColisionante>> colisiones = new LinkedList<>();
         for (Entidad entidad : entidadesClonada) {
             if (entidad!=colisionante && seSuperponenAnticipado(entidad, (MovibleColisionante)colisionante)) colisiones.add(new Pair<>((Colisionable) entidad, (MovibleColisionante)colisionante));

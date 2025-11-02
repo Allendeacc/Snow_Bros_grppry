@@ -3,7 +3,11 @@ package Hilos;
 import Grafica.ConstantesVista;
 import Juego.Nivel.Nivel;
 import Visitor.MovibleColisionante;
+
+import java.util.ArrayList;
 import java.util.Collection;
+
+import Entidades.Entidad;
 
 public class HiloMoviblesColisionantes extends Thread{
     
@@ -19,9 +23,9 @@ public class HiloMoviblesColisionantes extends Thread{
     @Override
     public void run(){
         while(!destruir){
-            Collection<MovibleColisionante> movibles = new java.util.ArrayList<>(nivel.getMovibleColisionantes());
+            Collection<MovibleColisionante> movibles = new ArrayList<>(nivel.getMovibleColisionantes().values());
             for (MovibleColisionante movibleColisionante : movibles){
-                if(!nivel.getEnemigos().contains(movibleColisionante) && !durmiendo){
+                if(!nivel.getEnemigos().containsKey(((Entidad)movibleColisionante).getID()) && !durmiendo){
                     movibleColisionante.accionar();
                     movibleColisionante.aplicarGravedad();
                 }

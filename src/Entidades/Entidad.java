@@ -17,6 +17,7 @@ public abstract class Entidad implements Colisionable {
     protected char direccion;
     protected EstadoEntidad estadoActual;
     protected boolean tocandoPiso;
+    protected int ID;
 
     public Entidad(int x, int y, Skin skin, Nivel nivel){
         xyposition = new Pair<>(x,y);
@@ -76,5 +77,13 @@ public abstract class Entidad implements Colisionable {
 
     public void setTocandoPiso(boolean tocandoPiso){
         this.tocandoPiso = tocandoPiso;
+    }
+
+    public void setID(int id){
+        this.ID = id;
+    }
+
+    public int getID(){
+        return ID;
     }
 }

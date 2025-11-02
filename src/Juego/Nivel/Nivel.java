@@ -14,19 +14,18 @@ import Juego.ModosDeJuego.ModoDeJuego;
 import Juego.SistemaDeColisiones;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
-import java.util.Collection;
-import java.util.LinkedList;
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 public class Nivel {
 
     private Bro bro;
     private Piso[] pisos;
-    private Collection<Entidad> entidadesActivas;
     private SistemaDeColisiones sisColisiones;
-    private Collection<MovibleColisionante> moviblesColisionantes;
-    private Collection<Enemigo> enemigos;
-    private Collection<Enemigo> enemigosMatables;
+    private Map<Integer, Entidad> entidadesActivas;
+    private Map<Integer, MovibleColisionante> moviblesColisionantes;
+    private Map<Integer, Enemigo> enemigos;
+    private Map<Integer, Enemigo> enemigosMatables;
     private CreadorEntidades creadorEntidades;
     private HiloMoviblesColisionantes hiloMoviblesColisionantes;
     private HiloEfectosPowerUps hiloEfectosYPowerUps;
@@ -44,10 +43,10 @@ public class Nivel {
         this.pisos = pisos;
         this.creadorEntidades = creadorEntidades;
         creadorEntidades.setNivel(this);
-        entidadesActivas = new LinkedList<>(); //TODO: charlar sobre si implementar con un HashMap + id para tener O(1) en busquedas y eliminaciones
-        moviblesColisionantes = new LinkedList<>(); //TODO: charlar sobre si implementar con un HashMap + id para tener O(1) en busquedas y eliminaciones
-        enemigos = new LinkedList<>(); //TODO: charlar sobre si implementar con un HashMap + id para tener O(1) en busquedas y eliminaciones
-        enemigosMatables = new LinkedList<>(); //TODO: charlar sobre si implementar con un HashMap + id para tener O(1) en busquedas y eliminaciones
+        entidadesActivas = new HashMap<>();
+        moviblesColisionantes = new HashMap<>();
+        enemigos = new HashMap<>();
+        enemigosMatables = new HashMap<>();
     }
 
     public Bro getBro(){
@@ -55,18 +54,18 @@ public class Nivel {
     }
 
     public void eliminarEntidad(Entidad entidad) {
-        entidadesActivas.remove(entidad);
+        entidadesActivas.remove(entidad.getID());
     }
 
     public void eliminarMovibleColisionante(MovibleColisionante movibleColisionante){
-        moviblesColisionantes.remove(movibleColisionante);
+        moviblesColisionantes.remove(((Entidad)movibleColisionante).getID());
     }
 
     public void eliminarEnemigo(Enemigo enemigo){
         // Si tenemos multiples hilos que se ejecutan (movibles y enemigos) para eliminar un enemigo (sin importar que sea el ultimo que lo comunique)
         synchronized(lock){
-            enemigos.remove(enemigo);
-            enemigosMatables.remove(enemigo);
+            enemigos.remove(enemigo.getID());
+            enemigosMatables.remove(enemigo.getID());
             lock.notifyAll();
         }
         if(enemigos.isEmpty()){
@@ -74,24 +73,24 @@ public class Nivel {
         }
     }
 
-    public void agregarMovibleColisionante(MovibleColisionante movibleColisionante){
-        moviblesColisionantes.add(movibleColisionante);
+    public void agregarMovibleColisionante(MovibleColisionante movibleColisionante, int id){
+        moviblesColisionantes.put(id, movibleColisionante);
     }
 
-    public void agregarEntidad(Entidad entidad){
-        entidadesActivas.add(entidad);
-        entidad.setObserver(modoDeJuego.registrarEntidad(entidad));
+    public void agregarEntidad(Entidad entidad, int id){
+        entidadesActivas.put(id, entidad);
+        entidad.setObserver(modoDeJuego.registrarEntidad(entidad)); // chequear si hace falta el setObserver (creo que lo llama grafica ya)
     }
 
-    public void agregarEnemigo(Enemigo enemigo){
-        enemigos.add(enemigo);
+    public void agregarEnemigo(Enemigo enemigo, int id){
+        enemigos.put(id, enemigo);
         /*if (enemigos.size() == 1){
             renaudarHiloEnemigos();; // si la coleccion poseia 0 elementos (antes añadimos uno) despierta al hilo;
         }*/
     }
 
-    public void agregarEnemigoMatable(Enemigo enemigo){
-        enemigosMatables.add(enemigo);
+    public void agregarEnemigoMatable(Enemigo enemigo, int id){
+        enemigosMatables.put(id, enemigo);
     }
 
     public void agregarEfecto(Efecto efecto){
@@ -118,7 +117,6 @@ public class Nivel {
     }
 
     private void cargarPiso(int indicePiso){
-        // TODO: restaurarSistemasPiso, reiniciarHiloJugadory destruirHilos solo deberian sucedeer si no es el primer piso
         if (indicePiso != 0){
             destruirHilos();
             modoDeJuego.destruirHiloJugador();     
@@ -133,6 +131,7 @@ public class Nivel {
 
                 if (entidad != ' ') {
                     creadorEntidades.createEntity(entidad, j*ConstantesVista.PANEL_ANCHO/mapaPisoActual[0].length, (mapaPisoActual.length-i)*ConstantesVista.PANEL_ALTO/mapaPisoActual.length,'l');
+                    System.out.println(entidad);
                 }
             }
         }
@@ -140,11 +139,11 @@ public class Nivel {
         indicePiso++;
     }
 
-    public Collection<Enemigo> getEnemigos(){
+    public Map<Integer, Enemigo> getEnemigos(){
         return enemigos;
     }
 
-    public Collection<Entidad> getEntidades(){
+    public Map<Integer, Entidad> getEntidades(){
         return entidadesActivas;
     }
 
@@ -201,7 +200,7 @@ public class Nivel {
         hiloMoviblesColisionantes.reanudar();
     }
 
-    public Collection<MovibleColisionante> getMovibleColisionantes(){
+    public Map<Integer, MovibleColisionante> getMovibleColisionantes(){
         return moviblesColisionantes;
     }
 
@@ -218,16 +217,18 @@ public class Nivel {
         hiloMoviblesColisionantes = new HiloMoviblesColisionantes(this);
         hiloEnemigos = new HiloEnemigos(this);
 
-        for (Entidad entidad : entidadesActivas) {
+        for (Entidad entidad : entidadesActivas.values()) {
             entidad.getObserver().eliminarse();
         }
 
-        entidadesActivas = new LinkedList<>(); 
-        moviblesColisionantes = new LinkedList<>(); 
-        enemigos = new LinkedList<>(); 
-        enemigosMatables = new LinkedList<>(); 
+        entidadesActivas = new HashMap<>(); 
+        moviblesColisionantes = new HashMap<>(); 
+        enemigos = new HashMap<>(); 
+        enemigosMatables = new HashMap<>(); 
 
         sisColisiones = new SistemaDeColisiones();
+
+        creadorEntidades.resetearSiguienteID();
     }
 
     public void destruirHilos(){

@@ -2,6 +2,7 @@ package Hilos;
 
 import Entidades.Enemigos.Enemigo;
 
+import java.util.ArrayList;
 import java.util.Collection;
 
 import Grafica.ConstantesVista;
@@ -22,7 +23,7 @@ public class HiloEnemigos extends Thread{
     public void run(){
         while(!destruir){
                 if (!durmiendo) {
-                    Collection<Enemigo> enemigos = new java.util.ArrayList<>(nivel.getEnemigos());
+                    Collection<Enemigo> enemigos = new ArrayList<>(nivel.getEnemigos().values());
                     for(Enemigo enemigo : enemigos){
                         enemigo.accionar();
                     }

@@ -42,7 +42,6 @@ public class Juego implements ControladorJuego{
     public void reiniciar() {
         jugadorActual.reiniciar();
         modoDeJuegoActual.reiniciarNivel();
-        iniciar();
     }
 
     public void cambiarModoDeJuego(int modo) {
