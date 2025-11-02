@@ -39,8 +39,7 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
         
         configurarVentana();
         registrarOyenteVentana();
-        //accionarPantallaPrincipal();
-        mostrarPantallaGameOver(true);
+        accionarPantallaPrincipal();
 
         GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
         try {
