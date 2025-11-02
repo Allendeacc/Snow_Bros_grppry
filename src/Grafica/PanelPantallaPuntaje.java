@@ -18,7 +18,7 @@ import Utilities.Pair;
 
 public class PanelPantallaPuntaje extends PanelVista{
 
-    private static final int TAMANIO_FUENTE = 24;
+    private static final int TAMANIO_FUENTE = 23;
     private static final Color COLOR_FUENTE =  Color.GRAY;
 
     private JLabel fondo;
@@ -88,8 +88,8 @@ public class PanelPantallaPuntaje extends PanelVista{
 
     private void cargarRankingActual(){
         Pair<String, Integer>[] rankingClasico = ranking[0].getTopHighScore();
-        Pair<String, Integer>[] rankingSupervivencia = ranking[0].getTopHighScore();
-        Pair<String, Integer>[] rankingContrarreloj = ranking[0].getTopHighScore();
+        Pair<String, Integer>[] rankingSupervivencia = ranking[1].getTopHighScore();
+        Pair<String, Integer>[] rankingContrarreloj = ranking[2].getTopHighScore();
         labelClasico.setText(
                             "1. "+rankingClasico[0].getFirst()+" - "+rankingClasico[0].getSecond()+"\n"+
                             "2. "+rankingClasico[1].getFirst()+" - "+rankingClasico[1].getSecond()+"\n"+

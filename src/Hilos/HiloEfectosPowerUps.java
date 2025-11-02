@@ -10,9 +10,11 @@ public class HiloEfectosPowerUps extends Thread{
     private Collection<Efecto> efectos;
     private Collection<PowerUp> powerUps;
     private boolean durmiendo;
+    private boolean destruir;
 
     public HiloEfectosPowerUps(){
         durmiendo = true;
+        destruir = false;
         efectos = new CopyOnWriteArrayList<>();
         powerUps = new CopyOnWriteArrayList<>();
     }
@@ -20,7 +22,7 @@ public class HiloEfectosPowerUps extends Thread{
     public void run(){
         double intervaloAccion = 1000000000/ConstantesVista.FPS;
         double proximoIntervaloAccion = System.nanoTime() + intervaloAccion;
-        while(true){
+        while(!destruir){
             try {
                 if (efectos.isEmpty() && powerUps.isEmpty()) {
                     durmiendo = true; 
@@ -75,6 +77,16 @@ public class HiloEfectosPowerUps extends Thread{
     public void eliminarPowerUp(PowerUp powerUp){
         powerUps.remove(powerUp);
         powerUp.eliminarse();
+    }
+
+    public void destruir(){
+        destruir = true;
+        if (durmiendo) {
+            durmiendo = false; 
+            synchronized (this) {
+                notify(); //despertar hilo en caso de estar durmiendo
+            }
+        }
     }
 
     private long obtenerTiempoRestante(double proximoIntervaloAccion){

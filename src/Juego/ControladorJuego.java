@@ -10,4 +10,7 @@ public interface ControladorJuego {
     public void seleccionarNivel(int nivel);
     public void addTecla(char tecla);
     public void removeTecla(char tecla);
+    public void setNombreJugador(String nombre);
+    public int getNroModoDeJuegoActual();
+    public Jugador getJugadorActual();
 }

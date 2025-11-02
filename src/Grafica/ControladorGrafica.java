@@ -16,10 +16,12 @@ public interface ControladorGrafica {
 
     public void mostrarPantallaNivel();  // tiene sentido que juego acceda a esto?
 
-    public void mostrarPantallaGameOver();
+    public void mostrarPantallaGameOver(boolean gano);
 
     public ObserverEntidad registrarEntidad(Entidad entidad);
 
     public Observer registrarJugador(Jugador jugador);
+
+    public void limpiarPantallaNivel();
 
 }

@@ -1,5 +1,7 @@
 package Grafica;
 
+import Juego.Jugador;
+
 public interface ControladorVistas {
     public void accionarInicioJuego();
 
@@ -16,4 +18,8 @@ public interface ControladorVistas {
     public void cambiarModoJuego(int modo);
 
     public void reintentarNivel();
+
+    public void setNombreJugador(String nombre);
+
+    public void actualizarRanking();
 }

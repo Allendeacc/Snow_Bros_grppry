@@ -8,7 +8,7 @@ public class ModoContrarreloj extends ModoDeJuego{
     private int cronometro;
 
     public ModoContrarreloj(Juego juego) {
-        super(juego);
+        super(juego, 2);
         cronometro = ConstantesJuego.TIEMPO_CONTRARRELOJ;
     }
 

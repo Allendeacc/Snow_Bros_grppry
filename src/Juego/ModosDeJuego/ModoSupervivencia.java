@@ -8,7 +8,7 @@ public class ModoSupervivencia extends ModoDeJuego{
     private int puntajeMaximo;
 
     public ModoSupervivencia(Juego juego) {
-        super(juego);
+        super(juego, 1);
         puntajeMaximo = ConstantesJuego.PUNTAJE_A_CONSEGUIR_SUPERVIVENCIA;
     }
 

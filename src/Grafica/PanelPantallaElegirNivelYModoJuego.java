@@ -188,7 +188,7 @@ public class PanelPantallaElegirNivelYModoJuego extends PanelVista{
     }
 
     protected void registrarOyentesBotonesModoJuego(){
-        // El modo se define como 0 => Clasico, 1 => Contrarreloj, 2 => Supervivencia
+        // El modo se define como 0 => Clasico, 1 => Supervivencia, 2 => Contrarreloj
         int modo = 0;
         for (JToggleButton boton : botonesModoJuego) {
             int indiceModo = modo;

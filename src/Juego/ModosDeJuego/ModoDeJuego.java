@@ -13,8 +13,9 @@ public abstract class ModoDeJuego{
     protected CargadorDeNivel cargNivel;
     protected Juego juego;
     protected HiloJugador hiloJugador;
+    protected int nroModo;
 
-    public ModoDeJuego(Juego juego){
+    public ModoDeJuego(Juego juego, int nroModo){
         this.juego=juego;
         cargNivel = new CargadorDeNivel();
         hiloJugador = new HiloJugador();
@@ -31,6 +32,10 @@ public abstract class ModoDeJuego{
         return nivelActual;
     }
 
+    public void reiniciarNivel(){
+        cargarNivel(nivelActual.getNumeroDeNivel());
+    }
+
     public CargadorDeNivel getCargadorDeNivel(){
         return cargNivel;
     }
@@ -39,10 +44,17 @@ public abstract class ModoDeJuego{
         return juego.registrarEntidad(entidad);
     }
 
-    public void reiniciarHiloJugador(Bro bro){
+    public int getNroModo(){
+            return nroModo;
+        }
+
+    public void destruirHiloJugador(){
         hiloJugador.destruir();
+    }
+
+    public void iniciarHiloJugador(Bro bro){
         hiloJugador = new HiloJugador();
-        hiloJugador.setBro(juego.getJugadorActual().getBro());
+        hiloJugador.setBro(bro);
         hiloJugador.start();
     }
 

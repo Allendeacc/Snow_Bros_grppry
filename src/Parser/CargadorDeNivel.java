@@ -66,7 +66,7 @@ public class CargadorDeNivel {
             }
 
             Piso[] pisosParametro = pasarLinkedListAArray(pisos);
-            nivelCargado = new Nivel(pisosParametro, creadorEntidades);
+            nivelCargado = new Nivel(pisosParametro, creadorEntidades, nroDeNivel);
 
         } catch (IOException ex) {
             ex.printStackTrace();

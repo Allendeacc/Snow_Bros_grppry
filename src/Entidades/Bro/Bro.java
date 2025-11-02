@@ -16,8 +16,6 @@ import Juego.ConstantesJuego;
 import Juego.Jugador;
 import Juego.Nivel.ConstanteEntidades;
 import Juego.Nivel.Nivel;
-import States.EstadoEntidad;
-import States.EstadoEstatico;
 import States.EstadoBro.*;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;

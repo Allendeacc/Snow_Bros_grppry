@@ -74,7 +74,18 @@ public class Jugador{
         bro.setJugadorActual(this);
     }
 
+    public void setNombre(String nombre){
+        this.nombre = nombre;
+    }
+
     public void setObserverJugador(ObserverJugador observerJugador){
         this.observerJugador = observerJugador;
+    }
+
+    public void reiniciar(){
+        vidas = 3;
+        puntaje = 0;
+        observerVida.actualizar();
+        observerJugador.actualizar();
     }
 }

@@ -39,7 +39,8 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
         
         configurarVentana();
         registrarOyenteVentana();
-        accionarPantallaPrincipal();
+        //accionarPantallaPrincipal();
+        mostrarPantallaGameOver(true);
 
         GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
         try {
@@ -54,6 +55,7 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
     
     protected void configurarVentana(){
         ventana = new JFrame("Snow Bros");
+        //TODO: setear icono de la ventana
         ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         ventana.setResizable(true);
         ventana.setSize(ConstantesVista.VENTANA_ANCHO, ConstantesVista.VENTANA_ALTO);
@@ -170,8 +172,9 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
         refrescar();
     }
 
-    public void mostrarPantallaGameOver(){
+    public void mostrarPantallaGameOver(boolean gano){
         panelActual = panelPantallaGameOver;
+        panelPantallaGameOver.displayCondition(gano);
         ventana.setContentPane(panelPantallaGameOver);
         
         refrescar();
@@ -191,5 +194,20 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
 
     public void reintentarNivel(){
         juego.reiniciar();
+    }
+
+    public void limpiarPantallaNivel(){
+        // TODO: por alguna razon esto no funciona bien
+        // y los elementos viejos siguen apareciendo  (a veces)
+        panelNivel.removeAll();
+        panelNivel = new PanelPantallaNivel(this);
+    }
+
+    public void actualizarRanking(){
+        panelPuntaje.actualizarRanking(juego.getNroModoDeJuegoActual(), juego.getJugadorActual());
+    }
+
+    public void setNombreJugador(String nombre){
+        juego.setNombreJugador(nombre);
     }
 }

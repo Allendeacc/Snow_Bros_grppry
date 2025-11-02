@@ -40,14 +40,16 @@ public class Juego implements ControladorJuego{
     }
 
     public void reiniciar() {
-        // TODO Auto-generated method stub
+        jugadorActual.reiniciar();
+        modoDeJuegoActual.reiniciarNivel();
+        iniciar();
     }
 
     public void cambiarModoDeJuego(int modo) {
         switch (modo) {
             case 0: {modoDeJuegoActual = new ModoClasico(this); break;}
-            case 1: {modoDeJuegoActual = new ModoContrarreloj(this); break;}
-            case 2: {modoDeJuegoActual = new ModoSupervivencia(this); break;}
+            case 1: {modoDeJuegoActual = new ModoSupervivencia(this); break;}
+            case 2: {modoDeJuegoActual = new ModoContrarreloj(this); break;}
         }
     }
 
@@ -80,12 +82,11 @@ public class Juego implements ControladorJuego{
     }
 
     public void mostrarSeGano(){
-        // llama a la grafica para q muestre la pantalla de cuando se gana
+        controladorGrafica.mostrarPantallaGameOver(true);
     }
 
     public void mostrarSePerdio(){
-        controladorGrafica.mostrarPantallaGameOver();
-        System.out.println("perdio");
+        controladorGrafica.mostrarPantallaGameOver(false);
     }
 
     public void addTecla(char tecla){
@@ -94,5 +95,22 @@ public class Juego implements ControladorJuego{
 
     public void removeTecla(char tecla){
         jugadorActual.getBro().removeATeclas(tecla);
+    }
+
+    public void limpiarPantallaNivel(){
+        // limpia la pantalla del nivel antes de mostrar el game over
+        // para evitar que queden entidades visibles en el fondo si
+        // se vuelve al menu principal y se inicia un nivel
+
+        // no funciona bien :/ (chequear Grafica.java)
+        controladorGrafica.limpiarPantallaNivel();
+    }
+
+    public void setNombreJugador(String nombre){
+        jugadorActual.setNombre(nombre);
+    }
+
+    public int getNroModoDeJuegoActual(){
+        return modoDeJuegoActual.getNroModo();
     }
 }

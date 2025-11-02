@@ -34,10 +34,12 @@ public class Nivel {
     private int pisoActual;
     private ModoDeJuego modoDeJuego;
     private HiloEnemigos hiloEnemigos;
+    private int nroDeNivel;
 
     private final Object lock = new Object();
 
-    public Nivel(Piso[] pisos, CreadorEntidades creadorEntidades){
+    public Nivel(Piso[] pisos, CreadorEntidades creadorEntidades, int numeroDeNivel) {
+        nroDeNivel = numeroDeNivel;
         pisoActual = 0;
         this.pisos = pisos;
         this.creadorEntidades = creadorEntidades;
@@ -116,8 +118,12 @@ public class Nivel {
     }
 
     private void cargarPiso(int indicePiso){
+        // TODO: restaurarSistemasPiso, reiniciarHiloJugadory destruirHilos solo deberian sucedeer si no es el primer piso
+        if (indicePiso != 0){
+            destruirHilos();
+            modoDeJuego.destruirHiloJugador();     
+        }
         restaurarSistemasPiso();
-
         char[][] mapaPisoActual = pisos[indicePiso].getMapa();
         for (int i = 0; i < mapaPisoActual.length; i++){
             for(int j = 0; j < mapaPisoActual[0].length; j++){
@@ -130,7 +136,7 @@ public class Nivel {
                 }
             }
         }
-        modoDeJuego.reiniciarHiloJugador(bro);
+        modoDeJuego.iniciarHiloJugador(bro);
         indicePiso++;
     }
 
@@ -222,5 +228,15 @@ public class Nivel {
         enemigosMatables = new LinkedList<>(); 
 
         sisColisiones = new SistemaDeColisiones();
+    }
+
+    public void destruirHilos(){
+        hiloEnemigos.destruir();
+        hiloMoviblesColisionantes.destruir();
+        hiloEfectosYPowerUps.destruir();
+    }
+
+    public int getNumeroDeNivel(){
+        return nroDeNivel;
     }
 }

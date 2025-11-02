@@ -43,8 +43,8 @@ public class Ranking {
 
                 for (posicionNuevoHighScore = 0; 0<topHighScore.length && puntaje<topHighScore[posicionNuevoHighScore].getSecond(); posicionNuevoHighScore++);
 
-                for (int index = topHighScore.length - 1; index>posicionNuevoHighScore;) {
-                    topHighScore[index+1] = topHighScore[index];
+                for (int index = topHighScore.length - 1; index>posicionNuevoHighScore; index--){
+                    topHighScore[index] = topHighScore[index-1];
                 }
 
                 topHighScore[posicionNuevoHighScore] = nuevoHighScore;

@@ -5,27 +5,26 @@ import Juego.Juego;
 public class ModoClasico extends ModoDeJuego{
 
     public ModoClasico(Juego juego) {
-        super(juego);
+        super(juego, 0);
     }
 
     @Override
     public void seGano() {
+        hiloJugador.destruir();
+        nivelActual.destruirHilos();
+        juego.limpiarPantallaNivel();
         juego.mostrarSeGano();
-        nivelActual.detenerHiloEnemigos();
-        nivelActual.detenerHiloMoviblesColisionantes();
     }
 
-    @Override
     public void sePerdio() {
-        juego.mostrarSePerdio();
-        nivelActual.detenerHiloEnemigos();
-        nivelActual.detenerHiloMoviblesColisionantes();
+        hiloJugador.destruir();
+        nivelActual.destruirHilos();
+        juego.limpiarPantallaNivel();
+        juego.mostrarSePerdio();  
     }
 
-    @Override
     public void noQuedanEnemigosVivos() {
         nivelActual.siguientePiso();
-        System.out.println("siguiente piso");
     }
     
 }

@@ -11,6 +11,7 @@ public class HiloEnemigos extends Thread{
     
     private Nivel nivel;
     private boolean durmiendo;
+    private boolean destruir;
 
     public HiloEnemigos(Nivel nivel){
         this.nivel = nivel;
@@ -19,7 +20,7 @@ public class HiloEnemigos extends Thread{
 
     @Override
     public void run(){
-        while(true){
+        while(!destruir){
                 if (!durmiendo) {
                     Collection<Enemigo> enemigos = new java.util.ArrayList<>(nivel.getEnemigos());
                     for(Enemigo enemigo : enemigos){
@@ -53,6 +54,10 @@ public class HiloEnemigos extends Thread{
 
     public void reanudar(){ 
         durmiendo = false;
+    }
+
+    public void destruir(){
+        destruir = true;
     }
     
 }
