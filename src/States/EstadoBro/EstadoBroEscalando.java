@@ -2,8 +2,6 @@ package States.EstadoBro;
 
 import Entidades.Bro.Bro;
 import Grafica.ConstantesTeclado;
-import States.EstadoEstatico;
-import Utilities.Pair;
 
 public class EstadoBroEscalando extends EstadoBro{
 

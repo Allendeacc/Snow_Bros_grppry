@@ -12,6 +12,7 @@ import Entidades.Plataformas.PlataformaMovil;
 import Entidades.Plataformas.PlataformaQuebradiza;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
+import Grafica.ConstantesVista;
 import Entidades.Skin;
 import Juego.ConstantesJuego;
 import Juego.Nivel.ConstanteEntidades;
@@ -25,16 +26,21 @@ public class TrollAmarillo extends EnemigoCongelable implements Saltante{
     public TrollAmarillo(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
         estadoActual= new EstadoEnemigoEstatico(this);
+        hitbox = new int[]{ConstantesVista.TAMANIO_TILES*2/3, ConstantesVista.TAMANIO_TILES};
     }
 
     public void actualizarEstado(){
         if(!estadoInterrumpido && tocandoPiso){
-            int r = RandomGenerator.getDefault().nextInt(3);
-            switch (r){
-                case 0:{setEstado(new EstadoEnemigoEstatico(this)); break;}
-                case 1:{setEstado(new EstadoEnemigoCaminando(this)); break;}
-                case 2:{setEstado(new EstadoEnemigoSaltando(this)); break;}
-            }// Estados posibles del troll, que puede acceder en condiciones normales
+            if(getClaveEstado() == "static"){
+                int r = RandomGenerator.getDefault().nextInt(2);
+                switch (r){
+                    case 0:{setEstado(new EstadoEnemigoCaminando(this)); break;}
+                    case 1:{setEstado(new EstadoEnemigoSaltando(this)); break;}
+                }// Estados posibles del troll, que puede acceder en condiciones normales
+            }
+            else{
+                setEstado(new EstadoEnemigoEstatico(this));
+            }
         }
         else if(!tocandoPiso){
             setEstado(new EstadoEnemigoCayendo(this));
@@ -78,9 +84,6 @@ public class TrollAmarillo extends EnemigoCongelable implements Saltante{
         if(!tocandoPiso){
             velocidadActual.setSecond(velocidadActual.getSecond() - ConstantesJuego.GRAVEDAD);
             xyposition.setSecond(xyposition.getSecond() + velocidadActual.getSecond());
-            /*if(getClaveEstado() != "falling" && getClaveEstado() != "static"){
-                setEstado(new EstadoEnemigoCayendo(this));
-            }*/
         }
         nivel.chequearColisiones(this);
     }
@@ -95,8 +98,7 @@ public class TrollAmarillo extends EnemigoCongelable implements Saltante{
 
     public void saltar(){
         //puedeSaltar();
-        velocidadActual.setSecond(ConstantesJuego.ALTURA_SALTO + 5);//ver que quede para 1 plataforma
-        tocandoPiso = false;
+        velocidadActual.setSecond(ConstantesJuego.ALTURA_SALTO);//ver que quede para 1 plataforma
     }
 
     //private boolean puedeSaltar(){} ESTA COMPLICADO :SKULL
