@@ -80,6 +80,18 @@ public class Moghera extends Jefe implements Saltante{
     }
 
     @Override
+    public void moverse() {
+        if(!tocandoPiso){
+            setEstado(new EstadoEnemigoCayendo(this));
+        }
+    }
+
+    public void saltar(){
+        //puedeSaltar();
+        velocidadActual.setSecond(ConstantesJuego.ALTURA_SALTO);//ver que quede para 1 plataforma
+    }
+
+    @Override
     public void visitPowerUp(PowerUp powerUp) {}
     @Override
     public void visitEnemigo(Enemigo enemigo) {}
@@ -149,18 +161,6 @@ public class Moghera extends Jefe implements Saltante{
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'visitPlataformaQuebradiza'");
-    }
-
-    @Override
-    public void saltar() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'saltar'");
-    }
-
-    @Override
-    public void moverse() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'moverse'");
     }
 
     @Override
