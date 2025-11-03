@@ -10,20 +10,8 @@ public class Llamarada extends Proyectil {
         super(x, y, skin, nivel, direccion);
     }
 
-     public void moverse(float velocidad){
-        this.velocidadActual = velocidad;
-        if(direccion== 'l'){
-            xyposition.setFirst(xyposition.getFirst()-(int)velocidad);
-        }
-        else{
-            xyposition.setFirst(xyposition.getFirst()+(int)velocidad);
-        }
-        
-       observer.actualizar();
-    }
-
     public void accionar(){
-        //TODO
+        moverse();
     }
 
     @Override

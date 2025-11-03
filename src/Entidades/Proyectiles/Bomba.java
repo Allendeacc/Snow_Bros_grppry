@@ -10,24 +10,8 @@ public class Bomba extends Proyectil{
         super(x,y,skin,nivel,direccion);
     }
 
-     public void moverse(float velocidad){
-        this.velocidad= velocidad;
-        //TODO
-        if(direccion== 'l'){
-            xyposition.setFirst(xyposition.getFirst()-(int)velocidad);
-            xyposition.setSecond(xyposition.getSecond()+(int)velocidad);
-        }
-        else{
-            xyposition.setFirst(xyposition.getFirst()+(int)velocidad);
-            xyposition.setSecond(xyposition.getSecond()+(int)velocidad);
-
-        }
-        
-       observer.actualizar();
-    }
-
     public void accionar(){
-        //TODO
+        moverse();
     }
 
     @Override
