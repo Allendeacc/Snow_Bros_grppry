@@ -149,5 +149,11 @@ public class Kamakichi extends Jefe {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'atacar'");
     }
+
+    @Override
+    public void elegirDireccion() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'elegirDireccion'");
+    }
     
 }

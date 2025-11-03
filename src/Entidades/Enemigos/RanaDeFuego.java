@@ -24,6 +24,7 @@ public class RanaDeFuego extends EnemigoCongelable implements Atacante {
     }
 
     public void atacar(){
+        observer.actualizar();
         switch (direccion){
             case 'r' -> {
                 nivel.getCreadorDeEntidad().createEntity('g', xyposition.getFirst()+ConstantesVista.TAMANIO_TILES/2,xyposition.getSecond()+ConstantesVista.TAMANIO_TILES/2,direccion);
@@ -32,7 +33,6 @@ public class RanaDeFuego extends EnemigoCongelable implements Atacante {
                 nivel.getCreadorDeEntidad().createEntity('g', xyposition.getFirst()-ConstantesVista.TAMANIO_TILES/2,xyposition.getSecond()+ConstantesVista.TAMANIO_TILES/2,direccion);
             }
         }
-        observer.actualizar();
     }
 
     public void actualizarEstado(){

@@ -14,6 +14,7 @@ public class EstadoEnemigoAtacando extends EstadoEnemigo {
     public void accionar(){
         contadorAcciones++;
         if (contadorAcciones == 1) {
+            enemigo.getObserver().actualizar();
             ((Atacante)enemigo).atacar();
         }
         else{
