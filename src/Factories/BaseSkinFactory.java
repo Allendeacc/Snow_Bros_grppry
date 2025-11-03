@@ -113,6 +113,8 @@ public class BaseSkinFactory implements SkinFactory{
         res.setTexturas("jumping-r", raiz+"moghera/jumping_right.png");
         res.setTexturas("falling-l", raiz+"moghera/jumping_left.png");
         res.setTexturas("falling-r", raiz+"moghera/jumping_right.png");
+        res.setTexturas("attacking-l", raiz+"moghera/attacking_left.png");
+        res.setTexturas("attacking-r", raiz+"moghera/attacking_right.png");
         return res;
     }
 
