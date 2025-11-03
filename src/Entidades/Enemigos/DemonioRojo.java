@@ -6,21 +6,13 @@ import Entidades.Skin;
 import Entidades.BolaDeNieve.BolaDeNieve;
 import Entidades.Bro.Bro;
 import Entidades.Obstaculos.*;
-import Entidades.Plataformas.PlataformaEstatica;
-import Entidades.Plataformas.PlataformaMovil;
-import Entidades.Plataformas.PlataformaQuebradiza;
+import Entidades.Plataformas.*;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
-import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
 import Juego.Nivel.ConstanteEntidades;
 import Juego.Nivel.Nivel;
-import States.EstadoEnemigos.EstadoEnemigoCaminando;
-import States.EstadoEnemigos.EstadoEnemigoCayendo;
-import States.EstadoEnemigos.EstadoEnemigoCongelado;
-import States.EstadoEnemigos.EstadoEnemigoEstatico;
-import States.EstadoEnemigos.EstadoEnemigoSaltando;
-import States.EstadoEnemigos.EstadoEnemigoSemiCongelado;
+import States.EstadoEnemigos.*;
 import Visitor.MovibleColisionante;
 
 public class DemonioRojo extends EnemigoCongelable {
@@ -46,7 +38,7 @@ public class DemonioRojo extends EnemigoCongelable {
     public void accionar() {
         tocandoPiso = false;
         aplicarGravedad();
-        moverse();
+        ((EstadoEnemigo) estadoActual).accionar();
         observer.actualizar();
     }
 
