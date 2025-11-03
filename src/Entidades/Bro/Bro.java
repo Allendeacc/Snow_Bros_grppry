@@ -2,6 +2,7 @@ package Entidades.Bro;
 
 import Entidades.BolaDeNieve.BolaDeNieve;
 import Entidades.Enemigos.Enemigo;
+import Entidades.Enemigos.EnemigoCongelable;
 import Entidades.Entidad;
 import Entidades.Obstaculos.*;
 import Entidades.Plataformas.PlataformaEstatica;
@@ -11,7 +12,6 @@ import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
 import Entidades.Skin;
 import Grafica.ConstantesTeclado;
-import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
 import Juego.Jugador;
 import Juego.Nivel.ConstanteEntidades;
@@ -19,6 +19,7 @@ import Juego.Nivel.Nivel;
 import States.EstadoBro.*;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
+
 import java.util.HashSet;
 import java.util.Set;
 
@@ -107,11 +108,11 @@ public class Bro extends Entidad implements MovibleColisionante {
     public void invocar(){
         setEstado(new EstadoBroAtacando(this));
         switch (direccion){
-            case 'r' ->  {
-                nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()+ConstantesVista.TAMANIO_TILES/2,xyposition.getSecond()+ConstantesVista.TAMANIO_TILES/2,direccion); 
+            case 'r' -> {
+                nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()+1,xyposition.getSecond(),direccion);
             }
-            case 'l' ->  {
-                nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()-ConstantesVista.TAMANIO_TILES/2,xyposition.getSecond()+ConstantesVista.TAMANIO_TILES/2,direccion); 
+            case 'l' -> {
+                nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()-1,xyposition.getSecond(),direccion);
             }
         }
         observer.actualizar();
@@ -139,14 +140,13 @@ public class Bro extends Entidad implements MovibleColisionante {
     }
 
     public void visitEnemigo(Enemigo enemigo){
-        if(enemigo.getClaveEstado() == "frozen"){
-            // Si el bro choca con el enemigo congelado sale para la direccion donde mira el bro
-            enemigo.setDireccion(this.getDireccion());
-            enemigo.setVelocidad(ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_X, ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_Y);
-            //((EnemigoCongelable)enemigo).getEstado().moverEnemigoCongelado();
-        } else if (enemigo.getClaveEstado() != "semi-frozen"){
-            restarVida();
-        }
+        enemigo.visitBro(this);
+        // if(enemigo.getClaveEstado() == "frozen"){
+        //     enemigo.visitBro(this); //El enemigo debe manejar el movimiento propio
+        //     // Si el bro choca con el enemigo congelado sale para la direccion donde mira el bro
+        // } else if (enemigo.getClaveEstado() != "semi-frozen"){
+        //     restarVida();
+        // }//Lo tengo tengo que pasar a visitBro de enemigo
     }
 
     public void visitBolaDeNieve(BolaDeNieve boladenieve){}
@@ -237,7 +237,6 @@ public class Bro extends Entidad implements MovibleColisionante {
             else {
                 xyposition.setFirst(xyposition.getFirst()-2); // si va izquierda, lo mueve adicionalmente otras 2 unidades
             }
-            observer.actualizar();
         }
     }
 
