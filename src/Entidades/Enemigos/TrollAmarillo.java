@@ -25,7 +25,6 @@ public class TrollAmarillo extends EnemigoCongelable implements Saltante{
 
     public TrollAmarillo(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
-        estadoActual= new EstadoEnemigoEstatico(this);
         hitbox = new int[]{ConstantesVista.TAMANIO_TILES*2/3, ConstantesVista.TAMANIO_TILES};
     }
 

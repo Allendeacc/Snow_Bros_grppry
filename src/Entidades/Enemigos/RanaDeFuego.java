@@ -2,14 +2,8 @@ package Entidades.Enemigos;
 
 import Entidades.BolaDeNieve.BolaDeNieve;
 import Entidades.Bro.Bro;
-import Entidades.Obstaculos.Escalera;
-import Entidades.Obstaculos.Pared;
-import Entidades.Obstaculos.ParedDestructible;
-import Entidades.Obstaculos.SueloResbaladizo;
-import Entidades.Obstaculos.Trampa;
-import Entidades.Plataformas.PlataformaEstatica;
-import Entidades.Plataformas.PlataformaMovil;
-import Entidades.Plataformas.PlataformaQuebradiza;
+import Entidades.Obstaculos.*;
+import Entidades.Plataformas.*;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
 
@@ -19,14 +13,7 @@ import Entidades.Skin;
 import Juego.ConstantesJuego;
 import Juego.Nivel.ConstanteEntidades;
 import Juego.Nivel.Nivel;
-import States.EstadoBro.EstadoBroAtacando;
-import States.EstadoEnemigos.EstadoEnemigoAtacando;
-import States.EstadoEnemigos.EstadoEnemigoCaminando;
-import States.EstadoEnemigos.EstadoEnemigoCayendo;
-import States.EstadoEnemigos.EstadoEnemigoCongelado;
-import States.EstadoEnemigos.EstadoEnemigoEstatico;
-import States.EstadoEnemigos.EstadoEnemigoSaltando;
-import States.EstadoEnemigos.EstadoEnemigoSemiCongelado;
+import States.EstadoEnemigos.*;
 import Visitor.MovibleColisionante;
 
 public class RanaDeFuego extends EnemigoCongelable implements Atacante {
@@ -51,71 +38,38 @@ public class RanaDeFuego extends EnemigoCongelable implements Atacante {
     }
 
     public void actualizarEstado(){
+        System.out.println("??????");
         if(!estadoInterrumpido){
             int r = RandomGenerator.getDefault().nextInt(3);
             switch (r){
-                case 0:{setEstado(new EstadoEnemigoEstatico(this)); break;}
-                case 1:{setEstado(new EstadoEnemigoCaminando(this)); break;}
-                case 3:{setEstado(new EstadoEnemigoAtacando(this)); break;}
+                case 0:{setEstado(new EstadoEnemigoEstatico(this)); System.out.println("static");break;}
+                case 1:{setEstado(new EstadoEnemigoCaminando(this)); System.out.println("caminando");break;}
+                case 2:{setEstado(new EstadoEnemigoAtacando(this)); System.out.println("atacando"); break;}
             }
         }
     }
     
     public void accionar() {
-        
         tocandoPiso = false;
-        // contadorAcciones++;
-        // // Lógica para cambiar de dirección cada INTERVALO_CAMBIO_DIR ticks
-        // if (contadorAcciones >= INTERVALO_CAMBIO_DIR ) {
-        //     contadorAcciones = 0;
-            
-        //     setEstado(new EstadoEnemigoEstatico(this));
-            
-        //     int r = RandomGenerator.getDefault().nextInt(2); // 0,1
-            
-        //     switch(r) {
-        //         case 0: setDireccion('r'); break;
-        //         case 1: setDireccion('l'); break;
-        //         //case 2: setDireccion('d'); break;
-        //     }
-            
-        // }
         aplicarGravedad();
-        moverse();
+        ((EstadoEnemigo) estadoActual).accionar();
         observer.actualizar();
     }
 
-    public void moverse() {
+    public void moverse(){
         if(tocandoPiso && estadoActual.getClaveState() != "frozen"){
             switch(direccion) {
-                case 'r':{
+                case 'r' -> {
                     moverADere();
-                    break;
                 }
-                case 'l':{
+                case 'l' -> {
                     moverAIzq();
-                    break;
                 }
             }
-            setEstado(new EstadoEnemigoCaminando(this));
-        } else if(!tocandoPiso){
+        } 
+        else if(!tocandoPiso){
             setEstado(new EstadoEnemigoCayendo(this));
         }
-        //Si esta hecho bola de nieve no quiero que me cambie el estado nunca, ya que sigue en estado bola de nieve
-            else if(estadoActual.getClaveState() == "frozen"){
-                switch(direccion) {
-                case 'r':{
-                    moverADere();
-                    break;
-                }
-                case 'l':{
-                    moverAIzq();
-                    break;
-                }
-                }
-            } 
-        observer.actualizar();
-        //resetarVelocidad();
     }
 
     public void aplicarGravedad() {
@@ -133,14 +87,6 @@ public class RanaDeFuego extends EnemigoCongelable implements Atacante {
     private void moverADere(){
         xyposition.setFirst(xyposition.getFirst()+velocidadActual.getFirst());
     }
-
-    public void saltar(){
-        //puedeSaltar();
-        velocidadActual.setSecond(ConstantesJuego.ALTURA_SALTO);
-        tocandoPiso = false;
-    }
-
-    //private boolean puedeSaltar(){} ESTA COMPLICADO :SKULL
 
     public void resetarVelocidad() {
         //todo
