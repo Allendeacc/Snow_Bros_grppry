@@ -3,6 +3,7 @@ package Observers;
 import Entidades.Entidad;
 import Grafica.AdaptadorPosicionPixel;
 import Grafica.ConstantesVista;
+import Utilities.Pair;
 import java.awt.Image;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
@@ -13,12 +14,14 @@ public class ObserverEntidad extends ObserverGrafico{
 
     protected String texturaPrevia;
     protected JPanel panelNivel;
+    protected Pair<Integer,Integer> escalado;
 
     protected Entidad entidadObservada;
 
     public ObserverEntidad(Entidad entidadObservada, JPanel panelNivel){
         super();
         this.entidadObservada = entidadObservada;
+        escalado = new Pair<>(ConstantesVista.TAMANIO_TILES, ConstantesVista.TAMANIO_TILES);
         actualizar();
         texturaPrevia = "";
         this.panelNivel = panelNivel;
@@ -31,12 +34,11 @@ public class ObserverEntidad extends ObserverGrafico{
 
         if (texturaActual != texturaPrevia){
             ImageIcon icono = new ImageIcon(texturaActual);
-            Image imagenEscalada = icono.getImage().getScaledInstance(ConstantesVista.TAMANIO_TILES, ConstantesVista.TAMANIO_TILES, Image.SCALE_DEFAULT);
+            Image imagenEscalada = icono.getImage().getScaledInstance(escalado.getFirst(), escalado.getSecond(), Image.SCALE_DEFAULT);
             Icon iconoImagenEscalada = new ImageIcon(imagenEscalada);
             setIcon(iconoImagenEscalada);
             texturaPrevia = texturaActual;
         }
-
 
         // Actualiza la posicion y el tamaño
         int x = AdaptadorPosicionPixel.transformarX(entidadObservada.getPosition().getFirst(), ConstantesVista.TAMANIO_TILES/2);
@@ -49,5 +51,9 @@ public class ObserverEntidad extends ObserverGrafico{
     public void eliminarse(){
         setIcon(new ImageIcon());
         panelNivel.remove(this);
+    }
+
+    public void setEscalado(Pair<Integer,Integer> escalado){
+        this.escalado = escalado;
     }
 }

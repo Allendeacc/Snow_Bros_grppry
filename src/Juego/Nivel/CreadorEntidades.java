@@ -10,6 +10,7 @@ import Entidades.PowerUps.*;
 import Entidades.Proyectiles.*;
 import Factories.SkinFactory;
 import Grafica.ConstantesVista;
+import Utilities.Pair;
 
 public class CreadorEntidades {
 
@@ -68,14 +69,19 @@ public class CreadorEntidades {
                 nivel.agregarEnemigo((Enemigo)entidadCreada, siguienteID); 
                 nivel.agregarEnemigoMatable((Enemigo)entidadCreada, siguienteID);
                 nivel.agregarMovibleColisionante((Enemigo)entidadCreada, siguienteID); 
+
+                entidadCreada.getObserver().setEscalado(new Pair<>(ConstantesVista.TAMANIO_TILES*4, ConstantesVista.TAMANIO_TILES*4)); //cambiar escalado a gusto
                 break;
             }
 
-            case ConstanteEntidades.moghera:{entidadCreada = new Moghera(x,y,skinFactory.crearSkinMoghera(),nivel);
+            case ConstanteEntidades.moghera:{
+                entidadCreada = new Moghera(x,y,skinFactory.crearSkinMoghera(),nivel);
                 nivel.agregarEntidad(entidadCreada, siguienteID);
                 nivel.agregarEnemigo((Enemigo)entidadCreada, siguienteID); 
                 nivel.agregarEnemigoMatable((Enemigo)entidadCreada, siguienteID);
                 nivel.agregarMovibleColisionante((Enemigo)entidadCreada,siguienteID); 
+
+                entidadCreada.getObserver().setEscalado(new Pair<>(ConstantesVista.TAMANIO_TILES*4, ConstantesVista.TAMANIO_TILES*4)); //cambiar escalado a gusto
                 break;
             }
 

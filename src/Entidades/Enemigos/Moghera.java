@@ -44,7 +44,7 @@ public class Moghera extends Jefe implements Saltante{
     @Override
     public void accionar() {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'accionar'");
+        observer.actualizar();
     }
 
     @Override
