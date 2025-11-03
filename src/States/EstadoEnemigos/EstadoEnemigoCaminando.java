@@ -13,12 +13,18 @@ public class EstadoEnemigoCaminando extends EstadoEnemigo{
 
     public void accionar(){
         contadorAcciones++;
-        if (contadorAcciones <= INTERVALO_CAMBIO_ESTADO && enemigo.getTocandoPiso() && !enemigo.getEstadoInterrumpido()) {
-            enemigo.moverse();
+        if(contadorAcciones==1){
+            enemigo.elegirDireccion();// definir direccion
         }
         else{
-            enemigo.actualizarEstado();
+            if (contadorAcciones <= INTERVALO_CAMBIO_ESTADO && enemigo.getTocandoPiso() && !enemigo.getEstadoInterrumpido()) {
+                enemigo.moverse();
+            }
+            else{
+                enemigo.actualizarEstado();
+            }
         }
+        
     }
 
     public String getClaveState() {

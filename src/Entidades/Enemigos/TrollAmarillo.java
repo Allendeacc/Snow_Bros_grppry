@@ -29,10 +29,11 @@ public class TrollAmarillo extends EnemigoCongelable implements Saltante{
 
     public TrollAmarillo(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
+        estadoActual= new EstadoEnemigoEstatico(this);
     }
 
     public void actualizarEstado(){
-        if(!estadoInterrumpido){
+        if(!estadoInterrumpido && tocandoPiso){
             int r = RandomGenerator.getDefault().nextInt(3);
             switch (r){
                 case 0:{setEstado(new EstadoEnemigoEstatico(this)); break;}
@@ -45,12 +46,11 @@ public class TrollAmarillo extends EnemigoCongelable implements Saltante{
     public void accionar() {
         tocandoPiso = false;
         aplicarGravedad();
-        
-        moverse();
+        ((EstadoEnemigo) estadoActual).accionar();
         observer.actualizar();
     }
 
-    public void moverse() {
+    public void moverse(){
         if(tocandoPiso && estadoActual.getClaveState() != "frozen"){
             switch(direccion) {
                 case 'r':{
@@ -62,29 +62,25 @@ public class TrollAmarillo extends EnemigoCongelable implements Saltante{
                     break;
                 }
             }
-            setEstado(new EstadoEnemigoCaminando(this));
-        } else if(!tocandoPiso){
+        } 
+        else if(!tocandoPiso){
             setEstado(new EstadoEnemigoCayendo(this));
         }
-        //Si esta hecho bola de nieve no quiero que me cambie el estado nunca, ya que sigue en estado bola de nieve
-            else if(estadoActual.getClaveState() == "frozen"){
-                switch(direccion) {
-                case 'r':{
-                    moverADere();
-                    break;
-                }
-                case 'l':{
-                    moverAIzq();
-                    break;
-                }
-                }
-            } 
-        observer.actualizar();
-        //resetarVelocidad();
+    }
+
+    public void elegirDireccion(){
+        int numeroRandom = RandomGenerator.getDefault().nextInt(2); 
+        switch(numeroRandom) {
+            case 0: setDireccion('r'); break;
+            case 1: setDireccion('l'); break;
+        }
     }
 
     public void aplicarGravedad() {
         if(!tocandoPiso){
+            if(estadoActual.getClaveState()!="falling" && ){// todo
+
+            }
             velocidadActual.setSecond(velocidadActual.getSecond() - ConstantesJuego.GRAVEDAD);
             xyposition.setSecond(xyposition.getSecond() + velocidadActual.getSecond());
         } 
@@ -101,7 +97,7 @@ public class TrollAmarillo extends EnemigoCongelable implements Saltante{
 
     public void saltar(){
         //puedeSaltar();
-        velocidadActual.setSecond(ConstantesJuego.ALTURA_SALTO);
+        velocidadActual.setSecond(10);//ver que quede para 1 plataforma
         tocandoPiso = false;
     }
 

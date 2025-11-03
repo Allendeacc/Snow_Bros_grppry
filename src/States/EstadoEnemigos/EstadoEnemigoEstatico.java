@@ -4,7 +4,7 @@ import Entidades.Enemigos.Enemigo;
 import Grafica.ConstantesVista;
 
 public class EstadoEnemigoEstatico extends EstadoEnemigo {
-    private static final int INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS;
+    private static final double INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS*0.3;
 
     public EstadoEnemigoEstatico(Enemigo enemigo){
         super(enemigo);
