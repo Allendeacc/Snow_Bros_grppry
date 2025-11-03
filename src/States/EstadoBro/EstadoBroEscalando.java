@@ -1,0 +1,60 @@
+package States.EstadoBro;
+
+import Entidades.Bro.Bro;
+import Grafica.ConstantesTeclado;
+import States.EstadoEstatico;
+import Utilities.Pair;
+
+public class EstadoBroEscalando extends EstadoBro{
+
+    public EstadoBroEscalando(Bro bro) {
+        super(bro);
+    }
+
+    public String getClaveState() {
+        return "falling";
+    }
+
+    public void accionar() {
+        bro.setVelocidad(bro.getVelocidad().getFirst(), 0);
+        if (bro.getTeclasPresionadas().contains(ConstantesTeclado.IZQUIERDA)) bro.moverAIzquierda();
+        if (bro.getTeclasPresionadas().contains(ConstantesTeclado.DERECHA)) bro.moverADerecha();
+        if (bro.getTeclasPresionadas().contains(ConstantesTeclado.ARRIBA)) subirEscalera();
+        if (bro.getTeclasPresionadas().contains(ConstantesTeclado.ABAJO)) bajarEscalera();
+        if (bro.getTeclasUnicas().contains(ConstantesTeclado.ATAQUE)) bro.invocar();
+
+        bro.aplicarGravedad();
+        //lo muevo despues de plantear la "intencion" de moverse
+        bro.getPosition().setSecond(bro.getPosition().getSecond()+bro.getVelocidad().getSecond());
+        if (bro.getTocandoPiso()) bro.setEstado(new EstadoBroEstatico(bro)); // Esta linea le corta las alas ;(
+
+        bro.getObserver().actualizar();
+
+        if(!bro.getTocandoEscalera()){
+            bro.setEstado(new EstadoBroEstatico(bro));
+        }
+
+        bro.getTeclasUnicas().clear();
+        if (bro.getInvulnerable()){
+            bro.setEstado(new EstadoBroApareciendo(bro));
+        }
+    }
+
+    private void subirEscalera(){
+        bro.getVelocidad().setSecond(2);
+    }
+
+    private void bajarEscalera(){
+        if(!bro.getTocandoPiso()){
+            bro.getVelocidad().setSecond(-2);
+        }
+    }
+
+    public void onEnter() {
+        
+    }
+
+    public void onExit() {
+        
+    }
+}

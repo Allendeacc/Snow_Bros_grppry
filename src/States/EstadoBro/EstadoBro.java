@@ -19,6 +19,4 @@ public abstract class EstadoBro implements EstadoEntidad {
 
     // llamado cuando se sale de este estado (opcional) 
     public abstract void onExit();
- 
-    public abstract void manejarTeclas(Set<Character> teclasPresionadas, Set<Character> teclasUnicas);
 }

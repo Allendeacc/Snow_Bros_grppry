@@ -35,7 +35,6 @@ public class SistemaDeColisiones {
         int x = entidadColisionante.getPosition().getFirst();
         int y = entidadColisionante.getPosition().getSecond();
     
-        // Velocidades (redondeadas a int para proyección)
         int vx = (int) Math.round(colisionante.getVelocidad().getFirst());
         int vy = (int) Math.round(colisionante.getVelocidad().getSecond());
     
@@ -48,10 +47,10 @@ public class SistemaDeColisiones {
         int yCol = colisionable.getPosition().getSecond();
     
         boolean superposicion = 
-            xFuturo < xCol + hitboxColisionable[0] &&
-            xFuturo + hitboxColisionante[0] > xCol &&
-            yFuturo < yCol + hitboxColisionable[1] &&
-            yFuturo + hitboxColisionante[1] > yCol;
+            xFuturo - hitboxColisionante[0]/2 < xCol + hitboxColisionable[0]/2 &&
+            xFuturo + hitboxColisionante[0]/2 > xCol - hitboxColisionable[0]/2 &&
+            yFuturo - hitboxColisionante[1]/2 < yCol + hitboxColisionable[1]/2 &&
+            yFuturo + hitboxColisionante[1]/2 > yCol - hitboxColisionable[1]/2;
         
         return superposicion;
     }

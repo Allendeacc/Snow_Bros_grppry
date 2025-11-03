@@ -46,10 +46,4 @@ public class EstadoBroAtacando extends EstadoBro {
     public void onExit() {
         // TODO: temas animacion y sonido
     }
-
-    public void manejarTeclas(Set<Character> teclasPresionadas, Set<Character> teclasUnicas) {
-
-    }
-    
-
 }

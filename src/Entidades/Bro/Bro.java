@@ -29,6 +29,7 @@ public class Bro extends Entidad implements MovibleColisionante {
     private static final int VELOCIDAD_BASE_X = 5;
     private static final int VELOCIDAD_BASE_Y = 0;
 
+    private boolean tocandoEscalera;
     private boolean invulnerable;
     protected int danio;
     protected Pair<Integer,Integer> velocidadActual;
@@ -46,6 +47,7 @@ public class Bro extends Entidad implements MovibleColisionante {
         teclasUnicas = new HashSet<>();
         estadoActual = new EstadoBroApareciendo(this);
         invulnerable = false;
+        tocandoEscalera = false;
     }
 
     public void setJugadorActual(Jugador jugadorActual){
@@ -76,6 +78,7 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     public void moverAIzquierda(){
         xyposition.setFirst(xyposition.getFirst() - velocidadActual.getFirst());
+
         if(tocandoPiso){
             setEstado(new EstadoBroCaminando(this));
         }
@@ -97,10 +100,6 @@ public class Bro extends Entidad implements MovibleColisionante {
             tocandoPiso = false;
             estadoActual = new EstadoBroSaltando(this);
         }
-    }
-
-    private void bajar(){
-        //TODO
     }
 
     public void invocar(){
@@ -165,17 +164,22 @@ public class Bro extends Entidad implements MovibleColisionante {
     }
 
     public void visitEscalera(Escalera escalera){
-        //TODO: chequear que funque
-        velocidadActual.setSecond(0);
-        tocandoPiso = true;
+        if(teclasPresionadas.contains(ConstantesTeclado.ARRIBA) || teclasPresionadas.contains(ConstantesTeclado.ABAJO)){
+            estadoActual = new EstadoBroEscalando(this);
+            tocandoEscalera = true;
+        }
     }
 
     public void visitPared(Pared pared) {
-        if (pared.getPosition().getFirst()>xyposition.getFirst()) {
-            xyposition.setFirst(pared.getPosition().getFirst()-hitbox[0]);
-        } 
-        else {
-            xyposition.setFirst(pared.getPosition().getFirst()+hitbox[0]);
+        int mitadAnchoEntidad = hitbox[0] / 2;
+        int mitadAnchoPared = pared.getHitBox()[0] / 2;
+    
+        if (pared.getPosition().getFirst() > xyposition.getFirst()) {
+            // La pared está a la derecha
+            xyposition.setFirst(pared.getPosition().getFirst() - (mitadAnchoEntidad + mitadAnchoPared));
+        } else {
+            // La pared está a la izquierda
+            xyposition.setFirst(pared.getPosition().getFirst() + (mitadAnchoEntidad + mitadAnchoPared));
         }
     }
 
@@ -274,10 +278,12 @@ public class Bro extends Entidad implements MovibleColisionante {
     }
 
     public void aplicarGravedad() {
-        if(!tocandoPiso){
+        if(!tocandoPiso && !tocandoEscalera){
             velocidadActual.setSecond(velocidadActual.getSecond() - ConstantesJuego.GRAVEDAD);
             xyposition.setSecond(xyposition.getSecond() + velocidadActual.getSecond());
         } 
+
+        tocandoEscalera = false;
         nivel.chequearColisiones(this);
     }
 
@@ -306,5 +312,9 @@ public class Bro extends Entidad implements MovibleColisionante {
     public boolean getInvulnerable() {return invulnerable; }
 
     public Pair<Integer,Integer> getCheckpoint(){return checkpoint;}
+
+    public boolean getTocandoEscalera() {
+        return tocandoEscalera;
+    }
 
 }

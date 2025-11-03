@@ -47,6 +47,9 @@ public class EstadoBroSaltando extends EstadoBro{
 
         bro.setTocandoPiso(false);
         bro.getTeclasUnicas().clear();
+        if (bro.getTocandoEscalera()){
+            bro.setEstado(new EstadoBroEscalando(bro));
+        }
         if (bro.getInvulnerable()){
             bro.setEstado(new EstadoBroApareciendo(bro));
         }

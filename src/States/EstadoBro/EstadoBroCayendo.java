@@ -31,6 +31,9 @@ public class EstadoBroCayendo extends EstadoBro{
 
         // bro.setTocandoPiso(false);
         bro.getTeclasUnicas().clear();
+        if (bro.getTocandoEscalera()){
+            bro.setEstado(new EstadoBroEscalando(bro));
+        }
         if (bro.getInvulnerable()){
             bro.setEstado(new EstadoBroApareciendo(bro));
         }
@@ -43,9 +46,4 @@ public class EstadoBroCayendo extends EstadoBro{
     public void onExit() {
         
     }
-
-    public void manejarTeclas(Set<Character> teclasPresionadas, Set<Character> teclasUnicas) {
-        
-    }
-
 }

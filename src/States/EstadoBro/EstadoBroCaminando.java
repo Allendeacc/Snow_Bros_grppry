@@ -50,9 +50,4 @@ public class EstadoBroCaminando extends EstadoBro{
     public void onExit() {
         
     }
-
-    public void manejarTeclas(Set<Character> teclasPresionadas, Set<Character> teclasUnicas) {
-
-    }
-
 }

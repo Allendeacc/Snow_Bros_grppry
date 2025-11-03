@@ -69,11 +69,9 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
                     if (e.getKeyCode() == KeyEvent.VK_A || e.getKeyCode() == KeyEvent.VK_LEFT){
                         juego.addTecla(ConstantesTeclado.IZQUIERDA);
                     }
-                    /* TODO ESTO LO COMENTE PORQUE LA VDD NO CREO QUE DEBERIAS PODER IR HACIA ABAJO FUERA DE UNA ESCALERA
                     if (e.getKeyCode() == KeyEvent.VK_S || e.getKeyCode() == KeyEvent.VK_DOWN){
-                        juego.cambiarPosicionBro(ConstantesTeclado.ABAJO);
+                        juego.addTecla(ConstantesTeclado.ABAJO);
                     }   
-                    */ 
                     if (e.getKeyCode() == KeyEvent.VK_D || e.getKeyCode() == KeyEvent.VK_RIGHT){
                         juego.addTecla(ConstantesTeclado.DERECHA);
                     }
@@ -91,6 +89,9 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
                     if(e.getKeyCode()==KeyEvent.VK_A|| e.getKeyCode() == KeyEvent.VK_LEFT){
                         juego.removeTecla(ConstantesTeclado.IZQUIERDA);
                     }
+                    if (e.getKeyCode() == KeyEvent.VK_S || e.getKeyCode() == KeyEvent.VK_DOWN){
+                        juego.removeTecla(ConstantesTeclado.ABAJO);
+                    }   
                     if (e.getKeyCode() == KeyEvent.VK_D || e.getKeyCode() == KeyEvent.VK_RIGHT){
                         juego.removeTecla(ConstantesTeclado.DERECHA);
                     }
