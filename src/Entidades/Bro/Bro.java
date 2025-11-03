@@ -106,10 +106,10 @@ public class Bro extends Entidad implements MovibleColisionante {
         setEstado(new EstadoBroAtacando(this));
         switch (direccion){
             case 'r' -> {
-                nivel.getCreadorDeEntidad().createEntity('s', xyposition.getFirst()+ConstantesVista.TAMANIO_TILES/2,xyposition.getSecond()+ConstantesVista.TAMANIO_TILES/2,direccion);
+                nivel.getCreadorDeEntidad().createEntity('s', xyposition.getFirst()-hitbox[0]/2,xyposition.getSecond()+ConstantesVista.TAMANIO_TILES/2,direccion);
             }
             case 'l' -> {
-                nivel.getCreadorDeEntidad().createEntity('s', xyposition.getFirst()-ConstantesVista.TAMANIO_TILES/2,xyposition.getSecond()+ConstantesVista.TAMANIO_TILES/2,direccion);
+                nivel.getCreadorDeEntidad().createEntity('s', xyposition.getFirst()-hitbox[0]/2,xyposition.getSecond()+ConstantesVista.TAMANIO_TILES/2,direccion);
             }
         }
         observer.actualizar();

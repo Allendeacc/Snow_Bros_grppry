@@ -117,9 +117,9 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
     }
 
     public void eliminarse(){
-        observer.eliminarse();
         nivel.eliminarEntidad(this);
         nivel.eliminarMovibleColisionante(this);
+        observer.eliminarse();
     }
 
     @Override
