@@ -203,9 +203,12 @@ public class RanaDeFuego extends EnemigoCongelable implements Atacante {
         }
     }
 
-    @Override
-    public void elegirDireccion() {
-
+    public void elegirDireccion(){
+        int numeroRandom = RandomGenerator.getDefault().nextInt(2); 
+        switch(numeroRandom) {
+            case 0: setDireccion('r'); break;
+            case 1: setDireccion('l'); break;
+        }
     }
     
 }
