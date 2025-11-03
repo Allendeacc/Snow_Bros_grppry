@@ -2,7 +2,6 @@ package Entidades.Bro;
 
 import Entidades.BolaDeNieve.BolaDeNieve;
 import Entidades.Enemigos.Enemigo;
-import Entidades.Enemigos.EnemigoCongelable;
 import Entidades.Entidad;
 import Entidades.Obstaculos.*;
 import Entidades.Plataformas.PlataformaEstatica;
@@ -12,14 +11,13 @@ import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
 import Entidades.Skin;
 import Grafica.ConstantesTeclado;
+import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
 import Juego.Jugador;
-import Juego.Nivel.ConstanteEntidades;
 import Juego.Nivel.Nivel;
 import States.EstadoBro.*;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
-
 import java.util.HashSet;
 import java.util.Set;
 
@@ -109,10 +107,10 @@ public class Bro extends Entidad implements MovibleColisionante {
         setEstado(new EstadoBroAtacando(this));
         switch (direccion){
             case 'r' -> {
-                nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()+1,xyposition.getSecond(),direccion);
+                nivel.getCreadorDeEntidad().createEntity('s', xyposition.getFirst()+ConstantesVista.TAMANIO_TILES/2,xyposition.getSecond()+ConstantesVista.TAMANIO_TILES/2,direccion);
             }
             case 'l' -> {
-                nivel.getCreadorDeEntidad().createEntity('s',xyposition.getFirst()-1,xyposition.getSecond(),direccion);
+                nivel.getCreadorDeEntidad().createEntity('s', xyposition.getFirst()-ConstantesVista.TAMANIO_TILES/2,xyposition.getSecond()+ConstantesVista.TAMANIO_TILES/2,direccion);
             }
         }
         observer.actualizar();
