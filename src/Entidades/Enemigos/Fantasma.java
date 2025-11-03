@@ -21,18 +21,13 @@ public class Fantasma extends EnemigoNoCongelable{
     public Fantasma(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
     }
-    
-
-    public void updateEstado(){
-            //TODO
-    }
 
     public void accionar(){
             //TODO
     }
 
     public void accept(MovibleColisionante colisionante) {
-            colisionante.visitEnemigo(this);
+        colisionante.visitEnemigo(this);
     }
 
     public void moverse() {
@@ -101,6 +96,13 @@ public class Fantasma extends EnemigoNoCongelable{
     public void resetarVelocidad() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'resetarVelocidad'");
+    }
+
+
+    @Override
+    public void actualizarEstado() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'actualizarEstado'");
     }
     
 }

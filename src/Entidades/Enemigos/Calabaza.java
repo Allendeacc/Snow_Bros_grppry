@@ -22,11 +22,6 @@ public class Calabaza extends EnemigoNoCongelable{
     public Calabaza(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
     }
-    
-    
-    public void updateEstado(){
-        //TODO
-    }
 
     public void accionar(){
         //TODO
@@ -115,5 +110,12 @@ public class Calabaza extends EnemigoNoCongelable{
     public void resetarVelocidad() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'resetarVelocidad'");
+    }
+
+
+    @Override
+    public void actualizarEstado() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'actualizarEstado'");
     }
 }
