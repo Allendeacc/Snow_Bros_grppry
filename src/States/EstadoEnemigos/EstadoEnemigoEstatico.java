@@ -8,6 +8,7 @@ public class EstadoEnemigoEstatico extends EstadoEnemigo {
 
     public EstadoEnemigoEstatico(Enemigo enemigo){
         super(enemigo);
+        contadorAcciones=0;
     }
 
     public void accionar() {

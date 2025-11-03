@@ -9,6 +9,7 @@ public class EstadoEnemigoCaminando extends EstadoEnemigo{
 
     public EstadoEnemigoCaminando(Enemigo enemigo){
         super(enemigo);
+        contadorAcciones=0;
     }
 
     public void accionar(){

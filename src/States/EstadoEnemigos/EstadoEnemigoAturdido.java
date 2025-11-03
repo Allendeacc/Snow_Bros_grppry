@@ -9,6 +9,7 @@ public class EstadoEnemigoAturdido extends EstadoEnemigo {
     
     public EstadoEnemigoAturdido(Enemigo enemigo){
         super(enemigo);
+        contadorAcciones=0;
     }
 
     public void accionar(){
