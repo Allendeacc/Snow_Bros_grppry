@@ -89,7 +89,7 @@ public class CreadorEntidades {
             }
 
             case ConstanteEntidades.fantasma:{
-                entidadCreada = new Fantasma(x,y,skinFactory.crearSkinFantasma(),nivel);
+                entidadCreada = new Fantasma(x,y,skinFactory.crearSkinFantasma(),nivel, direccion);
                 nivel.agregarEntidad(entidadCreada, siguienteID);
                 nivel.agregarEnemigo((Enemigo)entidadCreada, siguienteID); 
                 nivel.agregarEnemigoMatable((Enemigo)entidadCreada, siguienteID);
