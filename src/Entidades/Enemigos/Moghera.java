@@ -155,5 +155,11 @@ public class Moghera extends Jefe implements Saltante{
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'atacar'");
     }
+
+    @Override
+    public void elegirDireccion() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'elegirDireccion'");
+    }
     
 }

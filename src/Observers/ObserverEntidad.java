@@ -11,7 +11,7 @@ import javax.swing.JPanel;
 
 public class ObserverEntidad extends ObserverGrafico{
 
-    private String texturaPrevia;
+    protected String texturaPrevia;
     protected JPanel panelNivel;
 
     protected Entidad entidadObservada;

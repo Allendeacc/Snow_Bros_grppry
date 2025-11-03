@@ -11,7 +11,7 @@ public class ParedDestructible extends Obstaculo {
         vida=2; 
     }
 
-    public void restarVida(){
+    public void restarVida(){ //TODO tiene que morir cdo impacta con un enemigo bola de nieve
         if(vida!=0){
             vida--;
         } else{
