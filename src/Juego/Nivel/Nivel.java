@@ -16,6 +16,7 @@ import Utilities.Pair;
 import Visitor.MovibleColisionante;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class Nivel {
 
@@ -43,10 +44,10 @@ public class Nivel {
         this.pisos = pisos;
         this.creadorEntidades = creadorEntidades;
         creadorEntidades.setNivel(this);
-        entidadesActivas = new HashMap<>();
-        moviblesColisionantes = new HashMap<>();
-        enemigos = new HashMap<>();
-        enemigosMatables = new HashMap<>();
+        entidadesActivas = new ConcurrentHashMap<>();
+        moviblesColisionantes = new ConcurrentHashMap<>();
+        enemigos = new ConcurrentHashMap<>();
+        enemigosMatables = new ConcurrentHashMap<>();
     }
 
     public Bro getBro(){
