@@ -121,13 +121,12 @@ public class Nivel {
             destruirHilos();
             modoDeJuego.destruirHiloJugador();     
         }
+        
         restaurarSistemasPiso();
         char[][] mapaPisoActual = pisos[indicePiso].getMapa();
         for (int i = 0; i < mapaPisoActual.length; i++){
             for(int j = 0; j < mapaPisoActual[0].length; j++){
                 char entidad = mapaPisoActual[i][j];
-
-                // TODO: acomodar las posiciones teniendo en cuenta que las coordenadas xy representan la esquina superior derecha de su hitbox
 
                 if (entidad != ' ') {
                     creadorEntidades.createEntity(entidad, j*ConstantesVista.PANEL_ANCHO/mapaPisoActual[0].length, (mapaPisoActual.length-i)*ConstantesVista.PANEL_ALTO/mapaPisoActual.length,'l');

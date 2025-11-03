@@ -1,20 +1,20 @@
 package Grafica;
 
 import Entidades.Entidad;
-import Observers.ObserverEntidad;
-import Observers.Observer;
-import Juego.Jugador;
 import Juego.ControladorJuego;
+import Juego.Jugador;
+import Observers.Observer;
+import Observers.ObserverEntidad;
 
 public interface ControladorGrafica {
 
     public void registrarControladorJuego(ControladorJuego controladorJuego);
     
-    public void mostrarPantallaPrincipal();  // tiene sentido que juego acceda a esto?
+    public void mostrarPantallaPrincipal();
 
-    public void mostrarPantallaPuntaje(); // tiene sentido que juego acceda a esto?
+    public void mostrarPantallaPuntaje();
 
-    public void mostrarPantallaNivel();  // tiene sentido que juego acceda a esto?
+    public void mostrarPantallaNivel();
 
     public void mostrarPantallaGameOver(boolean gano);
 

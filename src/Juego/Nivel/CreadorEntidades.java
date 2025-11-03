@@ -9,6 +9,7 @@ import Entidades.Plataformas.*;
 import Entidades.PowerUps.*;
 import Entidades.Proyectiles.*;
 import Factories.SkinFactory;
+import Grafica.ConstantesVista;
 
 public class CreadorEntidades {
 
@@ -26,6 +27,8 @@ public class CreadorEntidades {
 
     public Entidad createEntity(char entidad, int x, int y, char direccion) {
         Entidad entidadCreada = null;
+        x = centrarX(x); y = centrarY(y);
+
         switch (entidad) {
             case ConstanteEntidades.bro:{
                 entidadCreada = new Bro(x,y,skinFactory.crearSkinBro(),nivel); 
@@ -217,5 +220,13 @@ public class CreadorEntidades {
 
     public void resetearSiguienteID(){
         siguienteID = 0;
+    }
+
+    public int centrarX(int x){
+        return x + ConstantesVista.TAMANIO_TILES/2;
+    }
+
+    public int centrarY(int y){
+        return y - ConstantesVista.TAMANIO_TILES/2;
     }
 }

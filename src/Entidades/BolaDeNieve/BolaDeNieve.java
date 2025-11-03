@@ -14,6 +14,7 @@ import Entidades.Plataformas.PlataformaQuebradiza;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
 import Entidades.Skin;
+import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
 import Utilities.Pair;
@@ -27,7 +28,7 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
         super(x, y, skin, nivel);
         velocidadActual = new Pair<>(8, 0);
         danio = 1;
-        hitbox = new int[]{2,2};
+        hitbox = new int[]{ConstantesVista.TAMANIO_TILES/ConstantesVista.ESCALADO_TILES/2,ConstantesVista.TAMANIO_TILES/ConstantesVista.ESCALADO_TILES/2};
         this.direccion = direccion;
     }
 

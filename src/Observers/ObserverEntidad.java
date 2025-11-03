@@ -27,11 +27,11 @@ public class ObserverEntidad extends ObserverGrafico{
     public void actualizar() {
         // Actualiza la imagen
         String clave = entidadObservada.getClaveEstado() + "-" + entidadObservada.getDireccion();
-		String texturaActual = entidadObservada.getSkin().getTexturas(clave); // TODO PONE EL GIF
+		String texturaActual = entidadObservada.getSkin().getTexturas(clave);
 
         if (texturaActual != texturaPrevia){
-            ImageIcon icono = new ImageIcon(texturaActual); //puede ser un metodo privado
-            Image imagenEscalada = icono.getImage().getScaledInstance(ConstantesVista.TAMANIO_TILES, ConstantesVista.TAMANIO_TILES, Image.SCALE_DEFAULT); //la relacion esta gaga, no sabemos cual es pero funciona
+            ImageIcon icono = new ImageIcon(texturaActual);
+            Image imagenEscalada = icono.getImage().getScaledInstance(ConstantesVista.TAMANIO_TILES, ConstantesVista.TAMANIO_TILES, Image.SCALE_DEFAULT);
             Icon iconoImagenEscalada = new ImageIcon(imagenEscalada);
             setIcon(iconoImagenEscalada);
             texturaPrevia = texturaActual;
@@ -39,8 +39,8 @@ public class ObserverEntidad extends ObserverGrafico{
 
 
         // Actualiza la posicion y el tamaño
-        int x = AdaptadorPosicionPixel.transformarX(entidadObservada.getPosition().getFirst());
-		int y = AdaptadorPosicionPixel.transformarY(entidadObservada.getPosition().getSecond());
+        int x = AdaptadorPosicionPixel.transformarX(entidadObservada.getPosition().getFirst(), ConstantesVista.TAMANIO_TILES/2);
+		int y = AdaptadorPosicionPixel.transformarY(entidadObservada.getPosition().getSecond(), ConstantesVista.TAMANIO_TILES/2);
 		int ancho = this.getIcon().getIconWidth();
 		int alto = this.getIcon().getIconHeight();
 		setBounds(x, y, ancho, alto); // acomodar posiciones

@@ -1,7 +1,5 @@
 package Grafica;
 
-import Juego.Jugador;
-
 public interface ControladorVistas {
     public void accionarInicioJuego();
 

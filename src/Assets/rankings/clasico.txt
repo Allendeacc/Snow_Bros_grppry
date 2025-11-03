@@ -1,5 +1,5 @@
 Nombre: prueba - Puntaje: 1500
+Nombre: Hola - Puntaje: 1200
+Nombre: Hola - Puntaje: 1200
+Nombre: Hola - Puntaje: 1200
 Nombre: Gaguan - Puntaje: 0
-Nombre: Dodegagedro - Puntaje: 0
-Nombre: Gagaxi - Puntaje: 0
-Nombre: Gaguvi - Puntaje: 0

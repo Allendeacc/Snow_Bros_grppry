@@ -22,9 +22,10 @@ public abstract class Entidad implements Colisionable {
     public Entidad(int x, int y, Skin skin, Nivel nivel){
         xyposition = new Pair<>(x,y);
         this.skin = skin;
+        this.nivel = nivel;
+        direccion = 'l';
+
         hitbox = new int[] {ConstantesVista.TAMANIO_TILES, ConstantesVista.TAMANIO_TILES};
-        this.nivel= nivel; //se redefine por entidad
-        direccion = 'l'; //se redefine por entidad
 
         estadoActual = new EstadoEstatico(this);
         tocandoPiso = false;
