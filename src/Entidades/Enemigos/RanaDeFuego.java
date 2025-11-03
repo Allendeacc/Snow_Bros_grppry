@@ -17,43 +17,69 @@ import java.util.random.RandomGenerator;
 
 import Entidades.Skin;
 import Juego.ConstantesJuego;
+import Juego.Nivel.ConstanteEntidades;
 import Juego.Nivel.Nivel;
+import States.EstadoBro.EstadoBroAtacando;
+import States.EstadoEnemigos.EstadoEnemigoAtacando;
 import States.EstadoEnemigos.EstadoEnemigoCaminando;
 import States.EstadoEnemigos.EstadoEnemigoCayendo;
 import States.EstadoEnemigos.EstadoEnemigoCongelado;
 import States.EstadoEnemigos.EstadoEnemigoEstatico;
+import States.EstadoEnemigos.EstadoEnemigoSaltando;
 import States.EstadoEnemigos.EstadoEnemigoSemiCongelado;
 import Visitor.MovibleColisionante;
 
-public class RanaDeFuego extends EnemigoCongelable {
-
-    private int contadorAcciones;
-    private static final int INTERVALO_CAMBIO_DIR = 50; 
+public class RanaDeFuego extends EnemigoCongelable implements Atacante {
 
     public RanaDeFuego(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
-        contadorAcciones = 0;
+    }
+
+    public void atacar(){
+        setEstado(new EstadoEnemigoAtacando(this));
+        switch (direccion){
+            case 'r': {
+                nivel.getCreadorDeEntidad().createEntity('g',xyposition.getFirst()+1,xyposition.getSecond(),direccion); 
+                break;
+            }
+            case 'l': {
+                nivel.getCreadorDeEntidad().createEntity('g',xyposition.getFirst()-1,xyposition.getSecond(),direccion); 
+                break;
+            }
+        }
+        observer.actualizar();
+    }
+
+    public void actualizarEstado(){
+        if(!estadoInterrumpido){
+            int r = RandomGenerator.getDefault().nextInt(3);
+            switch (r){
+                case 0:{setEstado(new EstadoEnemigoEstatico(this)); break;}
+                case 1:{setEstado(new EstadoEnemigoCaminando(this)); break;}
+                case 3:{setEstado(new EstadoEnemigoAtacando(this)); break;}
+            }
+        }
     }
     
     public void accionar() {
         
         tocandoPiso = false;
-        contadorAcciones++;
-        // Lógica para cambiar de dirección cada INTERVALO_CAMBIO_DIR ticks
-        if (contadorAcciones >= INTERVALO_CAMBIO_DIR ) {
-            contadorAcciones = 0;
+        // contadorAcciones++;
+        // // Lógica para cambiar de dirección cada INTERVALO_CAMBIO_DIR ticks
+        // if (contadorAcciones >= INTERVALO_CAMBIO_DIR ) {
+        //     contadorAcciones = 0;
             
-            setEstado(new EstadoEnemigoEstatico(this));
+        //     setEstado(new EstadoEnemigoEstatico(this));
             
-            int r = RandomGenerator.getDefault().nextInt(2); // 0,1
+        //     int r = RandomGenerator.getDefault().nextInt(2); // 0,1
             
-            switch(r) {
-                case 0: setDireccion('r'); break;
-                case 1: setDireccion('l'); break;
-                //case 2: setDireccion('d'); break;
-            }
+        //     switch(r) {
+        //         case 0: setDireccion('r'); break;
+        //         case 1: setDireccion('l'); break;
+        //         //case 2: setDireccion('d'); break;
+        //     }
             
-        }
+        // }
         aplicarGravedad();
         moverse();
         observer.actualizar();
@@ -167,6 +193,7 @@ public class RanaDeFuego extends EnemigoCongelable {
     }
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
+        estadoInterrumpido = true;
         eliminarse();
         nivel.eliminarEnemigo(this);
         nivel.eliminarMovibleColisionante(this);
@@ -179,8 +206,15 @@ public class RanaDeFuego extends EnemigoCongelable {
     }
 
     public void visitBro(Bro bro) {
-        // TODO
-        bro.visitEnemigo(this);
+        // Si el enemigo visita al bro, es porque esta congelado
+        if(estadoActual.getClaveState() == "frozen"){
+            this.setDireccion(bro.getDireccion());
+            this.setVelocidad(ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_X, ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_Y);
+            moverse();
+        }
+        else if(estadoActual.getClaveState() != "semi-frozen"){
+            bro.restarVida();
+        }
     }
 
     public void visitParedDestructible(ParedDestructible paredDestructible) {

@@ -35,12 +35,8 @@ import Visitor.MovibleColisionante;
 
 public class TrollAmarillo extends EnemigoCongelable implements Saltante{
 
-    private int contadorAcciones;//Este atributo ahora lo tienen los estados no lo necesita el enemigo 
-    private static final int INTERVALO_CAMBIO_DIR = 50; // no era que usabamos la constante FPS???? XD
-
     public TrollAmarillo(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
-        contadorAcciones = 0;// EL CONTADOR DE ACCIONES SE DERIVA A LOS ESTADOS
     }
 
     public void actualizarEstado(){
