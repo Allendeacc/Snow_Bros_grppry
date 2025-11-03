@@ -5,43 +5,28 @@ import Juego.Nivel.Nivel;
 import Utilities.Pair;
 
 public class BolaDeFuego extends Proyectil  {
-    
-
     public BolaDeFuego(int x, int y, Skin skin, Nivel nivel){
         super(x,y,skin,nivel);
     }
 
-    public void moverse(float velocidad){
-        this.velocidad= velocidad;
-        if(direccion == 'l'){
-            xyposition.setFirst(xyposition.getFirst()-(int)velocidad);
-        }
-        else{
-            xyposition.setFirst(xyposition.getFirst()+(int)velocidad);
-        }
-        
-       observer.actualizar();
-    }
-
     public void accionar(){
-        //TODO
-    }
-
-    @Override
-    public void aplicarGravedad() {
-        //no aplica
+        moverse();
     }
 
     @Override
     public void setVelocidad(int vx, int vy) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'setVelocidad'");
+        velocidadActual.setFirst(vx);
+        velocidadActual.setFirst(vy);
     }
 
     @Override
     public Pair<Integer, Integer> getVelocidad() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getVelocidad'");
+        return velocidadActual;
+    }
+
+    @Override
+    public void aplicarGravedad() {
+        // no aplica
     }
 }
 

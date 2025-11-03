@@ -14,22 +14,33 @@ import Entidades.Plataformas.PlataformaEstatica;
 import Entidades.Plataformas.PlataformaMovil;
 import Entidades.Plataformas.PlataformaQuebradiza;
 import Entidades.PowerUps.PowerUp;
+import Grafica.ConstantesVista;
 import Juego.Nivel.Nivel;
+import Utilities.Pair;
 import Visitor.MovibleColisionante;
 
 public abstract class Proyectil extends Entidad implements MovibleColisionante{ 
-    protected char direccion; // r right, l left, u up, d down
-    protected float velocidad;
+    protected Pair<Integer,Integer> velocidadActual;
 
     public Proyectil(int x, int y, Skin skin, Nivel nivel){
-        super(x , y,skin,nivel);
+        super(x,y,skin,nivel);
+        hitbox = new int[] {ConstantesVista.TAMANIO_TILES/ConstantesVista.ESCALADO_TILES/2,ConstantesVista.TAMANIO_TILES/ConstantesVista.ESCALADO_TILES/2};
+        velocidadActual = new Pair<>(2, 0); //generalizar en lo posible
     }
 
-    public abstract void moverse(float velocidad);
-    
-    public void visitPowerUp(PowerUp powerUp){
-        powerUp.aplicarEfecto();
+    public void moverse(){
+        nivel.chequearColisiones(this);
+        int nuevaX;
+        if (direccion == 'r'){
+            nuevaX = (int) (xyposition.getFirst() + velocidadActual.getFirst());
+        } else {
+            nuevaX = (int) (xyposition.getFirst() - velocidadActual.getFirst());
+        }
+        
+        xyposition.setFirst(nuevaX);
     }
+    
+    public void visitPowerUp(PowerUp powerUp){}
 
     public void visitEnemigo(Enemigo enemigo){}
 

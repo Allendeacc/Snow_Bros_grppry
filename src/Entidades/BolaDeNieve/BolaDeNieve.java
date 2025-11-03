@@ -76,21 +76,16 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
     public void visitProyectil(Proyectil proyectil){
     }
 
-    public void moverse(){ //TODO: arreglar este bolonqui
+    public void moverse(){
         nivel.chequearColisiones(this);
-        int nuevaX = 0;
-        
-        double nuevaVelY = velocidadActual.getSecond();
+        int nuevaX;
         if (direccion == 'r'){
             nuevaX = (int) (xyposition.getFirst() + velocidadActual.getFirst());
         } else {
             nuevaX = (int) (xyposition.getFirst() - velocidadActual.getFirst());
         }
         
-        int nuevaY = (int)(xyposition.getSecond() + nuevaVelY);
-
-        velocidadActual.setSecond((int)nuevaVelY);
-        xyposition = new Pair<>(nuevaX, nuevaY);
+        xyposition.setFirst(nuevaX);
     }
 
     public void accept(MovibleColisionante colisionante) {

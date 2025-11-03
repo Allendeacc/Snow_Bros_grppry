@@ -6,6 +6,7 @@ import Entidades.Obstaculos.*;
 import Entidades.Plataformas.*;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
+import Grafica.ConstantesVista;
 
 import java.util.random.RandomGenerator;
 
@@ -24,27 +25,25 @@ public class RanaDeFuego extends EnemigoCongelable implements Atacante {
 
     public void atacar(){
         setEstado(new EstadoEnemigoAtacando(this));
+        System.out.println("la rana ataco");
         switch (direccion){
-            case 'r': {
-                nivel.getCreadorDeEntidad().createEntity('g',xyposition.getFirst()+1,xyposition.getSecond(),direccion); 
-                break;
+            case 'r' -> {
+                nivel.getCreadorDeEntidad().createEntity('g', xyposition.getFirst()+ConstantesVista.TAMANIO_TILES/2,xyposition.getSecond()+ConstantesVista.TAMANIO_TILES/2,direccion);
             }
-            case 'l': {
-                nivel.getCreadorDeEntidad().createEntity('g',xyposition.getFirst()-1,xyposition.getSecond(),direccion); 
-                break;
+            case 'l' -> {
+                nivel.getCreadorDeEntidad().createEntity('g', xyposition.getFirst()-ConstantesVista.TAMANIO_TILES/2,xyposition.getSecond()+ConstantesVista.TAMANIO_TILES/2,direccion);
             }
         }
         observer.actualizar();
     }
 
     public void actualizarEstado(){
-        System.out.println("??????");
         if(!estadoInterrumpido){
             int r = RandomGenerator.getDefault().nextInt(3);
             switch (r){
-                case 0:{setEstado(new EstadoEnemigoEstatico(this)); System.out.println("static");break;}
-                case 1:{setEstado(new EstadoEnemigoCaminando(this)); System.out.println("caminando");break;}
-                case 2:{setEstado(new EstadoEnemigoAtacando(this)); System.out.println("atacando"); break;}
+                case 0 -> {setEstado(new EstadoEnemigoEstatico(this));}
+                case 1 -> {setEstado(new EstadoEnemigoCaminando(this));}
+                case 2 -> {setEstado(new EstadoEnemigoAtacando(this));}
             }
         }
     }
@@ -196,6 +195,11 @@ public class RanaDeFuego extends EnemigoCongelable implements Atacante {
             setDireccion('r');
             moverse();
         }
+    }
+
+    @Override
+    public void elegirDireccion() {
+
     }
     
 }
