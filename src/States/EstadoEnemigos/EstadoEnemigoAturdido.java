@@ -2,20 +2,19 @@ package States.EstadoEnemigos;
 
 import Entidades.Enemigos.Enemigo;
 import Entidades.Enemigos.EnemigoNoCongelable;
+import Grafica.ConstantesVista;
 
 public class EstadoEnemigoAturdido extends EstadoEnemigo {
-    private int contadorAcciones;
-    private static final int INTERVALO_CAMBIO_ESTADO = 90; 
+    private static final int INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS*2;
     
     public EstadoEnemigoAturdido(Enemigo enemigo){
         super(enemigo);
-        contadorAcciones=0;
     }
 
     public void accionar(){
         contadorAcciones++;
-        if (contadorAcciones <= INTERVALO_CAMBIO_ESTADO ) {
-            ((EnemigoNoCongelable) enemigo).aturdido();//implementar metodo en enemigos no congelables
+        if (contadorAcciones <= INTERVALO_CAMBIO_ESTADO && enemigo.getVelocidad().getFirst() == 0 && !enemigo.getEstadoInterrumpido()) {
+            ((EnemigoNoCongelable) enemigo).aturdirse();
         }
         else{
             enemigo.actualizarEstado();

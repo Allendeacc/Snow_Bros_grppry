@@ -1,20 +1,19 @@
 package States.EstadoEnemigos;
 
 import Entidades.Enemigos.Enemigo;
+import Grafica.ConstantesVista;
 import Visitor.MovibleColisionante;
 
 public class EstadoEnemigoCaminando extends EstadoEnemigo{
-    private int contadorAcciones;
-    private static final int INTERVALO_CAMBIO_ESTADO = 90; 
+    private static final int INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS*2; //Simula 2 segundos 
 
     public EstadoEnemigoCaminando(Enemigo enemigo){
         super(enemigo);
-        contadorAcciones=0;
     }
 
     public void accionar(){
         contadorAcciones++;
-        if (contadorAcciones <= INTERVALO_CAMBIO_ESTADO ) {
+        if (contadorAcciones <= INTERVALO_CAMBIO_ESTADO && enemigo.getTocandoPiso() && !enemigo.getEstadoInterrumpido()) {
             enemigo.moverse();
         }
         else{
