@@ -26,6 +26,9 @@ public class EstadoBroEstatico extends EstadoBro{
         if (bro.getInvulnerable()){
             bro.setEstado(new EstadoBroApareciendo(bro));
         }
+        if (bro.getVelocidad().getSecond() < 0){
+            bro.setEstado(new EstadoBroCayendo(bro));
+        }
     }
 
     public String getClaveState() {

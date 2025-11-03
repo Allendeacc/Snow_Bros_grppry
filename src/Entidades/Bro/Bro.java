@@ -238,6 +238,7 @@ public class Bro extends Entidad implements MovibleColisionante {
             else {
                 xyposition.setFirst(xyposition.getFirst()-2); // si va izquierda, lo mueve adicionalmente otras 2 unidades
             }
+            observer.actualizar();
         }
     }
 
