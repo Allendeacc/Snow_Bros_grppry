@@ -5,17 +5,13 @@ import java.util.random.RandomGenerator;
 import Entidades.Skin;
 import Entidades.BolaDeNieve.BolaDeNieve;
 import Entidades.Bro.Bro;
-import Entidades.Obstaculos.Escalera;
-import Entidades.Obstaculos.Pared;
-import Entidades.Obstaculos.ParedDestructible;
-import Entidades.Obstaculos.SueloResbaladizo;
-import Entidades.Obstaculos.Trampa;
+import Entidades.Obstaculos.*;
 import Entidades.Plataformas.PlataformaEstatica;
 import Entidades.Plataformas.PlataformaMovil;
 import Entidades.Plataformas.PlataformaQuebradiza;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
-import Grafica.ConstantesTeclado;
+import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
 import Juego.Nivel.ConstanteEntidades;
 import Juego.Nivel.Nivel;
@@ -34,25 +30,9 @@ public class DemonioRojo extends EnemigoCongelable {
     }
 
     public void accionar() {
-        
         tocandoPiso = false;
-        // contadorAcciones++;
-        // // Lógica para cambiar de dirección cada INTERVALO_CAMBIO_DIR ticks
-        // if (contadorAcciones >= INTERVALO_CAMBIO_DIR ) {
-        //     contadorAcciones = 0;
-            
-        //     setEstado(new EstadoEnemigoEstatico(this));
-            
-        //     int r = RandomGenerator.getDefault().nextInt(2); // 0,1
-            
-        //     switch(r) {
-        //         case 0: setDireccion('r'); break;
-        //         case 1: setDireccion('l'); break;
-        //         //case 2: setDireccion('d'); break;
-        //     }
-            
-        // }
         aplicarGravedad();
+
         moverse();
         observer.actualizar();
     }
@@ -141,7 +121,7 @@ public class DemonioRojo extends EnemigoCongelable {
         int alturaDemonio = hitbox[1];
 
         // Si viene cayendo y toca la parte superior de la plataforma
-        if (velocidadActual.getSecond() < 0 && xyposition.getSecond() >= yPlataforma+20) {
+        if (velocidadActual.getSecond() < 0 && xyposition.getSecond() >= yPlataforma+ConstantesVista.TAMANIO_TILES/2) {
             // Alinear con la plataforma
             xyposition.setSecond(yPlataforma + alturaDemonio);
             velocidadActual.setSecond(0);

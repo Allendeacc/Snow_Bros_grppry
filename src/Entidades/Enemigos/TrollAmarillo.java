@@ -1,5 +1,7 @@
 package Entidades.Enemigos;
 
+import Entidades.BolaDeNieve.BolaDeNieve;
+import Entidades.Bro.Bro;
 import Entidades.Obstaculos.Escalera;
 import Entidades.Obstaculos.Pared;
 import Entidades.Obstaculos.ParedDestructible;
@@ -10,28 +12,18 @@ import Entidades.Plataformas.PlataformaMovil;
 import Entidades.Plataformas.PlataformaQuebradiza;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
-
-import Grafica.ConstantesTeclado;
-
-import java.util.random.RandomGenerator;
-
 import Entidades.Skin;
-import Entidades.BolaDeNieve.BolaDeNieve;
-import Entidades.Bro.Bro;
-
 import Juego.ConstantesJuego;
 import Juego.Nivel.ConstanteEntidades;
 import Juego.Nivel.Nivel;
-import States.EstadoEstatico;
 import States.EstadoEnemigos.EstadoEnemigoCaminando;
 import States.EstadoEnemigos.EstadoEnemigoCayendo;
 import States.EstadoEnemigos.EstadoEnemigoCongelado;
 import States.EstadoEnemigos.EstadoEnemigoEstatico;
-import States.EstadoEnemigos.EstadoEnemigoMuriendo;
 import States.EstadoEnemigos.EstadoEnemigoSaltando;
 import States.EstadoEnemigos.EstadoEnemigoSemiCongelado;
-import Utilities.Pair;
 import Visitor.MovibleColisionante;
+import java.util.random.RandomGenerator;
 
 public class TrollAmarillo extends EnemigoCongelable implements Saltante{
 
@@ -52,22 +44,6 @@ public class TrollAmarillo extends EnemigoCongelable implements Saltante{
 
     public void accionar() {
         tocandoPiso = false;
-        // contadorAcciones++;
-        // // Lógica para cambiar de dirección cada INTERVALO_CAMBIO_DIR ticks
-        // if (contadorAcciones >= INTERVALO_CAMBIO_DIR ) {
-        //     contadorAcciones = 0;
-            
-        //     setEstado(new EstadoEnemigoEstatico(this));
-            
-        //     int r = RandomGenerator.getDefault().nextInt(2); // 0,1
-            
-        //     switch(r) {
-        //         case 0: setDireccion('r'); break;
-        //         case 1: setDireccion('l'); break;
-        //         //case 2: setDireccion('d'); break;
-        //     }
-            
-        // }
         aplicarGravedad();
         
         moverse();

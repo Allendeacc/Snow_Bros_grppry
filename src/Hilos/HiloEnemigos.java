@@ -22,12 +22,12 @@ public class HiloEnemigos extends Thread{
     @Override
     public void run(){
         while(!destruir){
-                if (!durmiendo) {
-                    Collection<Enemigo> enemigos = new ArrayList<>(nivel.getEnemigos().values());
-                    for(Enemigo enemigo : enemigos){
-                        enemigo.accionar();
-                    }
+            if (!durmiendo) {
+                Collection<Enemigo> enemigos = new ArrayList<>(nivel.getEnemigos().values());
+                for(Enemigo enemigo : enemigos){
+                    enemigo.accionar();
                 }
+            }
             double intervaloAccion = 1000000000/ConstantesVista.FPS;
             double proximoIntervaloAccion = System.nanoTime() + intervaloAccion;
             try {

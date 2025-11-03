@@ -41,7 +41,7 @@ public class Bro extends Entidad implements MovibleColisionante {
         super(x,y,skin,nivel);
         danio = DANIO_BASE;
         velocidadActual = new Pair<>(VELOCIDAD_BASE_X, VELOCIDAD_BASE_Y);
-        hitbox = new int[]{44, 48};
+        hitbox = new int[]{ConstantesVista.TAMANIO_TILES*2/3, ConstantesVista.TAMANIO_TILES};
         teclasPresionadas = new HashSet<>();
         teclasUnicas = new HashSet<>();
         estadoActual = new EstadoBroApareciendo(this);
@@ -149,9 +149,7 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     public void visitBolaDeNieve(BolaDeNieve boladenieve){}
 
-    public void visitBro(Bro bro){
-
-    }
+    public void visitBro(Bro bro){}
 
     public void visitTrampa(Trampa trampa){
         restarVida();
