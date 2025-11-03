@@ -23,18 +23,6 @@ public class RanaDeFuego extends EnemigoCongelable implements Atacante {
         super(x, y, skin, nivel);
     }
 
-    public void atacar(){
-        observer.actualizar();
-        switch (direccion){
-            case 'r' -> {
-                nivel.getCreadorDeEntidad().createEntity('g', xyposition.getFirst()+ConstantesVista.TAMANIO_TILES/2,xyposition.getSecond()+ConstantesVista.TAMANIO_TILES/2,direccion);
-            }
-            case 'l' -> {
-                nivel.getCreadorDeEntidad().createEntity('g', xyposition.getFirst()-ConstantesVista.TAMANIO_TILES/2,xyposition.getSecond()+ConstantesVista.TAMANIO_TILES/2,direccion);
-            }
-        }
-    }
-
     public void actualizarEstado(){
         if(!estadoInterrumpido && tocandoPiso){
             if(getClaveEstado() == "static"){
@@ -50,6 +38,18 @@ public class RanaDeFuego extends EnemigoCongelable implements Atacante {
         }
         else if(!tocandoPiso){
             setEstado(new EstadoEnemigoCayendo(this));
+        }
+    }
+
+    public void atacar(){
+        observer.actualizar();
+        switch (direccion){
+            case 'r' -> {
+                nivel.getCreadorDeEntidad().createEntity('g', xyposition.getFirst()+ConstantesVista.TAMANIO_TILES/2,xyposition.getSecond()+ConstantesVista.TAMANIO_TILES/2,direccion);
+            }
+            case 'l' -> {
+                nivel.getCreadorDeEntidad().createEntity('g', xyposition.getFirst()-ConstantesVista.TAMANIO_TILES/2,xyposition.getSecond()+ConstantesVista.TAMANIO_TILES/2,direccion);
+            }
         }
     }
     

@@ -11,7 +11,5 @@ public abstract class Jefe extends EnemigoCongelable implements Atacante{
 
     public abstract void moverse();
 
-    public abstract void updateEstado();
-
     public abstract void accionar();
 }

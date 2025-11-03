@@ -21,13 +21,12 @@ public class Llamarada extends Proyectil {
 
     @Override
     public void setVelocidad(int vx, int vy) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'setVelocidad'");
+        velocidadActual.setFirst(vx);
+        velocidadActual.setFirst(vy);
     }
 
     @Override
     public Pair<Integer, Integer> getVelocidad() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getVelocidad'");
+        return velocidadActual;
     }
 }
