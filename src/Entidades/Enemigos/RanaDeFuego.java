@@ -24,7 +24,6 @@ public class RanaDeFuego extends EnemigoCongelable implements Atacante {
     }
 
     public void atacar(){
-        System.out.println("la rana ataco");
         switch (direccion){
             case 'r' -> {
                 nivel.getCreadorDeEntidad().createEntity('g', xyposition.getFirst()+ConstantesVista.TAMANIO_TILES/2,xyposition.getSecond()+ConstantesVista.TAMANIO_TILES/2,direccion);

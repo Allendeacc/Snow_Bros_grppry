@@ -55,4 +55,10 @@ public abstract class Enemigo extends Entidad implements MovibleColisionante{
     public boolean getEstadoInterrumpido(){
         return estadoInterrumpido;
     }
+
+    public void eliminarse(){
+        nivel.eliminarEntidad(this);
+        nivel.eliminarEnemigo(this);
+        observer.eliminarse();
+    }
 }
