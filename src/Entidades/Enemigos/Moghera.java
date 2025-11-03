@@ -17,7 +17,7 @@ import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
 import Visitor.MovibleColisionante;
 
-public class Moghera extends Jefe {
+public class Moghera extends Jefe implements Saltante{
     
     public Moghera(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
@@ -27,12 +27,6 @@ public class Moghera extends Jefe {
     public void accept(MovibleColisionante colisionante) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'accept'");
-    }
-
-    @Override
-    public void invocar() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'invocar'");
     }
 
     @Override
@@ -142,6 +136,24 @@ public class Moghera extends Jefe {
     public void resetarVelocidad() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'resetarVelocidad'");
+    }
+
+    @Override
+    public void actualizarEstado() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'actualizarEstado'");
+    }
+
+    @Override
+    public void saltar() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'saltar'");
+    }
+
+    @Override
+    public void atacar() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'atacar'");
     }
     
 }

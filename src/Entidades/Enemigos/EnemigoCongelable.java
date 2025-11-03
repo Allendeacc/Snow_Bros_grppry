@@ -24,7 +24,6 @@ public abstract class EnemigoCongelable extends Enemigo{
     }
 
     public void descongelarse(){
-        //FALTA la parte del Timer ...
         nivelDeCongelamiento --;
         if(nivelDeCongelamiento == 0){
             setEstado(new EstadoEnemigoEstatico(this));

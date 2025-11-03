@@ -80,6 +80,10 @@ public abstract class Entidad implements Colisionable {
         this.tocandoPiso = tocandoPiso;
     }
 
+    public boolean getTocandoPiso(){
+        return tocandoPiso;
+    }//El estado cayendo por ejemplo necesita saber si el enemigo que tiene su estado esta tocando o no para cambiar de estdo ...
+
     public void setID(int id){
         this.ID = id;
     }

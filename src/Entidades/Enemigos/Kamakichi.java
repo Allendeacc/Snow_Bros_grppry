@@ -46,13 +46,7 @@ public class Kamakichi extends Jefe {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'accionar'");
     }
-
-    @Override
-    public void invocar() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'invocar'");
-    }
-
+    
     @Override
     public void visitPowerUp(PowerUp powerUp) {
         // TODO Auto-generated method stub
@@ -142,6 +136,18 @@ public class Kamakichi extends Jefe {
     public void resetarVelocidad() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'resetarVelocidad'");
+    }
+
+    @Override
+    public void actualizarEstado() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'actualizarEstado'");
+    }
+
+    @Override
+    public void atacar() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'atacar'");
     }
     
 }
