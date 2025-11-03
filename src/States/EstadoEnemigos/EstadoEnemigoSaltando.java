@@ -22,7 +22,7 @@ public class EstadoEnemigoSaltando extends EstadoEnemigo{
                 enemigo.setEstado(new EstadoEnemigoCayendo(enemigo));
             }
             else {
-                if(enemigo.getVelocidad().getSecond()==0){
+                if(enemigo.getTocandoPiso() && enemigo.getVelocidad().getSecond()==0){
                     enemigo.setEstado(new EstadoEnemigoEstatico(enemigo));
                 }
             }
