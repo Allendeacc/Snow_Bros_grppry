@@ -15,11 +15,6 @@ public class Llamarada extends Proyectil {
     }
 
     @Override
-    public void aplicarGravedad() {
-        //no aplica
-    }
-
-    @Override
     public void setVelocidad(int vx, int vy) {
         velocidadActual.setFirst(vx);
         velocidadActual.setFirst(vy);
@@ -28,5 +23,10 @@ public class Llamarada extends Proyectil {
     @Override
     public Pair<Integer, Integer> getVelocidad() {
         return velocidadActual;
+    }
+
+    @Override
+    public void aplicarGravedad() {
+        
     }
 }
