@@ -28,6 +28,7 @@ public class ObserverEntidad extends ObserverGrafico{
     }
 
     public void actualizar() {
+        if (eliminado) return;
         // Actualiza la imagen
         String clave = entidadObservada.getClaveEstado() + "-" + entidadObservada.getDireccion();
 		String texturaActual = entidadObservada.getSkin().getTexturas(clave);
@@ -51,6 +52,7 @@ public class ObserverEntidad extends ObserverGrafico{
     public void eliminarse(){
         setIcon(new ImageIcon());
         panelNivel.remove(this);
+        eliminado= true;
     }
 
     public void setEscalado(Pair<Integer,Integer> escalado){

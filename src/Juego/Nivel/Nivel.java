@@ -118,8 +118,7 @@ public class Nivel {
 
     private void cargarPiso(int indicePiso){
         if (indicePiso != 0){
-            destruirHilos();
-            modoDeJuego.destruirHiloJugador();     
+            destruirHilos();    
         }
         
         restaurarSistemasPiso();
@@ -211,28 +210,37 @@ public class Nivel {
     }
 
     private void restaurarSistemasPiso(){
-        hiloEfectosYPowerUps = new HiloEfectosPowerUps();
-        hiloMoviblesColisionantes = new HiloMoviblesColisionantes(this);
-        hiloEnemigos = new HiloEnemigos(this);
 
-        for (Entidad entidad : entidadesActivas.values()) {
-            entidad.getObserver().eliminarse();
-        }
+            hiloEfectosYPowerUps = new HiloEfectosPowerUps();
+            hiloMoviblesColisionantes = new HiloMoviblesColisionantes(this);
+            hiloEnemigos = new HiloEnemigos(this);
 
-        entidadesActivas = new HashMap<>(); 
-        moviblesColisionantes = new HashMap<>(); 
-        enemigos = new HashMap<>(); 
-        enemigosMatables = new HashMap<>(); 
+            for (Entidad entidad : entidadesActivas.values()) {
+                entidad.getObserver().eliminarse();
+            }
 
-        sisColisiones = new SistemaDeColisiones();
+            entidadesActivas = new HashMap<>(); 
+            moviblesColisionantes = new HashMap<>(); 
+            enemigos = new HashMap<>(); 
+            enemigosMatables = new HashMap<>(); 
 
-        creadorEntidades.resetearSiguienteID();
+            sisColisiones = new SistemaDeColisiones();
+
+            creadorEntidades.resetearSiguienteID();
+
+        
     }
 
     public void destruirHilos(){
-        hiloEnemigos.destruir();
-        hiloMoviblesColisionantes.destruir();
-        hiloEfectosYPowerUps.destruir();
+
+        synchronized(lock){
+            hiloEnemigos.destruir();
+            hiloMoviblesColisionantes.destruir();
+            hiloEfectosYPowerUps.destruir();
+            modoDeJuego.destruirHiloJugador(); 
+            lock.notifyAll();
+        }
+        
     }
 
     public int getNumeroDeNivel(){

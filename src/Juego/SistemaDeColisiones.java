@@ -4,7 +4,6 @@ import Entidades.Entidad;
 import Utilities.Pair;
 import Visitor.*;
 
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedList;
 import java.util.Map;
@@ -14,7 +13,7 @@ public class SistemaDeColisiones {
     public SistemaDeColisiones(){}
 
     public Collection<Pair<Colisionable, MovibleColisionante>> detectCollisions(Map<Integer,Entidad> entidades, Entidad colisionante){
-        Collection<Entidad> entidadesClonada = new ArrayList<>(entidades.values());
+        Collection<Entidad> entidadesClonada = new LinkedList<>(entidades.values());
         Collection<Pair<Colisionable, MovibleColisionante>> colisiones = new LinkedList<>();
         for (Entidad entidad : entidadesClonada) {
             if (entidad!=colisionante && seSuperponenAnticipado(entidad, (MovibleColisionante)colisionante)) colisiones.add(new Pair<>((Colisionable) entidad, (MovibleColisionante)colisionante));
@@ -24,7 +23,7 @@ public class SistemaDeColisiones {
     }
     
     private boolean seSuperponenAnticipado(Entidad colisionable, MovibleColisionante colisionante){
-        if (colisionable == colisionante) return false;
+        if (colisionable == colisionante || colisionable == null || colisionante == null) return false;
     
         Entidad entidadColisionante = (Entidad) colisionante;
     
