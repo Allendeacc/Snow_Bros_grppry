@@ -2,20 +2,19 @@ package States.EstadoEnemigos;
 
 import Entidades.Enemigos.Enemigo;
 import Entidades.Enemigos.EnemigoNoCongelable;
+import Grafica.ConstantesVista;
 
 public class EstadoEnemigoAtacando extends EstadoEnemigo {
-    private int contadorAcciones;
-    private static final int INTERVALO_CAMBIO_ESTADO = 45; 
+    private static final int INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS; 
     
     public EstadoEnemigoAtacando(Enemigo enemigo){
         super(enemigo);
-        contadorAcciones=0;
     }
 
     public void accionar(){
         contadorAcciones++;
         if (contadorAcciones == 1) {
-            ((EnemigoNoCongelable) enemigo).atacando();//implementar metodo en enemigos q pueden atacar, ver de implementer interfaz
+            ((EnemigoNoCongelable) enemigo).atacando();//implementar metodo en enemigos q pueden atacar, ver de implementer interfaz // Por que NoCongelable????
         }
         else{
             if(contadorAcciones>= INTERVALO_CAMBIO_ESTADO){ 

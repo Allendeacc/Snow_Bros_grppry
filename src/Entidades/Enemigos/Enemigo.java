@@ -10,10 +10,12 @@ import Visitor.MovibleColisionante;
 public abstract class Enemigo extends Entidad implements MovibleColisionante{
     protected Pair<Integer,Integer> velocidadActual;
     protected int puntaje;
+    protected boolean estadoInterrumpido;
 
     public Enemigo(int x, int y, Skin skin, Nivel nivel){
         super(x, y, skin, nivel);
         velocidadActual = new Pair<>(2, 0);
+        estadoInterrumpido = false;
     }
 
     public int getPuntaje(){
@@ -45,4 +47,9 @@ public abstract class Enemigo extends Entidad implements MovibleColisionante{
         this.direccion = direccion;
     }
 
+    public abstract void actualizarEstado();
+
+    public boolean getEstadoInterrumpido(){
+        return estadoInterrumpido;
+    }
 }

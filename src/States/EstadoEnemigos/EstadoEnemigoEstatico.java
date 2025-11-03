@@ -1,19 +1,18 @@
 package States.EstadoEnemigos;
 
 import Entidades.Enemigos.Enemigo;
+import Grafica.ConstantesVista;
 
 public class EstadoEnemigoEstatico extends EstadoEnemigo {
-    private int contadorAcciones;
-    private static final int INTERVALO_CAMBIO_ESTADO = 45; 
+    private static final int INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS;
 
     public EstadoEnemigoEstatico(Enemigo enemigo){
         super(enemigo);
-        contadorAcciones=0;
     }
 
     public void accionar() {
         contadorAcciones++;
-        if (contadorAcciones >= INTERVALO_CAMBIO_ESTADO ) {
+        if (contadorAcciones >= INTERVALO_CAMBIO_ESTADO && enemigo.getTocandoPiso() && !enemigo.getEstadoInterrumpido()) {
             enemigo.actualizarEstado();
         }
     }
