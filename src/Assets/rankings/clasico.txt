@@ -1,5 +1,5 @@
+Nombre: MAXI - Puntaje: 1500
 Nombre: goty - Puntaje: 1500
 Nombre: prueba - Puntaje: 1500
-Nombre: Hola - Puntaje: 1200
 Nombre: Hola - Puntaje: 1200
 Nombre: Hola - Puntaje: 1200

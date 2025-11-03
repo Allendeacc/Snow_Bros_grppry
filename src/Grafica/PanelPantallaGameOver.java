@@ -134,13 +134,6 @@ public class PanelPantallaGameOver extends PanelVista {
     }
 
     protected void registrarOyentesCampoNombre(){
-        campoNombre.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                String nombreIngresado = campoNombre.getText();
-                controladorVista.setNombreJugador(nombreIngresado);
-                controladorVista.actualizarRanking();
-            }
-        });
         campoNombre.addMouseListener(new MouseAdapter() {
             private boolean primeraVez = true;
             public void mouseClicked(MouseEvent e) {
@@ -155,6 +148,12 @@ public class PanelPantallaGameOver extends PanelVista {
     protected void registrarOyenteBotonReintentar(){
         botonReintentar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+                String nombreIngresado = campoNombre.getText();
+                if(nombreIngresado != "Enter a nickname"){
+                    controladorVista.setNombreJugador(nombreIngresado);
+                    controladorVista.actualizarRanking();
+                }
+
 				controladorVista.reintentarNivel();
                 controladorVista.accionarInicioJuego();
 			}
@@ -164,6 +163,12 @@ public class PanelPantallaGameOver extends PanelVista {
     protected void registrarOyenteBotonInicio(){
         botonInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+                String nombreIngresado = campoNombre.getText();
+                if(nombreIngresado != "Enter a nickname"){
+                    controladorVista.setNombreJugador(nombreIngresado);
+                    controladorVista.actualizarRanking();
+                }
+
 				controladorVista.accionarPantallaPrincipal();
 			}
 		});
