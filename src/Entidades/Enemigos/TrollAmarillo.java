@@ -125,21 +125,10 @@ public class TrollAmarillo extends EnemigoCongelable implements Saltante{
 
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {
         int yPlataforma = plataformaEstatica.getPosition().getSecond();
-        int xPlataforma = plataformaEstatica.getPosition().getFirst();
-        int alturaTroll = hitbox[1];
 
-        // Si viene cayendo y toca la parte superior de la plataforma
-        if (velocidadActual.getSecond() < 0 && xyposition.getSecond() >= yPlataforma+20) {
-            // Alinear con la plataforma
-            xyposition.setSecond(yPlataforma + alturaTroll);
-            velocidadActual.setSecond(0);
-            tocandoPiso = true;
-        }
-        // Como la velocidad en y es >0 esta saltando
-        else if(velocidadActual.getSecond() > 0 && xyposition.getSecond() == yPlataforma){
-            // Alineo con la plataforma
-            xyposition.setSecond(yPlataforma + alturaTroll);
-            xyposition.setFirst(xPlataforma); //tendria que preguntar de que lado se hace xq alineo
+        // Si viene cayendo y su base cruza la plataforma
+        if (velocidadActual.getSecond() < 0 && xyposition.getSecond()> yPlataforma) {
+            xyposition.setSecond(yPlataforma + hitbox[1]);
             velocidadActual.setSecond(0);
             tocandoPiso = true;
         }

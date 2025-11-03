@@ -17,7 +17,8 @@ public class EstadoEnemigoSaltando extends EstadoEnemigo{
             primero = false;
         }
         else{
-            if(enemigo.getVelocidad().getSecond()<5 && enemigo.getVelocidad().getSecond()>0){//ver q quede hacer
+            enemigo.getPosition().setSecond(enemigo.getPosition().getSecond()+enemigo.getVelocidad().getSecond());
+            if(enemigo.getVelocidad().getSecond()<0){//ver q quede hacer
                 enemigo.setEstado(new EstadoEnemigoCayendo(enemigo));
             }
             else {
