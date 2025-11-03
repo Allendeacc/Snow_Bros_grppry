@@ -16,12 +16,7 @@ import Entidades.Skin;
 import Juego.ConstantesJuego;
 import Juego.Nivel.ConstanteEntidades;
 import Juego.Nivel.Nivel;
-import States.EstadoEnemigos.EstadoEnemigoCaminando;
-import States.EstadoEnemigos.EstadoEnemigoCayendo;
-import States.EstadoEnemigos.EstadoEnemigoCongelado;
-import States.EstadoEnemigos.EstadoEnemigoEstatico;
-import States.EstadoEnemigos.EstadoEnemigoSaltando;
-import States.EstadoEnemigos.EstadoEnemigoSemiCongelado;
+import States.EstadoEnemigos.*;
 import Visitor.MovibleColisionante;
 import java.util.random.RandomGenerator;
 
@@ -40,6 +35,9 @@ public class TrollAmarillo extends EnemigoCongelable implements Saltante{
                 case 1:{setEstado(new EstadoEnemigoCaminando(this)); break;}
                 case 2:{setEstado(new EstadoEnemigoSaltando(this)); break;}
             }// Estados posibles del troll, que puede acceder en condiciones normales
+        }
+        else if(!tocandoPiso){
+            setEstado(new EstadoEnemigoCayendo(this));
         }
     }
 
@@ -78,12 +76,12 @@ public class TrollAmarillo extends EnemigoCongelable implements Saltante{
 
     public void aplicarGravedad() {
         if(!tocandoPiso){
-            if(estadoActual.getClaveState()!="falling" && ){// todo
-
-            }
             velocidadActual.setSecond(velocidadActual.getSecond() - ConstantesJuego.GRAVEDAD);
             xyposition.setSecond(xyposition.getSecond() + velocidadActual.getSecond());
-        } 
+            /*if(getClaveEstado() != "falling" && getClaveEstado() != "static"){
+                setEstado(new EstadoEnemigoCayendo(this));
+            }*/
+        }
         nivel.chequearColisiones(this);
     }
     
@@ -97,7 +95,7 @@ public class TrollAmarillo extends EnemigoCongelable implements Saltante{
 
     public void saltar(){
         //puedeSaltar();
-        velocidadActual.setSecond(10);//ver que quede para 1 plataforma
+        velocidadActual.setSecond(ConstantesJuego.ALTURA_SALTO + 5);//ver que quede para 1 plataforma
         tocandoPiso = false;
     }
 
