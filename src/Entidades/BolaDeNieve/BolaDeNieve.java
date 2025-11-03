@@ -97,7 +97,7 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
     }
 
     public void visitParedDestructible(ParedDestructible paredDestructible){
-        paredDestructible.eliminarse();
+        paredDestructible.restarVida();
         eliminarse();
     }
 

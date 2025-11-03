@@ -37,7 +37,6 @@ public class Fantasma extends EnemigoNoCongelable{
     }
 
     public void accionar(){
-        System.out.println("hola");
         ((EstadoEnemigo) estadoActual).accionar();
         observer.actualizar();          
     }

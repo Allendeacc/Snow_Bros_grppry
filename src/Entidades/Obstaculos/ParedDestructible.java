@@ -8,12 +8,14 @@ public class ParedDestructible extends Obstaculo {
 
     public ParedDestructible(int x, int y, Skin skin, Nivel nivel, char direccion){
         super(x, y, skin, nivel, direccion);
-        vida=3; 
+        vida=2; 
     }
 
     public void restarVida(){
         if(vida!=0){
             vida--;
+        } else{
+            eliminarse();
         }
     }
 
