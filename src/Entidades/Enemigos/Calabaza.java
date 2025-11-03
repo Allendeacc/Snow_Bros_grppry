@@ -12,9 +12,16 @@ import Entidades.Plataformas.PlataformaMovil;
 import Entidades.Plataformas.PlataformaQuebradiza;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
+
+import java.util.random.RandomGenerator;
+
 import Entidades.Skin;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
+import States.EstadoEnemigos.EstadoEnemigoCaminando;
+import States.EstadoEnemigos.EstadoEnemigoCayendo;
+import States.EstadoEnemigos.EstadoEnemigoEstatico;
+import States.EstadoEnemigos.EstadoEnemigoSaltando;
 import Visitor.MovibleColisionante;
 
 public class Calabaza extends EnemigoNoCongelable{
@@ -24,7 +31,21 @@ public class Calabaza extends EnemigoNoCongelable{
     }
 
     public void accionar(){
-        //TODO
+        if(!estadoInterrumpido && tocandoPiso){
+            if(getClaveEstado() == "static"){
+                int r = RandomGenerator.getDefault().nextInt(2);
+                switch (r){
+                    case 0:{setEstado(new EstadoEnemigoCaminando(this)); break;}
+                    case 1:{setEstado(new EstadoEnemigoSaltando(this)); break;}
+                }
+            }
+            else{
+                setEstado(new EstadoEnemigoEstatico(this));
+            }
+        }
+        else if(!tocandoPiso){
+            setEstado(new EstadoEnemigoCayendo(this));
+        }
     }
 
     @Override

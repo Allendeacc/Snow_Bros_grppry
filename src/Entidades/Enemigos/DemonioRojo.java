@@ -29,10 +29,23 @@ public class DemonioRojo extends EnemigoCongelable {
         super(x, y, skin, nivel);
     }
 
+    public void actualizarEstado(){
+        if(!estadoInterrumpido && tocandoPiso){
+            if(getClaveEstado() == "static"){
+                setEstado(new EstadoEnemigoCaminando(this));
+            }
+            else{
+                setEstado(new EstadoEnemigoEstatico(this));
+            }
+        }
+        else if(!tocandoPiso){
+            setEstado(new EstadoEnemigoCayendo(this));
+        }
+    }
+
     public void accionar() {
         tocandoPiso = false;
         aplicarGravedad();
-
         moverse();
         observer.actualizar();
     }
@@ -49,25 +62,26 @@ public class DemonioRojo extends EnemigoCongelable {
                     break;
                 }
             }
-            setEstado(new EstadoEnemigoCaminando(this));
-        } else if(!tocandoPiso){
+        } 
+        else if(!tocandoPiso){
             setEstado(new EstadoEnemigoCayendo(this));
         }
-        //Si esta hecho bola de nieve no quiero que me cambie el estado nunca, ya que sigue en estado bola de nieve
-            else if(estadoActual.getClaveState() == "frozen"){
-                switch(direccion) {
-                case 'r':{
-                    moverADere();
-                    break;
-                }
-                case 'l':{
-                    moverAIzq();
-                    break;
-                }
-                }
-            } 
-        observer.actualizar();
-        //resetarVelocidad();
+    }
+
+    public void elegirDireccion(){
+        int numeroRandom = RandomGenerator.getDefault().nextInt(2); 
+        switch(numeroRandom) {
+            case 0: setDireccion('r'); break;
+            case 1: setDireccion('l'); break;
+        }
+    }
+
+    private void moverAIzq(){
+        xyposition.setFirst(xyposition.getFirst()-velocidadActual.getFirst());
+    }
+
+    private void moverADere(){
+        xyposition.setFirst(xyposition.getFirst()+velocidadActual.getFirst());
     }
 
     public void aplicarGravedad() {
@@ -78,25 +92,9 @@ public class DemonioRojo extends EnemigoCongelable {
         nivel.chequearColisiones(this);
     }
     
-    private void moverAIzq(){
-        xyposition.setFirst(xyposition.getFirst()-velocidadActual.getFirst());
-    }
+    public void saltar(){}
 
-    private void moverADere(){
-        xyposition.setFirst(xyposition.getFirst()+velocidadActual.getFirst());
-    }
-
-    public void saltar(){
-        //puedeSaltar();
-        velocidadActual.setSecond(ConstantesJuego.ALTURA_SALTO);
-        tocandoPiso = false;
-    }
-
-    //private boolean puedeSaltar(){} ESTA COMPLICADO :SKULL
-
-    public void resetarVelocidad() {
-        //todo
-    }
+    public void resetarVelocidad(){}
     
     public void accept(MovibleColisionante colisionante) {
         colisionante.visitEnemigo(this);
@@ -117,21 +115,10 @@ public class DemonioRojo extends EnemigoCongelable {
 
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {
         int yPlataforma = plataformaEstatica.getPosition().getSecond();
-        int xPlataforma = plataformaEstatica.getPosition().getFirst();
-        int alturaDemonio = hitbox[1];
 
-        // Si viene cayendo y toca la parte superior de la plataforma
-        if (velocidadActual.getSecond() < 0 && xyposition.getSecond() >= yPlataforma+ConstantesVista.TAMANIO_TILES/2) {
-            // Alinear con la plataforma
-            xyposition.setSecond(yPlataforma + alturaDemonio);
-            velocidadActual.setSecond(0);
-            tocandoPiso = true;
-        }
-        // Como la velocidad en y es >0 esta saltando
-        else if(velocidadActual.getSecond() > 0 && xyposition.getSecond() == yPlataforma){
-            // Alineo con la plataforma
-            xyposition.setSecond(yPlataforma + alturaDemonio);
-            xyposition.setFirst(xPlataforma); //tendria que preguntar de que lado se hace xq alineo
+        // Si viene cayendo y su base cruza la plataforma
+        if (velocidadActual.getSecond() < 0 && xyposition.getSecond()> yPlataforma) {
+            xyposition.setSecond(yPlataforma + hitbox[1]);
             velocidadActual.setSecond(0);
             tocandoPiso = true;
         }
@@ -202,12 +189,6 @@ public class DemonioRojo extends EnemigoCongelable {
             setDireccion('r');
             moverse();
         }
-    }
-
-    @Override
-    public void actualizarEstado() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'actualizarEstado'");
     }
 
 }
