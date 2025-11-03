@@ -191,21 +191,21 @@ public class CreadorEntidades {
             }
 
             case ConstanteEntidades.bolaDeFuego:{
-                entidadCreada = new BolaDeFuego(x,y,skinFactory.crearSkinBolaDeFuego(),nivel);
+                entidadCreada = new BolaDeFuego(x,y,skinFactory.crearSkinBolaDeFuego(),nivel,direccion);
                 nivel.agregarEntidad(entidadCreada, siguienteID);
                 nivel.agregarMovibleColisionante((Proyectil)entidadCreada, siguienteID);  
                 break;
             }
 
             case ConstanteEntidades.llamarada:{
-                entidadCreada = new Llamarada(x,y,skinFactory.crearSkinLlamarada(),nivel); 
+                entidadCreada = new Llamarada(x,y,skinFactory.crearSkinLlamarada(),nivel,direccion); 
                 nivel.agregarEntidad(entidadCreada, siguienteID);
                 nivel.agregarMovibleColisionante((Proyectil)entidadCreada, siguienteID); 
                 break;
             }
 
             case ConstanteEntidades.bomba:{
-                entidadCreada = new Bomba(x,y,skinFactory.crearSkinBomba(),nivel);
+                entidadCreada = new Bomba(x,y,skinFactory.crearSkinBomba(),nivel,direccion);
                 nivel.agregarEntidad(entidadCreada, siguienteID); 
                 nivel.agregarMovibleColisionante((Proyectil)entidadCreada, siguienteID); 
                 break;

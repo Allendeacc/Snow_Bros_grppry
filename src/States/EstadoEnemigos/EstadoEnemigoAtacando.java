@@ -18,7 +18,7 @@ public class EstadoEnemigoAtacando extends EstadoEnemigo {
         }
         else{
             if(contadorAcciones>= INTERVALO_CAMBIO_ESTADO){ 
-                enemigo.actualizarEstado();
+                enemigo.setEstado(new EstadoEnemigoEstatico(enemigo));
             }
         }
     }

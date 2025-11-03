@@ -77,6 +77,8 @@ public class BaseSkinFactory implements SkinFactory{
         res.setTexturas("walking-r", raiz+"ranaDeFuego/walking_right.gif");
         res.setTexturas("falling-l", raiz+"ranaDeFuego/falling_left.png");
         res.setTexturas("falling-r", raiz+"ranaDeFuego/falling_right.png");
+        res.setTexturas("attacking-l", raiz+"ranaDeFuego/attacking_left.gif");
+        res.setTexturas("attacking-r", raiz+"ranaDeFuego/attacking_right.gif");
         return res;
     }
 

@@ -5,8 +5,8 @@ import Juego.Nivel.Nivel;
 import Utilities.Pair;
 
 public class BolaDeFuego extends Proyectil  {
-    public BolaDeFuego(int x, int y, Skin skin, Nivel nivel){
-        super(x,y,skin,nivel);
+    public BolaDeFuego(int x, int y, Skin skin, Nivel nivel, char direccion){
+        super(x,y,skin,nivel,direccion);
     }
 
     public void accionar(){

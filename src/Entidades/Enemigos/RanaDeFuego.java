@@ -24,7 +24,6 @@ public class RanaDeFuego extends EnemigoCongelable implements Atacante {
     }
 
     public void atacar(){
-        setEstado(new EstadoEnemigoAtacando(this));
         System.out.println("la rana ataco");
         switch (direccion){
             case 'r' -> {
@@ -38,13 +37,20 @@ public class RanaDeFuego extends EnemigoCongelable implements Atacante {
     }
 
     public void actualizarEstado(){
-        if(!estadoInterrumpido){
-            int r = RandomGenerator.getDefault().nextInt(3);
-            switch (r){
-                case 0 -> {setEstado(new EstadoEnemigoEstatico(this));}
-                case 1 -> {setEstado(new EstadoEnemigoCaminando(this));}
-                case 2 -> {setEstado(new EstadoEnemigoAtacando(this));}
+        if(!estadoInterrumpido && tocandoPiso){
+            if(getClaveEstado() == "static"){
+                int r = RandomGenerator.getDefault().nextInt(2);
+                switch (r){
+                    case 0 -> {setEstado(new EstadoEnemigoCaminando(this));}
+                    case 1 -> {setEstado(new EstadoEnemigoAtacando(this));}
+                }
             }
+            else {
+                setEstado(new EstadoEnemigoEstatico(this));
+            }
+        }
+        else if(!tocandoPiso){
+            setEstado(new EstadoEnemigoCayendo(this));
         }
     }
     

@@ -22,10 +22,11 @@ import Visitor.MovibleColisionante;
 public abstract class Proyectil extends Entidad implements MovibleColisionante{ 
     protected Pair<Integer,Integer> velocidadActual;
 
-    public Proyectil(int x, int y, Skin skin, Nivel nivel){
+    public Proyectil(int x, int y, Skin skin, Nivel nivel, char direccion){
         super(x,y,skin,nivel);
-        hitbox = new int[] {ConstantesVista.TAMANIO_TILES/ConstantesVista.ESCALADO_TILES/2,ConstantesVista.TAMANIO_TILES/ConstantesVista.ESCALADO_TILES/2};
-        velocidadActual = new Pair<>(2, 0); //generalizar en lo posible
+        velocidadActual = new Pair<>(8, 0);
+        hitbox = new int[]{ConstantesVista.TAMANIO_TILES/ConstantesVista.ESCALADO_TILES/2,ConstantesVista.TAMANIO_TILES/ConstantesVista.ESCALADO_TILES/2};
+        this.direccion = direccion;
     }
 
     public void moverse(){
@@ -38,6 +39,7 @@ public abstract class Proyectil extends Entidad implements MovibleColisionante{
         }
         
         xyposition.setFirst(nuevaX);
+        observer.actualizar();
     }
     
     public void visitPowerUp(PowerUp powerUp){}
@@ -47,7 +49,10 @@ public abstract class Proyectil extends Entidad implements MovibleColisionante{
     public void visitBolaDeNieve(BolaDeNieve boladenieve){}
 
     public void visitBro(Bro bro){
-        bro.visitProyectil(this);
+        bro.restarVida();
+        nivel.eliminarMovibleColisionante(this);
+        nivel.eliminarEntidad(this);
+        observer.eliminarse();
     }
 
     public void visitTrampa(Trampa trampa){}
@@ -55,6 +60,7 @@ public abstract class Proyectil extends Entidad implements MovibleColisionante{
     public void visitParedDestructible(ParedDestructible plataforma){
         nivel.eliminarMovibleColisionante(this);
         nivel.eliminarEntidad(this);
+        observer.eliminarse();
     }
 
     public void visitEscalera(Escalera escalera){}
@@ -62,6 +68,7 @@ public abstract class Proyectil extends Entidad implements MovibleColisionante{
     public void visitPared(Pared pared){
         nivel.eliminarMovibleColisionante(this);
         nivel.eliminarEntidad(this);
+        observer.eliminarse();
     }
 
     @Override
@@ -69,18 +76,21 @@ public abstract class Proyectil extends Entidad implements MovibleColisionante{
         nivel.eliminarMovibleColisionante(this);
         nivel.eliminarEntidad(this);
         nivel.eliminarEntidad(plataforma);
+        observer.eliminarse();
     }
 
     @Override
     public void visitPlataformaMovil(PlataformaMovil plataforma) {
         nivel.eliminarMovibleColisionante(this);
         nivel.eliminarEntidad(this);
+        observer.eliminarse();
     }
 
     @Override
     public void visitPlataformaEstatica(PlataformaEstatica plataforma) {
         nivel.eliminarMovibleColisionante(this);
         nivel.eliminarEntidad(this);
+        observer.eliminarse();
     }
 
     public void visitProyectil(Proyectil proyectil) {}

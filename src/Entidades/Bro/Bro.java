@@ -218,7 +218,7 @@ public class Bro extends Entidad implements MovibleColisionante {
     }
 
     public void visitProyectil(Proyectil proyectil) {
-        restarVida();
+        proyectil.visitBro(this);
     }
 
     public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {

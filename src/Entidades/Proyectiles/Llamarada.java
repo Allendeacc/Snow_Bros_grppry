@@ -6,12 +6,12 @@ import Utilities.Pair;
 
 public class Llamarada extends Proyectil {
     
-    public Llamarada(int x, int y, Skin skin, Nivel nivel) {
-        super(x, y, skin, nivel);
+    public Llamarada(int x, int y, Skin skin, Nivel nivel, char direccion) {
+        super(x, y, skin, nivel, direccion);
     }
 
      public void moverse(float velocidad){
-        this.velocidad= velocidad;
+        this.velocidadActual = velocidad;
         if(direccion== 'l'){
             xyposition.setFirst(xyposition.getFirst()-(int)velocidad);
         }

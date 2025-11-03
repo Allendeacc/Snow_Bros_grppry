@@ -6,8 +6,8 @@ import Utilities.Pair;
 
 public class Bomba extends Proyectil{
 
-    public Bomba(int x, int y, Skin skin, Nivel nivel){
-        super(x,y,skin,nivel);
+    public Bomba(int x, int y, Skin skin, Nivel nivel,char direccion){
+        super(x,y,skin,nivel,direccion);
     }
 
      public void moverse(float velocidad){
