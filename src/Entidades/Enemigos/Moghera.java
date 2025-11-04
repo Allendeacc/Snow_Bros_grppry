@@ -96,8 +96,18 @@ public class Moghera extends Jefe implements Saltante{
     public void visitTrampa(Trampa trampa) {}
     @Override
     public void visitProyectil(Proyectil proyectil) {}
+    
     @Override
-    public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {}
+    public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {
+        int yPlataforma = sueloResbaladizo.getPosition().getSecond();
+        
+        // Si viene cayendo y su base cruza la plataforma
+        if (velocidadActual.getSecond() < 0 && xyposition.getSecond() > yPlataforma+sueloResbaladizo.getHitBox()[1]*2/3) {
+            xyposition.setSecond(yPlataforma + sueloResbaladizo.getHitBox()[1]/2 + hitbox[1]/2);
+            velocidadActual.setSecond(0);
+            tocandoPiso = true;
+        }
+    }
 
     @Override
     public void visitPared(Pared pared) {

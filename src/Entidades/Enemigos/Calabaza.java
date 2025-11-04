@@ -118,10 +118,20 @@ public class Calabaza extends EnemigoNoCongelable implements Atacante, Saltante{
 
     // visits que no son necesarios implementar
     public void visitPowerUp(PowerUp powerUp) {}
-    public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {}
     public void visitTrampa(Trampa trampa) {}
     public void visitProyectil(Proyectil proyectil) {}
     public void visitEnemigo(Enemigo enemigo) {}
+
+    public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {
+        int yPlataforma = sueloResbaladizo.getPosition().getSecond();
+        
+        // Si viene cayendo y su base cruza la plataforma
+        if (velocidadActual.getSecond() < 0 && xyposition.getSecond() > yPlataforma+sueloResbaladizo.getHitBox()[1]*2/3) {
+            xyposition.setSecond(yPlataforma + sueloResbaladizo.getHitBox()[1]/2 + hitbox[1]/2);
+            velocidadActual.setSecond(0);
+            tocandoPiso = true;
+        }
+    }
 
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
         // TODO
