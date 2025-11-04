@@ -1,0 +1,47 @@
+package States.EstadoEnemigos.EstadoCalabaza;
+
+import Entidades.Enemigos.Calabaza;
+import Grafica.ConstantesVista;
+
+public class EstadoCalabazaAtacando extends EstadoCalabaza{
+    private static final int INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS;
+
+    public EstadoCalabazaAtacando(Calabaza calabaza){
+        super(calabaza);
+    }
+    
+    @Override
+    public void accionar() {
+        contadorAcciones++;
+        if (contadorAcciones == 1) {
+            switch (calabaza.getDireccion()){
+                case 'r' -> {
+                    calabaza.getNivel().getCreadorDeEntidad().createEntity('f', calabaza.getPosition().getFirst()+ConstantesVista.TAMANIO_TILES/2,calabaza.getPosition().getSecond()+ConstantesVista.TAMANIO_TILES/2,calabaza.getDireccion());
+                }
+                case 'l' -> {
+                    calabaza.getNivel().getCreadorDeEntidad().createEntity('f', calabaza.getPosition().getFirst()-ConstantesVista.TAMANIO_TILES/2,calabaza.getPosition().getSecond()+ConstantesVista.TAMANIO_TILES/2,calabaza.getDireccion());
+                }
+            }
+        }
+        else{
+            if(contadorAcciones>= INTERVALO_CAMBIO_ESTADO){ 
+                actualizarEstado();
+            }
+        }
+    }
+    
+    @Override
+    public void actualizarEstado(){
+        if(!calabaza.getEstadoInterrumpido()){
+            calabaza.setEstado(new EstadoCalabazaEstatico(calabaza));
+        }
+        else {
+            calabaza.setEstado(new EstadoCalabazaAturdido(calabaza));
+        }
+    }
+    
+    @Override
+    public String getClaveState() {
+        return "attacking";
+    }
+}

@@ -16,7 +16,7 @@ import Juego.Nivel.Nivel;
 import States.EstadoEnemigos.*;
 import Visitor.MovibleColisionante;
 
-public class Calabaza extends EnemigoNoCongelable implements Atacante, Saltante{
+public class Calabaza extends EnemigoNoCongelable implements Atacante{
     
     public Calabaza(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
@@ -197,6 +197,16 @@ public class Calabaza extends EnemigoNoCongelable implements Atacante, Saltante{
             setDireccion('r');
             moverse();
         }
+    }
+
+    @Override
+    public void visitEnemigoCongelable(EnemigoCongelable enemigo) {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+    @Override
+    public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo) {
+        throw new UnsupportedOperationException("Not supported yet.");
     }
 
 }
