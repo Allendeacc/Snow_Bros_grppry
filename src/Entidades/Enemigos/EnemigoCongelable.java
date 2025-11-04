@@ -24,4 +24,11 @@ public abstract class EnemigoCongelable extends Enemigo{
     public void accept(MovibleColisionante colisionante){
         colisionante.visitEnemigoCongelable(this);
     }
+
+    public void eliminarse(){
+        nivel.eliminarEnemigo(this);
+        nivel.eliminarMovibleColisionante(this);
+        nivel.eliminarEntidad(this);
+        observer.eliminarse();
+    }
 }

@@ -80,7 +80,7 @@ public class Nivel {
             enemigosMatables.remove(enemigo.getID());
             lock.notifyAll();
         }
-        if(enemigos.isEmpty()){
+        if(enemigosMatables.isEmpty()){
             
             modoDeJuego.noQuedanEnemigosVivos();
         }
@@ -301,6 +301,7 @@ public class Nivel {
         cuentaRegresivaCalabaza--;
         if(cuentaRegresivaCalabaza<=0 && !estaCalabazaPresente){
             creadorEntidades.createEntity('c', ConstantesVista.PANEL_ANCHO/2, ConstantesVista.PANEL_ALTO, 'l');
+            estaCalabazaPresente = true;
         }
     }
 
@@ -308,7 +309,7 @@ public class Nivel {
 
     public int getTiempoTranscurrido(){ return (int) hiloTiempo.getSegundos(); }
 
-    public boolean quedanPisos(){ return pisoActual < pisos.length; }
+    public boolean quedanPisos(){ return pisoActual < pisos.length-1; }
 
     public ModoDeJuego getModoDeJuego(){ return modoDeJuego; } //porque se me canta y porque lo necesito para el observer
 }

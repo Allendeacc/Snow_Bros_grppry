@@ -85,6 +85,10 @@ public class PanelPantallaNivel extends PanelVista {
         labelNroPiso.setText("Piso "+pisoActual);
         
     }
+
+	public void reiniciarPiso(){
+		labelNroPiso = new JLabel("Piso 0");
+	}
 	
 	//A chequear los parametros de delimitadores
 	protected void agregarPanelNivelConFondoYScroll() {

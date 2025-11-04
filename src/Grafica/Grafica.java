@@ -26,6 +26,7 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
     private PanelPantallaGameOver panelPantallaGameOver;
     private PanelPantallaElegirNivelYModoJuego panelElegirNivelYModoJuego;
     private PanelVista panelActual;
+    private int nivelActual;
 
     private ControladorJuego juego;
 
@@ -40,6 +41,8 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
         configurarVentana();
         registrarOyenteVentana();
         accionarPantallaPrincipal();
+
+        nivelActual = 1;
 
         GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
         try {
@@ -132,6 +135,7 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
     }
 
     public void seleccionarNivel(int nivel){
+        nivelActual = nivel;
         panelNivel.setNivelActual(nivel);
         juego.seleccionarNivel(nivel);
     }
@@ -167,12 +171,14 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
     }
 
     public void mostrarPantallaNivel(){
+        panelNivel.reiniciarPiso();
         panelActual = panelNivel;
         ventana.setContentPane(panelNivel);
         refrescar();
     }
 
     public void mostrarPantallaGameOver(boolean gano){
+
         panelActual = panelPantallaGameOver;
         panelPantallaGameOver.displayCondition(gano);
         ventana.setContentPane(panelPantallaGameOver);
@@ -208,6 +214,7 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
 
     public void reintentarNivel(){
         juego.reiniciar();
+        panelNivel.setNivelActual(nivelActual);
     }
 
     public void limpiarPantallaNivel(){
