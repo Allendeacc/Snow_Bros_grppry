@@ -124,7 +124,7 @@ public class Nivel {
     }
 
     public void siguientePiso(){
-        if (pisoActual < pisos.length){
+        if (quedanPisos()){
             bro.eliminarse();
 
             cargarPiso(pisoActual);
@@ -133,7 +133,7 @@ public class Nivel {
             hiloEfectosYPowerUps.start();
             hiloEnemigos.start();
         } else {
-            modoDeJuego.seGano();
+            modoDeJuego.actualizarModoDeJuego();
         }
     }
 
@@ -298,4 +298,6 @@ public class Nivel {
     public void purgarEfectos(){ hiloEfectosYPowerUps.purgarEfectos(); }
 
     public int getTiempoTranscurrido(){ return (int) hiloTiempo.getSegundos(); }
+
+    public boolean quedanPisos(){ return pisoActual < pisos.length; }
 }
