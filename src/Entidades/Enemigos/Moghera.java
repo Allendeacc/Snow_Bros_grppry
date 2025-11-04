@@ -143,6 +143,13 @@ public class Moghera extends Jefe{
         //TODO
     }
 
+    public void eliminarse(){
+        nivel.eliminarEnemigo(this);
+        nivel.eliminarMovibleColisionante(this);
+        nivel.eliminarEntidad(this);
+        observer.eliminarse();
+    }
+
     public void visitEnemigoCongelable(EnemigoCongelable enemigo) {
 
     }

@@ -20,7 +20,7 @@ public class EstadoMogheraSaltando extends EstadoMoghera{
     public void accionar() {
         if (!moghera.getEstadoInterrumpido()){
             if (primeraVez){
-                moghera.getVelocidad().setSecond(ConstantesJuego.ALTURA_SALTO);
+                moghera.getVelocidad().setSecond(ConstantesJuego.ALTURA_SALTO*2);
                 primeraVez = false;
             }
             if (!moghera.getTocandoPiso() && moghera.getVelocidad().getSecond()>0){
