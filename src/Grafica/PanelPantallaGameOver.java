@@ -164,7 +164,7 @@ public class PanelPantallaGameOver extends PanelVista {
         botonInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
                 String nombreIngresado = campoNombre.getText();
-                if(nombreIngresado != "Enter a nickname"){
+                if(!nombreIngresado.equals("Enter a nickname")){
                     controladorVista.setNombreJugador(nombreIngresado);
                     controladorVista.actualizarRanking();
                 }
