@@ -29,6 +29,15 @@ public abstract class Proyectil extends Entidad implements MovibleColisionante{
         this.direccion = direccion;
     }
 
+    public void setVelocidad(int vx, int vy) {
+        velocidadActual.setFirst(vx);
+        velocidadActual.setSecond(vy);
+    }
+
+    public Pair<Integer, Integer> getVelocidad() {
+        return velocidadActual;
+    }
+
     public void moverse(){
         nivel.chequearColisiones(this);
         int nuevaX;
@@ -42,6 +51,8 @@ public abstract class Proyectil extends Entidad implements MovibleColisionante{
         observer.actualizar();
     }
     
+    public abstract void accionar();
+
     public void visitPowerUp(PowerUp powerUp){}
 
     public void visitEnemigo(Enemigo enemigo){}
@@ -101,5 +112,4 @@ public abstract class Proyectil extends Entidad implements MovibleColisionante{
         colisionante.visitProyectil(this);
     }
 
-    public abstract void accionar();
 }
