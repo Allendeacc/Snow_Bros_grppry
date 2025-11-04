@@ -19,6 +19,7 @@ public abstract class ModoDeJuego{
         this.juego=juego;
         cargNivel = new CargadorDeNivel();
         hiloJugador = new HiloJugador();
+        this.nroModo = nroModo;
     }
 
     public Nivel getNivelActual(){

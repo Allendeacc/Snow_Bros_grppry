@@ -2,6 +2,7 @@ package Juego;
 
 import Entidades.Bro.Bro;
 import Observers.ObserverJugador;
+import Observers.ObserverPuntaje;
 import Observers.ObserverVida;
 
 public class Jugador{
@@ -15,6 +16,7 @@ public class Jugador{
 
     private ObserverJugador observerJugador;
     private ObserverVida observerVida;
+    private ObserverPuntaje observerPuntaje;
 
     public Jugador(Juego juego) {
         vidas = 3;
@@ -47,6 +49,7 @@ public class Jugador{
 
     public void sumarPuntaje(int n){
         puntaje += n;
+        if (observerPuntaje != null) observerPuntaje.actualizar();
         observerJugador.actualizar();
     }
 
@@ -82,10 +85,14 @@ public class Jugador{
         this.observerJugador = observerJugador;
     }
 
+    public void setObserverPuntaje(ObserverPuntaje observerPuntaje){
+        this.observerPuntaje = observerPuntaje;
+    }
+
     public void reiniciar(){
         vidas = 3;
         puntaje = 0;
-        observerVida.actualizar();
+        //observerVida.actualizar();
         observerJugador.actualizar();
     }
 }

@@ -2,6 +2,7 @@ package Juego.ModosDeJuego;
 
 import Juego.ConstantesJuego;
 import Juego.Juego;
+import Observers.ObserverPuntaje;
 
 public class ModoSupervivencia extends ModoDeJuego{
 
@@ -10,16 +11,30 @@ public class ModoSupervivencia extends ModoDeJuego{
     public ModoSupervivencia(Juego juego) {
         super(juego, 1);
         puntajeMaximo = ConstantesJuego.PUNTAJE_A_CONSEGUIR_SUPERVIVENCIA;
+        juego.getJugadorActual().setObserverPuntaje(new ObserverPuntaje(this));
     }
 
     public void seGano() {
-        //TODO: implementar
+        hiloJugador.destruir();
+        nivelActual.destruirHilos();
+        juego.limpiarPantallaNivel();
+        juego.mostrarSeGano();
     }
 
     public void sePerdio() {
-        //TODO: implementar
+        hiloJugador.destruir();
+        nivelActual.destruirHilos();
+        juego.limpiarPantallaNivel();
+        juego.mostrarSePerdio();
     }
 
-    public void noQuedanEnemigosVivos() {}
+    public void noQuedanEnemigosVivos() {
+        // TODO: oleadas
+    }
 
+    public void chequearPuntaje(){
+        if (juego.getJugadorActual().getPuntaje() >= puntajeMaximo){
+            seGano();
+        }
+    }
 }
