@@ -121,7 +121,7 @@ public class BaseSkinFactory implements SkinFactory{
     @Override
     public Skin crearSkinKamakichi() {
         Skin res = new Skin();
-        res.setTexturas("static-l",raiz+"kamakichi/static.png");
+        res.setTexturas("static-l",raiz+"kamakichi/static_1.png");
         return res;
     }
 

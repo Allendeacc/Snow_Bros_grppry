@@ -12,39 +12,54 @@ import Entidades.Plataformas.PlataformaMovil;
 import Entidades.Plataformas.PlataformaQuebradiza;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
+import Grafica.ConstantesVista;
 import Entidades.Skin;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
+import Utilities.Pair;
 import Visitor.MovibleColisionante;
 
 public class Kamakichi extends Jefe {
 
+    private char movimientoEnY;
+
     public Kamakichi(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
+        movimientoEnY = 'u';
+        velocidadActual = new Pair<Integer,Integer>(0, 2);
+
+        hitbox = new int[] {ConstantesVista.TAMANIO_TILES*2, ConstantesVista.TAMANIO_TILES};
     }
-    
-    @Override
+
     public void accept(MovibleColisionante colisionante) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'accept'");
+        colisionante.visitEnemigo(this);
     }
 
-    @Override
     public void moverse() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'moverse'");
+        switch (movimientoEnY) {
+            case 'u' -> {moverArriba();}
+            case 'd' -> {moverAbajo();}
+        }
     }
 
-    @Override
-    public void updateEstado() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'updateEstado'");
+    private void moverArriba(){
+        if(xyposition.getSecond()-hitbox[1]/2>0){
+            nivel.chequearColisiones(this);
+            xyposition.setSecond(xyposition.getSecond() + velocidadActual.getSecond());
+        }
     }
 
-    @Override
+    private void moverAbajo(){
+        if(xyposition.getSecond()-hitbox[1]/2 < ConstantesVista.PANEL_ANCHO){
+            nivel.chequearColisiones(this);
+            xyposition.setSecond(xyposition.getSecond() + velocidadActual.getSecond());
+        }
+    }
+
     public void accionar() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'accionar'");
+        aplicarGravedad();
+        moverse();
+        observer.actualizar();
     }
     
     @Override

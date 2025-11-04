@@ -10,6 +10,7 @@ import Entidades.PowerUps.*;
 import Entidades.Proyectiles.*;
 import Factories.SkinFactory;
 import Grafica.ConstantesVista;
+import Observers.ObserverEntidad;
 import Utilities.Pair;
 
 public class CreadorEntidades {
@@ -70,7 +71,9 @@ public class CreadorEntidades {
                 nivel.agregarEnemigoMatable((Enemigo)entidadCreada, siguienteID);
                 nivel.agregarMovibleColisionante((Enemigo)entidadCreada, siguienteID); 
 
-                entidadCreada.getObserver().setEscalado(new Pair<>(ConstantesVista.TAMANIO_TILES*4, ConstantesVista.TAMANIO_TILES*4)); //cambiar escalado a gusto
+                ObserverEntidad obs = entidadCreada.getObserver();
+                obs.setEscalado(new Pair<>(ConstantesVista.TAMANIO_TILES*4, ConstantesVista.TAMANIO_TILES*4)); //cambiar escalado a gusto
+                obs.actualizar();
                 break;
             }
 
