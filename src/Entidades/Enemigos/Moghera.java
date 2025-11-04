@@ -159,8 +159,9 @@ public class Moghera extends Jefe implements Saltante{
 
     @Override
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
-        // TODO Auto-generated method stub
-
+        estadoInterrumpido = true;
+        bolaDeNieve.eliminarse();
+        setEstado(new EstadoEnemigoAturdido(this));         
     }
 
     @Override

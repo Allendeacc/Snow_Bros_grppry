@@ -133,6 +133,8 @@ public class BaseSkinFactory implements SkinFactory{
         res.setTexturas("falling-r", raiz+"moghera/jumping_right.png");
         res.setTexturas("attacking-l", raiz+"moghera/attacking_left.png");
         res.setTexturas("attacking-r", raiz+"moghera/attacking_right.png");
+        res.setTexturas("stunned-l", raiz+"moghera/stunned_left.png");
+        res.setTexturas("stunned-r", raiz+"moghera/stunned_right.png");
         res.setTexturas("dying-l", raiz+"moghera/dying_left.gif");
         res.setTexturas("dying-r", raiz+"moghera/dying_right.gif");
         setearTexturasCongelamiento(res);
@@ -169,9 +171,9 @@ public class BaseSkinFactory implements SkinFactory{
     @Override
     public Skin crearSkinBomba() {
         Skin res = new Skin();
-        res.setTexturas("static-l", raiz+"bomba/static_left.png");
-        res.setTexturas("static-r", raiz+"bomba/static_right.png");
-        res.setTexturas("explosion", raiz+"bomba/explosion.png");
+        res.setTexturas("static-l",raiz+"kamakichi/static_1.png");
+        res.setTexturas("static-r",raiz+"kamakichi/static_1.png");
+        res.setTexturas("dying", raiz+"bomba/explosion.png");
         return res;
     }
 
