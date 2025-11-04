@@ -15,4 +15,10 @@ public class PlataformaQuebradiza extends Plataforma{
     public void accept(MovibleColisionante colisionante) {
         colisionante.visitPlataformaQuebradiza(this);
     }
+
+    public void eliminarse(){
+        nivel.agregarPuntaje(puntaje);
+        nivel.eliminarEntidad(this);
+        observer.eliminarse();
+    }
 }

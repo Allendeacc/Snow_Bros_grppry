@@ -125,21 +125,17 @@ public class TrollAmarillo extends EnemigoCongelable implements Saltante{
 
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {
         int yPlataforma = plataformaEstatica.getPosition().getSecond();
-
+        
         // Si viene cayendo y su base cruza la plataforma
-        if (velocidadActual.getSecond() < 0 && xyposition.getSecond()> yPlataforma) {
-            xyposition.setSecond(yPlataforma + hitbox[1]);
+        if (xyposition.getSecond()> yPlataforma) {
+            xyposition.setSecond(yPlataforma + plataformaEstatica.getHitBox()[1]/2 + hitbox[1]/2);
             velocidadActual.setSecond(0);
             tocandoPiso = true;
         }
+        
     }
 
-    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {
-        // TODO
-        nivel.eliminarEntidad(plataformaQuebradiza);
-        tocandoPiso = true;
-        moverse();
-    }
+    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) { }
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
         estadoInterrumpido = true;

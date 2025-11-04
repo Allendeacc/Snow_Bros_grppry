@@ -202,21 +202,20 @@ public class Bro extends Entidad implements MovibleColisionante {
         int yPlataforma = plataformaEstatica.getPosition().getSecond();
         
         // Si viene cayendo y su base cruza la plataforma
-        if (velocidadActual.getSecond() < 0 && xyposition.getSecond()> yPlataforma+20) {
-            xyposition.setSecond(yPlataforma + hitbox[1]);
+        if (xyposition.getSecond()> yPlataforma) {
+            xyposition.setSecond(yPlataforma + plataformaEstatica.getHitBox()[1]/2 + hitbox[1]/2);
             velocidadActual.setSecond(0);
             tocandoPiso = true;
         }
+        
     }
 
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {
         int yPlataforma = plataformaQuebradiza.getPosition().getSecond();
         
         // Si viene cayendo y su base cruza la plataforma
-        if (velocidadActual.getSecond() < 0 && xyposition.getSecond()> yPlataforma+20) {
-            xyposition.setSecond(yPlataforma + hitbox[1]);
-            velocidadActual.setSecond(0);
-            tocandoPiso = true;
+        if (xyposition.getSecond()> yPlataforma) {
+            plataformaQuebradiza.eliminarse();
         }
     }
 

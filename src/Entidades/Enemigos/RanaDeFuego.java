@@ -115,32 +115,17 @@ public class RanaDeFuego extends EnemigoCongelable implements Atacante {
 
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {
         int yPlataforma = plataformaEstatica.getPosition().getSecond();
-        int xPlataforma = plataformaEstatica.getPosition().getFirst();
-        int alturaRana = hitbox[1];
-
-        // Si viene cayendo y toca la parte superior de la plataforma
-        if (velocidadActual.getSecond() < 0 && xyposition.getSecond() >= yPlataforma+20) {
-            // Alinear con la plataforma
-            xyposition.setSecond(yPlataforma + alturaRana);
+        
+        // Si viene cayendo y su base cruza la plataforma
+        if (xyposition.getSecond()> yPlataforma) {
+            xyposition.setSecond(yPlataforma + plataformaEstatica.getHitBox()[1]/2 + hitbox[1]/2);
             velocidadActual.setSecond(0);
             tocandoPiso = true;
         }
-        // Como la velocidad en y es >0 esta saltando
-        else if(velocidadActual.getSecond() > 0 && xyposition.getSecond() == yPlataforma){
-            // Alineo con la plataforma
-            xyposition.setSecond(yPlataforma + alturaRana);
-            xyposition.setFirst(xPlataforma); //tendria que preguntar de que lado se hace xq alineo
-            velocidadActual.setSecond(0);
-            tocandoPiso = true;
-        }
+        
     }
 
-    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {
-        // TODO
-        nivel.eliminarEntidad(plataformaQuebradiza);
-        tocandoPiso = true;
-        moverse();
-    }
+    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) { }
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
         estadoInterrumpido = true;
