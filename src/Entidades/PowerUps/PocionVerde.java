@@ -2,6 +2,7 @@ package Entidades.PowerUps;
 
 import Efectos.EfectoDetenerEnemigos;
 import Entidades.Skin;
+import Juego.Nivel.ConstanteEntidades;
 import Juego.Nivel.Nivel;
 import Visitor.MovibleColisionante;
 
@@ -13,7 +14,7 @@ public class PocionVerde extends PowerUp {
     
     @Override
     public void aplicarEfecto() {
-        nivel.agregarEfecto(new EfectoDetenerEnemigos(nivel));
+        nivel.agregarEfecto(new EfectoDetenerEnemigos(nivel), ConstanteEntidades.pocionVerde);
         nivel.agregarPuntaje(puntajeObtenido);
         nivel.eliminarPowerUp(this);
     }

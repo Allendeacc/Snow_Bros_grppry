@@ -2,6 +2,7 @@ package Entidades.PowerUps;
 
 import Efectos.EfectoVelocidad;
 import Entidades.Skin;
+import Juego.Nivel.ConstanteEntidades;
 import Juego.Nivel.Nivel;
 import Visitor.MovibleColisionante;
 
@@ -13,7 +14,7 @@ public class PocionAzul extends PowerUp{
     
     @Override
     public void aplicarEfecto() {
-        nivel.agregarEfecto(new EfectoVelocidad(nivel.getBro()));
+        nivel.agregarEfecto(new EfectoVelocidad(nivel.getBro()), ConstanteEntidades.pocionAzul);
         nivel.agregarPuntaje(puntajeObtenido);
         nivel.eliminarPowerUp(this);
     }

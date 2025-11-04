@@ -1,7 +1,6 @@
 package States.EstadoEnemigos;
 
 import Entidades.Enemigos.Enemigo;
-import Entidades.Enemigos.EnemigoNoCongelable;
 import Grafica.ConstantesVista;
 
 public class EstadoEnemigoAturdido extends EstadoEnemigo {
@@ -13,10 +12,7 @@ public class EstadoEnemigoAturdido extends EstadoEnemigo {
 
     public void accionar(){
         contadorAcciones++;
-        if (contadorAcciones <= INTERVALO_CAMBIO_ESTADO && enemigo.getVelocidad().getFirst() == 0 && !enemigo.getEstadoInterrumpido()) {
-            ((EnemigoNoCongelable) enemigo).aturdirse();
-        }
-        else{
+        if (contadorAcciones > INTERVALO_CAMBIO_ESTADO) {
             enemigo.actualizarEstado();
         }
     }

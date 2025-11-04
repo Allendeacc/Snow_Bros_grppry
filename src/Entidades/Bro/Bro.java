@@ -58,11 +58,14 @@ public class Bro extends Entidad implements MovibleColisionante {
         jugador.sumarVida();
     }
 
-    public void restarVida(){
+    public void restarVida(){ //TODO SACAR EFECTOS TAMBIEN
         if (!invulnerable){
             setEstado(new EstadoBroMuriendo(this));
             jugador.restarVida();
             invulnerable = true;
+            
+            nivel.purgarNoMatables();
+            nivel.purgarEfectos();
             if (jugador.getVidas() == 0) {
                 eliminarse();
             }

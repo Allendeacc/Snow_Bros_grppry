@@ -4,10 +4,11 @@ import Efectos.Efecto;
 import Entidades.PowerUps.PowerUp;
 import Grafica.ConstantesVista;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 public class HiloEfectosPowerUps extends Thread{
-    private Collection<Efecto> efectos;
+    private HashMap<Character,Efecto> efectos;
     private Collection<PowerUp> powerUps;
     private boolean durmiendo;
     private boolean destruir;
@@ -15,7 +16,7 @@ public class HiloEfectosPowerUps extends Thread{
     public HiloEfectosPowerUps(){
         durmiendo = true;
         destruir = false;
-        efectos = new CopyOnWriteArrayList<>();
+        efectos = new HashMap<>();
         powerUps = new CopyOnWriteArrayList<>();
     }
 
@@ -30,7 +31,7 @@ public class HiloEfectosPowerUps extends Thread{
                         wait(); // pausar hilo si no hay efectos ni powerUps
                     }
                 } else {
-                    for (Efecto efecto : efectos) {
+                    for (Efecto efecto : efectos.values()) {
                         efecto.decrementarTiempo();
                     }
                     for(PowerUp powerUp : powerUps){
@@ -45,8 +46,11 @@ public class HiloEfectosPowerUps extends Thread{
         }
     }
 
-    public void agregarEfecto(Efecto efecto){
-        efectos.add(efecto);
+    public void agregarEfecto(Efecto efecto, Character identificadorEfecto){
+        if(efectos.containsKey(identificadorEfecto)){
+            efectos.get(identificadorEfecto).eliminarEfecto();
+        }
+        efectos.put(identificadorEfecto, efecto);
         efecto.aplicarEfecto();
         efecto.agregarHiloEfectosPowerUps(this);
         if (durmiendo) {
@@ -70,7 +74,14 @@ public class HiloEfectosPowerUps extends Thread{
     }
 
     public void eliminarEfecto(Efecto efecto){
-        efectos.remove(efecto);
+        Character aBorrar = null;
+        for (Character key : efectos.keySet()) {
+            if (efectos.get(key)==efecto){
+                aBorrar = key;
+                break;
+            }
+        }
+        if (aBorrar != null) { efectos.remove(aBorrar); }
         efecto.eliminarEfecto();
     }
 
@@ -87,6 +98,13 @@ public class HiloEfectosPowerUps extends Thread{
                 notify(); //despertar hilo en caso de estar durmiendo
             }
         }
+    }
+
+    public void purgarEfectos(){
+        for (Efecto efecto : efectos.values()) {
+            efecto.eliminarEfecto();
+        }
+        efectos = new HashMap<>();
     }
 
     private long obtenerTiempoRestante(double proximoIntervaloAccion){

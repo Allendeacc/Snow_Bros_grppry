@@ -98,7 +98,6 @@ public class CreadorEntidades {
                 entidadCreada = new Fantasma(x,y,skinFactory.crearSkinFantasma(),nivel, direccion);
                 nivel.agregarEntidad(entidadCreada, siguienteID);
                 nivel.agregarEnemigo((Enemigo)entidadCreada, siguienteID); 
-                nivel.agregarEnemigoMatable((Enemigo)entidadCreada, siguienteID);
                 nivel.agregarMovibleColisionante((Enemigo)entidadCreada, siguienteID); 
                 break;
             }
@@ -107,7 +106,6 @@ public class CreadorEntidades {
                 entidadCreada = new Calabaza(x,y,skinFactory.crearSkinCalabaza(),nivel);
                 nivel.agregarEntidad(entidadCreada, siguienteID);
                 nivel.agregarEnemigo((Enemigo)entidadCreada, siguienteID); 
-                nivel.agregarEnemigoMatable((Enemigo)entidadCreada, siguienteID);
                 nivel.agregarMovibleColisionante((Enemigo)entidadCreada, siguienteID); 
                 break;
             }

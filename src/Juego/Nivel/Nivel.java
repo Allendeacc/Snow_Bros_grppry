@@ -14,7 +14,11 @@ import Juego.ModosDeJuego.ModoDeJuego;
 import Juego.SistemaDeColisiones;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
+
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 
 public class Nivel {
@@ -93,8 +97,8 @@ public class Nivel {
         enemigosMatables.put(id, enemigo);
     }
 
-    public void agregarEfecto(Efecto efecto){
-        hiloEfectosYPowerUps.agregarEfecto(efecto);
+    public void agregarEfecto(Efecto efecto, Character identificadorEfecto){
+        hiloEfectosYPowerUps.agregarEfecto(efecto, identificadorEfecto);
     }
 
     public void agregarPuntaje(int puntaje){
@@ -246,4 +250,22 @@ public class Nivel {
     public int getNumeroDeNivel(){
         return nroDeNivel;
     }
+
+    public void purgarNoMatables(){
+        List<Integer> idsAEliminar = new ArrayList<>();
+
+        for (Integer id : enemigos.keySet()) {
+            if (!enemigosMatables.containsKey(id)) {
+                idsAEliminar.add(id);
+            }
+        }
+
+        for (Integer id : idsAEliminar) {
+            enemigos.get(id).eliminarse();
+            enemigos.remove(id);
+            moviblesColisionantes.remove(id);
+        }
+    }
+
+    public void purgarEfectos(){ hiloEfectosYPowerUps.purgarEfectos(); }
 }

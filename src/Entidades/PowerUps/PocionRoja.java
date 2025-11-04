@@ -2,6 +2,7 @@ package Entidades.PowerUps;
 
 import Efectos.EfectoMasDanio;
 import Entidades.Skin;
+import Juego.Nivel.ConstanteEntidades;
 import Juego.Nivel.Nivel;
 import Visitor.MovibleColisionante;
 
@@ -13,7 +14,7 @@ public class PocionRoja extends PowerUp {
     
     @Override
     public void aplicarEfecto() {
-        nivel.agregarEfecto(new EfectoMasDanio(nivel.getBro()));
+        nivel.agregarEfecto(new EfectoMasDanio(nivel.getBro()),ConstanteEntidades.pocionRoja);
         nivel.agregarPuntaje(puntajeObtenido);
         nivel.eliminarPowerUp(this);
     }
