@@ -9,7 +9,5 @@ public abstract class Jefe extends EnemigoCongelable{
         super(x, y, skin, nivel);
     }
 
-    public abstract void moverse();
-
     public abstract void accionar();
 }
