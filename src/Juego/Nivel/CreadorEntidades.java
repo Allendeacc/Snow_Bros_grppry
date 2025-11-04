@@ -36,6 +36,8 @@ public class CreadorEntidades {
                 entidadCreada = new Bro(x,y,skinFactory.crearSkinBro(),nivel); 
                 nivel.agregarEntidad(entidadCreada, siguienteID);
                 nivel.setBro((Bro)entidadCreada);
+
+                entidadCreada.getObserver().getParent().setComponentZOrder(entidadCreada.getObserver(), 0);
                 break;
             }
 
