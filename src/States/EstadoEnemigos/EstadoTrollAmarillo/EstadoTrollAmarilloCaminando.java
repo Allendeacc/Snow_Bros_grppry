@@ -13,7 +13,6 @@ public class EstadoTrollAmarilloCaminando extends EstadoTrollAmarillo {
         super(trollAmarillo);
     }
 
-    @Override
     public void accionar() {
         contadorAcciones++;
         if(contadorAcciones==1){
@@ -32,7 +31,6 @@ public class EstadoTrollAmarilloCaminando extends EstadoTrollAmarillo {
         }
     }
 
-    @Override
     public String getClaveState() {
         return "walking";
     }

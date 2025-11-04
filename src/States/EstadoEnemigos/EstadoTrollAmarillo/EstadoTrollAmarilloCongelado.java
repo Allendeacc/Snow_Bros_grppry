@@ -2,6 +2,7 @@ package States.EstadoEnemigos.EstadoTrollAmarillo;
 
 import Entidades.Enemigos.TrollAmarillo;
 import Grafica.ConstantesVista;
+import Juego.ConstantesJuego;
 import Juego.Nivel.ConstanteEntidades;
 
 public class EstadoTrollAmarilloCongelado extends EstadoTrollAmarillo {
@@ -12,21 +13,24 @@ public class EstadoTrollAmarilloCongelado extends EstadoTrollAmarillo {
         super(trollAmarillo);
     }
 
-    @Override
-    public void accionar() { //TODO
+    public void accionar() {
         contadorAcciones++;
-        if(contadorAcciones >= INTERVALO_CAMBIO_ESTADO && trollAmarillo.getVelocidad().getFirst() == 0){//vx==0 aporq cuando se congela queda en 0
+        if(trollAmarillo.getVelocidad().getFirst() == 0 && contadorAcciones >= INTERVALO_CAMBIO_ESTADO){
             trollAmarillo.descongelarse();
-            trollAmarillo.setEstado(new EstadoTrollAmarilloSemiCongelado(trollAmarillo));
-        } 
-        else if (trollAmarillo.getVelocidad().getFirst() == ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_X){// El enemigo se va a chocar con la pared
-            trollAmarillo.setEstado(new EstadoTrollAmarilloCaminando(trollAmarillo));
+            actualizarEstado();
         }
-        trollAmarillo.getObserver().actualizar();
+        else if (trollAmarillo.getVelocidad().getFirst() == ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_X){
+            // Aplico logica de movimiento si es que tiene velocidad seteada
+            switch(trollAmarillo.getDireccion()){
+                case 'l' -> {trollAmarillo.getPosition().setFirst(trollAmarillo.getPosition().getFirst() - trollAmarillo.getVelocidad().getFirst());}
+                case 'r' -> {trollAmarillo.getPosition().setFirst(trollAmarillo.getPosition().getFirst() + trollAmarillo.getVelocidad().getFirst());}
+            }
+        }
     }
-
-    private void cambiarEstado(){
-        //TODO
+    public void actualizarEstado() {
+        if(trollAmarillo.getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+            trollAmarillo.setEstado(new EstadoTrollAmarilloSemiCongelado(trollAmarillo));
+        }
     }
 
     @Override

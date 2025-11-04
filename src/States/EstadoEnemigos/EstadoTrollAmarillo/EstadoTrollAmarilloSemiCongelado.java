@@ -15,21 +15,18 @@ public class EstadoTrollAmarilloSemiCongelado extends EstadoTrollAmarillo {
     @Override
     public void accionar() {
         contadorAcciones++;
-        if(contadorAcciones >= INTERVALO_CAMBIO_ESTADO && trollAmarillo.getNivelDeCongelamiento() > 0 && trollAmarillo.getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
-            trollAmarillo.descongelarse();
-        }
-        else{
+        if(contadorAcciones >= INTERVALO_CAMBIO_ESTADO){
             cambiarEstado();
         }
-        trollAmarillo.getObserver().actualizar();
     }
 
     private void cambiarEstado() {
-        if(trollAmarillo.getNivelDeCongelamiento() == 0){
-            trollAmarillo.setEstado(new EstadoTrollAmarilloEstatico(trollAmarillo));
+        if(trollAmarillo.getNivelDeCongelamiento() > 0){
+            trollAmarillo.descongelarse();
         }
-        else if(trollAmarillo.getNivelDeCongelamiento() == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
-            trollAmarillo.setEstado(new EstadoTrollAmarilloCongelado(trollAmarillo));
+        else{
+            trollAmarillo.setEstado(new EstadoTrollAmarilloEstatico(trollAmarillo));
+            trollAmarillo.setVelocidad(2, 0);
         }
     }
 
