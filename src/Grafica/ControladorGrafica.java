@@ -26,6 +26,8 @@ public interface ControladorGrafica {
 
     public ObserverTiempo registrarReloj(Nivel nivel);
 
+    public ObserverTiempo registrarRelojInvertido(Nivel nivel);
+
     public void limpiarPantallaNivel();
 
 }

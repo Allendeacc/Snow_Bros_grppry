@@ -132,7 +132,6 @@ public class Nivel {
             hiloMoviblesColisionantes.start();
             hiloEfectosYPowerUps.start();
             hiloEnemigos.start();
-            hiloTiempo.start();
         } else {
             modoDeJuego.seGano();
         }

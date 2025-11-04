@@ -1,25 +1,35 @@
 package Juego.ModosDeJuego;
 
-import Juego.ConstantesJuego;
 import Juego.Juego;
+import Juego.Nivel.Nivel;
+import Observers.ObserverTiempo;
 
 public class ModoContrarreloj extends ModoDeJuego{
-
-    private double cronometro;
-
     public ModoContrarreloj(Juego juego) {
         super(juego, 2);
-        cronometro = ConstantesJuego.TIEMPO_CONTRARRELOJ;
     }
 
+    @Override
     public void seGano() {
-        //TODO: implementar
+        hiloJugador.destruir();
+        nivelActual.destruirHilos();
+        juego.limpiarPantallaNivel();
+        juego.mostrarSeGano();
     }
 
     public void sePerdio() {
-        //TODO: implementar
+        hiloJugador.destruir();
+        nivelActual.destruirHilos();
+        juego.limpiarPantallaNivel();
+        juego.mostrarSePerdio();  
     }
 
-    public void noQuedanEnemigosVivos() {}
+    public void noQuedanEnemigosVivos() {
+        nivelActual.siguientePiso();
+    }
+
+    public ObserverTiempo registrarReloj(Nivel nivel){
+        return juego.registrarRelojInvertido(nivel);
+    }
 
 }

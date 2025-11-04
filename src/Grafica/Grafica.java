@@ -199,6 +199,13 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
         return observerTiempo;
     }
 
+    public ObserverTiempo registrarRelojInvertido(Nivel nivel){
+        ObserverTiempo observerTiempo = panelNivel.incorporarRelojInvertido();
+        observerTiempo.setNivel(nivel);
+        refrescar();
+        return observerTiempo;
+    }
+
     public void reintentarNivel(){
         juego.reiniciar();
     }

@@ -5,6 +5,7 @@ import Juego.Jugador;
 import Observers.ObserverEntidad;
 import Observers.ObserverJugador;
 import Observers.ObserverTiempo;
+import Observers.ObserverTiempoInvertido;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -41,6 +42,14 @@ public class PanelPantallaNivel extends PanelVista {
 
 	public ObserverTiempo incorporarReloj(){
 		ObserverTiempo observerTiempo = new ObserverTiempo(this);
+		reloj = observerTiempo;
+		fondoPanelNivel.add(reloj, -1);
+		decorarReloj();
+		return observerTiempo;
+	}
+
+	public ObserverTiempo incorporarRelojInvertido(){
+		ObserverTiempo observerTiempo = new ObserverTiempoInvertido(this);
 		reloj = observerTiempo;
 		fondoPanelNivel.add(reloj, -1);
 		decorarReloj();
