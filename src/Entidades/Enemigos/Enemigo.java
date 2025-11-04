@@ -3,8 +3,6 @@ package Entidades.Enemigos;
 import Entidades.Entidad;
 import Entidades.Skin;
 import Juego.Nivel.Nivel;
-import States.EstadoEnemigos.EstadoEnemigo;
-import States.EstadoEnemigos.EstadoEnemigoEstatico;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
 

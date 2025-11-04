@@ -51,8 +51,8 @@ public abstract class ModoDeJuego{
     }
 
     public int getNroModo(){
-            return nroModo;
-        }
+        return nroModo;
+    }
 
     public void destruirHiloJugador(){
         hiloJugador.destruir();
@@ -64,9 +64,11 @@ public abstract class ModoDeJuego{
         hiloJugador.start();
     }
 
+    public abstract void actualizarModoDeJuego(char tipoNotificacion);
+
     public abstract void seGano();
 
     public abstract void sePerdio();
 
-    public abstract void noQuedanEnemigosVivos(); //TODO: Revisar esto, estoy bastante seguro que esto no es necesario
+    public abstract void noQuedanEnemigosVivos();
 }

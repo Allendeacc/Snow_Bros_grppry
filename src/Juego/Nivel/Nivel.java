@@ -123,7 +123,7 @@ public class Nivel {
 
     public void siguientePiso(){
         pisoActual++;
-        if (pisoActual < pisos.length){
+        if (quedanPisos()){
             bro.eliminarse();
 
             System.out.println("cambiando de piso al piso " + pisoActual);
@@ -134,7 +134,7 @@ public class Nivel {
             hiloMoviblesColisionantes.start();
             hiloEfectosYPowerUps.start();
         } else {
-            modoDeJuego.seGano();
+            modoDeJuego.actualizarModoDeJuego();
         }
     }
 
@@ -293,4 +293,8 @@ public class Nivel {
     public void purgarEfectos(){ hiloEfectosYPowerUps.purgarEfectos(); }
 
     public int getTiempoTranscurrido(){ return (int) hiloTiempo.getSegundos(); }
+
+    public boolean quedanPisos(){ return pisoActual < pisos.length; }
+
+    public ModoDeJuego getModoDeJuego(){ return modoDeJuego; } //porque se me canta y porque lo necesito para el observer
 }

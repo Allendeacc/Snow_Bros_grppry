@@ -6,11 +6,8 @@ import Observers.ObserverPuntaje;
 
 public class ModoSupervivencia extends ModoDeJuego{
 
-    private int puntajeMaximo;
-
     public ModoSupervivencia(Juego juego) {
         super(juego, 1);
-        puntajeMaximo = ConstantesJuego.PUNTAJE_A_CONSEGUIR_SUPERVIVENCIA;
         juego.getJugadorActual().setObserverPuntaje(new ObserverPuntaje(this));
     }
 
@@ -32,8 +29,12 @@ public class ModoSupervivencia extends ModoDeJuego{
         // TODO: oleadas
     }
 
-    public void chequearPuntaje(){
-        if (juego.getJugadorActual().getPuntaje() >= puntajeMaximo){
+    public void actualizarModoDeJuego(char tipoNotificacion){
+        if(tipoNotificacion!='v' && tipoNotificacion!='p') return;
+        
+        if(juego.getJugadorActual().getVidas()<=0){
+            sePerdio();
+        } else if(!nivelActual.quedanPisos() || juego.getJugadorActual().getPuntaje()>=ConstantesJuego.PUNTAJE_A_CONSEGUIR_SUPERVIVENCIA){
             seGano();
         }
     }

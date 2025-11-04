@@ -1,5 +1,8 @@
 package Entidades.Enemigos;
 
+import Entidades.*;
+import Grafica.ConstantesVista;
+import Entidades.Skin;
 import Entidades.BolaDeNieve.BolaDeNieve;
 import Entidades.Bro.Bro;
 import Entidades.Obstaculos.Escalera;
@@ -12,70 +15,53 @@ import Entidades.Plataformas.PlataformaMovil;
 import Entidades.Plataformas.PlataformaQuebradiza;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
-import Grafica.ConstantesVista;
-import Entidades.Skin;
 import Juego.ConstantesJuego;
 import Juego.Nivel.ConstanteEntidades;
 import Juego.Nivel.Nivel;
-import States.EstadoEnemigos.*;
+import States.EstadoEnemigos.EstadoTrollAmarillo.*;
 import Visitor.MovibleColisionante;
 import java.util.random.RandomGenerator;
 
 public class TrollAmarillo extends EnemigoCongelable{
 
+    private EstadoTrollAmarillo estado;
+
     public TrollAmarillo(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
         hitbox = new int[]{ConstantesVista.TAMANIO_TILES*2/3, ConstantesVista.TAMANIO_TILES};
+        estado = new EstadoTrollAmarilloEstatico(this);
     }
 
-    public void actualizarEstado(){
-        if(!estadoInterrumpido && tocandoPiso){
-            if(getClaveEstado() == "static"){
-                int r = RandomGenerator.getDefault().nextInt(2);
-                switch (r){
-                    case 0:{setEstado(new EstadoEnemigoCaminando(this)); break;}
-                    case 1:{setEstado(new EstadoEnemigoSaltando(this)); break;}
-                }// Estados posibles del troll, que puede acceder en condiciones normales
-            }
-            else{
-                setEstado(new EstadoEnemigoEstatico(this));
-            }
-        }
-        else if(!tocandoPiso){
-            setEstado(new EstadoEnemigoCayendo(this));
-        }
+
+
+    public String getClaveEstado(){
+        return estado.getClaveState();
+    }
+
+    public void setEstado(EstadoTrollAmarillo estado){
+        this.estado = estado;
     }
 
     public void accionar() {
         tocandoPiso = false;
         aplicarGravedad();
-        ((EstadoEnemigo) estadoActual).accionar();
+        estado.accionar();
         observer.actualizar();
     }
 
     public void moverse(){
-        if(tocandoPiso && estadoActual.getClaveState() != "frozen"){
-            switch(direccion) {
-                case 'r':{
-                    moverADere();
-                    break;
-                }
-                case 'l':{
-                    moverAIzq();
-                    break;
-                }
-            }
-        } 
-        else if(!tocandoPiso){
-            setEstado(new EstadoEnemigoCayendo(this));
+        if(tocandoPiso){ 
+            setEstado(new EstadoTrollAmarilloCaminando(this));
+        } else {
+            setEstado(new EstadoTrollAmarilloCayendo(this));
         }
     }
 
     public void elegirDireccion(){
         int numeroRandom = RandomGenerator.getDefault().nextInt(2); 
         switch(numeroRandom) {
-            case 0: setDireccion('r'); break;
-            case 1: setDireccion('l'); break;
+            case 0 -> setDireccion('r'); 
+            case 1 -> setDireccion('l');
         }
     }
 
@@ -86,25 +72,20 @@ public class TrollAmarillo extends EnemigoCongelable{
         }
         nivel.chequearColisiones(this);
     }
-    
-    private void moverAIzq(){
-        xyposition.setFirst(xyposition.getFirst()-velocidadActual.getFirst());
+
+    public void descongelarse(){
+        nivelDeCongelamiento --;
+        if(nivelDeCongelamiento == 0){
+            estadoInterrumpido=false;
+            setEstado(new EstadoTrollAmarilloEstatico(this));
+        } else{
+            setEstado(new EstadoTrollAmarilloSemiCongelado(this));
+        }
+        System.out.println(nivelDeCongelamiento);
+        observer.actualizar();
     }
 
-    private void moverADere(){
-        xyposition.setFirst(xyposition.getFirst()+velocidadActual.getFirst());
-    }
 
-    public void saltar(){
-        //puedeSaltar();
-        velocidadActual.setSecond(ConstantesJuego.ALTURA_SALTO);//ver que quede para 1 plataforma
-    }
-
-    //private boolean puedeSaltar(){} ESTA COMPLICADO :SKULL
-
-    public void resetarVelocidad() {
-        //todo
-    }
     
     public void accept(MovibleColisionante colisionante) {
         colisionante.visitEnemigo(this);
@@ -155,9 +136,9 @@ public class TrollAmarillo extends EnemigoCongelable{
         }
 
         if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
-            setEstado(new EstadoEnemigoCongelado(this));          
+            setEstado(new EstadoTrollAmarilloCongelado(this));          
         } else {
-            setEstado(new EstadoEnemigoSemiCongelado(this));
+            setEstado(new EstadoTrollAmarilloSemiCongelado(this));
         }
     }
 
@@ -166,7 +147,7 @@ public class TrollAmarillo extends EnemigoCongelable{
         if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
             this.setDireccion(bro.getDireccion());
             this.setVelocidad(ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_X, ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_Y);
-            moverse();
+            estado.accionar();
         }
         else if(nivelDeCongelamiento<=0){
             bro.restarVida();
@@ -177,12 +158,16 @@ public class TrollAmarillo extends EnemigoCongelable{
         if (paredDestructible.getPosition().getFirst()>xyposition.getFirst()){
             xyposition.setFirst(xyposition.getFirst()-1);
             setDireccion('l');
-            moverse();
+            //moverse();
+            setEstado(new EstadoTrollAmarilloCaminando(this));
+            estado.accionar();
         }
         else {
             xyposition.setFirst(xyposition.getFirst()+1);
             setDireccion('r');
-            moverse();
+            //moverse();
+            setEstado(new EstadoTrollAmarilloCaminando(this));
+            estado.accionar();
         }
     }
 
@@ -196,15 +181,23 @@ public class TrollAmarillo extends EnemigoCongelable{
     } 
 
     public void visitPared(Pared pared) {
+        if(nivelDeCongelamiento==ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+            setEstado(new EstadoTrollAmarilloMuriendo(this));
+        }
+        
         if (pared.getPosition().getFirst()>xyposition.getFirst()){
             xyposition.setFirst(xyposition.getFirst()-1);
             setDireccion('l');
-            moverse();
+            //moverse();
+            setEstado(new EstadoTrollAmarilloCaminando(this));
+            estado.accionar();
         }
         else { 
             xyposition.setFirst(xyposition.getFirst()+1);
             setDireccion('r');
-            moverse();
+            //moverse();
+            setEstado(new EstadoTrollAmarilloCaminando(this));
+            estado.accionar();
         }
     }
 
