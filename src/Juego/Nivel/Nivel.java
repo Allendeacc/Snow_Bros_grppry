@@ -81,6 +81,7 @@ public class Nivel {
             lock.notifyAll();
         }
         if(enemigos.isEmpty()){
+            
             modoDeJuego.noQuedanEnemigosVivos();
         }
     }
@@ -99,7 +100,6 @@ public class Nivel {
     }
 
     public void agregarReloj(){
-        System.out.println("agrego reloj");
         hiloTiempo.setObserverTiempo(modoDeJuego.registrarReloj(this));
     }
 
@@ -124,14 +124,18 @@ public class Nivel {
     }
 
     public void siguientePiso(){
+        pisoActual++;
         if (pisoActual < pisos.length){
             bro.eliminarse();
 
+            System.out.println("cambiando de piso al piso " + pisoActual);
+            
             cargarPiso(pisoActual);
+            
 
             hiloMoviblesColisionantes.start();
             hiloEfectosYPowerUps.start();
-            hiloEnemigos.start();
+            //hiloEnemigos.start();
         } else {
             modoDeJuego.seGano();
         }
@@ -147,19 +151,17 @@ public class Nivel {
         for (int i = 0; i < mapaPisoActual.length; i++){
             for(int j = 0; j < mapaPisoActual[0].length; j++){
                 char entidad = mapaPisoActual[i][j];
-
                 if (entidad != ' ') {
                     creadorEntidades.createEntity(entidad, j*ConstantesVista.PANEL_ANCHO/mapaPisoActual[0].length, (mapaPisoActual.length-i)*ConstantesVista.PANEL_ALTO/mapaPisoActual.length,'l');
                 }
             }
         }
         modoDeJuego.iniciarHiloJugador(bro);
-        pisoActual++;
     }
 
     private void destruirHilosCambioDePiso(){
         synchronized(lock){
-            hiloEnemigos.destruir();
+            //hiloEnemigos.destruir();
             hiloMoviblesColisionantes.destruir();
             hiloEfectosYPowerUps.destruir();
             modoDeJuego.destruirHiloJugador(); 
@@ -196,10 +198,10 @@ public class Nivel {
     }
 
     public void iniciarNivel(){
-        cargarPiso(0);
+        cargarPiso(pisoActual);
         hiloMoviblesColisionantes.start();
         hiloEfectosYPowerUps.start();
-        hiloEnemigos.start();
+        //hiloEnemigos.start();
 
         hiloTiempo = new HiloTiempo(this);
         agregarReloj();
@@ -217,11 +219,11 @@ public class Nivel {
     }
 
     public void detenerHiloEnemigos(){
-        hiloEnemigos.pausar();
+        hiloMoviblesColisionantes.dormirEnemigos();
     }
 
     public void reanudarHiloEnemigos(){
-        hiloEnemigos.reanudar();
+        hiloMoviblesColisionantes.despertarEnemigos();
     }
 
     public void detenerHiloMoviblesColisionantes(){
@@ -248,7 +250,7 @@ public class Nivel {
 
         hiloEfectosYPowerUps = new HiloEfectosPowerUps();
         hiloMoviblesColisionantes = new HiloMoviblesColisionantes(this);
-        hiloEnemigos = new HiloEnemigos(this);
+        //hiloEnemigos = new HiloEnemigos(this);
 
         for (Entidad entidad : entidadesActivas.values()) {
             entidad.getObserver().eliminarse();
@@ -266,7 +268,7 @@ public class Nivel {
 
     public void destruirHilos(){
         synchronized(lock){
-            hiloEnemigos.destruir();
+            //hiloEnemigos.destruir();
             hiloMoviblesColisionantes.destruir();
             hiloEfectosYPowerUps.destruir();
             hiloTiempo.destruir();
