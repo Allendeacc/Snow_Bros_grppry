@@ -36,10 +36,6 @@ public abstract class Enemigo extends Entidad implements MovibleColisionante{
     
     public abstract void elegirDireccion();
 
-    public void accept(MovibleColisionante colisionante){
-        colisionante.visitEnemigo(this);
-    }
-
     public void setDireccion(char direccion){
         this.direccion = direccion;
     }

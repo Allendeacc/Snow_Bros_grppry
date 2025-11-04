@@ -134,7 +134,7 @@ public class Nivel {
             hiloMoviblesColisionantes.start();
             hiloEfectosYPowerUps.start();
         } else {
-            modoDeJuego.actualizarModoDeJuego();
+            modoDeJuego.actualizarModoDeJuego('z');
         }
     }
 

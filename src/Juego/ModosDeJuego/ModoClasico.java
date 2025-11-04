@@ -28,7 +28,7 @@ public class ModoClasico extends ModoDeJuego{
     }
 
     public void actualizarModoDeJuego(char tipoNotificacion){
-        if(tipoNotificacion!='v') return;
+        if(tipoNotificacion!='v' && tipoNotificacion!='z') return;
         
         if(juego.getJugadorActual().getVidas()<=0){
             sePerdio();

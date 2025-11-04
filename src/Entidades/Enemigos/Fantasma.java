@@ -20,9 +20,6 @@ import Entidades.Skin;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigos.EstadoEnemigo;
 import States.EstadoEnemigos.EstadoEnemigoCaminando;
-import States.EstadoEnemigos.EstadoEnemigoCayendo;
-import States.EstadoEnemigos.EstadoEnemigoEstatico;
-import States.EstadoEnemigos.EstadoEnemigoSaltando;
 import Visitor.MovibleColisionante;
 
 public class Fantasma extends EnemigoNoCongelable{
@@ -122,7 +119,7 @@ public class Fantasma extends EnemigoNoCongelable{
 
     
     public void accept(MovibleColisionante colisionante) {
-        colisionante.visitEnemigo(this);
+        colisionante.visitEnemigoNoCongelable(this);
     }
 
     public void visitBro(Bro bro){
@@ -131,7 +128,9 @@ public class Fantasma extends EnemigoNoCongelable{
 
     public void visitPowerUp(PowerUp powerUp) {}
 
-    public void visitEnemigo(Enemigo enemigo) {}
+    public void visitEnemigoCongelable(EnemigoCongelable enemigo) {}
+
+    public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo) {}
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {}
 

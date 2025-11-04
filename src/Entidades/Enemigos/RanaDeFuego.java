@@ -45,14 +45,13 @@ public class RanaDeFuego extends EnemigoCongelable{
     }
     
     public void accept(MovibleColisionante colisionante) {
-        colisionante.visitEnemigo(this);
+        colisionante.visitEnemigoCongelable(this);
     }
 
     // visits que no son necesarios implementar
     public void visitPowerUp(PowerUp powerUp) {}
     public void visitTrampa(Trampa trampa) {}
     public void visitProyectil(Proyectil proyectil) {}
-    public void visitEnemigo(Enemigo enemigo) {}
 
     public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {
         int yPlataforma = sueloResbaladizo.getPosition().getSecond();
@@ -178,5 +177,13 @@ public class RanaDeFuego extends EnemigoCongelable{
     public String getClaveEstado(){
         return estadoActual.getClaveState();
     }
+
+    public void visitEnemigoCongelable(EnemigoCongelable enemigo) {
+        if(enemigo.getNivelDeCongelamiento()>= ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+            setEstado(new EstadoRanaDeFuegoMuriendo(this));
+        }
+    }
+
+    public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo) {}
     
 }

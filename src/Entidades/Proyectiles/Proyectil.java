@@ -4,7 +4,8 @@ import Entidades.Entidad;
 import Entidades.Skin;
 import Entidades.BolaDeNieve.BolaDeNieve;
 import Entidades.Bro.Bro;
-import Entidades.Enemigos.Enemigo;
+import Entidades.Enemigos.EnemigoCongelable;
+import Entidades.Enemigos.EnemigoNoCongelable;
 import Entidades.Obstaculos.Escalera;
 import Entidades.Obstaculos.Pared;
 import Entidades.Obstaculos.ParedDestructible;
@@ -55,7 +56,8 @@ public abstract class Proyectil extends Entidad implements MovibleColisionante{
 
     public void visitPowerUp(PowerUp powerUp){}
 
-    public void visitEnemigo(Enemigo enemigo){}
+    public void visitEnemigoCongelable(EnemigoCongelable enemigo){}
+    public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo){}
 
     public void visitBolaDeNieve(BolaDeNieve boladenieve){}
 
