@@ -66,14 +66,6 @@ public abstract class Entidad implements Colisionable {
         return direccion;
     }
 
-    public String getClaveEstado(){
-        return estadoActual.getClaveState();
-    }
-
-    public void setEstado(EstadoEntidad estado){
-        this.estadoActual = estado;
-    }
-
     public void setTocandoPiso(boolean tocandoPiso){
         this.tocandoPiso = tocandoPiso;
     }

@@ -2,7 +2,19 @@ package Entidades.Enemigos;
 
 import Entidades.*;
 import Grafica.ConstantesVista;
-import Entidades.*;
+import Entidades.Skin;
+import Entidades.BolaDeNieve.BolaDeNieve;
+import Entidades.Bro.Bro;
+import Entidades.Obstaculos.Escalera;
+import Entidades.Obstaculos.Pared;
+import Entidades.Obstaculos.ParedDestructible;
+import Entidades.Obstaculos.SueloResbaladizo;
+import Entidades.Obstaculos.Trampa;
+import Entidades.Plataformas.PlataformaEstatica;
+import Entidades.Plataformas.PlataformaMovil;
+import Entidades.Plataformas.PlataformaQuebradiza;
+import Entidades.PowerUps.PowerUp;
+import Entidades.Proyectiles.Proyectil;
 import Juego.ConstantesJuego;
 import Juego.Nivel.ConstanteEntidades;
 import Juego.Nivel.Nivel;
@@ -22,21 +34,24 @@ public class TrollAmarillo extends EnemigoCongelable implements Saltante{
         estadoActual = new EstadoTrollAmarilloEstatico(this);
     }
 
+    public String getClaveEstado(){
+        return estadoActual.getClaveState();
+    }
+
+    public void setEstado(EstadoTrollAmarillo estado){
+        this.estadoActual = estado;
+    }
+
     public void actualizarEstado(){
         if(!estadoInterrumpido && tocandoPiso){
-            if(getClaveEstado() == "static"){
-                int r = RandomGenerator.getDefault().nextInt(2);
-                switch (r){
-                    case 0:{setEstado(new EstadoEnemigoCaminando(this)); break;}
-                    case 1:{setEstado(new EstadoEnemigoSaltando(this)); break;}
-                }// Estados posibles del troll, que puede acceder en condiciones normales
-            }
-            else{
-                setEstado(new EstadoEnemigoEstatico(this));
+            int r = RandomGenerator.getDefault().nextInt(2);
+            switch (r){
+                case 0:{setEstado(new EstadoTrollAmarilloCaminando(this)); break;}
+                case 1:{setEstado(new EstadoTrollAmarilloSaltando(this)); break;}
             }
         }
         else if(!tocandoPiso){
-            setEstado(new EstadoEnemigoCayendo(this));
+            setEstado(new EstadoTrollAmarilloCayendo(this));
         }
     }
 
@@ -182,78 +197,6 @@ public class TrollAmarillo extends EnemigoCongelable implements Saltante{
             setDireccion('r');
             moverse();
         }
-    }
-
-    @Override
-    public void visitPowerUp(PowerUp powerUp) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitPowerUp'");
-    }
-
-    @Override
-    public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitBolaDeNieve'");
-    }
-
-    @Override
-    public void visitBro(Bro bro) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitBro'");
-    }
-
-    @Override
-    public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitSueloResbaladizo'");
-    }
-
-    @Override
-    public void visitParedDestructible(ParedDestructible paredDestructible) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitParedDestructible'");
-    }
-
-    @Override
-    public void visitTrampa(Trampa trampa) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitTrampa'");
-    }
-
-    @Override
-    public void visitEscalera(Escalera escalera) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitEscalera'");
-    }
-
-    @Override
-    public void visitPared(Pared pared) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitPared'");
-    }
-
-    @Override
-    public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitPlataformaMovil'");
-    }
-
-    @Override
-    public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitPlataformaEstatica'");
-    }
-
-    @Override
-    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitPlataformaQuebradiza'");
-    }
-
-    @Override
-    public void visitProyectil(Proyectil proyectil) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitProyectil'");
     }
 
 }

@@ -1,10 +1,8 @@
 package States.EstadoEnemigos.EstadoTrollAmarillo;
 
 import Entidades.Enemigos.TrollAmarillo;
-import Grafica.ConstantesVista;
-import States.EstadoEnemigos.EstadoEnemigo;
 
-public class EstadoTrollAmarilloCayendo extends EstadoEnemigo{
+public class EstadoTrollAmarilloCayendo extends EstadoTrollAmarillo{
 
     public EstadoTrollAmarilloCayendo(TrollAmarillo trollAmarillo){
         super(trollAmarillo);
