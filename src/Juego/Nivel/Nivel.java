@@ -124,7 +124,6 @@ public class Nivel {
     }
 
     public void siguientePiso(){
-        pisoActual++;
         if (pisoActual < pisos.length){
             bro.eliminarse();
 
@@ -156,7 +155,7 @@ public class Nivel {
             }
         }
         modoDeJuego.iniciarHiloJugador(bro);
-        indicePiso++;
+        pisoActual++;
     }
 
     private void destruirHilosCambioDePiso(){
