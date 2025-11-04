@@ -58,11 +58,15 @@ public class Nivel {
     }
 
     public void eliminarEntidad(Entidad entidad) {
-        entidadesActivas.remove(entidad.getID());
+        synchronized (entidadesActivas) {
+            entidadesActivas.remove(entidad.getID());
+        }
     }
 
     public void eliminarMovibleColisionante(MovibleColisionante movibleColisionante){
-        moviblesColisionantes.remove(((Entidad)movibleColisionante).getID());
+        synchronized (moviblesColisionantes) {
+            moviblesColisionantes.remove(((Entidad)movibleColisionante).getID());
+        }
     }
 
     public void eliminarEnemigo(Enemigo enemigo){
@@ -78,23 +82,28 @@ public class Nivel {
     }
 
     public void agregarMovibleColisionante(MovibleColisionante movibleColisionante, int id){
-        moviblesColisionantes.put(id, movibleColisionante);
+        synchronized(moviblesColisionantes){
+            moviblesColisionantes.put(id, movibleColisionante);
+        }
     }
 
     public void agregarEntidad(Entidad entidad, int id){
-        entidadesActivas.put(id, entidad);
+        synchronized (entidadesActivas) {
+            entidadesActivas.put(id, entidad);
+        }
         entidad.setObserver(modoDeJuego.registrarEntidad(entidad)); // chequear si hace falta el setObserver (creo que lo llama grafica ya)
     }
 
     public void agregarEnemigo(Enemigo enemigo, int id){
-        enemigos.put(id, enemigo);
-        /*if (enemigos.size() == 1){
-            renaudarHiloEnemigos();; // si la coleccion poseia 0 elementos (antes añadimos uno) despierta al hilo;
-        }*/
+        synchronized (enemigos) {
+            enemigos.put(id, enemigo);
+        }
     }
 
     public void agregarEnemigoMatable(Enemigo enemigo, int id){
-        enemigosMatables.put(id, enemigo);
+        synchronized (enemigosMatables) {
+            enemigosMatables.put(id, enemigo);
+        } 
     }
 
     public void agregarEfecto(Efecto efecto, Character identificadorEfecto){

@@ -19,7 +19,10 @@ public class SistemaDeColisiones {
         MovibleColisionante colisionante = nivel.getMovibleColisionantes().get(entidadColisionante.getID());
         Collection<Entidad> entidadesClonada;
         synchronized (entidades) {
-            entidadesClonada = new LinkedList<>(entidades.values());
+            entidadesClonada = new LinkedList<>();
+            for (Entidad entidad : entidades.values()) {
+                entidadesClonada.add(entidad);
+            }
         }
         Collection<Pair<Colisionable, MovibleColisionante>> colisiones = new LinkedList<>();
         for (Entidad entidad : entidadesClonada) {
@@ -32,15 +35,20 @@ public class SistemaDeColisiones {
     private boolean seSuperponenAnticipado(Entidad colisionable, Entidad entidadColisionante){
         if (colisionable == entidadColisionante || colisionable == null || entidadColisionante == null) return false;
     
-        MovibleColisionante colisionante = nivel.getMovibleColisionantes().get(entidadColisionante.getID());
+        MovibleColisionante colisionante;
+        synchronized (nivel.getMovibleColisionantes()) {
+            colisionante = nivel.getMovibleColisionantes().get(entidadColisionante.getID());
+        }
+        
+        if (colisionante == null) return false;
     
         int[] hitboxColisionable = colisionable.getHitBox();
         int[] hitboxColisionante = entidadColisionante.getHitBox();
-    
+        
         // Posición actual
         int x = entidadColisionante.getPosition().getFirst();
         int y = entidadColisionante.getPosition().getSecond();
-    
+
         int vx = (int) Math.round(colisionante.getVelocidad().getFirst());
         int vy = (int) Math.round(colisionante.getVelocidad().getSecond());
     
