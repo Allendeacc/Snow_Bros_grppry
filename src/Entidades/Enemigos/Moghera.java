@@ -37,12 +37,13 @@ public class Moghera extends Jefe implements Saltante{
             if(getClaveEstado() == "static"){
                 int r = RandomGenerator.getDefault().nextInt(2);
                 switch (r){
-                    case 0 -> {setEstado(new EstadoEnemigoSaltando(this));}
-                    case 1 -> {setEstado(new EstadoEnemigoAtacando(this));}
+                    case 0:{setEstado(new EstadoEnemigoAtacando(this)); break;}
+                    case 1:{setEstado(new EstadoEnemigoSaltando(this)); break;}
                 }
             }
-            else {
+            else{
                 setEstado(new EstadoEnemigoEstatico(this));
+                ((EstadoEnemigoEstatico) estadoActual).setIntervaloCambioEstado(20000f);
             }
         }
         else if(!tocandoPiso){
@@ -80,17 +81,10 @@ public class Moghera extends Jefe implements Saltante{
         nivel.chequearColisiones(this);
     }
 
-    @Override
-    public void moverse() {
-        if(!tocandoPiso){
-            setEstado(new EstadoEnemigoCayendo(this));
-        }
-    }
+    public void saltar(){}
 
-    public void saltar(){
-        //puedeSaltar();
-        velocidadActual.setSecond(ConstantesJuego.ALTURA_SALTO);//ver que quede para 1 plataforma
-    }
+    @Override
+    public void moverse() {}
 
     @Override
     public void visitPowerUp(PowerUp powerUp) {}
@@ -105,16 +99,13 @@ public class Moghera extends Jefe implements Saltante{
 
     @Override
     public void visitPared(Pared pared) {
-        // TODO Auto-generated method stub
         if (pared.getPosition().getFirst()>xyposition.getFirst()){
             xyposition.setFirst(xyposition.getFirst()-1);
             setDireccion('l');
-            moverse();
         }
         else { 
             xyposition.setFirst(xyposition.getFirst()+1);
             setDireccion('r');
-            moverse();
         }
     }
 
@@ -124,10 +115,12 @@ public class Moghera extends Jefe implements Saltante{
 
         // Si viene cayendo y su base cruza la plataforma
         if (velocidadActual.getSecond() < 0 && xyposition.getSecond()> yPlataforma) {
-            xyposition.setSecond(yPlataforma + hitbox[1]);
+            System.out.println(xyposition.getSecond());
+            xyposition.setSecond(yPlataforma + hitbox[1] + 10);
             velocidadActual.setSecond(0);
             tocandoPiso = true;
         }
+        System.out.println(xyposition.getSecond());
     }
 
     @Override
@@ -149,31 +142,31 @@ public class Moghera extends Jefe implements Saltante{
     @Override
     public void visitEscalera(Escalera escalera) {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitEscalera'");
+        
     }
 
     @Override
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitPlataformaMovil'");
+        
     }
 
     @Override
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitPlataformaQuebradiza'");
+        
     }
 
     @Override
     public void resetarVelocidad() {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'resetarVelocidad'");
+        
     }
 
     @Override
     public void elegirDireccion() {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'elegirDireccion'");
+        
     }
     
 }
