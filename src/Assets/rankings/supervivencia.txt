@@ -1,5 +1,5 @@
-Persona: Gaguan - Puntaje: 0
-Persona: Dodegagedro - Puntaje: 0
-Persona: Gagaxi - Puntaje: 0
-Persona: Gaguvi - Puntaje: 0
-Persona: Gagiara  - Puntaje: 0
+Nombre: a - Puntaje: 1200
+Nombre: Gaguan - Puntaje: 0
+Nombre: Dodegagedro - Puntaje: 0
+Nombre: Gagaxi - Puntaje: 0
+Nombre: Gaguvi - Puntaje: 0

@@ -212,6 +212,7 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
 
     public void actualizarRanking(){
         panelPuntaje.actualizarRanking(juego.getNroModoDeJuegoActual(), juego.getJugadorActual());
+        juego.getJugadorActual().reiniciar();
     }
 
     public void setNombreJugador(String nombre){

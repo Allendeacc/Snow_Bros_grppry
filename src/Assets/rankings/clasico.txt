@@ -1,5 +1,5 @@
-Nombre: Enter a nickname - Puntaje: 2400
-Nombre: Enter a nickname - Puntaje: 2400
 Nombre: Enter a nickname - Puntaje: 1800
-Nombre: MAXI - Puntaje: 1500
-Nombre: goty - Puntaje: 1500
+Nombre: a - Puntaje: 1500
+Nombre: Enter a nickname - Puntaje: 1200
+Nombre: a - Puntaje: 1200
+Nombre: a - Puntaje: 1200
