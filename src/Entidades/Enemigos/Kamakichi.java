@@ -15,7 +15,10 @@ import Entidades.Proyectiles.Proyectil;
 import Grafica.ConstantesVista;
 import Entidades.Skin;
 import Juego.ConstantesJuego;
+import Juego.Nivel.ConstanteEntidades;
 import Juego.Nivel.Nivel;
+import States.EstadoEnemigos.EstadoEnemigoCongelado;
+import States.EstadoEnemigos.EstadoEnemigoSemiCongelado;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
 
@@ -75,12 +78,30 @@ public class Kamakichi extends Jefe {
 
     @Override
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
-        // TODO Auto-generated method stub
+        estadoInterrumpido = true;
+        bolaDeNieve.eliminarse();
+        if(nivelDeCongelamiento<ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+            nivelDeCongelamiento++;
+        }
+
+        if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+            setEstado(new EstadoEnemigoCongelado(this));          
+        } else {
+            setEstado(new EstadoEnemigoSemiCongelado(this));
+        }
     }
 
     @Override
     public void visitBro(Bro bro) {
-        // TODO Auto-generated method stub
+        // Si el enemigo visita al bro, es porque esta congelado
+        if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+            this.setDireccion(bro.getDireccion());
+            this.setVelocidad(ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_X, ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_Y);
+            moverse();
+        }
+        else if(nivelDeCongelamiento<=0){
+            bro.restarVida();
+        }
     }
 
     @Override

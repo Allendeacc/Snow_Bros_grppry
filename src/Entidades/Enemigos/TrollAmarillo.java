@@ -150,12 +150,11 @@ public class TrollAmarillo extends EnemigoCongelable implements Saltante{
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
         estadoInterrumpido = true;
         bolaDeNieve.eliminarse();
-        nivelDeCongelamiento++;
-        // nivel.eliminarEnemigo(this);
-        // nivel.eliminarMovibleColisionante(this);
+        if(nivelDeCongelamiento<ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+            nivelDeCongelamiento++;
+        }
 
-        System.out.println(estadoActual.getClaveState());
-        if(nivelDeCongelamiento>=100){
+        if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
             setEstado(new EstadoEnemigoCongelado(this));          
         } else {
             setEstado(new EstadoEnemigoSemiCongelado(this));
@@ -164,12 +163,12 @@ public class TrollAmarillo extends EnemigoCongelable implements Saltante{
 
     public void visitBro(Bro bro) {
         // Si el enemigo visita al bro, es porque esta congelado
-        if(estadoActual.getClaveState() == "frozen"){
+        if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
             this.setDireccion(bro.getDireccion());
             this.setVelocidad(ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_X, ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_Y);
             moverse();
         }
-        else if(estadoActual.getClaveState() != "semi-frozen"){
+        else if(nivelDeCongelamiento<=0){
             bro.restarVida();
         }
     }

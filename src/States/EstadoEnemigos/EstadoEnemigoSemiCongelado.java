@@ -3,6 +3,7 @@ package States.EstadoEnemigos;
 import Entidades.Enemigos.Enemigo;
 import Entidades.Enemigos.EnemigoCongelable;
 import Grafica.ConstantesVista;
+import Juego.ConstantesJuego;
 
 public class EstadoEnemigoSemiCongelado extends EstadoEnemigo{
 
@@ -16,13 +17,12 @@ public class EstadoEnemigoSemiCongelado extends EstadoEnemigo{
 
         contadorAcciones++;
         if(contadorAcciones >= INTERVALO_CAMBIO_ESTADO && ((EnemigoCongelable)enemigo).getNivelDeCongelamiento() > 0){
-            System.out.println("deberia descongelar uwu");
             ((EnemigoCongelable)enemigo).descongelarse();
         }
         enemigo.getObserver().actualizar();
     }
 
     public String getClaveState() {
-        return "semi-frozen" + (((EnemigoCongelable)enemigo).getNivelDeCongelamiento() < 50 ? "1" : "2");
+        return "semi-frozen" + (((EnemigoCongelable)enemigo).getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX ? "1" : "2");
     }
 }

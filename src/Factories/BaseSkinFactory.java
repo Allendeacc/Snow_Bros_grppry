@@ -32,8 +32,8 @@ public class BaseSkinFactory implements SkinFactory{
         res.setTexturas("jumping-r", raiz+"bro/jumping_right.gif");
         res.setTexturas("falling-l", raiz+"bro/jumping_left_1.png");
         res.setTexturas("falling-r", raiz+"bro/jumping_right_1.png");
-        res.setTexturas("spawning-l", raiz+"bro/spawning_left.gif"); //TODO: hacer animacion de spawn y ponerla
-        res.setTexturas("spawning-r", raiz+"bro/spawning_right.gif"); //TODO: hacer animacion de spawn y ponerla
+        res.setTexturas("spawning-l", raiz+"bro/spawning_left.gif");
+        res.setTexturas("spawning-r", raiz+"bro/spawning_right.gif");
         return res;
     }
 
@@ -58,6 +58,7 @@ public class BaseSkinFactory implements SkinFactory{
         res.setTexturas("walking-r", raiz+"demonioRojo/walking_right.gif");
         res.setTexturas("falling-l", raiz+"demonioRojo/falling_left.png");
         res.setTexturas("falling-r", raiz+"demonioRojo/falling_right.png");
+        setearTexturasCongelamiento(res);
         return res;
     }
 
@@ -87,6 +88,7 @@ public class BaseSkinFactory implements SkinFactory{
         res.setTexturas("falling-r", raiz+"ranaDeFuego/falling_right.png");
         res.setTexturas("attacking-l", raiz+"ranaDeFuego/attacking_left.gif");
         res.setTexturas("attacking-r", raiz+"ranaDeFuego/attacking_right.gif");
+        setearTexturasCongelamiento(res);
         return res;
     }
 
@@ -133,6 +135,7 @@ public class BaseSkinFactory implements SkinFactory{
         res.setTexturas("attacking-r", raiz+"moghera/attacking_right.png");
         res.setTexturas("dying-l", raiz+"moghera/dying_left.gif");
         res.setTexturas("dying-r", raiz+"moghera/dying_right.gif");
+        setearTexturasCongelamiento(res);
         return res;
     }
 
@@ -141,6 +144,7 @@ public class BaseSkinFactory implements SkinFactory{
         Skin res = new Skin();
         res.setTexturas("static-l",raiz+"kamakichi/static_left.png");
         res.setTexturas("attacking-l",raiz+"kamakichi/attacking_left.png");
+        setearTexturasCongelamiento(res);
         return res;
     }
 

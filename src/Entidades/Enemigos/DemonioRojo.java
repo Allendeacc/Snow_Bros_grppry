@@ -131,11 +131,12 @@ public class DemonioRojo extends EnemigoCongelable {
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
         estadoInterrumpido = true;
-        eliminarse();
-        nivel.eliminarEnemigo(this);
-        nivel.eliminarMovibleColisionante(this);
-        //todo lo que involucra ELIMINARSE no corresponde, en todo caso 
-        if(getNivelDeCongelamiento()>=5){
+        bolaDeNieve.eliminarse();
+        if(nivelDeCongelamiento<ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+            nivelDeCongelamiento++;
+        }
+
+        if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
             setEstado(new EstadoEnemigoCongelado(this));          
         } else {
             setEstado(new EstadoEnemigoSemiCongelado(this));
@@ -144,12 +145,12 @@ public class DemonioRojo extends EnemigoCongelable {
 
     public void visitBro(Bro bro) {
         // Si el enemigo visita al bro, es porque esta congelado
-        if(estadoActual.getClaveState() == "frozen"){
+        if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
             this.setDireccion(bro.getDireccion());
             this.setVelocidad(ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_X, ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_Y);
             moverse();
         }
-        else if(estadoActual.getClaveState() != "semi-frozen"){
+        else if(nivelDeCongelamiento<=0){
             bro.restarVida();
         }
     }
