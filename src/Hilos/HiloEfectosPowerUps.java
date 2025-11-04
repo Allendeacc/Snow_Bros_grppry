@@ -5,10 +5,11 @@ import Entidades.PowerUps.PowerUp;
 import Grafica.ConstantesVista;
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 public class HiloEfectosPowerUps extends Thread{
-    private HashMap<Character,Efecto> efectos;
+    private ConcurrentHashMap<Character,Efecto> efectos;
     private Collection<PowerUp> powerUps;
     private boolean durmiendo;
     private boolean destruir;
@@ -16,14 +17,14 @@ public class HiloEfectosPowerUps extends Thread{
     public HiloEfectosPowerUps(){
         durmiendo = true;
         destruir = false;
-        efectos = new HashMap<>();
+        efectos = new ConcurrentHashMap<>();
         powerUps = new CopyOnWriteArrayList<>();
     }
 
     public void run(){
-        double intervaloAccion = 1000000000/ConstantesVista.FPS;
-        double proximoIntervaloAccion = System.nanoTime() + intervaloAccion;
         while(!destruir){
+            double intervaloAccion = 1000000000/ConstantesVista.FPS;
+            double proximoIntervaloAccion = System.nanoTime() + intervaloAccion;
             try {
                 if (efectos.isEmpty() && powerUps.isEmpty()) {
                     durmiendo = true; 
@@ -104,7 +105,7 @@ public class HiloEfectosPowerUps extends Thread{
         for (Efecto efecto : efectos.values()) {
             efecto.eliminarEfecto();
         }
-        efectos = new HashMap<>();
+        efectos = new ConcurrentHashMap<>();
     }
 
     private long obtenerTiempoRestante(double proximoIntervaloAccion){
