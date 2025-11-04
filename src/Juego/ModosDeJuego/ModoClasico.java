@@ -27,7 +27,9 @@ public class ModoClasico extends ModoDeJuego{
         nivelActual.siguientePiso();
     }
 
-    public void actualizarModoDeJuego(){
+    public void actualizarModoDeJuego(char tipoNotificacion){
+        if(tipoNotificacion!='v') return;
+        
         if(juego.getJugadorActual().getVidas()<=0){
             sePerdio();
         } else if(!nivelActual.quedanPisos()){

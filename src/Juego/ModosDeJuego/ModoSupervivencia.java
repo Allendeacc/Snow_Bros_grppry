@@ -29,7 +29,9 @@ public class ModoSupervivencia extends ModoDeJuego{
         // TODO: oleadas
     }
 
-    public void actualizarModoDeJuego(){
+    public void actualizarModoDeJuego(char tipoNotificacion){
+        if(tipoNotificacion!='v' && tipoNotificacion!='p') return;
+        
         if(juego.getJugadorActual().getVidas()<=0){
             sePerdio();
         } else if(!nivelActual.quedanPisos() || juego.getJugadorActual().getPuntaje()>=ConstantesJuego.PUNTAJE_A_CONSEGUIR_SUPERVIVENCIA){

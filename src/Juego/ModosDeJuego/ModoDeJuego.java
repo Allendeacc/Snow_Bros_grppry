@@ -64,7 +64,7 @@ public abstract class ModoDeJuego{
         hiloJugador.start();
     }
 
-    public abstract void actualizarModoDeJuego();
+    public abstract void actualizarModoDeJuego(char tipoNotificacion);
 
     public abstract void seGano();
 
