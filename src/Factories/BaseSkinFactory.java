@@ -52,7 +52,7 @@ public class BaseSkinFactory implements SkinFactory{
     @Override
     public Skin crearSkinDemonioRojo() {
         Skin res = new Skin();
-        res.setTexturas("static-l", raiz+"demonioRojo/static_left.png");
+        res.setTexturas("static-l", raiz+"demonioRojo/demonio_dying.png");
         res.setTexturas("static-r", raiz+"demonioRojo/static_right.png");
         res.setTexturas("walking-l", raiz+"demonioRojo/walking_left.gif");
         res.setTexturas("walking-r", raiz+"demonioRojo/walking_right.gif");
