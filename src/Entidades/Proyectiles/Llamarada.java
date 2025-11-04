@@ -6,7 +6,7 @@ import Juego.Nivel.Nivel;
 
 public class Llamarada extends Proyectil {
     private int contadorAcciones;
-    private static final int INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS; //Simula 1 segundos 
+    private static final int INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS*2; //Simula 2 segundos 
 
     public Llamarada(int x, int y, Skin skin, Nivel nivel, char direccion) {
         super(x, y, skin, nivel, direccion);

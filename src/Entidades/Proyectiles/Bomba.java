@@ -15,6 +15,7 @@ public class Bomba extends Proyectil{
 
     public void accionar(){
         moverse();
+        aplicarGravedad();
     }
 
     public void moverse(){

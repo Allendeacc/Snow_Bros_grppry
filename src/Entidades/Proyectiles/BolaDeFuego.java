@@ -3,7 +3,6 @@ package Entidades.Proyectiles;
 import Entidades.Skin;
 import Grafica.ConstantesVista;
 import Juego.Nivel.Nivel;
-import Utilities.Pair;
 
 public class BolaDeFuego extends Proyectil  {
     private int contadorAcciones;
@@ -24,9 +23,8 @@ public class BolaDeFuego extends Proyectil  {
         }
     }
 
-    public void aplicarGravedad() {
-        // no aplica
-    }
+    public void aplicarGravedad() {}
+
     public void eliminarse(){
         nivel.eliminarEntidad(this);
         nivel.eliminarMovibleColisionante(this);
