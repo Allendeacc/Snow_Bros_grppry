@@ -1,13 +1,18 @@
 package Hilos;
 
 import Grafica.ConstantesVista;
+import Juego.Nivel.Nivel;
+import Observers.ObserverTiempo;
 
 public class HiloTiempo extends Hilo{
     private long inicio;     // tiempo en nanosegundos al arrancar
     private double segundos; // tiempo transcurrido en segundos
+    private Nivel nivel;
+    private ObserverTiempo observerTiempo;
 
-    public HiloTiempo(){
+    public HiloTiempo(Nivel nivel){
         super();
+        this.nivel = nivel;
     }
 
     @Override
@@ -18,7 +23,9 @@ public class HiloTiempo extends Hilo{
 
         while (!destruir) {
             segundos = (System.nanoTime() - inicio) / 1_000_000_000.0;
-            System.out.println("Tiempo transcurrido: " + segundos);
+            if(observerTiempo!=null){
+                observerTiempo.actualizar();
+            }
 
             try {
                 long tiempoRestante = obtenerTiempoRestante(proximoIntervaloAccion);
@@ -34,5 +41,9 @@ public class HiloTiempo extends Hilo{
 
     public double getSegundos() {
         return segundos;
+    }
+
+    public void setObserverTiempo(ObserverTiempo observerTiempo){
+        this.observerTiempo = observerTiempo;
     }
 }

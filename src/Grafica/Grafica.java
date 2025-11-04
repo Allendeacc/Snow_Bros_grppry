@@ -3,8 +3,10 @@ package Grafica;
 import Entidades.Entidad;
 import Juego.ControladorJuego;
 import Juego.Jugador;
+import Juego.Nivel.Nivel;
 import Observers.Observer;
 import Observers.ObserverEntidad;
+import Observers.ObserverTiempo;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.FontFormatException;
@@ -188,6 +190,13 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
         Observer observerJugador = panelNivel.incorporarJugador(jugador);
         refrescar();
         return observerJugador;
+    }
+
+    public ObserverTiempo registrarReloj(Nivel nivel){
+        ObserverTiempo observerTiempo = panelNivel.incorporarReloj();
+        observerTiempo.setNivel(nivel);
+        refrescar();
+        return observerTiempo;
     }
 
     public void reintentarNivel(){

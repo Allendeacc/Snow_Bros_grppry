@@ -9,6 +9,7 @@ import Grafica.ConstantesVista;
 import Hilos.HiloEfectosPowerUps;
 import Hilos.HiloEnemigos;
 import Hilos.HiloMoviblesColisionantes;
+import Hilos.HiloTiempo;
 import Juego.Jugador;
 import Juego.ModosDeJuego.ModoDeJuego;
 import Juego.SistemaDeColisiones;
@@ -22,7 +23,6 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class Nivel {
-
     private Bro bro;
     private Piso[] pisos;
     private SistemaDeColisiones sisColisiones;
@@ -38,6 +38,10 @@ public class Nivel {
     private ModoDeJuego modoDeJuego;
     private HiloEnemigos hiloEnemigos;
     private int nroDeNivel;
+
+    private HiloTiempo hiloTiempo;
+    private int tiempoRestante;
+    private int tiempoPiso;
 
     private final Object lock = new Object();
 
@@ -94,6 +98,11 @@ public class Nivel {
         entidad.setObserver(modoDeJuego.registrarEntidad(entidad)); // chequear si hace falta el setObserver (creo que lo llama grafica ya)
     }
 
+    public void agregarReloj(){
+        System.out.println("agrego reloj");
+        hiloTiempo.setObserverTiempo(modoDeJuego.registrarReloj(this));
+    }
+
     public void agregarEnemigo(Enemigo enemigo, int id){
         synchronized (enemigos) {
             enemigos.put(id, enemigo);
@@ -124,6 +133,7 @@ public class Nivel {
             hiloMoviblesColisionantes.start();
             hiloEfectosYPowerUps.start();
             hiloEnemigos.start();
+            hiloTiempo.start();
         } else {
             modoDeJuego.seGano();
         }
@@ -131,7 +141,7 @@ public class Nivel {
 
     private void cargarPiso(int indicePiso){
         if (indicePiso != 0){
-            destruirHilos();    
+            destruirHilosCambioDePiso();    
         }
         
         restaurarSistemasPiso();
@@ -147,6 +157,16 @@ public class Nivel {
         }
         modoDeJuego.iniciarHiloJugador(bro);
         indicePiso++;
+    }
+
+    private void destruirHilosCambioDePiso(){
+        synchronized(lock){
+            hiloEnemigos.destruir();
+            hiloMoviblesColisionantes.destruir();
+            hiloEfectosYPowerUps.destruir();
+            modoDeJuego.destruirHiloJugador(); 
+            lock.notifyAll();
+        }
     }
 
     public Map<Integer, Enemigo> getEnemigos(){
@@ -182,6 +202,10 @@ public class Nivel {
         hiloMoviblesColisionantes.start();
         hiloEfectosYPowerUps.start();
         hiloEnemigos.start();
+
+        hiloTiempo = new HiloTiempo(this);
+        agregarReloj();
+        hiloTiempo.start();
     }
 
     public void setJugadorActual(Jugador jugador){
@@ -224,36 +248,33 @@ public class Nivel {
 
     private void restaurarSistemasPiso(){
 
-            hiloEfectosYPowerUps = new HiloEfectosPowerUps();
-            hiloMoviblesColisionantes = new HiloMoviblesColisionantes(this);
-            hiloEnemigos = new HiloEnemigos(this);
+        hiloEfectosYPowerUps = new HiloEfectosPowerUps();
+        hiloMoviblesColisionantes = new HiloMoviblesColisionantes(this);
+        hiloEnemigos = new HiloEnemigos(this);
 
-            for (Entidad entidad : entidadesActivas.values()) {
-                entidad.getObserver().eliminarse();
-            }
+        for (Entidad entidad : entidadesActivas.values()) {
+            entidad.getObserver().eliminarse();
+        }
 
-            entidadesActivas = new HashMap<>(); 
-            moviblesColisionantes = new HashMap<>(); 
-            enemigos = new HashMap<>(); 
-            enemigosMatables = new HashMap<>(); 
+        entidadesActivas = new HashMap<>(); 
+        moviblesColisionantes = new HashMap<>(); 
+        enemigos = new HashMap<>(); 
+        enemigosMatables = new HashMap<>(); 
 
-            sisColisiones = new SistemaDeColisiones(this);
+        sisColisiones = new SistemaDeColisiones(this);
 
-            creadorEntidades.resetearSiguienteID();
-
-        
+        creadorEntidades.resetearSiguienteID();
     }
 
     public void destruirHilos(){
-
         synchronized(lock){
             hiloEnemigos.destruir();
             hiloMoviblesColisionantes.destruir();
             hiloEfectosYPowerUps.destruir();
+            hiloTiempo.destruir();
             modoDeJuego.destruirHiloJugador(); 
             lock.notifyAll();
-        }
-        
+        }  
     }
 
     public int getNumeroDeNivel(){
@@ -277,4 +298,6 @@ public class Nivel {
     }
 
     public void purgarEfectos(){ hiloEfectosYPowerUps.purgarEfectos(); }
+
+    public int getTiempoTranscurrido(){ return (int) hiloTiempo.getSegundos(); }
 }

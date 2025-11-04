@@ -6,6 +6,7 @@ import Hilos.HiloJugador;
 import Juego.*;
 import Juego.Nivel.Nivel;
 import Observers.ObserverEntidad;
+import Observers.ObserverTiempo;
 import Parser.CargadorDeNivel;
 
 public abstract class ModoDeJuego{
@@ -42,6 +43,10 @@ public abstract class ModoDeJuego{
 
     public ObserverEntidad registrarEntidad(Entidad entidad){
         return juego.registrarEntidad(entidad);
+    }
+
+    public ObserverTiempo registrarReloj(Nivel nivel){
+        return juego.registrarReloj(nivel);
     }
 
     public int getNroModo(){

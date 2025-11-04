@@ -6,7 +6,9 @@ import Factories.BaseSkinFactory;
 import Factories.SkinFactory;
 import Grafica.ControladorGrafica;
 import Juego.ModosDeJuego.*;
+import Juego.Nivel.Nivel;
 import Observers.ObserverEntidad;
+import Observers.ObserverTiempo;
 import Sonido.ReproductorDeSonido;
 
 public class Juego implements ControladorJuego{
@@ -70,6 +72,10 @@ public class Juego implements ControladorJuego{
 
     public ObserverEntidad registrarEntidad(Entidad entidad){
         return controladorGrafica.registrarEntidad(entidad);
+    }
+
+    public ObserverTiempo registrarReloj(Nivel nivel){
+        return controladorGrafica.registrarReloj(nivel);
     }
 
     public Jugador getJugadorActual(){

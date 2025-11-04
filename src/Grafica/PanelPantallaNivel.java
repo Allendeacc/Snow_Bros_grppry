@@ -4,6 +4,8 @@ import Entidades.Entidad;
 import Juego.Jugador;
 import Observers.ObserverEntidad;
 import Observers.ObserverJugador;
+import Observers.ObserverTiempo;
+
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -36,6 +38,14 @@ public class PanelPantallaNivel extends PanelVista {
 		nivelActual=1; //TODO: deshardcodear
 		agregarPanelNivelConFondoYScroll();
 	}
+
+	public ObserverTiempo incorporarReloj(){
+		ObserverTiempo observerTiempo = new ObserverTiempo(this);
+		reloj = observerTiempo;
+		fondoPanelNivel.add(reloj, -1);
+		decorarReloj();
+		return observerTiempo;
+	}
 	
     public ObserverEntidad incorporarEntidad(Entidad entidad){
         ObserverEntidad observerGrafico = new ObserverEntidad(entidad,this);
@@ -50,7 +60,7 @@ public class PanelPantallaNivel extends PanelVista {
 		jugador.setObserverJugador(observerJugador);
         fondoPanelNivel.add(infoJugador, -1);
         decorarInfoJugador();
-        return (ObserverJugador) infoJugador;
+        return observerJugador;
     }
 
     public void setNivelActual(int nivel){
@@ -108,5 +118,12 @@ public class PanelPantallaNivel extends PanelVista {
         Icon iconoImagenEscalada = new ImageIcon(imagenEscalada);
         fondoPanelNivel.setIcon(iconoImagenEscalada);
     }
+
+	protected void decorarReloj(){
+		reloj.setBounds(ConstantesVista.PANEL_ANCHO-ConstantesVista.TAMANIO_TILES*2, 0, ConstantesVista.TAMANIO_TILES*2, ConstantesVista.TAMANIO_TILES*2);
+		reloj.setForeground(Color.WHITE);
+
+		reloj.setFont(new Font(ConstantesVista.NOMBRE_FUENTE_LABELS, 0, TAMANIO_FUENTE));
+	}
     
 }

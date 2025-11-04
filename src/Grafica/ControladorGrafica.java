@@ -3,8 +3,10 @@ package Grafica;
 import Entidades.Entidad;
 import Juego.ControladorJuego;
 import Juego.Jugador;
+import Juego.Nivel.Nivel;
 import Observers.Observer;
 import Observers.ObserverEntidad;
+import Observers.ObserverTiempo;
 
 public interface ControladorGrafica {
 
@@ -21,6 +23,8 @@ public interface ControladorGrafica {
     public ObserverEntidad registrarEntidad(Entidad entidad);
 
     public Observer registrarJugador(Jugador jugador);
+
+    public ObserverTiempo registrarReloj(Nivel nivel);
 
     public void limpiarPantallaNivel();
 
