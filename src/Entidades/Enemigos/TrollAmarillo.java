@@ -1,31 +1,25 @@
 package Entidades.Enemigos;
 
-import Entidades.BolaDeNieve.BolaDeNieve;
-import Entidades.Bro.Bro;
-import Entidades.Obstaculos.Escalera;
-import Entidades.Obstaculos.Pared;
-import Entidades.Obstaculos.ParedDestructible;
-import Entidades.Obstaculos.SueloResbaladizo;
-import Entidades.Obstaculos.Trampa;
-import Entidades.Plataformas.PlataformaEstatica;
-import Entidades.Plataformas.PlataformaMovil;
-import Entidades.Plataformas.PlataformaQuebradiza;
-import Entidades.PowerUps.PowerUp;
-import Entidades.Proyectiles.Proyectil;
+import Entidades.*;
 import Grafica.ConstantesVista;
-import Entidades.Skin;
+import Entidades.*;
 import Juego.ConstantesJuego;
 import Juego.Nivel.ConstanteEntidades;
 import Juego.Nivel.Nivel;
+import States.EstadoEntidad;
 import States.EstadoEnemigos.*;
+import States.EstadoEnemigos.EstadoTrollAmarillo.*;
 import Visitor.MovibleColisionante;
 import java.util.random.RandomGenerator;
 
 public class TrollAmarillo extends EnemigoCongelable implements Saltante{
 
+    private EstadoTrollAmarillo estadoActual;
+
     public TrollAmarillo(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
         hitbox = new int[]{ConstantesVista.TAMANIO_TILES*2/3, ConstantesVista.TAMANIO_TILES};
+        estadoActual = new EstadoTrollAmarilloEstatico(this);
     }
 
     public void actualizarEstado(){
@@ -49,25 +43,15 @@ public class TrollAmarillo extends EnemigoCongelable implements Saltante{
     public void accionar() {
         tocandoPiso = false;
         aplicarGravedad();
-        ((EstadoEnemigo) estadoActual).accionar();
+        estadoActual.accionar();
         observer.actualizar();
     }
 
     public void moverse(){
-        if(tocandoPiso && estadoActual.getClaveState() != "frozen"){
-            switch(direccion) {
-                case 'r':{
-                    moverADere();
-                    break;
-                }
-                case 'l':{
-                    moverAIzq();
-                    break;
-                }
-            }
-        } 
-        else if(!tocandoPiso){
-            setEstado(new EstadoEnemigoCayendo(this));
+        if(tocandoPiso){ //&& estadoActual.getClaveState() != "frozen"){
+            setEstado(new EstadoTrollAmarilloCaminando(this));
+        } else {
+            setEstado(new EstadoTrollAmarilloCayendo(this));
         }
     }
 
@@ -85,14 +69,6 @@ public class TrollAmarillo extends EnemigoCongelable implements Saltante{
             xyposition.setSecond(xyposition.getSecond() + velocidadActual.getSecond());
         }
         nivel.chequearColisiones(this);
-    }
-    
-    private void moverAIzq(){
-        xyposition.setFirst(xyposition.getFirst()-velocidadActual.getFirst());
-    }
-
-    private void moverADere(){
-        xyposition.setFirst(xyposition.getFirst()+velocidadActual.getFirst());
     }
 
     public void saltar(){
@@ -206,6 +182,78 @@ public class TrollAmarillo extends EnemigoCongelable implements Saltante{
             setDireccion('r');
             moverse();
         }
+    }
+
+    @Override
+    public void visitPowerUp(PowerUp powerUp) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'visitPowerUp'");
+    }
+
+    @Override
+    public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'visitBolaDeNieve'");
+    }
+
+    @Override
+    public void visitBro(Bro bro) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'visitBro'");
+    }
+
+    @Override
+    public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'visitSueloResbaladizo'");
+    }
+
+    @Override
+    public void visitParedDestructible(ParedDestructible paredDestructible) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'visitParedDestructible'");
+    }
+
+    @Override
+    public void visitTrampa(Trampa trampa) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'visitTrampa'");
+    }
+
+    @Override
+    public void visitEscalera(Escalera escalera) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'visitEscalera'");
+    }
+
+    @Override
+    public void visitPared(Pared pared) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'visitPared'");
+    }
+
+    @Override
+    public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'visitPlataformaMovil'");
+    }
+
+    @Override
+    public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'visitPlataformaEstatica'");
+    }
+
+    @Override
+    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'visitPlataformaQuebradiza'");
+    }
+
+    @Override
+    public void visitProyectil(Proyectil proyectil) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'visitProyectil'");
     }
 
 }

@@ -15,7 +15,6 @@ public abstract class Entidad implements Colisionable {
     protected Skin skin;
     protected ObserverEntidad observer;
     protected char direccion;
-    protected EstadoEntidad estadoActual;
     protected boolean tocandoPiso;
     protected int ID;
 
@@ -27,7 +26,6 @@ public abstract class Entidad implements Colisionable {
 
         hitbox = new int[] {ConstantesVista.TAMANIO_TILES, ConstantesVista.TAMANIO_TILES};
 
-        estadoActual = new EstadoEstatico(this);
         tocandoPiso = false;
     }
 
