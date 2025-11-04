@@ -25,11 +25,11 @@ public class HiloTiempo extends Hilo{
 
         while (!destruir) {
             segundos = (System.nanoTime() - inicio) / 1_000_000_000.0;
-
             int segundoEntero = (int) segundos;
             if(observerTiempo!=null && segundoEntero != ultimoSegundoNotificado){
                 observerTiempo.actualizar();
                 ultimoSegundoNotificado = segundoEntero;
+                nivel.restarCuentaRegresivaCalabaza();
             }
 
             try {

@@ -9,6 +9,7 @@ import Grafica.ConstantesVista;
 import Hilos.HiloEfectosPowerUps;
 import Hilos.HiloMoviblesColisionantes;
 import Hilos.HiloTiempo;
+import Juego.ConstantesJuego;
 import Juego.Jugador;
 import Juego.ModosDeJuego.ModoDeJuego;
 import Juego.SistemaDeColisiones;
@@ -39,7 +40,8 @@ public class Nivel {
 
     private HiloTiempo hiloTiempo;
     private int tiempoRestante;
-    private int tiempoPiso;
+    private int cuentaRegresivaCalabaza;
+    private boolean estaCalabazaPresente;
 
     private final Object lock = new Object();
 
@@ -143,6 +145,7 @@ public class Nivel {
             destruirHilosCambioDePiso();    
         }
         
+        cuentaRegresivaCalabaza = ConstantesJuego.TIEMPO_HASTA_CALABAZA;
         restaurarSistemasPiso();
         char[][] mapaPisoActual = pisos[indicePiso].getMapa();
         for (int i = 0; i < mapaPisoActual.length; i++){
@@ -258,6 +261,7 @@ public class Nivel {
         sisColisiones = new SistemaDeColisiones(this);
 
         creadorEntidades.resetearSiguienteID();
+        estaCalabazaPresente = false;
     }
 
     public void destruirHilos(){
@@ -287,6 +291,16 @@ public class Nivel {
             enemigos.get(id).eliminarse();
             enemigos.remove(id);
             moviblesColisionantes.remove(id);
+        }
+
+        cuentaRegresivaCalabaza = ConstantesJuego.TIEMPO_HASTA_CALABAZA;
+        estaCalabazaPresente = false;
+    }
+
+    public void restarCuentaRegresivaCalabaza(){
+        cuentaRegresivaCalabaza--;
+        if(cuentaRegresivaCalabaza<=0){
+            creadorEntidades.createEntity('c', ConstantesVista.PANEL_ANCHO/2, 0, 'l');
         }
     }
 
