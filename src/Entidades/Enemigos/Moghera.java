@@ -28,7 +28,7 @@ public class Moghera extends Jefe implements Saltante{
     
     public Moghera(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
-        hitbox = new int[]{ConstantesVista.TAMANIO_TILES*4, ConstantesVista.TAMANIO_TILES*4};
+        hitbox = new int[]{ConstantesVista.TAMANIO_TILES*2, ConstantesVista.TAMANIO_TILES*4};
     }
     
     @Override

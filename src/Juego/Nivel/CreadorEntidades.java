@@ -28,7 +28,7 @@ public class CreadorEntidades {
 
     public Entidad createEntity(char entidad, int x, int y, char direccion) {
         Entidad entidadCreada = null;
-        x = centrarX(x); y = centrarY(y);
+        if (entidad != ConstanteEntidades.moghera || entidad != ConstanteEntidades.kamakichi) {x = centrarX(x); y = centrarY(y);}
 
         switch (entidad) {
             case ConstanteEntidades.bro:{
@@ -64,7 +64,7 @@ public class CreadorEntidades {
             } 
             
             case ConstanteEntidades.kamakichi:{
-                entidadCreada = new Kamakichi(x,y,skinFactory.crearSkinKamakichi(),nivel);
+                entidadCreada = new Kamakichi(centrarXJefe(x),centrarYJefe(y),skinFactory.crearSkinKamakichi(),nivel);
                 nivel.agregarEntidad(entidadCreada, siguienteID);
                 nivel.agregarEnemigo((Enemigo)entidadCreada, siguienteID); 
                 nivel.agregarEnemigoMatable((Enemigo)entidadCreada, siguienteID);
@@ -75,7 +75,7 @@ public class CreadorEntidades {
             }
 
             case ConstanteEntidades.moghera:{
-                entidadCreada = new Moghera(x,y,skinFactory.crearSkinMoghera(),nivel);
+                entidadCreada = new Moghera(centrarXJefe(x),centrarYJefe(y),skinFactory.crearSkinMoghera(),nivel);
                 nivel.agregarEntidad(entidadCreada, siguienteID);
                 nivel.agregarEnemigo((Enemigo)entidadCreada, siguienteID); 
                 nivel.agregarEnemigoMatable((Enemigo)entidadCreada, siguienteID);
@@ -232,5 +232,13 @@ public class CreadorEntidades {
 
     public int centrarY(int y){
         return y - ConstantesVista.TAMANIO_TILES/2;
+    }
+
+    public int centrarXJefe(int x){
+        return x + ConstantesVista.TAMANIO_TILES*2;
+    }
+
+    public int centrarYJefe(int y){
+        return y - ConstantesVista.TAMANIO_TILES*2;
     }
 }
