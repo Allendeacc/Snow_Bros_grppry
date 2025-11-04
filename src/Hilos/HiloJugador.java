@@ -3,10 +3,8 @@ package Hilos;
 import Entidades.Bro.Bro;
 import Grafica.ConstantesVista;
 
-public class HiloJugador extends Thread{
-
+public class HiloJugador extends Hilo{
     private Bro bro;
-    private boolean destruir;
 
     public HiloJugador(){
         super();
@@ -23,27 +21,15 @@ public class HiloJugador extends Thread{
         while(!destruir){
             try {
                 bro.accionar();
-                sleep(obtenerTiempoRestante(proximoIntervaloAccion));
+                long tiempoRestante = obtenerTiempoRestante(proximoIntervaloAccion);
+                if(tiempoRestante>0){
+                    sleep(tiempoRestante);
+                }
                 proximoIntervaloAccion += intervaloAccion;
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
         }
         bro.eliminarse();
-    }
-
-    private long obtenerTiempoRestante(double proximoIntervaloAccion){
-        double tiempoRestante = proximoIntervaloAccion - System.nanoTime();
-        tiempoRestante/=1000000;
-
-        if(tiempoRestante < 0){
-            tiempoRestante = 0;
-        }
-
-        return (long) tiempoRestante;
-    }
-
-    public void destruir(){
-        destruir = true;
     }
 }

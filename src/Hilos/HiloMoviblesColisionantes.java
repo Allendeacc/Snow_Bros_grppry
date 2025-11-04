@@ -9,11 +9,9 @@ import java.util.Collection;
 
 import Entidades.Entidad;
 
-public class HiloMoviblesColisionantes extends Thread{
+public class HiloMoviblesColisionantes extends Hilo{
     
     private Nivel nivel;
-    private boolean durmiendo;
-    private boolean destruir;
 
     public HiloMoviblesColisionantes(Nivel nivel){
         super();
@@ -23,6 +21,8 @@ public class HiloMoviblesColisionantes extends Thread{
 
     @Override
     public void run(){
+        double intervaloAccion = 1000000000/ConstantesVista.FPS;
+        double proximoIntervaloAccion = System.nanoTime() + intervaloAccion;
         while(!destruir){
             Collection<MovibleColisionante> movibles = new ArrayList<>(nivel.getMovibleColisionantes().values());
             for (MovibleColisionante movibleColisionante : movibles){
@@ -31,36 +31,14 @@ public class HiloMoviblesColisionantes extends Thread{
                     movibleColisionante.aplicarGravedad();
                 }
             }
-            double intervaloAccion = 1000000000/ConstantesVista.FPS;
-            double proximoIntervaloAccion = System.nanoTime() + intervaloAccion;
             try {
-                sleep(obtenerTiempoRestante(proximoIntervaloAccion));
+                long tiempoRestante = obtenerTiempoRestante(proximoIntervaloAccion);
+                if(tiempoRestante>0){
+                    sleep(tiempoRestante);
+                }
                 proximoIntervaloAccion += intervaloAccion;
             } catch (InterruptedException ex) {
             }
         }
-    }
-
-    private long obtenerTiempoRestante(double proximoIntervaloAccion){
-        double tiempoRestante = proximoIntervaloAccion - System.nanoTime();
-        tiempoRestante/=1000000;
-
-        if(tiempoRestante < 0){
-            tiempoRestante = 0;
-        }
-
-        return (long) tiempoRestante;
-    }
-    
-    public void pausar(){
-        durmiendo = true;
-    }
-
-    public void reanudar(){ 
-        durmiendo = false;
-    }
-
-    public void destruir(){
-        destruir = true;
     }
 }

@@ -8,11 +8,9 @@ import java.util.Collection;
 import Grafica.ConstantesVista;
 import Juego.Nivel.Nivel;
 
-public class HiloEnemigos extends Thread{
+public class HiloEnemigos extends Hilo{
     
     private Nivel nivel;
-    private boolean durmiendo;
-    private boolean destruir;
 
     public HiloEnemigos(Nivel nivel){
         super();
@@ -22,6 +20,8 @@ public class HiloEnemigos extends Thread{
 
     @Override
     public void run(){
+        double intervaloAccion = 1000000000/ConstantesVista.FPS;
+        double proximoIntervaloAccion = System.nanoTime() + intervaloAccion;
         while(!destruir){
             if (!durmiendo) {
                 Collection<Enemigo> enemigos = new ArrayList<>(nivel.getEnemigos().values());
@@ -29,37 +29,14 @@ public class HiloEnemigos extends Thread{
                     enemigo.accionar();
                 }
             }
-            double intervaloAccion = 1000000000/ConstantesVista.FPS;
-            double proximoIntervaloAccion = System.nanoTime() + intervaloAccion;
             try {
-                sleep(obtenerTiempoRestante(proximoIntervaloAccion));
+                long tiempoRestante = obtenerTiempoRestante(proximoIntervaloAccion);
+                if(tiempoRestante>0){
+                    sleep(tiempoRestante);
+                }
                 proximoIntervaloAccion += intervaloAccion;
             } catch (InterruptedException ex) {
             }
         }
     }
-
-    private long obtenerTiempoRestante(double proximoIntervaloAccion){
-        double tiempoRestante = proximoIntervaloAccion - System.nanoTime();
-        tiempoRestante/=1000000;
-
-        if(tiempoRestante < 0){
-            tiempoRestante = 0;
-        }
-
-        return (long) tiempoRestante;
-    }
-
-    public void pausar(){ 
-        durmiendo = true;
-    }
-
-    public void reanudar(){ 
-        durmiendo = false;
-    }
-
-    public void destruir(){
-        destruir = true;
-    }
-    
 }

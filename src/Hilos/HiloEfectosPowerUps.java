@@ -4,27 +4,25 @@ import Efectos.Efecto;
 import Entidades.PowerUps.PowerUp;
 import Grafica.ConstantesVista;
 import java.util.Collection;
-import java.util.HashMap;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-public class HiloEfectosPowerUps extends Thread{
+public class HiloEfectosPowerUps extends Hilo{
     private ConcurrentHashMap<Character,Efecto> efectos;
     private Collection<PowerUp> powerUps;
-    private boolean durmiendo;
-    private boolean destruir;
 
     public HiloEfectosPowerUps(){
-        super()
+        super();
         durmiendo = true;
         efectos = new ConcurrentHashMap<>();
         powerUps = new CopyOnWriteArrayList<>();
     }
 
+    @Override
     public void run(){
+        double intervaloAccion = 1000000000/ConstantesVista.FPS;
+        double proximoIntervaloAccion = System.nanoTime() + intervaloAccion;
         while(!destruir){
-            double intervaloAccion = 1000000000/ConstantesVista.FPS;
-            double proximoIntervaloAccion = System.nanoTime() + intervaloAccion;
             try {
                 if (efectos.isEmpty() && powerUps.isEmpty()) {
                     durmiendo = true; 
@@ -38,9 +36,13 @@ public class HiloEfectosPowerUps extends Thread{
                     for(PowerUp powerUp : powerUps){
                         powerUp.decrementarTiempo();
                     }
-                    sleep(obtenerTiempoRestante(proximoIntervaloAccion));
+                    
+                    long tiempoRestante = obtenerTiempoRestante(proximoIntervaloAccion);
+                    if(tiempoRestante>0){
+                        sleep(tiempoRestante);
+                    }
                     proximoIntervaloAccion += intervaloAccion;
-                }
+                    }
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
@@ -91,31 +93,10 @@ public class HiloEfectosPowerUps extends Thread{
         powerUp.eliminarse();
     }
 
-    public void destruir(){
-        destruir = true;
-        if (durmiendo) {
-            durmiendo = false; 
-            synchronized (this) {
-                notify(); //despertar hilo en caso de estar durmiendo
-            }
-        }
-    }
-
     public void purgarEfectos(){
         for (Efecto efecto : efectos.values()) {
             efecto.eliminarEfecto();
         }
         efectos = new ConcurrentHashMap<>();
-    }
-
-    private long obtenerTiempoRestante(double proximoIntervaloAccion){
-        double tiempoRestante = proximoIntervaloAccion - System.nanoTime();
-        tiempoRestante/=1000000;
-
-        if(tiempoRestante < 0){
-            tiempoRestante = 0;
-        }
-
-        return (long) tiempoRestante;
     }
 }
