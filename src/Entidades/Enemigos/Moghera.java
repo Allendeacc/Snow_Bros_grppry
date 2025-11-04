@@ -34,7 +34,7 @@ public class Moghera extends Jefe implements Saltante{
                 int r = RandomGenerator.getDefault().nextInt(3);
                 switch (r){
                     case 0 -> {setEstado(new EstadoEnemigoCaminando(this));}
-                    case 1 -> {setEstado(new EstadoEnemigoCaminando(this));}
+                    case 1 -> {setEstado(new EstadoEnemigoAtacando(this));}
                     case 2 -> {setEstado(new EstadoEnemigoSaltando(this));}
                 }
             }
@@ -60,10 +60,10 @@ public class Moghera extends Jefe implements Saltante{
         observer.actualizar();
         switch (direccion){
             case 'r' -> {
-                nivel.getCreadorDeEntidad().createEntity('l', xyposition.getFirst()+ConstantesVista.TAMANIO_TILES/2,xyposition.getSecond()+ConstantesVista.TAMANIO_TILES/2,direccion);
+                nivel.getCreadorDeEntidad().createEntity('l', xyposition.getFirst()+ConstantesVista.TAMANIO_TILES/2 , xyposition.getSecond()+ConstantesVista.TAMANIO_TILES/2 + 35 , direccion);
             }
             case 'l' -> {
-                nivel.getCreadorDeEntidad().createEntity('l', xyposition.getFirst()-ConstantesVista.TAMANIO_TILES/2,xyposition.getSecond()+ConstantesVista.TAMANIO_TILES/2,direccion);
+                nivel.getCreadorDeEntidad().createEntity('l', xyposition.getFirst()-ConstantesVista.TAMANIO_TILES/2,xyposition.getSecond()+ConstantesVista.TAMANIO_TILES/2 + 35, direccion);
             }
         }
     }
