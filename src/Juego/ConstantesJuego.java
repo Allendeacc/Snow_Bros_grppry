@@ -6,7 +6,7 @@ public class ConstantesJuego {
     public static final int PUNTAJE_A_CONSEGUIR_SUPERVIVENCIA = 1000; //TODO: chequear valor
 
     // Constantes para mecanicas del juego
-    public final static int TIEMPO_HASTA_CALABAZA = 30;
+    public final static int TIEMPO_HASTA_CALABAZA = 15;
     public final static int NIVEL_CONGELAMIENTO_MAX = 10;
     public final static int GRAVEDAD = 1;
     public final static int ALTURA_SALTO = 10;

@@ -4,7 +4,7 @@ import Entidades.Enemigos.Calabaza;
 import Grafica.ConstantesVista;
 
 public class EstadoCalabazaAtacando extends EstadoCalabaza{
-    private static final int INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS;
+    private static final double INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS*2.5;
 
     public EstadoCalabazaAtacando(Calabaza calabaza){
         super(calabaza);
