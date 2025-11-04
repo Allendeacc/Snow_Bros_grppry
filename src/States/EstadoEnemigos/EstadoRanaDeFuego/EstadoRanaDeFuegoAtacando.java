@@ -1,0 +1,45 @@
+package States.EstadoEnemigos.EstadoRanaDeFuego;
+
+import Entidades.Enemigos.RanaDeFuego;
+import Grafica.ConstantesVista;
+
+public class EstadoRanaDeFuegoAtacando extends EstadoRanaDeFuego{
+
+    private static final int INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS;
+
+    public EstadoRanaDeFuegoAtacando(RanaDeFuego ranaDeFuego){
+        super(ranaDeFuego);
+    }
+
+    public void accionar() {
+        contadorAcciones++;
+        if (contadorAcciones == 1) {
+            switch (ranaDeFuego.getDireccion()){
+                case 'r' -> {
+                    ranaDeFuego.getNivel().getCreadorDeEntidad().createEntity('g', ranaDeFuego.getPosition().getFirst()+ConstantesVista.TAMANIO_TILES/2,ranaDeFuego.getPosition().getSecond()+ConstantesVista.TAMANIO_TILES/2,ranaDeFuego.getDireccion());
+                }
+                case 'l' -> {
+                    ranaDeFuego.getNivel().getCreadorDeEntidad().createEntity('g', ranaDeFuego.getPosition().getFirst()-ConstantesVista.TAMANIO_TILES/2,ranaDeFuego.getPosition().getSecond()+ConstantesVista.TAMANIO_TILES/2,ranaDeFuego.getDireccion());
+                }
+            }
+        }
+        else{
+            if(contadorAcciones>= INTERVALO_CAMBIO_ESTADO){ 
+                actualizarEstado();
+            }
+        }
+    }
+
+    public void actualizarEstado(){
+        if(!ranaDeFuego.getEstadoInterrumpido()){
+            ranaDeFuego.setEstado(new EstadoRanaDeFuegoEstatica(ranaDeFuego));
+        }
+        else {
+            ranaDeFuego.setEstado(new EstadoRanaDeFuegoSemiCongelada(ranaDeFuego));
+        }
+    }
+
+    public String getClaveState() {
+        return "attacking";
+    }
+}

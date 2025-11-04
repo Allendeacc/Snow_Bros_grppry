@@ -6,7 +6,6 @@ import Entidades.Obstaculos.*;
 import Entidades.Plataformas.*;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
-import Grafica.ConstantesVista;
 
 import java.util.random.RandomGenerator;
 
@@ -14,13 +13,20 @@ import Entidades.Skin;
 import Juego.ConstantesJuego;
 import Juego.Nivel.ConstanteEntidades;
 import Juego.Nivel.Nivel;
-import States.EstadoEnemigos.*;
+import States.EstadoEnemigos.EstadoRanaDeFuego.EstadoRanaDeFuego;
+import States.EstadoEnemigos.EstadoRanaDeFuego.EstadoRanaDeFuegoCongelado;
+import States.EstadoEnemigos.EstadoRanaDeFuego.EstadoRanaDeFuegoEstatica;
+import States.EstadoEnemigos.EstadoRanaDeFuego.EstadoRanaDeFuegoMuriendo;
+import States.EstadoEnemigos.EstadoRanaDeFuego.EstadoRanaDeFuegoSemiCongelada;
 import Visitor.MovibleColisionante;
 
-public class RanaDeFuego extends EnemigoCongelable implements Atacante {
+public class RanaDeFuego extends EnemigoCongelable{
+
+    private EstadoRanaDeFuego estadoActual;
 
     public RanaDeFuego(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
+<<<<<<< HEAD
 
     }
 
@@ -52,29 +58,20 @@ public class RanaDeFuego extends EnemigoCongelable implements Atacante {
                 nivel.getCreadorDeEntidad().createEntity('g', xyposition.getFirst()-ConstantesVista.TAMANIO_TILES/2,xyposition.getSecond()+ConstantesVista.TAMANIO_TILES/2,direccion);
             }
         }
+=======
+        estadoActual = new EstadoRanaDeFuegoEstatica(this);
+>>>>>>> cdee415b166b3653035142d6c1f8856a2a80daf2
     }
     
     public void accionar() {
         tocandoPiso = false;
         aplicarGravedad();
+<<<<<<< HEAD
         ((EstadoEnemigo)estadoActual).accionar();
+=======
+        estadoActual.accionar();
+>>>>>>> cdee415b166b3653035142d6c1f8856a2a80daf2
         observer.actualizar();
-    }
-
-    public void moverse(){
-        if(tocandoPiso && estadoActual.getClaveState() != "frozen"){
-            switch(direccion) {
-                case 'r' -> {
-                    moverADere();
-                }
-                case 'l' -> {
-                    moverAIzq();
-                }
-            }
-        } 
-        else if(!tocandoPiso){
-            setEstado(new EstadoEnemigoCayendo(this));
-        }
     }
 
     public void aplicarGravedad() {
@@ -85,27 +82,14 @@ public class RanaDeFuego extends EnemigoCongelable implements Atacante {
         nivel.chequearColisiones(this);
     }
     
-    private void moverAIzq(){
-        xyposition.setFirst(xyposition.getFirst()-velocidadActual.getFirst());
-    }
-
-    private void moverADere(){
-        xyposition.setFirst(xyposition.getFirst()+velocidadActual.getFirst());
-    }
-
-    public void resetarVelocidad() {
-        //todo
-    }
-    
     public void accept(MovibleColisionante colisionante) {
-        colisionante.visitEnemigo(this);
+        colisionante.visitEnemigoCongelable(this);
     }
 
     // visits que no son necesarios implementar
     public void visitPowerUp(PowerUp powerUp) {}
     public void visitTrampa(Trampa trampa) {}
     public void visitProyectil(Proyectil proyectil) {}
-    public void visitEnemigo(Enemigo enemigo) {}
 
     public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {
         int yPlataforma = sueloResbaladizo.getPosition().getSecond();
@@ -132,32 +116,32 @@ public class RanaDeFuego extends EnemigoCongelable implements Atacante {
             xyposition.setSecond(yPlataforma + plataformaEstatica.getHitBox()[1]/2 + hitbox[1]/2);
             velocidadActual.setSecond(0);
             tocandoPiso = true;
-        }
-        
+        }    
     }
 
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) { }
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
         estadoInterrumpido = true;
+        setVelocidad(0, 0);
         bolaDeNieve.eliminarse();
         if(nivelDeCongelamiento<ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
             nivelDeCongelamiento++;
         }
-
         if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
-            setEstado(new EstadoEnemigoCongelado(this));          
+            setEstado(new EstadoRanaDeFuegoCongelado(this));          
         } else {
-            setEstado(new EstadoEnemigoSemiCongelado(this));
+            setEstado(new EstadoRanaDeFuegoSemiCongelada(this));
         }
+        observer.actualizar();
     }
 
     public void visitBro(Bro bro) {
         // Si el enemigo visita al bro, es porque esta congelado
         if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
             this.setDireccion(bro.getDireccion());
-            this.setVelocidad(ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_X, ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_Y);
-            moverse();
+            this.setVelocidad(ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_X, 0);
+            //accionar();
         }
         else if(nivelDeCongelamiento<=0){
             bro.restarVida();
@@ -168,12 +152,12 @@ public class RanaDeFuego extends EnemigoCongelable implements Atacante {
         if (paredDestructible.getPosition().getFirst()>xyposition.getFirst()){
             xyposition.setFirst(xyposition.getFirst()-1);
             setDireccion('l');
-            moverse();
+            //accionar();
         }
         else {
             xyposition.setFirst(xyposition.getFirst()+1);
             setDireccion('r');
-            moverse();
+            //accionar();
         }
     }
 
@@ -187,15 +171,20 @@ public class RanaDeFuego extends EnemigoCongelable implements Atacante {
     } 
 
     public void visitPared(Pared pared) {
-        if (pared.getPosition().getFirst()>xyposition.getFirst()){
-            xyposition.setFirst(xyposition.getFirst()-1);
-            setDireccion('l');
-            moverse();
+        if(nivelDeCongelamiento == 0){
+            if (pared.getPosition().getFirst()>xyposition.getFirst()){
+                xyposition.setFirst(xyposition.getFirst()-1);
+                setDireccion('l');
+                //accionar();
+            }
+            else { 
+                xyposition.setFirst(xyposition.getFirst()+1);
+                setDireccion('r');
+                //accionar();
+            }
         }
-        else { 
-            xyposition.setFirst(xyposition.getFirst()+1);
-            setDireccion('r');
-            moverse();
+        else if(nivelDeCongelamiento == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+            setEstado(new EstadoRanaDeFuegoMuriendo(this));
         }
     }
 
@@ -207,10 +196,40 @@ public class RanaDeFuego extends EnemigoCongelable implements Atacante {
         }
     }
 
+<<<<<<< HEAD
     @Override
     public void descongelarse() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'descongelarse'");
     }
+=======
+    public void descongelarse(){
+        nivelDeCongelamiento --;
+        if(nivelDeCongelamiento == 0){
+            estadoInterrumpido=false;
+            setEstado(new EstadoRanaDeFuegoEstatica(this));
+        } else{
+            setEstado(new EstadoRanaDeFuegoSemiCongelada(this));
+        }
+        System.out.println(nivelDeCongelamiento); //Se puede sacar
+        //observer.actualizar();
+    }
+
+    public void setEstado(EstadoRanaDeFuego estadoActual){
+        this.estadoActual = estadoActual;
+    }
+
+    public String getClaveEstado(){
+        return estadoActual.getClaveState();
+    }
+
+    public void visitEnemigoCongelable(EnemigoCongelable enemigo) {
+        if(enemigo.getNivelDeCongelamiento()>= ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+            setEstado(new EstadoRanaDeFuegoMuriendo(this));
+        }
+    }
+
+    public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo) {}
+>>>>>>> cdee415b166b3653035142d6c1f8856a2a80daf2
     
 }

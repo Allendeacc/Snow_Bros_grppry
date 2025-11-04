@@ -29,18 +29,12 @@ public abstract class Enemigo extends Entidad implements MovibleColisionante{
         velocidadActual.setFirst(vx);
         velocidadActual.setSecond(vy);
     }
- 
-    public abstract void moverse();
 
     public abstract void accionar(); //a chequear si debe ser abstracto
 
     public abstract void aplicarGravedad();
     
     public abstract void elegirDireccion();
-
-    public void accept(MovibleColisionante colisionante){
-        colisionante.visitEnemigo(this);
-    }
 
     public void setDireccion(char direccion){
         this.direccion = direccion;
@@ -54,5 +48,9 @@ public abstract class Enemigo extends Entidad implements MovibleColisionante{
         nivel.eliminarEntidad(this);
         nivel.eliminarEnemigo(this);
         observer.eliminarse();
+    }
+
+    public Nivel getNivel(){//El estado pro ejemplo atacando necesita conocer al nivel para crear entidades
+        return nivel;
     }
 }

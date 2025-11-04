@@ -1,7 +1,8 @@
 package Entidades.BolaDeNieve;
 
 import Entidades.Bro.Bro;
-import Entidades.Enemigos.Enemigo;
+import Entidades.Enemigos.EnemigoCongelable;
+import Entidades.Enemigos.EnemigoNoCongelable;
 import Entidades.Entidad;
 import Entidades.Obstaculos.Escalera;
 import Entidades.Obstaculos.Pared;
@@ -53,7 +54,12 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
 
     public void visitPowerUp(PowerUp powerUp){}
 
-    public void visitEnemigo(Enemigo enemigo){
+    public void visitEnemigoCongelable(EnemigoCongelable enemigo){
+        enemigo.visitBolaDeNieve(this);
+        eliminarse();
+    }
+
+    public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo){
         enemigo.visitBolaDeNieve(this);
         eliminarse();
     }

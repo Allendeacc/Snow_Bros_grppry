@@ -21,10 +21,15 @@ public class HiloTiempo extends Hilo{
         double intervaloAccion = 1_000_000_000.0 / ConstantesVista.FPS;
         double proximoIntervaloAccion = System.nanoTime() + intervaloAccion;
 
+        int ultimoSegundoNotificado = -1;
+
         while (!destruir) {
             segundos = (System.nanoTime() - inicio) / 1_000_000_000.0;
-            if(observerTiempo!=null){
+
+            int segundoEntero = (int) segundos;
+            if(observerTiempo!=null && segundoEntero != ultimoSegundoNotificado){
                 observerTiempo.actualizar();
+                ultimoSegundoNotificado = segundoEntero;
             }
 
             try {

@@ -60,8 +60,8 @@ public class Jugador{
 
     public void restarVida(){
         vidas--;
+        observerVida.actualizar();
         if(vidas == 0){
-            observerVida.actualizar();
             observerJugador.eliminarse();
         }
         observerJugador.actualizar();

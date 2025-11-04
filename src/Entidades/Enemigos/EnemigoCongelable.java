@@ -2,6 +2,7 @@ package Entidades.Enemigos;
 
 import Entidades.Skin;
 import Juego.Nivel.Nivel;
+import Visitor.MovibleColisionante;
 
 public abstract class EnemigoCongelable extends Enemigo{
     protected  int nivelDeCongelamiento;
@@ -20,4 +21,7 @@ public abstract class EnemigoCongelable extends Enemigo{
 
     public abstract void descongelarse();
 
+    public void accept(MovibleColisionante colisionante){
+        colisionante.visitEnemigoCongelable(this);
+    }
 }

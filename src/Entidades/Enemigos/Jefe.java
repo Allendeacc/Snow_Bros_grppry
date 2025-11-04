@@ -3,7 +3,7 @@ package Entidades.Enemigos;
 import Entidades.Skin;
 import Juego.Nivel.Nivel;
 
-public abstract class Jefe extends EnemigoCongelable implements Atacante{
+public abstract class Jefe extends EnemigoCongelable{
 
     public Jefe(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);

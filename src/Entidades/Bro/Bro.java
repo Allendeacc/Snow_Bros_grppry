@@ -1,7 +1,8 @@
 package Entidades.Bro;
 
 import Entidades.BolaDeNieve.BolaDeNieve;
-import Entidades.Enemigos.Enemigo;
+import Entidades.Enemigos.EnemigoCongelable;
+import Entidades.Enemigos.EnemigoNoCongelable;
 import Entidades.Entidad;
 import Entidades.Obstaculos.*;
 import Entidades.Plataformas.PlataformaEstatica;
@@ -139,14 +140,12 @@ public class Bro extends Entidad implements MovibleColisionante {
         powerUp.aplicarEfecto();
     }
 
-    public void visitEnemigo(Enemigo enemigo){
+    public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo){
         enemigo.visitBro(this);
-        // if(enemigo.getClaveEstado() == "frozen"){
-        //     enemigo.visitBro(this); //El enemigo debe manejar el movimiento propio
-        //     // Si el bro choca con el enemigo congelado sale para la direccion donde mira el bro
-        // } else if (enemigo.getClaveEstado() != "semi-frozen"){
-        //     restarVida();
-        // }//Lo tengo tengo que pasar a visitBro de enemigo
+    }
+
+    public void visitEnemigoCongelable(EnemigoCongelable enemigo){
+        enemigo.visitBro(this);
     }
 
     public void visitBolaDeNieve(BolaDeNieve boladenieve){}

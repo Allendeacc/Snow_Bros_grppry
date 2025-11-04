@@ -33,7 +33,9 @@ public class ModoContrarreloj extends ModoDeJuego{
         return juego.registrarRelojInvertido(nivel);
     }
 
-    public void actualizarModoDeJuego(){
+    public void actualizarModoDeJuego(char tipoNotificacion){
+        if(tipoNotificacion!='v' && tipoNotificacion!='t') return;
+
         if(nivelActual.getTiempoTranscurrido()>ConstantesJuego.TIEMPO_CONTRARRELOJ || juego.getJugadorActual().getVidas()<=0){
             sePerdio();
         } else if(!nivelActual.quedanPisos()){
