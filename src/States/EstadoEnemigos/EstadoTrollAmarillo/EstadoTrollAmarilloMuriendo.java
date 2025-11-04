@@ -14,9 +14,6 @@ public class EstadoTrollAmarilloMuriendo extends EstadoTrollAmarillo {
     }
 
     @Override
-    public void actualizarEstado() {}
-
-    @Override
     public String getClaveState() {
         return "dying";
     }

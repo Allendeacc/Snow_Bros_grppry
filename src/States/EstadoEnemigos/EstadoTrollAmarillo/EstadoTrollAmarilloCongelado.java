@@ -13,21 +13,20 @@ public class EstadoTrollAmarilloCongelado extends EstadoTrollAmarillo {
     }
 
     @Override
-    public void accionar() {
+    public void accionar() { //TODO
         contadorAcciones++;
-        if(contadorAcciones >= INTERVALO_CAMBIO_ESTADO && trollAmarillo.getVelocidad().getFirst() == 0){//==0 aporq cuando se congela queda en 0
+        if(contadorAcciones >= INTERVALO_CAMBIO_ESTADO && trollAmarillo.getVelocidad().getFirst() == 0){//vx==0 aporq cuando se congela queda en 0
             trollAmarillo.descongelarse();
             trollAmarillo.setEstado(new EstadoTrollAmarilloSemiCongelado(trollAmarillo));
         } 
-        else if (trollAmarillo.getVelocidad().getFirst() == ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_X){// El enemigo se esta moviendo
-            trollAmarillo.moverse();
+        else if (trollAmarillo.getVelocidad().getFirst() == ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_X){// El enemigo se va a chocar con la pared
+            trollAmarillo.setEstado(new EstadoTrollAmarilloCaminando(trollAmarillo));
         }
         trollAmarillo.getObserver().actualizar();
     }
 
-    @Override
-    public void actualizarEstado() {
-        // TODO Auto-generated method stub
+    private void cambiarEstado(){
+        //TODO
     }
 
     @Override

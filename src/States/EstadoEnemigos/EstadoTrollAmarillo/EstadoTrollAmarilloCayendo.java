@@ -19,12 +19,6 @@ public class EstadoTrollAmarilloCayendo extends EstadoTrollAmarillo{
     }
 
     @Override
-    public void actualizarEstado() {
-        // TODO Auto-generated method stub
-        
-    }
-
-    @Override
     public String getClaveState() {
         return "falling";
     }

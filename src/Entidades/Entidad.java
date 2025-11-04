@@ -3,6 +3,8 @@ package Entidades;
 import Grafica.ConstantesVista;
 import Juego.Nivel.Nivel;
 import Observers.ObserverEntidad;
+import States.EstadoEntidad;
+import States.EstadoEstatico;
 import Utilities.Pair;
 import Visitor.Colisionable;
 
@@ -15,6 +17,7 @@ public abstract class Entidad implements Colisionable {
     protected char direccion;
     protected boolean tocandoPiso;
     protected int ID;
+    protected EstadoEntidad estadoActual;
 
     public Entidad(int x, int y, Skin skin, Nivel nivel){
         xyposition = new Pair<>(x,y);
@@ -23,7 +26,7 @@ public abstract class Entidad implements Colisionable {
         direccion = 'l';
 
         hitbox = new int[] {ConstantesVista.TAMANIO_TILES, ConstantesVista.TAMANIO_TILES};
-
+        estadoActual = new EstadoEstatico(this);
         tocandoPiso = false;
     }
 
@@ -78,5 +81,13 @@ public abstract class Entidad implements Colisionable {
 
     public int getID(){
         return ID;
+    }
+
+    public void setEstado(EstadoEntidad estado){
+        estadoActual = estado;
+    }
+
+    public String getClaveEstado(){
+        return estadoActual.getClaveState();
     }
 }

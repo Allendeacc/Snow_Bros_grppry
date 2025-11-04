@@ -20,12 +20,11 @@ public class EstadoTrollAmarilloSaltando extends EstadoTrollAmarillo {
         }
         else{
             saltar();
-            actualizarEstado();
+            cambiarEstado();
         }
     }
 
-    @Override
-    public void actualizarEstado() {
+    private void cambiarEstado() {
         if(trollAmarillo.getVelocidad().getSecond()<0){ 
             trollAmarillo.setEstado(new EstadoTrollAmarilloCayendo(trollAmarillo));
         }

@@ -15,12 +15,11 @@ public class EstadoTrollAmarilloEstatico extends EstadoTrollAmarillo{
     public void accionar() {
         contadorAcciones++;
         if (contadorAcciones >= INTERVALO_CAMBIO_ESTADO && trollAmarillo.getEstadoInterrumpido()) {
-            actualizarEstado();
+            cambiarEstado();
         }
     }
 
-    @Override
-    public void actualizarEstado() {
+    private void cambiarEstado() {
         if(!trollAmarillo.getEstadoInterrumpido()){
             int r = RandomGenerator.getDefault().nextInt(2);
             switch (r){

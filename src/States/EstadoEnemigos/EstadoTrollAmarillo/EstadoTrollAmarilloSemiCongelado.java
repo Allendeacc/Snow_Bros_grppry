@@ -1,6 +1,5 @@
 package States.EstadoEnemigos.EstadoTrollAmarillo;
 
-import Entidades.Enemigos.EnemigoCongelable;
 import Entidades.Enemigos.TrollAmarillo;
 import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
@@ -16,15 +15,22 @@ public class EstadoTrollAmarilloSemiCongelado extends EstadoTrollAmarillo {
     @Override
     public void accionar() {
         contadorAcciones++;
-        if(contadorAcciones >= INTERVALO_CAMBIO_ESTADO && ((EnemigoCongelable)trollAmarillo).getNivelDeCongelamiento() > 0){
+        if(contadorAcciones >= INTERVALO_CAMBIO_ESTADO && trollAmarillo.getNivelDeCongelamiento() > 0 && trollAmarillo.getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
             trollAmarillo.descongelarse();
+        }
+        else{
+            cambiarEstado();
         }
         trollAmarillo.getObserver().actualizar();
     }
 
-    @Override
-    public void actualizarEstado() {
-        // TODO Auto-generated method stub
+    private void cambiarEstado() {
+        if(trollAmarillo.getNivelDeCongelamiento() == 0){
+            trollAmarillo.setEstado(new EstadoTrollAmarilloEstatico(trollAmarillo));
+        }
+        else if(trollAmarillo.getNivelDeCongelamiento() == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+            trollAmarillo.setEstado(new EstadoTrollAmarilloCongelado(trollAmarillo));
+        }
     }
 
     @Override

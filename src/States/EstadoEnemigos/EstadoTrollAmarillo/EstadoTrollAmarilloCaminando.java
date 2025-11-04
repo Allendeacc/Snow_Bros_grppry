@@ -27,7 +27,7 @@ public class EstadoTrollAmarilloCaminando extends EstadoTrollAmarillo {
                 }
             } 
             else{
-                actualizarEstado();
+                cambiarEstado();
             }
         }
     }
@@ -37,8 +37,7 @@ public class EstadoTrollAmarilloCaminando extends EstadoTrollAmarillo {
         return "walking";
     }
 
-    @Override
-    public void actualizarEstado() {
+    private void cambiarEstado() {
         if(!trollAmarillo.getEstadoInterrumpido() && trollAmarillo.getTocandoPiso()){
             int r = RandomGenerator.getDefault().nextInt(2);
             switch (r){
