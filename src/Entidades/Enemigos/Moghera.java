@@ -19,11 +19,7 @@ import Entidades.Skin;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigos.EstadoEnemigo;
-import States.EstadoEnemigos.EstadoEnemigoAtacando;
-import States.EstadoEnemigos.EstadoEnemigoCaminando;
-import States.EstadoEnemigos.EstadoEnemigoCayendo;
-import States.EstadoEnemigos.EstadoEnemigoEstatico;
-import States.EstadoEnemigos.EstadoEnemigoSaltando;
+import States.EstadoEnemigos.*;
 
 public class Moghera extends Jefe implements Saltante{
     
@@ -36,10 +32,11 @@ public class Moghera extends Jefe implements Saltante{
     public void actualizarEstado() {
         if(!estadoInterrumpido && tocandoPiso){
             if(getClaveEstado() == "static"){
-                int r = RandomGenerator.getDefault().nextInt(2);
+                int r = RandomGenerator.getDefault().nextInt(3);
                 switch (r){
                     case 0 -> {setEstado(new EstadoEnemigoCaminando(this));}
-                    case 1 -> {setEstado(new EstadoEnemigoAtacando(this));}
+                    case 1 -> {setEstado(new EstadoEnemigoCaminando(this));}
+                    case 2 -> {setEstado(new EstadoEnemigoSaltando(this));}
                 }
             }
             else {
