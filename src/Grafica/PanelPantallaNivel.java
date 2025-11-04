@@ -17,6 +17,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
 
 public class PanelPantallaNivel extends PanelVista {
 
@@ -29,6 +30,7 @@ public class PanelPantallaNivel extends PanelVista {
 	private JScrollPane panelScrollNivel;
 	private JLabel labelNroPiso;
 	private JLabel labelReloj;
+	private JLabel fondoPanelInformacion;
 
 
 	public PanelPantallaNivel(ControladorVistas controladorVista) {
@@ -42,7 +44,7 @@ public class PanelPantallaNivel extends PanelVista {
 	public ObserverTiempo incorporarReloj(){
 		ObserverTiempo observerTiempo = new ObserverTiempo(this);
 		labelReloj = observerTiempo;
-		fondoPanelNivel.add(labelReloj, -1);
+		fondoPanelNivel.add(labelReloj, 0);
 		decorarReloj();
 		return observerTiempo;
 	}
@@ -50,14 +52,14 @@ public class PanelPantallaNivel extends PanelVista {
 	public ObserverTiempo incorporarRelojInvertido(){
 		ObserverTiempo observerTiempo = new ObserverTiempoInvertido(this);
 		labelReloj = observerTiempo;
-		fondoPanelNivel.add(labelReloj, -1);
+		fondoPanelNivel.add(labelReloj, 0);
 		decorarReloj();
 		return observerTiempo;
 	}
 	
     public ObserverEntidad incorporarEntidad(Entidad entidad){
         ObserverEntidad observerGrafico = new ObserverEntidad(entidad,this);
-        fondoPanelNivel.add(observerGrafico, -1);
+        fondoPanelNivel.add(observerGrafico, 1);
 		entidad.setObserver(observerGrafico);
         return observerGrafico;
     }
@@ -66,7 +68,7 @@ public class PanelPantallaNivel extends PanelVista {
         ObserverJugador observerJugador = new ObserverJugador(this, jugador);
 		infoJugador = observerJugador;
 		jugador.setObserverJugador(observerJugador);
-        fondoPanelNivel.add(infoJugador, -1);
+        fondoPanelNivel.add(infoJugador, 0);
         decorarInfoJugador();
         return observerJugador;
     }
@@ -83,15 +85,6 @@ public class PanelPantallaNivel extends PanelVista {
         labelNroPiso.setText("Piso "+pisoActual);
         
     }
-
-	protected void agregarLabelPiso(){
-		labelNroPiso = new JLabel("Piso 0");
-		labelNroPiso.setBounds(ConstantesVista.PANEL_ANCHO/2, 0, ConstantesVista.TAMANIO_TILES*2, ConstantesVista.TAMANIO_TILES*2);
-		labelNroPiso.setForeground(Color.WHITE);
-
-		labelNroPiso.setFont(new Font(ConstantesVista.NOMBRE_FUENTE_LABELS, 0, TAMANIO_FUENTE));
-		add(labelNroPiso);
-	}
 	
 	//A chequear los parametros de delimitadores
 	protected void agregarPanelNivelConFondoYScroll() {
@@ -109,18 +102,33 @@ public class PanelPantallaNivel extends PanelVista {
 		panelScrollNivel.setWheelScrollingEnabled(false);
 		panelScrollNivel.setBounds(0, 0, ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO);
 		
+		fondoPanelInformacion = new JLabel();
+		fondoPanelInformacion.setBackground(Color.BLACK);
+		fondoPanelInformacion.setOpaque(true);
+		fondoPanelInformacion.setBounds(0,0,ConstantesVista.PANEL_ANCHO,ConstantesVista.TAMANIO_TILES*2);
+
+		fondoPanelNivel.add(fondoPanelInformacion,-1);
+
         // agregarImagenFondo();
 		agregarLabelPiso();
 		
 		add(panelScrollNivel, BorderLayout.CENTER);
 	}
+
+	protected void agregarLabelPiso(){
+		labelNroPiso = new JLabel("Piso 0");
+		labelNroPiso.setBounds(ConstantesVista.PANEL_ANCHO/2-ConstantesVista.TAMANIO_TILES, 0, ConstantesVista.TAMANIO_TILES*2, ConstantesVista.TAMANIO_TILES*2);
+		labelNroPiso.setForeground(Color.WHITE);
+
+		labelNroPiso.setFont(new Font(ConstantesVista.NOMBRE_FUENTE_LABELS, 0, TAMANIO_FUENTE));
+		fondoPanelNivel.add(labelNroPiso,0);
+	}
 	
 	protected void decorarInfoJugador() {
-		infoJugador.setBounds(0, 0, ConstantesVista.PANEL_ANCHO, ConstantesVista.TAMANIO_TILES*2);
-		infoJugador.setForeground(Color.WHITE);
+		//TODO: que sea un jtextarea en vez de un jlabel para poder wrappear el contenido
 
-		infoJugador.setBackground(Color.BLACK);
-		infoJugador.setOpaque(true);
+		infoJugador.setBounds(ConstantesVista.TAMANIO_TILES/2, 0, ConstantesVista.TAMANIO_TILES*6, ConstantesVista.TAMANIO_TILES*2);
+		infoJugador.setForeground(Color.WHITE);
 
 		infoJugador.setFont(new Font(ConstantesVista.NOMBRE_FUENTE_LABELS, 0, TAMANIO_FUENTE));
 	}

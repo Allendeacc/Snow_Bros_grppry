@@ -18,7 +18,9 @@ public class ObserverJugador extends ObserverGrafico{
 	}
 	
 	public void actualizar() {
-		setText("Vidas: "+jugadorObservado.getVidas()+"\n Puntaje: "+jugadorObservado.getPuntaje());
+		String vidas = String.format("%02d", jugadorObservado.getVidas());
+		String puntaje = String.format("%05d", jugadorObservado.getPuntaje());
+		setText("Vidas: "+vidas+"\n Puntaje: "+puntaje);
 	}
 
 	public void eliminarse(){
