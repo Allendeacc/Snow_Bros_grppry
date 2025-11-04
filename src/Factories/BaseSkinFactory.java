@@ -165,9 +165,9 @@ public class BaseSkinFactory implements SkinFactory{
     @Override
     public Skin crearSkinBomba() {
         Skin res = new Skin();
-        res.setTexturas("static-l", raiz+"bomba/static_left.png");
-        res.setTexturas("static-r", raiz+"bomba/static_right.png");
-        res.setTexturas("explosion", raiz+"bomba/explosion.png");
+        res.setTexturas("static-l",raiz+"kamakichi/static_1.png");
+        res.setTexturas("static-r",raiz+"kamakichi/static_1.png");
+        res.setTexturas("dying", raiz+"bomba/explosion.png");
         return res;
     }
 
