@@ -6,121 +6,48 @@ import Entidades.Obstaculos.*;
 import Entidades.Plataformas.*;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
-import Grafica.ConstantesVista;
 
 import java.util.random.RandomGenerator;
 
 import Entidades.Skin;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
-import States.EstadoEnemigos.*;
-import Visitor.MovibleColisionante;
-
-public class Calabaza extends EnemigoNoCongelable implements Atacante, Saltante{
+import States.EstadoEnemigos.EstadoCalabaza.EstadoCalabaza;
+import States.EstadoEnemigos.EstadoCalabaza.EstadoCalabazaAturdido;
+import States.EstadoEnemigos.EstadoCalabaza.EstadoCalabazaEstatico;
+public class Calabaza extends EnemigoNoCongelable{
+    private EstadoCalabaza estadoActual;
     
     public Calabaza(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
-    }
-
-    public void actualizarEstado(){
-        if(tocandoPiso){
-            if(getClaveEstado() == "static"){
-                int r = RandomGenerator.getDefault().nextInt(3);
-                switch (r){
-                    case 0 -> {setEstado(new EstadoEnemigoCaminando(this)); }
-                    case 1 -> {setEstado(new EstadoEnemigoSaltando(this)); }
-                    case 2 -> {setEstado(new EstadoEnemigoAtacando(this)); }
-                }
-            }
-            else{
-                setEstado(new EstadoEnemigoEstatico(this));
-            }
-        }
-        else if(!tocandoPiso){
-            setEstado(new EstadoEnemigoCayendo(this));
-        }
+        estadoActual = new EstadoCalabazaEstatico(this);
     }
 
     public void accionar() {
         tocandoPiso = false;
         aplicarGravedad();
-        ((EstadoEnemigo) estadoActual).accionar();
+        estadoActual.accionar();
         observer.actualizar();
-    }
-
-    public void moverse(){
-        if(tocandoPiso && estadoActual.getClaveState() != "stunned"){
-            switch(direccion) {
-                case 'r':{
-                    moverADere();
-                    break;
-                }
-                case 'l':{
-                    moverAIzq();
-                    break;
-                }
-            }
-        } 
-        else if(!tocandoPiso){
-            setEstado(new EstadoEnemigoCayendo(this));
-        }
-    }
-
-    public void elegirDireccion(){
-        int numeroRandom = RandomGenerator.getDefault().nextInt(2); 
-        switch(numeroRandom) {
-            case 0: setDireccion('r'); break;
-            case 1: setDireccion('l'); break;
-        }
     }
 
     public void aplicarGravedad() {
         if(!tocandoPiso){
             velocidadActual.setSecond(velocidadActual.getSecond() - ConstantesJuego.GRAVEDAD);
             xyposition.setSecond(xyposition.getSecond() + velocidadActual.getSecond());
-        }
+        } 
         nivel.chequearColisiones(this);
     }
-    
-    private void moverAIzq(){
-        xyposition.setFirst(xyposition.getFirst()-velocidadActual.getFirst());
-    }
 
-    private void moverADere(){
-        xyposition.setFirst(xyposition.getFirst()+velocidadActual.getFirst());
-    }
 
-    public void saltar(){
-        velocidadActual.setSecond(ConstantesJuego.ALTURA_SALTO);
-    }
-
-    public void atacar(){
-        observer.actualizar();
-        switch (direccion){
-            case 'r' -> {
-                nivel.getCreadorDeEntidad().createEntity('f', xyposition.getFirst()+ConstantesVista.TAMANIO_TILES/2,xyposition.getSecond()+ConstantesVista.TAMANIO_TILES/2,direccion);
-            }
-            case 'l' -> {
-                nivel.getCreadorDeEntidad().createEntity('f', xyposition.getFirst()-ConstantesVista.TAMANIO_TILES/2,xyposition.getSecond()+ConstantesVista.TAMANIO_TILES/2,direccion);
-            }
-        }
-    }
-
-    //private boolean puedeSaltar(){}
-
-    public void resetarVelocidad() {
-        //todo
-    }
-    
-    public void accept(MovibleColisionante colisionante) {
-        colisionante.visitEnemigo(this);
-    }
-
-    // visits que no son necesarios implementar
     public void visitPowerUp(PowerUp powerUp) {}
+
     public void visitTrampa(Trampa trampa) {}
+
     public void visitProyectil(Proyectil proyectil) {}
-    public void visitEnemigo(Enemigo enemigo) {}
+
+    public void visitEscalera(Escalera escalera) {}
+
+    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {}
 
     public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {
         int yPlataforma = sueloResbaladizo.getPosition().getSecond();
@@ -133,10 +60,15 @@ public class Calabaza extends EnemigoNoCongelable implements Atacante, Saltante{
         }
     }
 
-    public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
-        // TODO
-        plataformaMovil.visitEnemigo(this);
-        tocandoPiso = true;
+    public void visitPared(Pared pared) {
+        if (pared.getPosition().getFirst()>xyposition.getFirst()){
+            xyposition.setFirst(xyposition.getFirst()-1);
+            setDireccion('l');
+        }
+        else { 
+            xyposition.setFirst(xyposition.getFirst()+1);
+            setDireccion('r');
+        }
     }
 
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {
@@ -151,52 +83,58 @@ public class Calabaza extends EnemigoNoCongelable implements Atacante, Saltante{
         
     }
 
-    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) { }
-
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
+        estadoInterrumpido = true;
         bolaDeNieve.eliminarse();
-        setEstado(new EstadoEnemigoAturdido(this));
+        setEstado(new EstadoCalabazaAturdido(this));         
     }
 
     public void visitBro(Bro bro) {
-        if(estadoActual.getClaveState() != "stunned"){
-            bro.restarVida();
-        }
+        bro.restarVida();
     }
 
     public void visitParedDestructible(ParedDestructible paredDestructible) {
         if (paredDestructible.getPosition().getFirst()>xyposition.getFirst()){
             xyposition.setFirst(xyposition.getFirst()-1);
             setDireccion('l');
-            moverse();
+            //moverse();
         }
         else {
             xyposition.setFirst(xyposition.getFirst()+1);
             setDireccion('r');
-            moverse();
+            //moverse();
         }
     }
 
- 
-    public void visitEscalera(Escalera escalera) {
+    public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
         // TODO
-        int numeroAleatorio = (int) (Math.random() * 2) + 1;
-        if(numeroAleatorio==1){
-            //TODO subirEscalera();
-        }
-    } 
+        plataformaMovil.visitEnemigo(this);
+        tocandoPiso = true;
+    }
 
-    public void visitPared(Pared pared) {
-        if (pared.getPosition().getFirst()>xyposition.getFirst()){
-            xyposition.setFirst(xyposition.getFirst()-1);
-            setDireccion('l');
-            moverse();
-        }
-        else { 
-            xyposition.setFirst(xyposition.getFirst()+1);
-            setDireccion('r');
-            moverse();
+    public void elegirDireccion() {
+        int numeroRandom = RandomGenerator.getDefault().nextInt(2); 
+        switch(numeroRandom) {
+            case 0: setDireccion('r'); break;
+            case 1: setDireccion('l'); break;
         }
     }
 
+    public void setEstado(EstadoCalabaza estadoCalabaza){
+        estadoActual = estadoCalabaza;
+    }
+
+    public String getClaveEstado(){
+        return estadoActual.getClaveState();
+    }
+
+    public void descongelarse() {
+        //TODO
+    }
+
+    public void visitEnemigoCongelable(EnemigoCongelable enemigo) {
+
+    }
+
+    public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo) {}
 }

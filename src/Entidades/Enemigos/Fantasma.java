@@ -20,26 +20,33 @@ import Entidades.Skin;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigos.EstadoEnemigo;
 import States.EstadoEnemigos.EstadoEnemigoCaminando;
+import States.EstadoEnemigos.EstadoFantasma.EstadoFantasma;
+import States.EstadoEnemigos.EstadoFantasma.EstadoFantasmaCaminando;
 import Visitor.MovibleColisionante;
 
 public class Fantasma extends EnemigoNoCongelable{
     private char aplicoMovimientoEnY;
+    private EstadoFantasma estadoActual;
 
     public Fantasma(int x, int y, Skin skin, Nivel nivel, char direccion) {
         super(x, y, skin, nivel);
         this.direccion=direccion;
-        estadoActual= new EstadoEnemigoCaminando(this);
+        estadoActual= new EstadoFantasmaCaminando(this);
         setVelocidad(velocidadActual.getFirst()+2, 3);
         tocandoPiso= true;
     }
 
-    public void accionar(){
-        ((EstadoEnemigo) estadoActual).accionar();
-        observer.actualizar();          
+    public void setEstado(EstadoFantasma estado){
+        estadoActual=estado;
     }
 
-    public void actualizarEstado(){
-        setEstado(new EstadoEnemigoCaminando(this));
+    public void accionar(){
+        estadoActual.accionar();
+        observer.actualizar();         
+    }
+
+    public char getMovimientoEnY(){
+        return aplicoMovimientoEnY;
     }
 
     public void elegirDireccion(){
@@ -67,56 +74,6 @@ public class Fantasma extends EnemigoNoCongelable{
                 }
             }
     }
-
-    public void moverse() {
-        switch (getDireccion()) {
-            case 'r':{
-                moverADere();
-                break;
-            }
-            case 'l':{
-                moverAIzq();
-                break;
-            }
-
-        }
-
-        switch (aplicoMovimientoEnY) {
-            case 'u':{
-                moverAArriba();
-                break;
-            }
-            case 'd':{
-                moverAAbajo();
-                break;
-            }
-        }
-    }
-
-    private void moverAIzq(){
-        if(xyposition.getFirst()-hitbox[0]/2>0){   
-            xyposition.setFirst(xyposition.getFirst()-velocidadActual.getFirst());
-        }
-    }
-
-    private void moverADere(){
-        if(xyposition.getFirst()+hitbox[0]/2< ConstantesVista.PANEL_ANCHO){
-            xyposition.setFirst(xyposition.getFirst()+velocidadActual.getFirst());
-        }
-    }
-
-    private void moverAAbajo(){
-        if(xyposition.getSecond()-hitbox[1]/2>0){
-            xyposition.setSecond(xyposition.getSecond()-velocidadActual.getSecond());
-        }
-    }
-
-    private void moverAArriba(){
-        if(xyposition.getSecond()+hitbox[1]/2< ConstantesVista.PANEL_ALTO){
-            xyposition.setSecond(xyposition.getSecond()+velocidadActual.getSecond());
-        }
-    }
-
     
     public void accept(MovibleColisionante colisionante) {
         colisionante.visitEnemigoNoCongelable(this);
@@ -142,7 +99,7 @@ public class Fantasma extends EnemigoNoCongelable{
 
     public void visitEscalera(Escalera escalera) {}
 
-    public void visitPared(Pared pared) {}
+    public void visitPared(Pared pared){}
 
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {}
 
