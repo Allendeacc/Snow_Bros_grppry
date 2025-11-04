@@ -4,7 +4,7 @@ import Entidades.Enemigos.Calabaza;
 import Grafica.ConstantesVista;
 
 public class EstadoCalabazaAtacando extends EstadoCalabaza{
-    private static final double INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS*2.5;
+    private static final double INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS*2.4;
 
     public EstadoCalabazaAtacando(Calabaza calabaza){
         super(calabaza);
@@ -14,7 +14,11 @@ public class EstadoCalabazaAtacando extends EstadoCalabaza{
     public void accionar() {
         contadorAcciones++;
         if (contadorAcciones == 1) {
-            switch (calabaza.getDireccion()){
+            
+        }
+        else{
+            if(contadorAcciones>= INTERVALO_CAMBIO_ESTADO){ 
+                switch (calabaza.getDireccion()){
                 case 'r' -> {
                     calabaza.getNivel().getCreadorDeEntidad().createEntity('f', calabaza.getPosition().getFirst()+ConstantesVista.TAMANIO_TILES/2,calabaza.getPosition().getSecond()+ConstantesVista.TAMANIO_TILES/2,calabaza.getDireccion());
                 }
@@ -22,9 +26,6 @@ public class EstadoCalabazaAtacando extends EstadoCalabaza{
                     calabaza.getNivel().getCreadorDeEntidad().createEntity('f', calabaza.getPosition().getFirst()-ConstantesVista.TAMANIO_TILES/2,calabaza.getPosition().getSecond()+ConstantesVista.TAMANIO_TILES/2,calabaza.getDireccion());
                 }
             }
-        }
-        else{
-            if(contadorAcciones>= INTERVALO_CAMBIO_ESTADO){ 
                 actualizarEstado();
             }
         }
