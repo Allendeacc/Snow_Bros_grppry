@@ -23,6 +23,7 @@ import Visitor.MovibleColisionante;
 public class BolaDeNieve extends Entidad implements MovibleColisionante{
     protected int danio;
     protected Pair<Integer, Integer> velocidadActual;
+    protected int actualizacionesDelMovimiento;
 
     public BolaDeNieve(int x, int y, Skin skin, Nivel nivel, char direccion){
         super(x, y, skin, nivel);
@@ -30,6 +31,7 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
         danio = 1;
         hitbox = new int[]{ConstantesVista.TAMANIO_TILES/ConstantesVista.ESCALADO_TILES/2,ConstantesVista.TAMANIO_TILES/ConstantesVista.ESCALADO_TILES/2};
         this.direccion = direccion;
+        actualizacionesDelMovimiento = 0;
     }
 
     public int getDanio(){
@@ -77,6 +79,7 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
     }
 
     public void moverse(){
+        aplicarGravedad();
         nivel.chequearColisiones(this);
         int nuevaX;
         if (direccion == 'r'){
@@ -123,9 +126,17 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
     }
 
     @Override
-    public void aplicarGravedad() { // TODO aca la gravedad es algo más parabólico
-        if(velocidadActual.getSecond()>0){
+    public void aplicarGravedad() {
+        // FUNCA 
+        actualizacionesDelMovimiento++;
+        if(actualizacionesDelMovimiento>2*ConstantesVista.FPS && actualizacionesDelMovimiento % 2 == 0){
             velocidadActual.setSecond(velocidadActual.getSecond()-ConstantesJuego.GRAVEDAD);
+            xyposition.setSecond(xyposition.getSecond()+velocidadActual.getSecond());
         }
+        if (actualizacionesDelMovimiento % 20 == 0 && velocidadActual.getFirst() > 0){
+            velocidadActual.setFirst(velocidadActual.getFirst() - 1);
+        }
+        nivel.chequearColisiones(this); 
+        observer.actualizar();
     }
 }
