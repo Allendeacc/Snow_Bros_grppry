@@ -149,12 +149,13 @@ public class TrollAmarillo extends EnemigoCongelable implements Saltante{
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
         estadoInterrumpido = true;
-        eliminarse();
         bolaDeNieve.eliminarse();
-        nivel.eliminarEnemigo(this);
-        nivel.eliminarMovibleColisionante(this);
-        //todo lo que involucra ELIMINARSE no corresponde, en todo caso 
-        if(getNivelDeCongelamiento()>=5){
+        nivelDeCongelamiento++;
+        // nivel.eliminarEnemigo(this);
+        // nivel.eliminarMovibleColisionante(this);
+
+        System.out.println(estadoActual.getClaveState());
+        if(getNivelDeCongelamiento()<=100){
             setEstado(new EstadoEnemigoCongelado(this));          
         } else {
             setEstado(new EstadoEnemigoSemiCongelado(this));

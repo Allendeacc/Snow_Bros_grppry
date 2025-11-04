@@ -26,10 +26,13 @@ public abstract class EnemigoCongelable extends Enemigo{
     public void descongelarse(){
         nivelDeCongelamiento --;
         if(nivelDeCongelamiento == 0){
+            estadoInterrumpido=false;
             setEstado(new EstadoEnemigoEstatico(this));
         } else if(estadoActual.getClaveState() == "frozen"){
             setEstado(new EstadoEnemigoSemiCongelado(this));
         }
+        System.out.println(nivelDeCongelamiento);
+        observer.actualizar();
     }
 
     public EstadoEnemigoCongelado getEstado(){

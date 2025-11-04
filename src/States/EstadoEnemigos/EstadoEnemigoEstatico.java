@@ -14,7 +14,6 @@ public class EstadoEnemigoEstatico extends EstadoEnemigo {
         contadorAcciones++;
         if (contadorAcciones >= INTERVALO_CAMBIO_ESTADO && enemigo.getTocandoPiso() && !enemigo.getEstadoInterrumpido()) {
             enemigo.actualizarEstado();
-            System.out.println("quieto");
         }
     }
 

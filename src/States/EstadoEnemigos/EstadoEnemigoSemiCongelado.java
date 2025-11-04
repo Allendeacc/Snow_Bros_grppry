@@ -6,7 +6,7 @@ import Grafica.ConstantesVista;
 
 public class EstadoEnemigoSemiCongelado extends EstadoEnemigo{
 
-    private static final int INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS*2; 
+    private static final int INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS; 
 
     public EstadoEnemigoSemiCongelado(Enemigo enemigo){
         super(enemigo);
@@ -15,12 +15,11 @@ public class EstadoEnemigoSemiCongelado extends EstadoEnemigo{
     public void accionar(){
 
         contadorAcciones++;
-        if(contadorAcciones >= INTERVALO_CAMBIO_ESTADO && enemigo.getVelocidad().getFirst() == 0 && ((EnemigoCongelable)enemigo).getNivelDeCongelamiento() > 0){
+        if(contadorAcciones >= INTERVALO_CAMBIO_ESTADO && ((EnemigoCongelable)enemigo).getNivelDeCongelamiento() > 0){
+            System.out.println("deberia descongelar uwu");
             ((EnemigoCongelable)enemigo).descongelarse();
         }
-        else{
-                enemigo.actualizarEstado();
-            }
+        enemigo.getObserver().actualizar();
     }
 
     public String getClaveState() {

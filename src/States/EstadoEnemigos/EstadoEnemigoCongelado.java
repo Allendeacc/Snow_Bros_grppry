@@ -20,8 +20,9 @@ public class EstadoEnemigoCongelado extends EstadoEnemigo{
             enemigo.setEstado(new EstadoEnemigoSemiCongelado(enemigo));
         } 
         else if (enemigo.getVelocidad().getFirst() == ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_X){// El enemigo se esta moviendo
-                enemigo.moverse();
-            }
+            enemigo.moverse();
+        }
+        enemigo.getObserver().actualizar();
     }
 
     public String getClaveState() {
