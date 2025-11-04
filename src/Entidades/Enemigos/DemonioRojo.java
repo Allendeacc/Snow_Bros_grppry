@@ -12,81 +12,36 @@ import Entidades.Proyectiles.Proyectil;
 import Juego.ConstantesJuego;
 import Juego.Nivel.ConstanteEntidades;
 import Juego.Nivel.Nivel;
-import States.EstadoEnemigos.*;
+import States.EstadoEnemigos.EstadosDemonioRojo.EstadoDemonioCongelado;
 import States.EstadoEnemigos.EstadosDemonioRojo.EstadoDemonioEstatico;
+import States.EstadoEnemigos.EstadosDemonioRojo.EstadoDemonioMuriendo;
+import States.EstadoEnemigos.EstadosDemonioRojo.EstadoDemonioSemiCongelado;
 import States.EstadoEnemigos.EstadosDemonioRojo.EstadosDemonio;
 import Visitor.MovibleColisionante;
 
 public class DemonioRojo extends EnemigoCongelable {
-    protected EstadosDemonio estadoActual;
+
+    private EstadosDemonio estadoActual;
     
     public DemonioRojo(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
-        estadoActual= new EstadoDemonioEstatico(this);
-    }
-
-    public void setEstadoInterrumpido(boolean f){
-        estadoInterrumpido=f; //todo
-    }
-    public void setEstado(EstadosDemonio estado){
-        estadoActual= estado;
-    }
-
-    public void actualizarEstado(){
-        setEstado(new EstadoDemonioEstatico(this));
-        // if(!estadoInterrumpido && tocandoPiso){
-        //     if(getClaveEstado() == "static"){
-        //         setEstado(new EstadoEnemigoCaminando(this));
-        //     }
-        //     else{
-        //         setEstado(new EstadoEnemigoEstatico(this));
-        //     }
-        // }
-        // else if(!tocandoPiso){
-        //     setEstado(new EstadoEnemigoCayendo(this));
-        // }
+        estadoActual = new EstadoDemonioEstatico(this);
     }
 
     public void accionar() {
-        tocandoPiso=false;
+        tocandoPiso = false;
         aplicarGravedad();
         estadoActual.accionar();
         observer.actualizar();
     }
 
-    // public void moverse() {
-    //     if(tocandoPiso && estadoActual.getClaveState() != "frozen"){
-    //         switch(direccion) {
-    //             case 'r':{
-    //                 moverADere();
-    //                 break;
-    //             }
-    //             case 'l':{
-    //                 moverAIzq();
-    //                 break;
-    //             }
-    //         }
-    //     } 
-    //     else if(!tocandoPiso){
-    //         setEstado(new EstadoEnemigoCayendo(this));
-    //     }
-    // }
-
-    // public void elegirDireccion(){
-    //     int numeroRandom = RandomGenerator.getDefault().nextInt(2); 
-    //     switch(numeroRandom) {
-    //         case 0: setDireccion('r'); break;
-    //         case 1: setDireccion('l'); break;
-    //     }
-    // }
-
-    // public void moverAIzq(){
-    //     xyposition.setFirst(xyposition.getFirst()-velocidadActual.getFirst());
-    // }
-
-    // public void moverADere(){
-    //     xyposition.setFirst(xyposition.getFirst()+velocidadActual.getFirst());
-    // }
+    public void elegirDireccion(){
+        int numeroRandom = RandomGenerator.getDefault().nextInt(2); 
+        switch(numeroRandom) {
+            case 0: setDireccion('r'); break;
+            case 1: setDireccion('l'); break;
+        }
+     }
 
     public void aplicarGravedad() {
         if(!tocandoPiso){
@@ -101,14 +56,21 @@ public class DemonioRojo extends EnemigoCongelable {
     public void resetarVelocidad(){}
     
     public void accept(MovibleColisionante colisionante) {
-        colisionante.visitEnemigo(this);
+        colisionante.visitEnemigoCongelable(this);
     }
 
     // visits que no son necesarios implementar
     public void visitPowerUp(PowerUp powerUp) {}
     public void visitTrampa(Trampa trampa) {}
     public void visitProyectil(Proyectil proyectil) {}
-    public void visitEnemigo(Enemigo enemigo) {}
+
+    public void visitEnemigoCongelable(EnemigoCongelable enemigo) {
+        if(enemigo.getNivelDeCongelamiento() >= ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+            setEstado(new EstadoDemonioMuriendo(this));
+        }
+    }
+
+    public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo) {}
 
     public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {
         int yPlataforma = sueloResbaladizo.getPosition().getSecond();
@@ -144,24 +106,25 @@ public class DemonioRojo extends EnemigoCongelable {
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
         estadoInterrumpido = true;
+        setVelocidad(0, 0);
         bolaDeNieve.eliminarse();
         if(nivelDeCongelamiento<ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
             nivelDeCongelamiento++;
         }
-
         if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
-            setEstado(new EstadoEnemigoCongelado(this));          
+            setEstado(new EstadoDemonioCongelado(this));          
         } else {
-            setEstado(new EstadoEnemigoSemiCongelado(this));
+            setEstado(new EstadoDemonioSemiCongelado(this));
         }
+        observer.actualizar();
     }
 
     public void visitBro(Bro bro) {
         // Si el enemigo visita al bro, es porque esta congelado
         if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
             this.setDireccion(bro.getDireccion());
-            this.setVelocidad(ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_X, ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_Y);
-            //moverse();
+            this.setVelocidad(ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_X, 0);
+            //accionar();
         }
         else if(nivelDeCongelamiento<=0){
             bro.restarVida();
@@ -172,12 +135,10 @@ public class DemonioRojo extends EnemigoCongelable {
         if (paredDestructible.getPosition().getFirst()>xyposition.getFirst()){
             xyposition.setFirst(xyposition.getFirst()-1);
             setDireccion('l');
-            //moverse();
         }
         else {
             xyposition.setFirst(xyposition.getFirst()+1);
             setDireccion('r');
-            //moverse();
         }
     }
 
@@ -191,39 +152,38 @@ public class DemonioRojo extends EnemigoCongelable {
     } 
 
     public void visitPared(Pared pared) {
-        if (pared.getPosition().getFirst()>=xyposition.getFirst()){
-            xyposition.setFirst(xyposition.getFirst()-1);
-            setDireccion('l');
-            //moverse();
+        if(nivelDeCongelamiento == 0){
+            if (pared.getPosition().getFirst()>xyposition.getFirst()){
+                xyposition.setFirst(xyposition.getFirst()-1);
+                setDireccion('l');
+                //accionar();
+            }
+            else { 
+                xyposition.setFirst(xyposition.getFirst()+1);
+                setDireccion('r');
+                //accionar();
+            }
         }
-        else { 
-            xyposition.setFirst(xyposition.getFirst()+1);
-            setDireccion('r');
-            //moverse();
+        else if(nivelDeCongelamiento == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+            setEstado(new EstadoDemonioMuriendo(this));
         }
     }
 
-    public void elegirDireccion() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'elegirDireccion'");
+    public void descongelarse(){
+        nivelDeCongelamiento --;
+        if(nivelDeCongelamiento == 0){
+            estadoInterrumpido=false;
+            setEstado(new EstadoDemonioEstatico(this));
+        } else{
+            setEstado(new EstadoDemonioSemiCongelado(this));
+        }
     }
 
-    @Override
-    public void visitEnemigoCongelable(EnemigoCongelable enemigo) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitEnemigoCongelable'");
+    public void setEstado(EstadosDemonio estadoActual){
+        this.estadoActual = estadoActual;
     }
 
-    @Override
-    public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitEnemigoNoCongelable'");
+    public String getClaveEstado(){
+        return estadoActual.getClaveState();
     }
-
-    @Override
-    public void descongelarse() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'descongelarse'");
-    }
-
 }
