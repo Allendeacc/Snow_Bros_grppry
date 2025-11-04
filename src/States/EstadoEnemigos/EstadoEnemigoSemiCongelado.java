@@ -6,7 +6,7 @@ import Grafica.ConstantesVista;
 
 public class EstadoEnemigoSemiCongelado extends EstadoEnemigo{
 
-    private static final int INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS; 
+    private static final double INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS*1.5; 
 
     public EstadoEnemigoSemiCongelado(Enemigo enemigo){
         super(enemigo);
@@ -23,6 +23,6 @@ public class EstadoEnemigoSemiCongelado extends EstadoEnemigo{
     }
 
     public String getClaveState() {
-        return "semi-frozen";
+        return "semi-frozen" + (((EnemigoCongelable)enemigo).getNivelDeCongelamiento() < 50 ? "1" : "2");
     }
 }

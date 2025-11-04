@@ -28,7 +28,7 @@ public abstract class EnemigoCongelable extends Enemigo{
         if(nivelDeCongelamiento == 0){
             estadoInterrumpido=false;
             setEstado(new EstadoEnemigoEstatico(this));
-        } else if(estadoActual.getClaveState() == "frozen"){
+        } else{
             setEstado(new EstadoEnemigoSemiCongelado(this));
         }
         System.out.println(nivelDeCongelamiento);

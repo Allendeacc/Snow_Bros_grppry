@@ -9,6 +9,14 @@ public class BaseSkinFactory implements SkinFactory{
         raiz = "src/Assets/img/dominioclasico/";
     }
 
+    private void setearTexturasCongelamiento(Skin res){ //ESTO ESTA HORRIBLE CORREGIR L'S Y R'S
+        res.setTexturas("semi-frozen1-l", raiz+"congelamiento/congelado1.png");
+        res.setTexturas("semi-frozen1-r", raiz+"congelamiento/congelado1.png");
+        res.setTexturas("semi-frozen2-l", raiz+"congelamiento/congelado2.png");
+        res.setTexturas("semi-frozen2-r", raiz+"congelamiento/congelado2.png");
+        res.setTexturas("frozen-l", raiz+"congelamiento/congelado3.png");
+        res.setTexturas("frozen-r", raiz+"congelamiento/congelado3.png");
+    }
 
     // Bro
     @Override
@@ -50,7 +58,6 @@ public class BaseSkinFactory implements SkinFactory{
         res.setTexturas("walking-r", raiz+"demonioRojo/walking_right.gif");
         res.setTexturas("falling-l", raiz+"demonioRojo/falling_left.png");
         res.setTexturas("falling-r", raiz+"demonioRojo/falling_right.png");
-        // TODO: res.setTexturas("congelado", raiz+"congelamiento/congelado1.png");
         return res;
     }
 
@@ -65,8 +72,7 @@ public class BaseSkinFactory implements SkinFactory{
         res.setTexturas("jumping-l", raiz+"trollAmarillo/jumping_left.png");
         res.setTexturas("falling-l", raiz+"trollAmarillo/falling_left.png");
         res.setTexturas("falling-r", raiz+"trollAmarillo/falling_right.png");
-        res.setTexturas("semi-frozen-l", raiz+"trollAmarillo/semi-frozen_left.png"); //cambiar jasdjjasd
-        res.setTexturas("semi-frozen-r", raiz+"trollAmarillo/semi-frozen_right.png");
+        setearTexturasCongelamiento(res);
         return res;
     }
 
