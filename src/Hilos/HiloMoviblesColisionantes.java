@@ -12,11 +12,13 @@ import Entidades.Entidad;
 public class HiloMoviblesColisionantes extends Hilo{
     
     private Nivel nivel;
+    private boolean enemigosDurmiendo;
 
     public HiloMoviblesColisionantes(Nivel nivel){
         super();
         this.nivel = nivel;
         durmiendo = false;
+        enemigosDurmiendo = false;
     }
 
     @Override
@@ -26,9 +28,11 @@ public class HiloMoviblesColisionantes extends Hilo{
         while(!destruir){
             Collection<MovibleColisionante> movibles = new ArrayList<>(nivel.getMovibleColisionantes().values());
             for (MovibleColisionante movibleColisionante : movibles){
-                if(!nivel.getEnemigos().containsKey(((Entidad)movibleColisionante).getID()) && movibleColisionante!=nivel.getBro() && !durmiendo){
+                if(!nivel.getEnemigos().containsKey((movibleColisionante.getID())) && movibleColisionante!=nivel.getBro() && !durmiendo){
                     movibleColisionante.accionar();
                     movibleColisionante.aplicarGravedad();
+                } else if (nivel.getEnemigos().containsKey((movibleColisionante.getID())) && !enemigosDurmiendo){
+                    movibleColisionante.accionar();
                 }
             }
             try {
@@ -40,5 +44,13 @@ public class HiloMoviblesColisionantes extends Hilo{
             } catch (InterruptedException ex) {
             }
         }
+    }
+
+    public void dormirEnemigos(){
+        enemigosDurmiendo = true;
+    }
+
+    public void despertarEnemigos(){
+        enemigosDurmiendo = false;
     }
 }

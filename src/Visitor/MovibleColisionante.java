@@ -33,4 +33,5 @@ public interface MovibleColisionante {
     public Pair<Integer,Integer> getVelocidad();
     public void accionar();
     public void aplicarGravedad();
+    public int getID();
 }
