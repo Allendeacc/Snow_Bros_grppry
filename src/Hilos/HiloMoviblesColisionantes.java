@@ -16,6 +16,7 @@ public class HiloMoviblesColisionantes extends Thread{
     private boolean destruir;
 
     public HiloMoviblesColisionantes(Nivel nivel){
+        super();
         this.nivel = nivel;
         durmiendo = false;
     }

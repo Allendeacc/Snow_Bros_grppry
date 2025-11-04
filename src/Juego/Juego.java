@@ -46,9 +46,9 @@ public class Juego implements ControladorJuego{
 
     public void cambiarModoDeJuego(int modo) {
         switch (modo) {
-            case 0: {modoDeJuegoActual = new ModoClasico(this); break;}
-            case 1: {modoDeJuegoActual = new ModoSupervivencia(this); break;}
-            case 2: {modoDeJuegoActual = new ModoContrarreloj(this); break;}
+            case 0 ->  {modoDeJuegoActual = new ModoClasico(this); }
+            case 1 ->  {modoDeJuegoActual = new ModoSupervivencia(this); }
+            case 2 ->  {modoDeJuegoActual = new ModoContrarreloj(this); }
         }
     }
 

@@ -15,8 +15,8 @@ public class HiloEfectosPowerUps extends Thread{
     private boolean destruir;
 
     public HiloEfectosPowerUps(){
+        super()
         durmiendo = true;
-        destruir = false;
         efectos = new ConcurrentHashMap<>();
         powerUps = new CopyOnWriteArrayList<>();
     }

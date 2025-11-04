@@ -15,6 +15,7 @@ public class HiloEnemigos extends Thread{
     private boolean destruir;
 
     public HiloEnemigos(Nivel nivel){
+        super();
         this.nivel = nivel;
         durmiendo = false;
     }

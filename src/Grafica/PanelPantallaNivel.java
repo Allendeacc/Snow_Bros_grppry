@@ -25,6 +25,7 @@ public class PanelPantallaNivel extends PanelVista {
 	private JLabel fondoPanelNivel;
 	private JScrollPane panelScrollNivel;
 	private JLabel label_puntaje;
+	private JLabel reloj;
 
 
 	public PanelPantallaNivel(ControladorVistas controladorVista) {

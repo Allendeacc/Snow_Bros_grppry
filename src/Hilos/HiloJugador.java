@@ -9,8 +9,8 @@ public class HiloJugador extends Thread{
     private boolean destruir;
 
     public HiloJugador(){
+        super();
         bro = null;
-        destruir = false;
     }
 
     public void setBro(Bro bro){

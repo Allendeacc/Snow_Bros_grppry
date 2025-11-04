@@ -5,7 +5,7 @@ import Juego.Juego;
 
 public class ModoContrarreloj extends ModoDeJuego{
 
-    private int cronometro;
+    private double cronometro;
 
     public ModoContrarreloj(Juego juego) {
         super(juego, 2);

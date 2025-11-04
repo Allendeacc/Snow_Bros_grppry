@@ -26,5 +26,4 @@ public class ModoClasico extends ModoDeJuego{
     public void noQuedanEnemigosVivos() {
         nivelActual.siguientePiso();
     }
-    
 }
