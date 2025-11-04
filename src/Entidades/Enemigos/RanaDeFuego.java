@@ -114,12 +114,10 @@ public class RanaDeFuego extends EnemigoCongelable{
         if (paredDestructible.getPosition().getFirst()>xyposition.getFirst()){
             xyposition.setFirst(xyposition.getFirst()-1);
             setDireccion('l');
-            //accionar();
         }
         else {
             xyposition.setFirst(xyposition.getFirst()+1);
             setDireccion('r');
-            //accionar();
         }
     }
 

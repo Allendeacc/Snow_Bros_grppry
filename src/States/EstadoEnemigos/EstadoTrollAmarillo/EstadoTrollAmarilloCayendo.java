@@ -8,17 +8,21 @@ public class EstadoTrollAmarilloCayendo extends EstadoTrollAmarillo{
         super(trollAmarillo);
     }
 
-    @Override
     public void accionar() {
-        if (trollAmarillo.getTocandoPiso() && !trollAmarillo.getEstadoInterrumpido()){// Es decir si toco piso y no lo atacaron
-            trollAmarillo.setEstado(new EstadoTrollAmarilloEstatico(trollAmarillo));
-        }
-        else if(trollAmarillo.getEstadoInterrumpido()){
-            trollAmarillo.setEstado(new EstadoTrollAmarilloMuriendo(trollAmarillo));
+        if (trollAmarillo.getTocandoPiso()){
+            actualizarEstado();
         }
     }
 
-    @Override
+    public void actualizarEstado(){
+        if(!trollAmarillo.getEstadoInterrumpido()){
+            trollAmarillo.setEstado(new EstadoTrollAmarilloEstatico(trollAmarillo));
+        }
+        else {
+            trollAmarillo.setEstado(new EstadoTrollAmarilloCongelado(trollAmarillo));
+        }
+    }
+
     public String getClaveState() {
         return "falling";
     }
