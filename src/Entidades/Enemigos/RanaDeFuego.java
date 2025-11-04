@@ -26,51 +26,13 @@ public class RanaDeFuego extends EnemigoCongelable{
 
     public RanaDeFuego(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
-<<<<<<< HEAD
-
-    }
-
-    public void actualizarEstado(){
-        if(!estadoInterrumpido && tocandoPiso){
-            if(getClaveEstado() == "static"){
-                int r = RandomGenerator.getDefault().nextInt(2);
-                switch (r){
-                    case 0 -> {setEstado(new EstadoEnemigoCaminando(this));}
-                    case 1 -> {setEstado(new EstadoEnemigoAtacando(this));}
-                }
-            }
-            else {
-                setEstado(new EstadoEnemigoEstatico(this));
-            }
-        }
-        else if(!tocandoPiso){
-            setEstado(new EstadoEnemigoCayendo(this));
-        }
-    }
-
-    public void atacar(){
-        observer.actualizar();
-        switch (direccion){
-            case 'r' -> {
-                nivel.getCreadorDeEntidad().createEntity('g', xyposition.getFirst()+ConstantesVista.TAMANIO_TILES/2,xyposition.getSecond()+ConstantesVista.TAMANIO_TILES/2,direccion);
-            }
-            case 'l' -> {
-                nivel.getCreadorDeEntidad().createEntity('g', xyposition.getFirst()-ConstantesVista.TAMANIO_TILES/2,xyposition.getSecond()+ConstantesVista.TAMANIO_TILES/2,direccion);
-            }
-        }
-=======
         estadoActual = new EstadoRanaDeFuegoEstatica(this);
->>>>>>> cdee415b166b3653035142d6c1f8856a2a80daf2
     }
     
     public void accionar() {
         tocandoPiso = false;
         aplicarGravedad();
-<<<<<<< HEAD
-        ((EstadoEnemigo)estadoActual).accionar();
-=======
         estadoActual.accionar();
->>>>>>> cdee415b166b3653035142d6c1f8856a2a80daf2
         observer.actualizar();
     }
 
@@ -196,13 +158,6 @@ public class RanaDeFuego extends EnemigoCongelable{
         }
     }
 
-<<<<<<< HEAD
-    @Override
-    public void descongelarse() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'descongelarse'");
-    }
-=======
     public void descongelarse(){
         nivelDeCongelamiento --;
         if(nivelDeCongelamiento == 0){
@@ -230,6 +185,5 @@ public class RanaDeFuego extends EnemigoCongelable{
     }
 
     public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo) {}
->>>>>>> cdee415b166b3653035142d6c1f8856a2a80daf2
     
 }
