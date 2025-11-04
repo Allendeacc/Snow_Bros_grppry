@@ -20,6 +20,7 @@ import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigos.EstadoEnemigo;
 import States.EstadoEnemigos.EstadoEnemigoAtacando;
+import States.EstadoEnemigos.EstadoEnemigoCaminando;
 import States.EstadoEnemigos.EstadoEnemigoCayendo;
 import States.EstadoEnemigos.EstadoEnemigoEstatico;
 import States.EstadoEnemigos.EstadoEnemigoSaltando;
@@ -37,13 +38,12 @@ public class Moghera extends Jefe implements Saltante{
             if(getClaveEstado() == "static"){
                 int r = RandomGenerator.getDefault().nextInt(2);
                 switch (r){
-                    case 0:{setEstado(new EstadoEnemigoAtacando(this)); break;}
-                    case 1:{setEstado(new EstadoEnemigoSaltando(this)); break;}
+                    case 0 -> {setEstado(new EstadoEnemigoCaminando(this));}
+                    case 1 -> {setEstado(new EstadoEnemigoAtacando(this));}
                 }
             }
-            else{
+            else {
                 setEstado(new EstadoEnemigoEstatico(this));
-                ((EstadoEnemigoEstatico) estadoActual).setIntervaloCambioEstado(20000f);
             }
         }
         else if(!tocandoPiso){
@@ -86,7 +86,29 @@ public class Moghera extends Jefe implements Saltante{
     }
 
     @Override
-    public void moverse() {}
+    public void moverse() {
+        if(tocandoPiso && estadoActual.getClaveState() != "frozen"){
+            switch(direccion) {
+                case 'r' -> {
+                    moverADere();
+                }
+                case 'l' -> {
+                    moverAIzq();
+                }
+            }
+        } 
+        else if(!tocandoPiso){
+            setEstado(new EstadoEnemigoCayendo(this));
+        }
+    }
+
+    private void moverAIzq(){
+        xyposition.setFirst(xyposition.getFirst()-velocidadActual.getFirst());
+    }
+
+    private void moverADere(){
+        xyposition.setFirst(xyposition.getFirst()+velocidadActual.getFirst());
+    }
 
     @Override
     public void visitPowerUp(PowerUp powerUp) {}
