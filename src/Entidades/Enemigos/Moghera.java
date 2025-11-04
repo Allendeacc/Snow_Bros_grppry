@@ -81,7 +81,9 @@ public class Moghera extends Jefe implements Saltante{
         nivel.chequearColisiones(this);
     }
 
-    public void saltar(){}
+    public void saltar(){
+        velocidadActual.setSecond(ConstantesJuego.ALTURA_SALTO);
+    }
 
     @Override
     public void moverse() {}
@@ -112,15 +114,14 @@ public class Moghera extends Jefe implements Saltante{
     @Override
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {
         int yPlataforma = plataformaEstatica.getPosition().getSecond();
-
+        
         // Si viene cayendo y su base cruza la plataforma
-        if (velocidadActual.getSecond() < 0 && xyposition.getSecond()> yPlataforma) {
-            System.out.println(xyposition.getSecond());
-            xyposition.setSecond(yPlataforma + hitbox[1] + 10);
+        if (xyposition.getSecond()> yPlataforma) {
+            xyposition.setSecond(yPlataforma + plataformaEstatica.getHitBox()[1]/2 + hitbox[1]/2);
             velocidadActual.setSecond(0);
             tocandoPiso = true;
         }
-        System.out.println(xyposition.getSecond());
+        
     }
 
     @Override
