@@ -1,5 +1,7 @@
 package States.EstadoEnemigos.EstadoTrollAmarillo;
 
+import java.util.random.RandomGenerator;
+
 import Entidades.Enemigos.TrollAmarillo;
 import Grafica.ConstantesVista;
 
@@ -25,7 +27,7 @@ public class EstadoTrollAmarilloCaminando extends EstadoTrollAmarillo {
                 }
             } 
             else{
-                trollAmarillo.actualizarEstado();
+                actualizarEstado();
             }
         }
     }
@@ -35,6 +37,22 @@ public class EstadoTrollAmarilloCaminando extends EstadoTrollAmarillo {
         return "walking";
     }
 
+    @Override
+    public void actualizarEstado() {
+        if(!trollAmarillo.getEstadoInterrumpido() && trollAmarillo.getTocandoPiso()){
+            int r = RandomGenerator.getDefault().nextInt(2);
+            switch (r){
+                case 0 -> trollAmarillo.setEstado(new EstadoTrollAmarilloEstatico(trollAmarillo));
+                case 1 -> trollAmarillo.setEstado(new EstadoTrollAmarilloSaltando(trollAmarillo));
+            }
+        }
+        else if (trollAmarillo.getEstadoInterrumpido()){
+            trollAmarillo.setEstado(new EstadoTrollAmarilloSemiCongelado(trollAmarillo));
+        }
+        else if (!trollAmarillo.getTocandoPiso()){
+            trollAmarillo.setEstado(new EstadoTrollAmarilloCayendo(trollAmarillo));
+        }
+    }
 
     private void moverAIzq(){
         trollAmarillo.getPosition().setFirst(trollAmarillo.getPosition().getFirst()-trollAmarillo.getVelocidad().getFirst());
@@ -44,53 +62,3 @@ public class EstadoTrollAmarilloCaminando extends EstadoTrollAmarillo {
         trollAmarillo.getPosition().setFirst(trollAmarillo.getPosition().getFirst()+trollAmarillo.getVelocidad().getFirst());
     }
 }
-
-
-
-/*
-public class EstadoRanaDeFuegoCaminando extends EstadoRanaDeFuego{
-
-    private static final int INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS*2;
-
-    public EstadoRanaDeFuegoCaminando(RanaDeFuego enemigo){
-        super(enemigo);
-    }
-
-    public void accionar(){
-        contadorAcciones++;
-        if(contadorAcciones==1){
-            ranaDeFuego.elegirDireccion();
-        }
-        if (contadorAcciones <= INTERVALO_CAMBIO_ESTADO && ranaDeFuego.getTocandoPiso() && !ranaDeFuego.getEstadoInterrumpido()){
-            switch(ranaDeFuego.getDireccion()){
-                case 'l' -> {ranaDeFuego.getPosition().setFirst(ranaDeFuego.getPosition().getFirst() - ranaDeFuego.getVelocidad().getFirst());}
-                case 'r' -> {ranaDeFuego.getPosition().setFirst(ranaDeFuego.getPosition().getFirst() + ranaDeFuego.getVelocidad().getFirst());}
-            }
-        }
-        else {
-            siguienteAccionAleatoria();
-        }
-    }
-
-    public String getClaveState() {
-        return "walking";
-    }
-
-    private void siguienteAccionAleatoria(){
-        if(!ranaDeFuego.getEstadoInterrumpido() && ranaDeFuego.getTocandoPiso()){
-            int r = RandomGenerator.getDefault().nextInt(3);
-            switch (r){
-                case 0 -> {ranaDeFuego.setEstado(new EstadoRanaDeFuegoEstatica(ranaDeFuego));}
-                case 1 -> {ranaDeFuego.setEstado(new EstadoRanaDeFuegoCaminando(ranaDeFuego));}
-                case 2 -> {ranaDeFuego.setEstado(new EstadoRanaDeFuegoAtacando(ranaDeFuego));}
-            }
-        }
-        else if (ranaDeFuego.getEstadoInterrumpido()){
-            ranaDeFuego.setEstado(new EstadoRanaDeFuegoSemiCongelada(ranaDeFuego));
-        }
-        else if (!ranaDeFuego.getTocandoPiso()){
-            ranaDeFuego.setEstado(new EstadoRanaDeFuegoCayendo(ranaDeFuego));
-        }
-    }
-}
- */

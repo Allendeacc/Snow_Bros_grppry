@@ -2,11 +2,6 @@ package Entidades.Enemigos;
 
 import Entidades.Skin;
 import Juego.Nivel.Nivel;
-import States.EstadoEnemigos.EstadoEnemigo;
-import States.EstadoEnemigos.EstadoEnemigoAtacando;
-import States.EstadoEnemigos.EstadoEnemigoCongelado;
-import States.EstadoEnemigos.EstadoEnemigoEstatico;
-import States.EstadoEnemigos.EstadoEnemigoSemiCongelado;
 
 public abstract class EnemigoCongelable extends Enemigo{
     protected  int nivelDeCongelamiento;
@@ -23,19 +18,6 @@ public abstract class EnemigoCongelable extends Enemigo{
         this.nivelDeCongelamiento = nivelDeCongelamiento;
     }
 
-    public void descongelarse(){
-        nivelDeCongelamiento --;
-        if(nivelDeCongelamiento == 0){
-            estadoInterrumpido=false;
-            setEstado(new EstadoEnemigoEstatico(this));
-        } else{
-            setEstado(new EstadoEnemigoSemiCongelado(this));
-        }
-        System.out.println(nivelDeCongelamiento);
-        observer.actualizar();
-    }
+    public abstract void descongelarse();
 
-    public EstadoEnemigoCongelado getEstado(){
-        return (EstadoEnemigoCongelado)estadoActual;
-    }
 }

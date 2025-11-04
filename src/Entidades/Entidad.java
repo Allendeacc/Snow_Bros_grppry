@@ -3,8 +3,6 @@ package Entidades;
 import Grafica.ConstantesVista;
 import Juego.Nivel.Nivel;
 import Observers.ObserverEntidad;
-import States.EstadoEntidad;
-import States.EstadoEstatico;
 import Utilities.Pair;
 import Visitor.Colisionable;
 

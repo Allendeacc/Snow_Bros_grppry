@@ -13,4 +13,6 @@ public abstract class EstadoTrollAmarillo implements EstadoEntidad{
     }
 
     public abstract void accionar();
+
+    public abstract void actualizarEstado();
 }

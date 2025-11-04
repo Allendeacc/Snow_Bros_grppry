@@ -10,13 +10,22 @@ public class EstadoTrollAmarilloCayendo extends EstadoTrollAmarillo{
 
     @Override
     public void accionar() {
+        if (trollAmarillo.getTocandoPiso() && !trollAmarillo.getEstadoInterrumpido()){// Es decir si toco piso y no lo atacaron
+            trollAmarillo.setEstado(new EstadoTrollAmarilloEstatico(trollAmarillo));
+        }
+        else if(trollAmarillo.getEstadoInterrumpido()){
+            trollAmarillo.setEstado(new EstadoTrollAmarilloMuriendo(trollAmarillo));
+        }
+    }
+
+    @Override
+    public void actualizarEstado() {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'accionar'");
+        
     }
 
     @Override
     public String getClaveState() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getClaveState'");
+        return "falling";
     }
 }
