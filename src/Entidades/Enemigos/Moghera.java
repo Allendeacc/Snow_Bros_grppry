@@ -18,7 +18,6 @@ import java.util.random.RandomGenerator;
 import Entidades.Skin;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
-import States.EstadoEnemigos.EstadoEnemigo;
 import States.EstadoEnemigos.*;
 
 public class Moghera extends Jefe implements Saltante{
@@ -115,7 +114,12 @@ public class Moghera extends Jefe implements Saltante{
     public void visitTrampa(Trampa trampa) {}
     @Override
     public void visitProyectil(Proyectil proyectil) {}
-    
+    @Override
+    public void visitEscalera(Escalera escalera) {}
+    @Override
+    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {}
+
+
     @Override
     public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {
         int yPlataforma = sueloResbaladizo.getPosition().getSecond();
@@ -166,37 +170,33 @@ public class Moghera extends Jefe implements Saltante{
 
     @Override
     public void visitParedDestructible(ParedDestructible paredDestructible) {
-        // TODO Auto-generated method stub
+        if (paredDestructible.getPosition().getFirst()>xyposition.getFirst()){
+            xyposition.setFirst(xyposition.getFirst()-1);
+            setDireccion('l');
+            moverse();
+        }
+        else {
+            xyposition.setFirst(xyposition.getFirst()+1);
+            setDireccion('r');
+            moverse();
+        }
     }
 
-    @Override
-    public void visitEscalera(Escalera escalera) {
-        // TODO Auto-generated method stub
-        
-    }
 
     @Override
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
-        // TODO Auto-generated method stub
-        
-    }
-
-    @Override
-    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {
-        // TODO Auto-generated method stub
-        
-    }
-
-    @Override
-    public void resetarVelocidad() {
-        // TODO Auto-generated method stub
-        
+        // TODO
+        plataformaMovil.visitEnemigo(this);
+        tocandoPiso = true;
     }
 
     @Override
     public void elegirDireccion() {
-        // TODO Auto-generated method stub
-        
+        int numeroRandom = RandomGenerator.getDefault().nextInt(2); 
+        switch(numeroRandom) {
+            case 0: setDireccion('r'); break;
+            case 1: setDireccion('l'); break;
+        }
     }
     
 }
