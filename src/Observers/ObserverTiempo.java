@@ -7,12 +7,10 @@ import Grafica.PanelPantallaNivel;
 public class ObserverTiempo extends ObserverGrafico{
 
 	protected PanelPantallaNivel panelPantallaNivel;
-	protected Jugador jugadorObservado;
 	
-	public ObserverTiempo(PanelPantallaNivel panelPantallaNivel, Jugador jugadorObservado) {
+	public ObserverTiempo(PanelPantallaNivel panelPantallaNivel) {
 		super();
 		this.panelPantallaNivel = panelPantallaNivel;
-		this.jugadorObservado = jugadorObservado;
 		actualizar();
 	}
 	
