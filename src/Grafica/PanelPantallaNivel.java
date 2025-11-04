@@ -27,8 +27,8 @@ public class PanelPantallaNivel extends PanelVista {
 	private JPanel panelNivel;
 	private JLabel fondoPanelNivel;
 	private JScrollPane panelScrollNivel;
-	private JLabel label_puntaje;
-	private JLabel reloj;
+	private JLabel labelNroPiso;
+	private JLabel labelReloj;
 
 
 	public PanelPantallaNivel(ControladorVistas controladorVista) {
@@ -36,22 +36,21 @@ public class PanelPantallaNivel extends PanelVista {
 		setPreferredSize(new Dimension(ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO));
 		setLayout(new BorderLayout());
 		setDoubleBuffered(true);
-		nivelActual=1; //TODO: deshardcodear
 		agregarPanelNivelConFondoYScroll();
 	}
 
 	public ObserverTiempo incorporarReloj(){
 		ObserverTiempo observerTiempo = new ObserverTiempo(this);
-		reloj = observerTiempo;
-		fondoPanelNivel.add(reloj, -1);
+		labelReloj = observerTiempo;
+		fondoPanelNivel.add(labelReloj, -1);
 		decorarReloj();
 		return observerTiempo;
 	}
 
 	public ObserverTiempo incorporarRelojInvertido(){
 		ObserverTiempo observerTiempo = new ObserverTiempoInvertido(this);
-		reloj = observerTiempo;
-		fondoPanelNivel.add(reloj, -1);
+		labelReloj = observerTiempo;
+		fondoPanelNivel.add(labelReloj, -1);
 		decorarReloj();
 		return observerTiempo;
 	}
@@ -74,21 +73,25 @@ public class PanelPantallaNivel extends PanelVista {
 
     public void setNivelActual(int nivel){
         nivelActual = nivel;
+		agregarImagenFondo();
     }
 	
     public void siguientePiso(){
-        //TODO: tocaria mover el label infojugador a una nueva posicion
+
+		int pisoActual = Integer.parseInt(labelNroPiso.getText().split(" ")[1]);
+		pisoActual+=1;
+        labelNroPiso.setText("Piso "+pisoActual);
         
     }
 
-    // == a utilizar en siguientePiso()==
-    //	
-	// protected void actualizar_scroll_hacia_jugador(EntidadJugador jugador) {
-	//	int pos_y_jugador = AdaptadorPosicionPixel.transformar_y(jugador.get_pos_y());
-	//	int margen_debajo_jugador = ConstantesVistas.MARGEN_DEBAJO_JUGADOR;
-	//	int viewport_nuevo_y =  (pos_y_jugador + margen_debajo_jugador) - ConstantesVistas.PANEL_ALTO;
-	//	panel_scroll_carrera.getViewport().setViewPosition(new Point(0,viewport_nuevo_y));		
-	// }
+	protected void agregarLabelPiso(){
+		labelNroPiso = new JLabel("Piso 0");
+		labelNroPiso.setBounds(ConstantesVista.PANEL_ANCHO/2, 0, ConstantesVista.TAMANIO_TILES*2, ConstantesVista.TAMANIO_TILES*2);
+		labelNroPiso.setForeground(Color.WHITE);
+
+		labelNroPiso.setFont(new Font(ConstantesVista.NOMBRE_FUENTE_LABELS, 0, TAMANIO_FUENTE));
+		add(labelNroPiso);
+	}
 	
 	//A chequear los parametros de delimitadores
 	protected void agregarPanelNivelConFondoYScroll() {
@@ -106,8 +109,9 @@ public class PanelPantallaNivel extends PanelVista {
 		panelScrollNivel.setWheelScrollingEnabled(false);
 		panelScrollNivel.setBounds(0, 0, ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO);
 		
-        agregarImagenFondo();
-
+        // agregarImagenFondo();
+		agregarLabelPiso();
+		
 		add(panelScrollNivel, BorderLayout.CENTER);
 	}
 	
@@ -129,10 +133,10 @@ public class PanelPantallaNivel extends PanelVista {
     }
 
 	protected void decorarReloj(){
-		reloj.setBounds(ConstantesVista.PANEL_ANCHO-ConstantesVista.TAMANIO_TILES*2, 0, ConstantesVista.TAMANIO_TILES*2, ConstantesVista.TAMANIO_TILES*2);
-		reloj.setForeground(Color.WHITE);
+		labelReloj.setBounds(ConstantesVista.PANEL_ANCHO-ConstantesVista.TAMANIO_TILES*2, 0, ConstantesVista.TAMANIO_TILES*2, ConstantesVista.TAMANIO_TILES*2);
+		labelReloj.setForeground(Color.WHITE);
 
-		reloj.setFont(new Font(ConstantesVista.NOMBRE_FUENTE_LABELS, 0, TAMANIO_FUENTE));
+		labelReloj.setFont(new Font(ConstantesVista.NOMBRE_FUENTE_LABELS, 0, TAMANIO_FUENTE));
 	}
     
 }

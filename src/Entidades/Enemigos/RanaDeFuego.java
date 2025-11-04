@@ -21,6 +21,7 @@ public class RanaDeFuego extends EnemigoCongelable implements Atacante {
 
     public RanaDeFuego(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
+
     }
 
     public void actualizarEstado(){
@@ -56,7 +57,7 @@ public class RanaDeFuego extends EnemigoCongelable implements Atacante {
     public void accionar() {
         tocandoPiso = false;
         aplicarGravedad();
-        ((EstadoEnemigo) estadoActual).accionar();
+        ((EstadoEnemigo)estadoActual).accionar();
         observer.actualizar();
     }
 
@@ -204,6 +205,12 @@ public class RanaDeFuego extends EnemigoCongelable implements Atacante {
             case 0: setDireccion('r'); break;
             case 1: setDireccion('l'); break;
         }
+    }
+
+    @Override
+    public void descongelarse() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'descongelarse'");
     }
     
 }
