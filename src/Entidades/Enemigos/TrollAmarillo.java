@@ -46,14 +46,6 @@ public class TrollAmarillo extends EnemigoCongelable{
         observer.actualizar();
     }
 
-    public void moverse(){
-        if(tocandoPiso){ 
-            setEstado(new EstadoTrollAmarilloCaminando(this));
-        } else {
-            setEstado(new EstadoTrollAmarilloCayendo(this));
-        }
-    }
-
     public void elegirDireccion(){
         int numeroRandom = RandomGenerator.getDefault().nextInt(2); 
         switch(numeroRandom) {
@@ -79,8 +71,6 @@ public class TrollAmarillo extends EnemigoCongelable{
             setEstado(new EstadoTrollAmarilloSemiCongelado(this));
         }
     }
-
-
     
     public void accept(MovibleColisionante colisionante) {
         colisionante.visitEnemigoCongelable(this);
@@ -128,10 +118,11 @@ public class TrollAmarillo extends EnemigoCongelable{
         
     }
 
-    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) { }
+    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {}
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
         estadoInterrumpido = true;
+        setVelocidad(0, 0);
         bolaDeNieve.eliminarse();
         if(nivelDeCongelamiento<ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
             nivelDeCongelamiento++;
@@ -142,13 +133,14 @@ public class TrollAmarillo extends EnemigoCongelable{
         } else {
             setEstado(new EstadoTrollAmarilloSemiCongelado(this));
         }
+        observer.actualizar();
     }
 
     public void visitBro(Bro bro) {
         // Si el enemigo visita al bro, es porque esta congelado
         if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
             this.setDireccion(bro.getDireccion());
-            this.setVelocidad(ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_X, ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_Y);
+            this.setVelocidad(ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_X,0);
         }
         else if(nivelDeCongelamiento<=0){
             bro.restarVida();
@@ -159,16 +151,12 @@ public class TrollAmarillo extends EnemigoCongelable{
         if (paredDestructible.getPosition().getFirst()>xyposition.getFirst()){
             xyposition.setFirst(xyposition.getFirst()-1);
             setDireccion('l');
-            setEstado(new EstadoTrollAmarilloCaminando(this));
-            estadoActual.accionar();
         }
         else {
             xyposition.setFirst(xyposition.getFirst()+1);
             setDireccion('r');
-            setEstado(new EstadoTrollAmarilloCaminando(this));
         }
     }
-
  
     public void visitEscalera(Escalera escalera) {
         // TODO

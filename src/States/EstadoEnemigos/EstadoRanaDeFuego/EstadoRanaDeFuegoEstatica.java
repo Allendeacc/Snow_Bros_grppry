@@ -35,6 +35,5 @@ public class EstadoRanaDeFuegoEstatica extends EstadoRanaDeFuego{
 
     public String getClaveState() {
         return "static";
-    }
-    
+    }   
 }

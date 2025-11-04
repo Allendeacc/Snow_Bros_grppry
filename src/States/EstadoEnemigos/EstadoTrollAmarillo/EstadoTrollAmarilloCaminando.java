@@ -1,7 +1,5 @@
 package States.EstadoEnemigos.EstadoTrollAmarillo;
 
-import java.util.random.RandomGenerator;
-
 import Entidades.Enemigos.TrollAmarillo;
 import Grafica.ConstantesVista;
 
@@ -13,21 +11,19 @@ public class EstadoTrollAmarilloCaminando extends EstadoTrollAmarillo {
         super(trollAmarillo);
     }
 
-    public void accionar() {
+    public void accionar(){
         contadorAcciones++;
         if(contadorAcciones==1){
-            trollAmarillo.elegirDireccion();// definir direccion
+            trollAmarillo.elegirDireccion();
         }
-        else{
-            if (contadorAcciones <= INTERVALO_CAMBIO_ESTADO && trollAmarillo.getTocandoPiso() && !trollAmarillo.getEstadoInterrumpido()) {
-                switch(trollAmarillo.getDireccion()) {
-                    case 'r' -> moverADere();
-                    case 'l' -> moverAIzq();
-                }
-            } 
-            else{
-                cambiarEstado();
+        if (contadorAcciones <= INTERVALO_CAMBIO_ESTADO && trollAmarillo.getTocandoPiso() && !trollAmarillo.getEstadoInterrumpido()){
+            switch(trollAmarillo.getDireccion()){
+                case 'l' -> {trollAmarillo.getPosition().setFirst(trollAmarillo.getPosition().getFirst() - trollAmarillo.getVelocidad().getFirst());}
+                case 'r' -> {trollAmarillo.getPosition().setFirst(trollAmarillo.getPosition().getFirst() + trollAmarillo.getVelocidad().getFirst());}
             }
+        }
+        else {
+            actualizarEstado();
         }
     }
 
@@ -35,27 +31,15 @@ public class EstadoTrollAmarilloCaminando extends EstadoTrollAmarillo {
         return "walking";
     }
 
-    private void cambiarEstado() {
+    public void actualizarEstado(){
         if(!trollAmarillo.getEstadoInterrumpido() && trollAmarillo.getTocandoPiso()){
-            int r = RandomGenerator.getDefault().nextInt(2);
-            switch (r){
-                case 0 -> trollAmarillo.setEstado(new EstadoTrollAmarilloEstatico(trollAmarillo));
-                case 1 -> trollAmarillo.setEstado(new EstadoTrollAmarilloSaltando(trollAmarillo));
-            }
+            trollAmarillo.setEstado(new EstadoTrollAmarilloEstatico(trollAmarillo));
         }
-        else if (trollAmarillo.getEstadoInterrumpido()){
+        else if(trollAmarillo.getEstadoInterrumpido()){
             trollAmarillo.setEstado(new EstadoTrollAmarilloSemiCongelado(trollAmarillo));
         }
-        else if (!trollAmarillo.getTocandoPiso()){
+        else if(!trollAmarillo.getTocandoPiso()){
             trollAmarillo.setEstado(new EstadoTrollAmarilloCayendo(trollAmarillo));
         }
-    }
-
-    private void moverAIzq(){
-        trollAmarillo.getPosition().setFirst(trollAmarillo.getPosition().getFirst()-trollAmarillo.getVelocidad().getFirst());
-    }
-
-    private void moverADere(){
-        trollAmarillo.getPosition().setFirst(trollAmarillo.getPosition().getFirst()+trollAmarillo.getVelocidad().getFirst());
     }
 }
