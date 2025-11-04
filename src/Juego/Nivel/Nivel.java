@@ -122,6 +122,7 @@ public class Nivel {
     }
 
     public void siguientePiso(){
+        pisoActual++;
         if (quedanPisos()){
             bro.eliminarse();
 
