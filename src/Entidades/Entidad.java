@@ -26,9 +26,9 @@ public abstract class Entidad implements Colisionable {
         direccion = 'l';
 
         hitbox = new int[] {ConstantesVista.TAMANIO_TILES, ConstantesVista.TAMANIO_TILES};
+        tocandoPiso = false;
 
         estadoActual = new EstadoEstatico(this);
-        tocandoPiso = false;
     }
 
     public Pair<Integer,Integer> getPosition() {

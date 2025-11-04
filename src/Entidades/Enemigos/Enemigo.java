@@ -3,6 +3,7 @@ package Entidades.Enemigos;
 import Entidades.Entidad;
 import Entidades.Skin;
 import Juego.Nivel.Nivel;
+import States.EstadoEnemigos.EstadoEnemigo;
 import States.EstadoEnemigos.EstadoEnemigoEstatico;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
@@ -15,7 +16,6 @@ public abstract class Enemigo extends Entidad implements MovibleColisionante{
     public Enemigo(int x, int y, Skin skin, Nivel nivel){
         super(x, y, skin, nivel);
         velocidadActual = new Pair<>(2, 0);
-        estadoActual = new EstadoEnemigoEstatico(this);
         estadoInterrumpido = false;
     }
 
@@ -31,16 +31,12 @@ public abstract class Enemigo extends Entidad implements MovibleColisionante{
         velocidadActual.setFirst(vx);
         velocidadActual.setSecond(vy);
     }
- 
-    public abstract void moverse();
 
     public abstract void accionar(); //a chequear si debe ser abstracto
 
     public abstract void aplicarGravedad();
     
     public abstract void elegirDireccion();
-    
-    public abstract void actualizarEstado();
 
     public void accept(MovibleColisionante colisionante){
         colisionante.visitEnemigo(this);
@@ -58,5 +54,9 @@ public abstract class Enemigo extends Entidad implements MovibleColisionante{
         nivel.eliminarEntidad(this);
         nivel.eliminarEnemigo(this);
         observer.eliminarse();
+    }
+
+    public Nivel getNivel(){//El estado pro ejemplo atacando necesita conocer al nivel para crear entidades
+        return nivel;
     }
 }

@@ -20,14 +20,13 @@ import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigos.*;
 
-public class Moghera extends Jefe implements Saltante{
+public class Moghera extends Jefe{
     
     public Moghera(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
         hitbox = new int[]{ConstantesVista.TAMANIO_TILES*2, ConstantesVista.TAMANIO_TILES*4};
     }
     
-    @Override
     public void actualizarEstado() {
         if(!estadoInterrumpido && tocandoPiso){
             if(getClaveEstado() == "static"){
@@ -55,7 +54,6 @@ public class Moghera extends Jefe implements Saltante{
         observer.actualizar();
     }
 
-    @Override
     public void atacar() {
         observer.actualizar();
         switch (direccion){
@@ -198,6 +196,12 @@ public class Moghera extends Jefe implements Saltante{
             case 0: setDireccion('r'); break;
             case 1: setDireccion('l'); break;
         }
+    }
+
+    @Override
+    public void descongelarse() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'descongelarse'");
     }
     
 }

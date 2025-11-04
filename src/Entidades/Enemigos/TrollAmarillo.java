@@ -21,7 +21,7 @@ import States.EstadoEnemigos.*;
 import Visitor.MovibleColisionante;
 import java.util.random.RandomGenerator;
 
-public class TrollAmarillo extends EnemigoCongelable implements Saltante{
+public class TrollAmarillo extends EnemigoCongelable{
 
     public TrollAmarillo(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);

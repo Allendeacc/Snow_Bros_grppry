@@ -133,7 +133,6 @@ public class Kamakichi extends Jefe {
         }
     }
 
-    @Override
     public void atacar() {
         setEstado(new EstadoEnemigoAtacando(this));
         observer.actualizar();
@@ -168,6 +167,12 @@ public class Kamakichi extends Jefe {
     @Override
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {
         throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+    @Override
+    public void descongelarse() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'descongelarse'");
     }
     
 }
