@@ -300,7 +300,8 @@ public class Nivel {
     public void restarCuentaRegresivaCalabaza(){
         cuentaRegresivaCalabaza--;
         if(cuentaRegresivaCalabaza<=0){
-            creadorEntidades.createEntity('c', ConstantesVista.PANEL_ANCHO/2, 0, 'l');
+            System.out.println("seDio");
+            creadorEntidades.createEntity('c', ConstantesVista.PANEL_ANCHO/2, ConstantesVista.PANEL_ALTO, 'l');
         }
     }
 

@@ -34,7 +34,6 @@ public class Moghera extends Jefe{
     }
     
     public void accionar() {
-        System.out.println(estadoActual.getClaveState());
         tocandoPiso = false;
         aplicarGravedad();
         estadoActual.accionar();
