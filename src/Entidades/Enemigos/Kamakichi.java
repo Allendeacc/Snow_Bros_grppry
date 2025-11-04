@@ -28,7 +28,7 @@ public class Kamakichi extends Jefe {
         movimientoEnY = 'u';
         velocidadActual = new Pair<Integer,Integer>(0, 2);
 
-        hitbox = new int[] {ConstantesVista.TAMANIO_TILES*2, ConstantesVista.TAMANIO_TILES};
+        hitbox = new int[] {ConstantesVista.TAMANIO_TILES*6, ConstantesVista.TAMANIO_TILES*3};
     }
 
     public void accept(MovibleColisionante colisionante) {
@@ -71,19 +71,16 @@ public class Kamakichi extends Jefe {
     @Override
     public void visitEnemigo(Enemigo enemigo) {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitEnemigo'");
     }
 
     @Override
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitBolaDeNieve'");
     }
 
     @Override
     public void visitBro(Bro bro) {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitBro'");
     }
 
     @Override
@@ -124,8 +121,14 @@ public class Kamakichi extends Jefe {
 
     @Override
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitPlataformaEstatica'");
+        int yPlataforma = plataformaEstatica.getPosition().getSecond();
+        
+        // Si viene cayendo y su base cruza la plataforma
+        if (xyposition.getSecond()> yPlataforma) {
+            xyposition.setSecond(yPlataforma + plataformaEstatica.getHitBox()[1]/2 + hitbox[1]/2);
+            velocidadActual.setSecond(0);
+            tocandoPiso = true;
+        }
     }
 
     @Override
@@ -137,14 +140,15 @@ public class Kamakichi extends Jefe {
     @Override
     public void visitProyectil(Proyectil proyectil) {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'visitProyectil'");
     }
 
     @Override
     public void aplicarGravedad() {
-        if(velocidadActual.getSecond()>0){
-            velocidadActual.setSecond(velocidadActual.getSecond()-ConstantesJuego.GRAVEDAD);
-        }
+        if(!tocandoPiso){
+            velocidadActual.setSecond(velocidadActual.getSecond() - ConstantesJuego.GRAVEDAD);
+            xyposition.setSecond(xyposition.getSecond() + velocidadActual.getSecond());
+        } 
+        nivel.chequearColisiones(this);
     }
 
     @Override

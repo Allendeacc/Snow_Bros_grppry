@@ -72,7 +72,7 @@ public class CreadorEntidades {
                 nivel.agregarMovibleColisionante((Enemigo)entidadCreada, siguienteID); 
 
                 ObserverEntidad obs = entidadCreada.getObserver();
-                obs.setEscalado(new Pair<>(ConstantesVista.TAMANIO_TILES*4, ConstantesVista.TAMANIO_TILES*4)); //cambiar escalado a gusto
+                obs.setEscalado(new Pair<>(ConstantesVista.TAMANIO_TILES*6, ConstantesVista.TAMANIO_TILES*6)); //cambiar escalado a gusto
                 obs.actualizar();
                 break;
             }
