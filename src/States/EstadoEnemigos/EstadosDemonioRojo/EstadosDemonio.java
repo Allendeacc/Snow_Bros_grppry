@@ -1,4 +1,4 @@
-package States.EstadoEnemigos.estadosDemonio;
+package States.EstadoEnemigos.EstadosDemonioRojo;
 
 import States.EstadoEntidad;
 

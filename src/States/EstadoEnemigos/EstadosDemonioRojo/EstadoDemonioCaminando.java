@@ -1,4 +1,4 @@
-package States.EstadoEnemigos.estadosDemonio;
+package States.EstadoEnemigos.EstadosDemonioRojo;
 import java.util.random.RandomGenerator;
 
 import Entidades.Enemigos.DemonioRojo;

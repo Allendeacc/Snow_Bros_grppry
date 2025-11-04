@@ -166,8 +166,6 @@ public class RanaDeFuego extends EnemigoCongelable{
         } else{
             setEstado(new EstadoRanaDeFuegoSemiCongelada(this));
         }
-        System.out.println(nivelDeCongelamiento); //Se puede sacar
-        //observer.actualizar();
     }
 
     public void setEstado(EstadoRanaDeFuego estadoActual){

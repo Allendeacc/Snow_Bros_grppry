@@ -13,8 +13,8 @@ import Juego.ConstantesJuego;
 import Juego.Nivel.ConstanteEntidades;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigos.*;
-import States.EstadoEnemigos.estadosDemonio.EstadoDemonioEstatico;
-import States.EstadoEnemigos.estadosDemonio.EstadosDemonio;
+import States.EstadoEnemigos.EstadosDemonioRojo.EstadoDemonioEstatico;
+import States.EstadoEnemigos.EstadosDemonioRojo.EstadosDemonio;
 import Visitor.MovibleColisionante;
 
 public class DemonioRojo extends EnemigoCongelable {
@@ -203,16 +203,27 @@ public class DemonioRojo extends EnemigoCongelable {
         }
     }
 
-    @Override
-    public void moverse() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'moverse'");
-    }
-
-    @Override
     public void elegirDireccion() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'elegirDireccion'");
+    }
+
+    @Override
+    public void visitEnemigoCongelable(EnemigoCongelable enemigo) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'visitEnemigoCongelable'");
+    }
+
+    @Override
+    public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'visitEnemigoNoCongelable'");
+    }
+
+    @Override
+    public void descongelarse() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'descongelarse'");
     }
 
 }

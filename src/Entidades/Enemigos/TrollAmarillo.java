@@ -1,6 +1,5 @@
 package Entidades.Enemigos;
 
-import Entidades.*;
 import Grafica.ConstantesVista;
 import Entidades.Skin;
 import Entidades.BolaDeNieve.BolaDeNieve;
@@ -18,35 +17,32 @@ import Entidades.Proyectiles.Proyectil;
 import Juego.ConstantesJuego;
 import Juego.Nivel.ConstanteEntidades;
 import Juego.Nivel.Nivel;
-import States.EstadoEnemigos.EstadoRanaDeFuego.EstadoRanaDeFuegoMuriendo;
 import States.EstadoEnemigos.EstadoTrollAmarillo.*;
 import Visitor.MovibleColisionante;
 import java.util.random.RandomGenerator;
 
 public class TrollAmarillo extends EnemigoCongelable{
 
-    private EstadoTrollAmarillo estado;
+    private EstadoTrollAmarillo estadoActual;
 
     public TrollAmarillo(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
         hitbox = new int[]{ConstantesVista.TAMANIO_TILES*2/3, ConstantesVista.TAMANIO_TILES};
-        estado = new EstadoTrollAmarilloEstatico(this);
+        estadoActual = new EstadoTrollAmarilloEstatico(this);
     }
 
-
-
     public String getClaveEstado(){
-        return estado.getClaveState();
+        return estadoActual.getClaveState();
     }
 
     public void setEstado(EstadoTrollAmarillo estado){
-        this.estado = estado;
+        this.estadoActual = estado;
     }
 
     public void accionar() {
         tocandoPiso = false;
         aplicarGravedad();
-        estado.accionar();
+        estadoActual.accionar();
         observer.actualizar();
     }
 
@@ -82,8 +78,6 @@ public class TrollAmarillo extends EnemigoCongelable{
         } else{
             setEstado(new EstadoTrollAmarilloSemiCongelado(this));
         }
-        System.out.println(nivelDeCongelamiento);
-        observer.actualizar();
     }
 
 
@@ -155,7 +149,6 @@ public class TrollAmarillo extends EnemigoCongelable{
         if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
             this.setDireccion(bro.getDireccion());
             this.setVelocidad(ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_X, ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_Y);
-            estado.accionar();
         }
         else if(nivelDeCongelamiento<=0){
             bro.restarVida();
@@ -166,16 +159,13 @@ public class TrollAmarillo extends EnemigoCongelable{
         if (paredDestructible.getPosition().getFirst()>xyposition.getFirst()){
             xyposition.setFirst(xyposition.getFirst()-1);
             setDireccion('l');
-            //moverse();
             setEstado(new EstadoTrollAmarilloCaminando(this));
-            estado.accionar();
+            estadoActual.accionar();
         }
         else {
             xyposition.setFirst(xyposition.getFirst()+1);
             setDireccion('r');
-            //moverse();
             setEstado(new EstadoTrollAmarilloCaminando(this));
-            estado.accionar();
         }
     }
 
@@ -189,23 +179,20 @@ public class TrollAmarillo extends EnemigoCongelable{
     } 
 
     public void visitPared(Pared pared) {
-        if(nivelDeCongelamiento==ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+        if(nivelDeCongelamiento == 0){
+            if (pared.getPosition().getFirst()>xyposition.getFirst()){
+                xyposition.setFirst(xyposition.getFirst()-1);
+                setDireccion('l');
+                //accionar();
+            }
+            else { 
+                xyposition.setFirst(xyposition.getFirst()+1);
+                setDireccion('r');
+                //accionar();
+            }
+        }
+        else if(nivelDeCongelamiento == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
             setEstado(new EstadoTrollAmarilloMuriendo(this));
-        }
-        
-        if (pared.getPosition().getFirst()>xyposition.getFirst()){
-            xyposition.setFirst(xyposition.getFirst()-1);
-            setDireccion('l');
-            //moverse();
-            setEstado(new EstadoTrollAmarilloCaminando(this));
-            estado.accionar();
-        }
-        else { 
-            xyposition.setFirst(xyposition.getFirst()+1);
-            setDireccion('r');
-            //moverse();
-            setEstado(new EstadoTrollAmarilloCaminando(this));
-            estado.accionar();
         }
     }
 
