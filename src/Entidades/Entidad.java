@@ -15,9 +15,9 @@ public abstract class Entidad implements Colisionable {
     protected Skin skin;
     protected ObserverEntidad observer;
     protected char direccion;
-    protected EstadoEntidad estadoActual;
     protected boolean tocandoPiso;
     protected int ID;
+    protected EstadoEntidad estadoActual;
 
     public Entidad(int x, int y, Skin skin, Nivel nivel){
         xyposition = new Pair<>(x,y);
@@ -26,7 +26,6 @@ public abstract class Entidad implements Colisionable {
         direccion = 'l';
 
         hitbox = new int[] {ConstantesVista.TAMANIO_TILES, ConstantesVista.TAMANIO_TILES};
-
         estadoActual = new EstadoEstatico(this);
         tocandoPiso = false;
     }
@@ -68,14 +67,6 @@ public abstract class Entidad implements Colisionable {
         return direccion;
     }
 
-    public String getClaveEstado(){
-        return estadoActual.getClaveState();
-    }
-
-    public void setEstado(EstadoEntidad estado){
-        this.estadoActual = estado;
-    }
-
     public void setTocandoPiso(boolean tocandoPiso){
         this.tocandoPiso = tocandoPiso;
     }
@@ -90,5 +81,13 @@ public abstract class Entidad implements Colisionable {
 
     public int getID(){
         return ID;
+    }
+
+    public void setEstado(EstadoEntidad estado){
+        estadoActual = estado;
+    }
+
+    public String getClaveEstado(){
+        return estadoActual.getClaveState();
     }
 }

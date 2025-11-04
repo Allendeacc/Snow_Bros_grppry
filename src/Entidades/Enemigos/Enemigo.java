@@ -3,7 +3,6 @@ package Entidades.Enemigos;
 import Entidades.Entidad;
 import Entidades.Skin;
 import Juego.Nivel.Nivel;
-import States.EstadoEnemigos.EstadoEnemigoEstatico;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
 
@@ -15,7 +14,6 @@ public abstract class Enemigo extends Entidad implements MovibleColisionante{
     public Enemigo(int x, int y, Skin skin, Nivel nivel){
         super(x, y, skin, nivel);
         velocidadActual = new Pair<>(2, 0);
-        estadoActual = new EstadoEnemigoEstatico(this);
         estadoInterrumpido = false;
     }
 
@@ -39,8 +37,6 @@ public abstract class Enemigo extends Entidad implements MovibleColisionante{
     public abstract void aplicarGravedad();
     
     public abstract void elegirDireccion();
-    
-    public abstract void actualizarEstado();
 
     public void accept(MovibleColisionante colisionante){
         colisionante.visitEnemigo(this);
