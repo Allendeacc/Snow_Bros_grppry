@@ -78,6 +78,10 @@ public class Juego implements ControladorJuego{
         return controladorGrafica.registrarReloj(nivel);
     }
 
+    public ObserverTiempo registrarRelojInvertido(Nivel nivel){
+        return controladorGrafica.registrarRelojInvertido(nivel);
+    }
+
     public Jugador getJugadorActual(){
         return jugadorActual;
     }
