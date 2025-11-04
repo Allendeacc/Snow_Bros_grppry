@@ -33,8 +33,10 @@ public class CreadorEntidades {
 
         switch (entidad) {
             case ConstanteEntidades.bro:{
-                entidadCreada = new Bro(x,y,skinFactory.crearSkinBro(),nivel); 
+                Bro bro = new Bro(x,y,skinFactory.crearSkinBro(),nivel); 
+                entidadCreada = bro;
                 nivel.agregarEntidad(entidadCreada, siguienteID);
+                nivel.agregarMovibleColisionante(bro, siguienteID);
                 nivel.setBro((Bro)entidadCreada);
 
                 entidadCreada.getObserver().getParent().setComponentZOrder(entidadCreada.getObserver(), 0);

@@ -1,6 +1,7 @@
 package Juego;
 
 import Entidades.Entidad;
+import Juego.Nivel.Nivel;
 import Utilities.Pair;
 import Visitor.*;
 
@@ -10,25 +11,28 @@ import java.util.Map;
 
 public class SistemaDeColisiones {
     
-    public SistemaDeColisiones(){}
+    protected Nivel nivel;
 
-    public Collection<Pair<Colisionable, MovibleColisionante>> detectCollisions(Map<Integer,Entidad> entidades, Entidad colisionante){
+    public SistemaDeColisiones(Nivel nivel){this.nivel = nivel;}
+
+    public Collection<Pair<Colisionable, MovibleColisionante>> detectCollisions(Map<Integer,Entidad> entidades, Entidad entidadColisionante){
+        MovibleColisionante colisionante = nivel.getMovibleColisionantes().get(entidadColisionante.getID());
         Collection<Entidad> entidadesClonada;
         synchronized (entidades) {
             entidadesClonada = new LinkedList<>(entidades.values());
         }
         Collection<Pair<Colisionable, MovibleColisionante>> colisiones = new LinkedList<>();
         for (Entidad entidad : entidadesClonada) {
-            if (entidad!=colisionante && seSuperponenAnticipado(entidad, (MovibleColisionante)colisionante)) colisiones.add(new Pair<>((Colisionable) entidad, (MovibleColisionante)colisionante));
+            if (entidad!=entidadColisionante && seSuperponenAnticipado(entidad, entidadColisionante)) colisiones.add(new Pair<>(entidad, colisionante));
         }
         solveCollisions(colisiones);
         return colisiones;
     }
     
-    private boolean seSuperponenAnticipado(Entidad colisionable, MovibleColisionante colisionante){
-        if (colisionable == colisionante || colisionable == null || colisionante == null) return false;
+    private boolean seSuperponenAnticipado(Entidad colisionable, Entidad entidadColisionante){
+        if (colisionable == entidadColisionante || colisionable == null || entidadColisionante == null) return false;
     
-        Entidad entidadColisionante = (Entidad) colisionante;
+        MovibleColisionante colisionante = nivel.getMovibleColisionantes().get(entidadColisionante.getID());
     
         int[] hitboxColisionable = colisionable.getHitBox();
         int[] hitboxColisionante = entidadColisionante.getHitBox();

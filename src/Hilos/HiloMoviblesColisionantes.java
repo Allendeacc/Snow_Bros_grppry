@@ -26,7 +26,7 @@ public class HiloMoviblesColisionantes extends Thread{
         while(!destruir){
             Collection<MovibleColisionante> movibles = new ArrayList<>(nivel.getMovibleColisionantes().values());
             for (MovibleColisionante movibleColisionante : movibles){
-                if(!nivel.getEnemigos().containsKey(((Entidad)movibleColisionante).getID()) && !durmiendo){
+                if(!nivel.getEnemigos().containsKey(((Entidad)movibleColisionante).getID()) && movibleColisionante!=nivel.getBro() && !durmiendo){
                     movibleColisionante.accionar();
                     movibleColisionante.aplicarGravedad();
                 }

@@ -228,7 +228,7 @@ public class Nivel {
             enemigos = new HashMap<>(); 
             enemigosMatables = new HashMap<>(); 
 
-            sisColisiones = new SistemaDeColisiones();
+            sisColisiones = new SistemaDeColisiones(this);
 
             creadorEntidades.resetearSiguienteID();
 
