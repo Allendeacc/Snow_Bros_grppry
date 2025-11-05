@@ -9,7 +9,6 @@ public class EstadoBroAtacando extends EstadoBro {
 
     public EstadoBroAtacando(Bro bro) {
         super(bro);
-        reproductorDeSonidoBro.cargarSonido("src/Assets/audio/audioEstadosBro/broAtacando.wav");
         primero=true;
     }
 
@@ -20,8 +19,6 @@ public class EstadoBroAtacando extends EstadoBro {
     public void accionar() {
         bro.aplicarGravedad();
         if(primero){
-            // reproductorDeSonidoBro.detener();
-            // reproductorDeSonidoBro.reproducir();
             bro.getNivel().reproducirSonido("src/Assets/audio/audioEstadosBro/broAtacando.wav");
             primero=false;
         }

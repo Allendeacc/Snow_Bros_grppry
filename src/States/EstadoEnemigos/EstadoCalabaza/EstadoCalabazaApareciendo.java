@@ -13,6 +13,9 @@ public class EstadoCalabazaApareciendo extends EstadoCalabaza{
     @Override
     public void accionar() {
         contadorAcciones++;
+        if(contadorAcciones==1){
+            calabaza.getNivel().reproducirSonido("src/Assets/audio/audioEstadosCalabaza/calabazaApareciendo.wav");
+        }
         if(contadorAcciones >= INTERVALO_CAMBIO_ESTADO){
             actualizarEstado();
         }

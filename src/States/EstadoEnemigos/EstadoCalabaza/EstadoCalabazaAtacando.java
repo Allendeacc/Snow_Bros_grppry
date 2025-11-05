@@ -14,7 +14,8 @@ public class EstadoCalabazaAtacando extends EstadoCalabaza{
     public void accionar() {
         contadorAcciones++;
         if (contadorAcciones == 1) {
-            
+            calabaza.getNivel().reproducirSonido("src/Assets/audio/audioEstadosCalabaza/calabazaAtacando.wav");
+   
         }
         else{
             if(contadorAcciones>= INTERVALO_CAMBIO_ESTADO){ 
