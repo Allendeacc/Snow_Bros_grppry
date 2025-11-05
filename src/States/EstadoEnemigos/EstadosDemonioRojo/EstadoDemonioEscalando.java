@@ -27,7 +27,7 @@ public class EstadoDemonioEscalando extends EstadosDemonio{
     }
 
     public String getClaveState() {
-        return "huamgay";
+        return "climbing";
     }
 
     public void actualizarEstado() {
