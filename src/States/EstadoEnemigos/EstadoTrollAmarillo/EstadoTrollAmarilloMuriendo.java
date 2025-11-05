@@ -10,5 +10,6 @@ public class EstadoTrollAmarilloMuriendo extends EstadoTrollAmarillo {
 
     public void accionar() {
         trollAmarillo.eliminarse();
+        trollAmarillo.getNivel().agregarPuntaje(100);
     }
 }
