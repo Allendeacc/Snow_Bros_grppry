@@ -1,9 +1,5 @@
 package States.EstadoBro;
 
-<<<<<<< HEAD
-=======
-
->>>>>>> 30cdc5065c1db7d2e6aa42fbdaae1650a4903e3c
 import Entidades.Bro.Bro;
 import Grafica.ConstantesVista;
 
