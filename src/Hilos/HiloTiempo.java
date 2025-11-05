@@ -29,7 +29,7 @@ public class HiloTiempo extends Hilo{
             if(observerTiempo!=null && segundoEntero != ultimoSegundoNotificado){
                 observerTiempo.actualizar();
                 ultimoSegundoNotificado = segundoEntero;
-                nivel.restarCuentaRegresivaCalabaza();
+                nivel.restarCuentaRegresivaEvento();
             }
 
             try {

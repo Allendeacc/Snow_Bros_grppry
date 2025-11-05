@@ -295,7 +295,7 @@ public class Nivel {
         eventoPresente = false;
     }
 
-    public void restarcuentaRegresivaEvento(){
+    public void restarCuentaRegresivaEvento(){
         cuentaRegresivaEvento--;
         if(cuentaRegresivaEvento<=0 && !eventoPresente){
             modoDeJuego.ejecutarEvento();
