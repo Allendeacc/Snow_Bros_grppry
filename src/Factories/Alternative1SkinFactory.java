@@ -74,7 +74,7 @@ public class Alternative1SkinFactory implements SkinFactory{
     }
 
     public Skin crearSkinLlamarada() {
-        Skin res = new Skin(raiz, "llamarada/");
+        Skin res = new Skin(raiz, "llamarada_balasDeCanion/");
         return res;
     }
 
