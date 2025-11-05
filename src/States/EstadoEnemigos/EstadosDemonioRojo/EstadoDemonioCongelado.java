@@ -15,6 +15,11 @@ public class EstadoDemonioCongelado extends EstadoDemonio{
     }
 
     public void accionar() {
+        
+        if(contadorRebotes>ConstantesJuego.REBOTES_MAXIMOS_BOLA_ENEMIGO){
+            demonio.setEstado(new EstadoDemonioMuriendo(demonio));
+        }
+
         demonio.getSkin().setTexturas("congelado3.png");
         contadorAcciones++;
         if(demonio.getVelocidad().getFirst() == 0 && contadorAcciones >= INTERVALO_CAMBIO_ESTADO){

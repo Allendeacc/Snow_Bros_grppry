@@ -168,6 +168,7 @@ public class DemonioRojo extends EnemigoCongelable {
     }
 
     public void visitPared(Pared pared) {
+        System.out.println(xyposition.getSecond());
         if(nivelDeCongelamiento == 0){
             if (pared.getPosition().getFirst()>xyposition.getFirst()){
                 xyposition.setFirst(xyposition.getFirst()-1);
@@ -179,9 +180,14 @@ public class DemonioRojo extends EnemigoCongelable {
                 setDireccion('r');
                 //accionar();
             }
-        }
-        else if(nivelDeCongelamiento == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
-            setEstado(new EstadoDemonioMuriendo(this));
+        } else if(nivelDeCongelamiento == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && !(xyposition.getSecond()<=ConstantesVista.TAMANIO_TILES*3)){
+            if(direccion=='r'){
+                direccion='l';
+            } else{
+                direccion='r';
+            }
+        } else{
+            estadoActual = new EstadoDemonioMuriendo(this);
         }
     }
 
