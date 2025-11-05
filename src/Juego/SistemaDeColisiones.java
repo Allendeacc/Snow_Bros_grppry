@@ -49,8 +49,8 @@ public class SistemaDeColisiones {
         int x = entidadColisionante.getPosition().getFirst();
         int y = entidadColisionante.getPosition().getSecond();
 
-        int vx = (int) Math.round(colisionante.getVelocidad().getFirst());
-        int vy = (int) Math.round(colisionante.getVelocidad().getSecond());
+        int vx = colisionante.getVelocidad().getFirst();
+        int vy = colisionante.getVelocidad().getSecond();
     
         // Proyección simple (suma de vx, vy)
         int xFuturo = x + vx;

@@ -43,9 +43,9 @@ public abstract class Proyectil extends Entidad implements MovibleColisionante{
         nivel.chequearColisiones(this);
         int nuevaX;
         if (direccion == 'r'){
-            nuevaX = (int) (xyposition.getFirst() + velocidadActual.getFirst());
+            nuevaX = xyposition.getFirst() + velocidadActual.getFirst();
         } else {
-            nuevaX = (int) (xyposition.getFirst() - velocidadActual.getFirst());
+            nuevaX = xyposition.getFirst() - velocidadActual.getFirst();
         }
         
         xyposition.setFirst(nuevaX);

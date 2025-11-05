@@ -80,7 +80,16 @@ public class RanaDeFuego extends EnemigoCongelable{
         }    
     }
 
-    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) { }
+    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {
+        int yPlataforma = plataformaQuebradiza.getPosition().getSecond();
+        
+        // Si viene cayendo y su base cruza la plataforma
+        if (velocidadActual.getSecond() < 0 && xyposition.getSecond() > yPlataforma+plataformaQuebradiza.getHitBox()[1]*2/3) {
+            xyposition.setSecond(yPlataforma + plataformaQuebradiza.getHitBox()[1]/2 + hitbox[1]/2);
+            velocidadActual.setSecond(0);
+            tocandoPiso = true;
+        }
+    }
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
         estadoInterrumpido = true;
@@ -134,12 +143,10 @@ public class RanaDeFuego extends EnemigoCongelable{
             if (pared.getPosition().getFirst()>xyposition.getFirst()){
                 xyposition.setFirst(xyposition.getFirst()-1);
                 setDireccion('l');
-                //accionar();
             }
             else { 
                 xyposition.setFirst(xyposition.getFirst()+1);
                 setDireccion('r');
-                //accionar();
             }
         }
         else if(nivelDeCongelamiento == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
@@ -177,4 +184,7 @@ public class RanaDeFuego extends EnemigoCongelable{
 
     public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo) {}
     
+    public void resetarVelocidad(){
+        setVelocidad(2, 0);
+    }
 }

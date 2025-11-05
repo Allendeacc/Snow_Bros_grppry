@@ -114,7 +114,16 @@ public class TrollAmarillo extends EnemigoCongelable{
         
     }
 
-    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {}
+    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {
+        int yPlataforma = plataformaQuebradiza.getPosition().getSecond();
+        
+        // Si viene cayendo y su base cruza la plataforma
+        if (velocidadActual.getSecond() < 0 && xyposition.getSecond() > yPlataforma+plataformaQuebradiza.getHitBox()[1]*2/3) {
+            xyposition.setSecond(yPlataforma + plataformaQuebradiza.getHitBox()[1]/2 + hitbox[1]/2);
+            velocidadActual.setSecond(0);
+            tocandoPiso = true;
+        }
+    }
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
         estadoInterrumpido = true;
@@ -178,6 +187,10 @@ public class TrollAmarillo extends EnemigoCongelable{
         else if(nivelDeCongelamiento == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
             setEstado(new EstadoTrollAmarilloMuriendo(this));
         }
+    }
+
+    public void resetarVelocidad(){
+        setVelocidad(2, 0);
     }
 
 }

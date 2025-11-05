@@ -9,7 +9,6 @@ import Grafica.ConstantesVista;
 import Hilos.HiloEfectosPowerUps;
 import Hilos.HiloMoviblesColisionantes;
 import Hilos.HiloTiempo;
-import Juego.ConstantesJuego;
 import Juego.Jugador;
 import Juego.ModosDeJuego.ModoDeJuego;
 import Juego.SistemaDeColisiones;
@@ -67,7 +66,7 @@ public class Nivel {
 
     public void eliminarMovibleColisionante(MovibleColisionante movibleColisionante){
         synchronized (moviblesColisionantes) {
-            moviblesColisionantes.remove(((Entidad)movibleColisionante).getID());
+            moviblesColisionantes.remove(movibleColisionante.getID());
         }
     }
 
@@ -125,6 +124,8 @@ public class Nivel {
         pisoActual++;
         if (quedanPisos()){
             bro.eliminarse();
+
+            System.out.println("cambiando de piso al piso " + pisoActual);
             
             cargarPiso(pisoActual);
             
@@ -153,10 +154,6 @@ public class Nivel {
             }
         }
         modoDeJuego.iniciarHiloJugador(bro);
-
-        if(indicePiso == ConstantesJuego.PISO_JEFE){
-            eventoPresente = true;
-        }
     }
 
     private void destruirHilosCambioDePiso(){

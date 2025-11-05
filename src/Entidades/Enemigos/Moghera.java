@@ -101,12 +101,10 @@ public class Moghera extends Jefe{
         if (paredDestructible.getPosition().getFirst()>xyposition.getFirst()){
             xyposition.setFirst(xyposition.getFirst()-1);
             setDireccion('l');
-            //moverse();
         }
         else {
             xyposition.setFirst(xyposition.getFirst()+1);
             setDireccion('r');
-            //moverse();
         }
     }
 
@@ -142,7 +140,6 @@ public class Moghera extends Jefe{
     public void visitEnemigoCongelable(EnemigoCongelable enemigo) {
         if(getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
             setNivelDeCongelamiento(this.getNivelDeCongelamiento() + 5);
-            enemigo.eliminarse();
         }
         else{
             setEstado(new EstadoMogheraMuriendo(this));

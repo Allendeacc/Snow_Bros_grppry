@@ -26,7 +26,7 @@ public class EstadoTrollAmarilloSemiCongelado extends EstadoTrollAmarillo {
         }
         else{
             trollAmarillo.setEstado(new EstadoTrollAmarilloEstatico(trollAmarillo));
-            trollAmarillo.setVelocidad(2, 0);
+            trollAmarillo.resetarVelocidad();
         }
     }
 }
