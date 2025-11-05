@@ -74,15 +74,14 @@ public class PanelPantallaNivel extends PanelVista {
 
     public void setNivelActual(int nivel){
         nivelActual = nivel;
-		agregarImagenFondo();
     }
 	
     public void siguientePiso(){
 
 		int pisoActual = Integer.parseInt(labelNroPiso.getText().split(" ")[1]);
-		pisoActual+=1;
+		pisoActual += 1;
         labelNroPiso.setText("Piso "+ pisoActual);
-        
+        agregarImagenFondo(pisoActual);
     }
 
 	public void reiniciarPiso(){
@@ -136,8 +135,8 @@ public class PanelPantallaNivel extends PanelVista {
 		infoJugador.setFont(new Font(ConstantesVista.NOMBRE_FUENTE_LABELS, 0, TAMANIO_FUENTE));
 	}
 
-    protected void agregarImagenFondo(){
-        ImageIcon iconoImagen = new ImageIcon("src/Assets/img/fondos/fondo_nivel"+nivelActual+".png");
+    protected void agregarImagenFondo(int pisoActual){
+        ImageIcon iconoImagen = new ImageIcon("src/Assets/img/fondos/fondo_nivel"+(pisoActual+1)+".png");//
 		Image imagenEscalada = iconoImagen.getImage().getScaledInstance(ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO, Image.SCALE_SMOOTH);
         Icon iconoImagenEscalada = new ImageIcon(imagenEscalada);
         fondoPanelNivel.setIcon(iconoImagenEscalada);
