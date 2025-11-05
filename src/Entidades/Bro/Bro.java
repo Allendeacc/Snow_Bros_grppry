@@ -160,10 +160,10 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     public void visitParedDestructible(ParedDestructible paredDestructible){
         if (paredDestructible.getPosition().getFirst()>xyposition.getFirst()) {
-            xyposition.setFirst(paredDestructible.getPosition().getFirst()-hitbox[0]);
+            xyposition.setFirst(paredDestructible.getPosition().getFirst() - paredDestructible.getHitBox()[0]/2 - velocidadActual.getFirst());
         } 
         else {
-            xyposition.setFirst(paredDestructible.getPosition().getFirst()+hitbox[0]);
+            xyposition.setFirst(paredDestructible.getPosition().getFirst()+paredDestructible.getHitBox()[0]/2 + velocidadActual.getFirst());
         }
     }
 
@@ -178,12 +178,11 @@ public class Bro extends Entidad implements MovibleColisionante {
         int mitadAnchoEntidad = hitbox[0] / 2;
         int mitadAnchoPared = pared.getHitBox()[0] / 2;
     
-        if (pared.getPosition().getFirst() > xyposition.getFirst()) {
-            // La pared está a la derecha
-            xyposition.setFirst(pared.getPosition().getFirst() - (mitadAnchoEntidad + mitadAnchoPared));
-        } else {
-            // La pared está a la izquierda
-            xyposition.setFirst(pared.getPosition().getFirst() + (mitadAnchoEntidad + mitadAnchoPared));
+       if (pared.getPosition().getFirst()>xyposition.getFirst()) {
+            xyposition.setFirst(pared.getPosition().getFirst() - pared.getHitBox()[0] - velocidadActual.getFirst());
+        } 
+        else {
+            xyposition.setFirst(pared.getPosition().getFirst() + pared.getHitBox()[0] + velocidadActual.getFirst());
         }
     }
 
@@ -283,11 +282,11 @@ public class Bro extends Entidad implements MovibleColisionante {
     public void aplicarGravedad() {
         if(!tocandoPiso && !tocandoEscalera){
             velocidadActual.setSecond(velocidadActual.getSecond() - ConstantesJuego.GRAVEDAD);
-            xyposition.setSecond(xyposition.getSecond() + velocidadActual.getSecond());
         } 
 
         tocandoEscalera = false;
         nivel.chequearColisiones(this);
+        xyposition.setSecond(xyposition.getSecond() + velocidadActual.getSecond());
     }
 
     public void addATeclas(Character c){
