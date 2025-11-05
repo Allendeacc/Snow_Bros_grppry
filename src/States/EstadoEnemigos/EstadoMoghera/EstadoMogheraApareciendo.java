@@ -17,7 +17,7 @@ public class EstadoMogheraApareciendo extends EstadoMoghera{
         
         contadorAcciones++;
         if(contadorAcciones==1){
-            moghera.getNivel().reproducirSonido("src/Assets/audio/audioEstadosMoghera/mogheraApareciendo.wav");
+            moghera.getNivel().reproducirSonido("src/Assets/audio/audioEstadosMoghera/mogheraMuriendo.wav");
         }
         if(contadorAcciones >= INTERVALO_CAMBIO_ESTADO){
             actualizarEstado();
@@ -25,7 +25,7 @@ public class EstadoMogheraApareciendo extends EstadoMoghera{
     }
     
     public void actualizarEstado() {
-        moghera.setPuedeGolpear(false);
+        moghera.setPuedeGolpear(true);
         moghera.setEstado(new EstadoMogheraEstatico(moghera));
         moghera.setVelocidad(2, 0);
     }
