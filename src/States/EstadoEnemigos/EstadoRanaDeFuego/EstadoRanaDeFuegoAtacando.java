@@ -15,6 +15,7 @@ public class EstadoRanaDeFuegoAtacando extends EstadoRanaDeFuego{
         ranaDeFuego.getSkin().setTexturas("attacking_"+(ranaDeFuego.getDireccion() == 'r' ? "right" : "left")+".gif");
         contadorAcciones++;
         if (contadorAcciones == 1) {
+            ranaDeFuego.getNivel().reproducirSonido("src/Assets/audio/audioEstadosRanaDeFuego/ranaDeFuegoAtacando.wav");
             switch (ranaDeFuego.getDireccion()){
                 case 'r' -> {
                     ranaDeFuego.getNivel().getCreadorDeEntidad().createEntity('g', ranaDeFuego.getPosition().getFirst()+ConstantesVista.TAMANIO_TILES/2,ranaDeFuego.getPosition().getSecond()+ConstantesVista.TAMANIO_TILES/2,ranaDeFuego.getDireccion());
@@ -33,7 +34,7 @@ public class EstadoRanaDeFuegoAtacando extends EstadoRanaDeFuego{
 
     public void actualizarEstado(){
         if(!ranaDeFuego.getEstadoInterrumpido()){
-            ranaDeFuego.setEstado(new EstadoRanaDeFuegoEstatica(ranaDeFuego));
+            ranaDeFuego.setEstado(new EstadoRanaDeFuegoEstatico(ranaDeFuego));
         }
         else {
             ranaDeFuego.setEstado(new EstadoRanaDeFuegoSemiCongelada(ranaDeFuego));

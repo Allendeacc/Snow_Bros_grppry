@@ -13,4 +13,5 @@ public class ConstantesJuego {
     public final static int NIVEL_CONGELAMIENTO_MAX = 10;
     public final static int GRAVEDAD = 1;
     public final static int ALTURA_SALTO = 10;
+    public final static int TIEMPO_EN_EL_QUE_LOS_ENEMIGOS_NO_PEGAN = 5;
 }

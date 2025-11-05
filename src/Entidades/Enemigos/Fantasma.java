@@ -17,8 +17,7 @@ import java.util.random.RandomGenerator;
 
 import Entidades.Skin;
 import Juego.Nivel.Nivel;
-import States.EstadoEnemigos.EstadoFantasma.EstadoFantasma;
-import States.EstadoEnemigos.EstadoFantasma.EstadoFantasmaCaminando;
+import States.EstadoEnemigos.EstadoFantasma.*;
 import Visitor.MovibleColisionante;
 
 public class Fantasma extends EnemigoNoCongelable{
@@ -28,7 +27,7 @@ public class Fantasma extends EnemigoNoCongelable{
     public Fantasma(int x, int y, Skin skin, Nivel nivel, char direccion) {
         super(x, y, skin, nivel);
         this.direccion=direccion;
-        estadoActual= new EstadoFantasmaCaminando(this);
+        estadoActual= new EstadoFantasmaApareciendo(this);
         setVelocidad(velocidadActual.getFirst()+2, 3);
         tocandoPiso= true;
     }
@@ -77,7 +76,9 @@ public class Fantasma extends EnemigoNoCongelable{
     }
 
     public void visitBro(Bro bro){
-        bro.restarVida();
+        if(puedeGolpear){
+            bro.restarVida();
+        }
     }
 
     public void visitPowerUp(PowerUp powerUp) {}

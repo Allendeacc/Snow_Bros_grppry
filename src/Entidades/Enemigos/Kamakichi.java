@@ -19,9 +19,7 @@ import java.util.random.RandomGenerator;
 import Entidades.Skin;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
-import States.EstadoEnemigos.EstadoKamakichi.EstadoKamakichi;
-import States.EstadoEnemigos.EstadoKamakichi.EstadoKamakichiEstatico;
-import States.EstadoEnemigos.EstadoKamakichi.EstadoKamakichiMuriendo;
+import States.EstadoEnemigos.EstadoKamakichi.*;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
 
@@ -31,11 +29,11 @@ public class Kamakichi extends Jefe {
 
     public Kamakichi(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
-        velocidadActual = new Pair<Integer,Integer>(0, 2);
+        velocidadActual = new Pair<>(0, 2);
 
         hitbox = new int[] {ConstantesVista.TAMANIO_TILES*6, ConstantesVista.TAMANIO_TILES*3};
         tocandoPiso = true;
-        estadoActual = new EstadoKamakichiEstatico(this);
+        estadoActual = new EstadoKamakichiApareciendo(this);
 
         direccion = 'u';
     }
@@ -60,7 +58,9 @@ public class Kamakichi extends Jefe {
     }
 
     public void visitBro(Bro bro) {
-        bro.restarVida();
+        if(puedeGolpear){
+            bro.restarVida();
+        }
     }
 
     public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {}

@@ -17,7 +17,7 @@ public class EstadoRanaDeFuegoCayendo extends EstadoRanaDeFuego{
     public void actualizarEstado(){
         ranaDeFuego.getSkin().setTexturas("falling_"+(ranaDeFuego.getDireccion() == 'r' ? "right" : "left")+".png");
         if(!ranaDeFuego.getEstadoInterrumpido()){
-            ranaDeFuego.setEstado(new EstadoRanaDeFuegoEstatica(ranaDeFuego));
+            ranaDeFuego.setEstado(new EstadoRanaDeFuegoEstatico(ranaDeFuego));
         }
         else {
             ranaDeFuego.setEstado(new EstadoRanaDeFuegoSemiCongelada(ranaDeFuego));

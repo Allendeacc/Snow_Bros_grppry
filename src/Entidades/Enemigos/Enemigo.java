@@ -10,6 +10,7 @@ public abstract class Enemigo extends Entidad implements MovibleColisionante{
     protected Pair<Integer,Integer> velocidadActual;
     protected int puntaje;
     protected boolean estadoInterrumpido;
+    protected boolean puedeGolpear; //existe una manera de hacer esto mejor??
 
     public Enemigo(int x, int y, Skin skin, Nivel nivel){
         super(x, y, skin, nivel);
@@ -50,7 +51,11 @@ public abstract class Enemigo extends Entidad implements MovibleColisionante{
         observer.eliminarse();
     }
 
-    public Nivel getNivel(){//El estado pro ejemplo atacando necesita conocer al nivel para crear entidades
+    public Nivel getNivel(){//para el sonido
         return nivel;
+    }
+
+    public void setPuedeGolpear(boolean puedeGolpear){
+        this.puedeGolpear = puedeGolpear;
     }
 }

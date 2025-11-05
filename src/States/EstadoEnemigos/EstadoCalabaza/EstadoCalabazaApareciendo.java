@@ -2,16 +2,18 @@ package States.EstadoEnemigos.EstadoCalabaza;
 
 import Entidades.Enemigos.Calabaza;
 import Grafica.ConstantesVista;
+import Juego.ConstantesJuego;
 
 public class EstadoCalabazaApareciendo extends EstadoCalabaza{
-    private static final double INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS*1;
+    private static final double INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS*ConstantesJuego.TIEMPO_EN_EL_QUE_LOS_ENEMIGOS_NO_PEGAN;
 
     public EstadoCalabazaApareciendo(Calabaza calabaza){
         super(calabaza);
+        calabaza.setPuedeGolpear(false);
     }
 
     public void accionar() {
-        calabaza.getSkin().setTexturas("spawning_"+(calabaza.getDireccion() == 'r' ? "right" : "left")+".gif");
+        calabaza.getSkin().setTexturas("spawning_"+(calabaza.getDireccion() == 'r' ? "right" : "left")+".png");
         
         contadorAcciones++;
         if(contadorAcciones==1){
@@ -23,6 +25,7 @@ public class EstadoCalabazaApareciendo extends EstadoCalabaza{
     }
     
     public void actualizarEstado() {
+        calabaza.setPuedeGolpear(true);
         calabaza.setEstado(new EstadoCalabazaEstatico(calabaza));
         calabaza.setVelocidad(2, 0);
     }

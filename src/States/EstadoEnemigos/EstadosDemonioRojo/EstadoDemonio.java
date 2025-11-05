@@ -4,13 +4,13 @@ import Entidades.Skin;
 import Entidades.Enemigos.DemonioRojo;
 import States.EstadoEntidad;
 
-public abstract class EstadosDemonio implements EstadoEntidad{
+public abstract class EstadoDemonio implements EstadoEntidad{
 
     protected Skin skin;
     protected DemonioRojo demonio;
     protected int contadorAcciones;
 
-    public EstadosDemonio(DemonioRojo demonio){
+    public EstadoDemonio(DemonioRojo demonio){
         contadorAcciones = 0;
         this.demonio = demonio;
     }

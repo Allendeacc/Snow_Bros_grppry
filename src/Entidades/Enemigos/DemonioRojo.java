@@ -12,22 +12,17 @@ import Entidades.Proyectiles.Proyectil;
 import Juego.ConstantesJuego;
 import Juego.Nivel.ConstanteEntidades;
 import Juego.Nivel.Nivel;
-import States.EstadoEnemigos.EstadosDemonioRojo.EstadoDemonioCongelado;
-import States.EstadoEnemigos.EstadosDemonioRojo.EstadoDemonioEscalando;
-import States.EstadoEnemigos.EstadosDemonioRojo.EstadoDemonioEstatico;
-import States.EstadoEnemigos.EstadosDemonioRojo.EstadoDemonioMuriendo;
-import States.EstadoEnemigos.EstadosDemonioRojo.EstadoDemonioSemiCongelado;
-import States.EstadoEnemigos.EstadosDemonioRojo.EstadosDemonio;
+import States.EstadoEnemigos.EstadosDemonioRojo.*;
 import Visitor.MovibleColisionante;
 
 public class DemonioRojo extends EnemigoCongelable {
 
     private boolean tocandoEscalera;
-    private EstadosDemonio estadoActual;
+    private EstadoDemonio estadoActual;
     
     public DemonioRojo(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
-        estadoActual = new EstadoDemonioEstatico(this);
+        estadoActual = new EstadoDemonioApareciendo(this);
         tocandoEscalera = false;
     }
 
@@ -125,7 +120,7 @@ public class DemonioRojo extends EnemigoCongelable {
 
     public void visitBro(Bro bro) {
         // Si el enemigo visita al bro, es porque esta congelado
-        if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+        if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && puedeGolpear){
             this.setDireccion(bro.getDireccion());
             this.setVelocidad(ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_X, 0);
             //accionar();
@@ -185,7 +180,7 @@ public class DemonioRojo extends EnemigoCongelable {
         }
     }
 
-    public void setEstado(EstadosDemonio estadoActual){
+    public void setEstado(EstadoDemonio estadoActual){
         this.estadoActual = estadoActual;
     }
 }

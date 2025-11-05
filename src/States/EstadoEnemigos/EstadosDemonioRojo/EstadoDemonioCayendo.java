@@ -2,7 +2,7 @@ package States.EstadoEnemigos.EstadosDemonioRojo;
 
 import Entidades.Enemigos.DemonioRojo;
 
-public class EstadoDemonioCayendo extends EstadosDemonio {
+public class EstadoDemonioCayendo extends EstadoDemonio {
 
     public EstadoDemonioCayendo(DemonioRojo demonio){
         super(demonio);

@@ -2,14 +2,8 @@ package Entidades.Enemigos;
 
 import Entidades.BolaDeNieve.BolaDeNieve;
 import Entidades.Bro.Bro;
-import Entidades.Obstaculos.Escalera;
-import Entidades.Obstaculos.Pared;
-import Entidades.Obstaculos.ParedDestructible;
-import Entidades.Obstaculos.SueloResbaladizo;
-import Entidades.Obstaculos.Trampa;
-import Entidades.Plataformas.PlataformaEstatica;
-import Entidades.Plataformas.PlataformaMovil;
-import Entidades.Plataformas.PlataformaQuebradiza;
+import Entidades.Obstaculos.*;
+import Entidades.Plataformas.*;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
 import Grafica.ConstantesVista;
@@ -18,9 +12,7 @@ import java.util.random.RandomGenerator;
 import Entidades.Skin;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
-import States.EstadoEnemigos.EstadoMoghera.EstadoMoghera;
-import States.EstadoEnemigos.EstadoMoghera.EstadoMogheraEstatico;
-import States.EstadoEnemigos.EstadoMoghera.EstadoMogheraMuriendo;
+import States.EstadoEnemigos.EstadoMoghera.*;
 
 public class Moghera extends Jefe{
     
@@ -29,7 +21,7 @@ public class Moghera extends Jefe{
     public Moghera(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
         hitbox = new int[]{ConstantesVista.TAMANIO_TILES*2, ConstantesVista.TAMANIO_TILES*4};
-        estadoActual = new EstadoMogheraEstatico(this);
+        estadoActual = new EstadoMogheraApareciendo(this);
         estadoInterrumpido = false;
     }
     
@@ -100,7 +92,9 @@ public class Moghera extends Jefe{
     }
 
     public void visitBro(Bro bro) {
-        bro.restarVida();
+        if(puedeGolpear){
+            bro.restarVida();
+        }
     }
 
     public void visitParedDestructible(ParedDestructible paredDestructible) {
