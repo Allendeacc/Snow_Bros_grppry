@@ -9,6 +9,7 @@ import Grafica.ConstantesVista;
 import Hilos.HiloEfectosPowerUps;
 import Hilos.HiloMoviblesColisionantes;
 import Hilos.HiloTiempo;
+import Juego.ConstantesJuego;
 import Juego.Jugador;
 import Juego.ModosDeJuego.ModoDeJuego;
 import Juego.SistemaDeColisiones;
@@ -74,16 +75,22 @@ public class Nivel {
         // Si tenemos multiples hilos que se ejecutan (movibles y enemigos) para eliminar un enemigo (sin importar que sea el ultimo que lo comunique)
         synchronized(lock){
             enemigos.remove(enemigo.getID());
-            enemigosMatables.remove(enemigo.getID());
-            Pair<Integer,Integer> posicion = enemigo.getPosition().clonePair();
-            posicion.setFirst(posicion.getFirst()+enemigo.getHitBox()[0]/2);
-            posicion.setSecond(posicion.getSecond()+enemigo.getHitBox()[1]/2);
-            spawnearPowerUp(posicion);
             lock.notifyAll();
         }
         if(enemigosMatables.isEmpty()){
             
             modoDeJuego.noQuedanEnemigosVivos();
+        }
+    }
+
+    public void eliminarEnemigoMatable(Enemigo enemigo){
+        synchronized(moviblesColisionantes){
+            enemigosMatables.remove(enemigo.getID());
+
+            Pair<Integer,Integer> posicion = enemigo.getPosition().clonePair();
+            posicion.setFirst(posicion.getFirst()-enemigo.getHitBox()[0]/2);
+            posicion.setSecond(posicion.getSecond()-enemigo.getHitBox()[1]/2+ConstantesVista.TAMANIO_TILES);
+            spawnearPowerUp(posicion);
         }
     }
 
@@ -183,7 +190,8 @@ public class Nivel {
 
     public void spawnearPowerUp(Pair<Integer,Integer> posicion){
         char powerUp = '0';
-        switch ((int)(Math.random()*10)) {
+        if (Math.random()<=ConstantesJuego.PROBABILIDAD_SPAWN_POWERUP)
+        switch ((int)(Math.random()*5)) {
             case 0 -> powerUp = ConstantesEntidades.fruta;
             case 1 -> powerUp = ConstantesEntidades.vidaExtra;
             case 2 -> powerUp = ConstantesEntidades.pocionAzul;
