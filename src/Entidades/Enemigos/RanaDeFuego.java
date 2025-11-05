@@ -169,10 +169,6 @@ public class RanaDeFuego extends EnemigoCongelable{
         this.estadoActual = estadoActual;
     }
 
-    public String getClaveEstado(){
-        return estadoActual.getClaveState();
-    }
-
     public void visitEnemigoCongelable(EnemigoCongelable enemigo) {
         if(enemigo.getNivelDeCongelamiento()>= ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
             setEstado(new EstadoRanaDeFuegoMuriendo(this));

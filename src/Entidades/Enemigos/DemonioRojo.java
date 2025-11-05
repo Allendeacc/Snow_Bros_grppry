@@ -186,8 +186,4 @@ public class DemonioRojo extends EnemigoCongelable {
     public void setEstado(EstadosDemonio estadoActual){
         this.estadoActual = estadoActual;
     }
-
-    public String getClaveEstado(){
-        return estadoActual.getClaveState();
-    }
 }

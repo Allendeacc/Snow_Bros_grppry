@@ -31,10 +31,6 @@ public class TrollAmarillo extends EnemigoCongelable{
         estadoActual = new EstadoTrollAmarilloEstatico(this);
     }
 
-    public String getClaveEstado(){
-        return estadoActual.getClaveState();
-    }
-
     public void setEstado(EstadoTrollAmarillo estado){
         this.estadoActual = estado;
     }

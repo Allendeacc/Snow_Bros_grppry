@@ -134,10 +134,6 @@ public class Moghera extends Jefe{
         estadoActual = estadoMoghera;
     }
 
-    public String getClaveEstado(){
-        return estadoActual.getClaveState();
-    }
-
     public void descongelarse() {
         //TODO
     }

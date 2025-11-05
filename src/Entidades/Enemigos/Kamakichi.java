@@ -113,8 +113,4 @@ public class Kamakichi extends Jefe {
         nivel.eliminarEntidad(this);
         observer.eliminarse();
     }
-
-    public String getClaveEstado(){
-        return estadoActual.getClaveState();
-    }
 }

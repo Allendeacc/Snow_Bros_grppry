@@ -2,7 +2,6 @@ package States.EstadoEnemigos.EstadosDemonioRojo;
 
 import Entidades.Enemigos.DemonioRojo;
 import Grafica.ConstantesVista;
-import States.EstadoEstatico;
 
 public class EstadoDemonioEscalando extends EstadosDemonio{
 
@@ -32,7 +31,7 @@ public class EstadoDemonioEscalando extends EstadosDemonio{
 
     public void actualizarEstado() {
         if(demonio.getTocandoPiso() && contadorAcciones >= INTERVALO_CAMBIO_ESTADO){
-            demonio.setEstado(new EstadoEstatico(demonio));
+            demonio.setEstado(new EstadoDemonioEstatico(demonio));
         }
     }
 }

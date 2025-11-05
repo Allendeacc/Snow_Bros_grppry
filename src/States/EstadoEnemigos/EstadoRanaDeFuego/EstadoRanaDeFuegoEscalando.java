@@ -2,7 +2,6 @@ package States.EstadoEnemigos.EstadoRanaDeFuego;
 
 import Entidades.Enemigos.RanaDeFuego;
 import Grafica.ConstantesVista;
-import States.EstadoEstatico;
 
 public class EstadoRanaDeFuegoEscalando extends EstadoRanaDeFuego {
     
@@ -32,7 +31,7 @@ public class EstadoRanaDeFuegoEscalando extends EstadoRanaDeFuego {
 
     public void actualizarEstado() {
         if(ranaDeFuego.getTocandoPiso() && contadorAcciones >= INTERVALO_CAMBIO_ESTADO){
-            ranaDeFuego.setEstado(new EstadoEstatico(ranaDeFuego));
+            ranaDeFuego.setEstado(new EstadoRanaDeFuegoEstatica(ranaDeFuego));
         }
     }
 }

@@ -124,10 +124,6 @@ public class Calabaza extends EnemigoNoCongelable{
         estadoActual = estadoCalabaza;
     }
 
-    public String getClaveEstado(){
-        return estadoActual.getClaveState();
-    }
-
     public void descongelarse() {
         //TODO
     }
