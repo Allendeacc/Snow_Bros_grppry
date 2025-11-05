@@ -4,7 +4,7 @@ import Entidades.Enemigos.DemonioRojo;
 import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
 
-public class EstadoDemonioSemiCongelado extends EstadosDemonio{
+public class EstadoDemonioSemiCongelado extends EstadoDemonio{
 
     private static final double INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS*1.5;
     

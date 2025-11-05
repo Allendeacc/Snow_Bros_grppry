@@ -33,7 +33,7 @@ public class EstadoRanaDeFuegoAtacando extends EstadoRanaDeFuego{
 
     public void actualizarEstado(){
         if(!ranaDeFuego.getEstadoInterrumpido()){
-            ranaDeFuego.setEstado(new EstadoRanaDeFuegoEstatica(ranaDeFuego));
+            ranaDeFuego.setEstado(new EstadoRanaDeFuegoEstatico(ranaDeFuego));
         }
         else {
             ranaDeFuego.setEstado(new EstadoRanaDeFuegoSemiCongelada(ranaDeFuego));

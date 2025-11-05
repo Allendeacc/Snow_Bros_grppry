@@ -23,7 +23,7 @@ public class RanaDeFuego extends EnemigoCongelable{
 
     public RanaDeFuego(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
-        estadoActual = new EstadoRanaDeFuegoEstatica(this);
+        estadoActual = new EstadoRanaDeFuegoApareciendo(this);
         tocandoEscalera = false;
     }
     
@@ -99,7 +99,7 @@ public class RanaDeFuego extends EnemigoCongelable{
 
     public void visitBro(Bro bro) {
         // Si el enemigo visita al bro, es porque esta congelado
-        if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+        if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && puedeGolpear){
             this.setDireccion(bro.getDireccion());
             this.setVelocidad(ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_X, 0);
             //accionar();
@@ -159,7 +159,7 @@ public class RanaDeFuego extends EnemigoCongelable{
         nivelDeCongelamiento --;
         if(nivelDeCongelamiento == 0){
             estadoInterrumpido=false;
-            setEstado(new EstadoRanaDeFuegoEstatica(this));
+            setEstado(new EstadoRanaDeFuegoEstatico(this));
         } else{
             setEstado(new EstadoRanaDeFuegoSemiCongelada(this));
         }

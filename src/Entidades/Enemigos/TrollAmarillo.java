@@ -28,7 +28,7 @@ public class TrollAmarillo extends EnemigoCongelable{
     public TrollAmarillo(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
         hitbox = new int[]{ConstantesVista.TAMANIO_TILES*2/3, ConstantesVista.TAMANIO_TILES};
-        estadoActual = new EstadoTrollAmarilloEstatico(this);
+        estadoActual = new EstadoTrollAmarilloApareciendo(this);
     }
 
     public void setEstado(EstadoTrollAmarillo estado){
@@ -134,7 +134,7 @@ public class TrollAmarillo extends EnemigoCongelable{
 
     public void visitBro(Bro bro) {
         // Si el enemigo visita al bro, es porque esta congelado
-        if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+        if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && puedeGolpear){
             this.setDireccion(bro.getDireccion());
             this.setVelocidad(ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_X,0);
         }

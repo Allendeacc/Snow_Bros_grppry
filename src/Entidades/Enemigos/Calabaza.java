@@ -12,15 +12,13 @@ import java.util.random.RandomGenerator;
 import Entidades.Skin;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
-import States.EstadoEnemigos.EstadoCalabaza.EstadoCalabaza;
-import States.EstadoEnemigos.EstadoCalabaza.EstadoCalabazaAturdido;
-import States.EstadoEnemigos.EstadoCalabaza.EstadoCalabazaEstatico;
+import States.EstadoEnemigos.EstadoCalabaza.*;
 public class Calabaza extends EnemigoNoCongelable{
     private EstadoCalabaza estadoActual;
     
     public Calabaza(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
-        estadoActual = new EstadoCalabazaEstatico(this);
+        estadoActual = new EstadoCalabazaApareciendo(this);
     }
 
     public void accionar() {
@@ -90,7 +88,9 @@ public class Calabaza extends EnemigoNoCongelable{
     }
 
     public void visitBro(Bro bro) {
-        bro.restarVida();
+        if(puedeGolpear){
+            bro.restarVida();
+        }
     }
 
     public void visitParedDestructible(ParedDestructible paredDestructible) {

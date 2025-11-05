@@ -30,7 +30,7 @@ public class EstadoRanaDeFuegoCaminando extends EstadoRanaDeFuego{
 
     public void actualizarEstado(){
         if(!ranaDeFuego.getEstadoInterrumpido() && ranaDeFuego.getTocandoPiso()){
-            ranaDeFuego.setEstado(new EstadoRanaDeFuegoEstatica(ranaDeFuego));
+            ranaDeFuego.setEstado(new EstadoRanaDeFuegoEstatico(ranaDeFuego));
         }
         else if(ranaDeFuego.getEstadoInterrumpido()){
             ranaDeFuego.setEstado(new EstadoRanaDeFuegoSemiCongelada(ranaDeFuego));

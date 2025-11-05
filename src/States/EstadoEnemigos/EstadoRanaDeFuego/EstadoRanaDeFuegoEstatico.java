@@ -5,11 +5,11 @@ import java.util.random.RandomGenerator;
 import Entidades.Enemigos.RanaDeFuego;
 import Grafica.ConstantesVista;
 
-public class EstadoRanaDeFuegoEstatica extends EstadoRanaDeFuego{
+public class EstadoRanaDeFuegoEstatico extends EstadoRanaDeFuego{
 
     private static double INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS*0.6;
 
-    public EstadoRanaDeFuegoEstatica(RanaDeFuego ranaDeFuego){
+    public EstadoRanaDeFuegoEstatico(RanaDeFuego ranaDeFuego){
         super(ranaDeFuego);
     }
 

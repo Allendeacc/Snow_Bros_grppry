@@ -3,7 +3,7 @@ package States.EstadoEnemigos.EstadosDemonioRojo;
 import Entidades.Enemigos.DemonioRojo;
 import Grafica.ConstantesVista;
 
-public class EstadoDemonioEscalando extends EstadosDemonio{
+public class EstadoDemonioEscalando extends EstadoDemonio{
 
     private static final int INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS;
 
