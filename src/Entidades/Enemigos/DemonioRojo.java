@@ -134,7 +134,7 @@ public class DemonioRojo extends EnemigoCongelable {
 
     public void visitBro(Bro bro) {
         // Si el enemigo visita al bro, es porque esta congelado
-        if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && puedeGolpear){
+        if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && puedeGolpear){ //TODO && velocidadActual.getFirst()==0 no se por que no anda poner esto
             this.setDireccion(bro.getDireccion());
             this.setVelocidad(ConstantesJuego.VELOCIDAD_BOLA_NIEVE_X, 0);
             //accionar();

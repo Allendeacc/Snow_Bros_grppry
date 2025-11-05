@@ -6,14 +6,24 @@ import Juego.ConstantesJuego;
 
 public class EstadoRanaDeFuegoCongelado extends EstadoRanaDeFuego{
 
-    private static final int INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS*3; 
+    private static final int INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS*3;
+    private int contadorRebotes;
+    private char direccionPrevia;
 
     public EstadoRanaDeFuegoCongelado(RanaDeFuego ranaDeFuego){
         super(ranaDeFuego);
+        contadorRebotes = 0;
+        direccionPrevia = ranaDeFuego.getDireccion();
         ranaDeFuego.getNivel().agregarPuntaje(150);
     }
 
     public void accionar() {
+        if(contadorRebotes>ConstantesJuego.REBOTES_MAXIMOS_BOLA_ENEMIGO){
+            ranaDeFuego.setEstado(new EstadoRanaDeFuegoMuriendo(ranaDeFuego));
+        } else if(direccionPrevia != ranaDeFuego.getDireccion()){
+            contadorRebotes++;
+        }
+
         ranaDeFuego.getSkin().setTexturas("congelado3.png");
         contadorAcciones++;
         if(ranaDeFuego.getVelocidad().getFirst() == 0 && contadorAcciones >= INTERVALO_CAMBIO_ESTADO){
@@ -27,8 +37,10 @@ public class EstadoRanaDeFuegoCongelado extends EstadoRanaDeFuego{
                 case 'r' -> {ranaDeFuego.getPosition().setFirst(ranaDeFuego.getPosition().getFirst() + ranaDeFuego.getVelocidad().getFirst());}
             }
         }
-    }
 
+        direccionPrevia = ranaDeFuego.getDireccion();
+    }
+    
     public void actualizarEstado() {
         if(ranaDeFuego.getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
             ranaDeFuego.setEstado(new EstadoRanaDeFuegoSemiCongelada(ranaDeFuego));

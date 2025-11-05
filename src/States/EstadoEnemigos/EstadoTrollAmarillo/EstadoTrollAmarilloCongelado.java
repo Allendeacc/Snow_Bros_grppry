@@ -7,13 +7,23 @@ import Juego.ConstantesJuego;
 public class EstadoTrollAmarilloCongelado extends EstadoTrollAmarillo {
 
     private static final int INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS*3;
+    private int contadorRebotes;
+    private char direccionPrevia;
 
     public EstadoTrollAmarilloCongelado(TrollAmarillo trollAmarillo){
         super(trollAmarillo);
+        contadorRebotes = 0;
+        direccionPrevia = trollAmarillo.getDireccion();
         trollAmarillo.getNivel().agregarPuntaje(150);
     }
 
     public void accionar() {
+        if(contadorRebotes>ConstantesJuego.REBOTES_MAXIMOS_BOLA_ENEMIGO){
+            trollAmarillo.setEstado(new EstadoTrollAmarilloMuriendo(trollAmarillo));
+        } else if(direccionPrevia != trollAmarillo.getDireccion()){
+            contadorRebotes++;
+        }
+
         trollAmarillo.getSkin().setTexturas("congelado3.png");
         contadorAcciones++;
         if(trollAmarillo.getVelocidad().getFirst() == 0 && contadorAcciones >= INTERVALO_CAMBIO_ESTADO){
@@ -27,7 +37,10 @@ public class EstadoTrollAmarilloCongelado extends EstadoTrollAmarillo {
                 case 'r' -> {trollAmarillo.getPosition().setFirst(trollAmarillo.getPosition().getFirst() + trollAmarillo.getVelocidad().getFirst());}
             }
         }
+
+        direccionPrevia = trollAmarillo.getDireccion();
     }
+    
     public void actualizarEstado() {
         if(trollAmarillo.getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
             trollAmarillo.setEstado(new EstadoTrollAmarilloSemiCongelado(trollAmarillo));

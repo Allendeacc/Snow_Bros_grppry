@@ -6,19 +6,22 @@ import Juego.ConstantesJuego;
 
 public class EstadoDemonioCongelado extends EstadoDemonio{ 
     
-    private static double INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS*3;
+    private static final int INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS*3;
     private int contadorRebotes;
-    
+    private char direccionPrevia;
+
     public EstadoDemonioCongelado(DemonioRojo demonio){
         super(demonio);
-        contadorRebotes=0;
+        contadorRebotes = 0;
+        direccionPrevia = demonio.getDireccion();
         demonio.getNivel().agregarPuntaje(150);
     }
 
     public void accionar() {
-        
         if(contadorRebotes>ConstantesJuego.REBOTES_MAXIMOS_BOLA_ENEMIGO){
             demonio.setEstado(new EstadoDemonioMuriendo(demonio));
+        } else if(direccionPrevia != demonio.getDireccion()){
+            contadorRebotes++;
         }
 
         demonio.getSkin().setTexturas("congelado3.png");
@@ -34,8 +37,10 @@ public class EstadoDemonioCongelado extends EstadoDemonio{
                 case 'r' -> {demonio.getPosition().setFirst(demonio.getPosition().getFirst() + demonio.getVelocidad().getFirst());}
             }
         }
-    }
 
+        direccionPrevia = demonio.getDireccion();
+    }
+    
     public void actualizarEstado() {
         if(demonio.getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
             demonio.setEstado(new EstadoDemonioSemiCongelado(demonio));
