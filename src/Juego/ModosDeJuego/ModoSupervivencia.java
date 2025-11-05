@@ -16,7 +16,22 @@ public class ModoSupervivencia extends ModoDeJuego{
     
     @Override
     public void noQuedanEnemigosVivos() {
-        // TODO: oleadas
+        int numeroRandom = RandomGenerator.getDefault().nextInt(4); 
+        
+        switch (numeroRandom) {
+            case 0 -> {
+                nivelActual.getCreadorDeEntidad().createEntity('a', ConstantesVista.TAMANIO_TILES*4, ConstantesVista.TAMANIO_TILES*4, direccion)
+            }
+            case 1 -> {
+            
+            }
+            case 2 -> {
+            
+            }
+            case 3 -> {
+            
+            }
+        }
     }
     
     @Override
@@ -34,10 +49,10 @@ public class ModoSupervivencia extends ModoDeJuego{
     public void ejecutarEvento(){
         int numeroRandom = RandomGenerator.getDefault().nextInt(2); 
         if(numeroRandom == 0){ 
-            nivelActual.getCreadorDeEntidad().createEntity('m', ConstantesVista.PANEL_ANCHO/2-ConstantesVista.TAMANIO_TILES, ConstantesVista.PANEL_ALTO, 'l');
+            nivelActual.getCreadorDeEntidad().createEntity('m', ConstantesVista.PANEL_ANCHO/2-ConstantesVista.TAMANIO_TILES, ConstantesVista.PANEL_ALTO/2, 'l');
         }
         else if (numeroRandom  == 1 ){
-            nivelActual.getCreadorDeEntidad().createEntity('k', ConstantesVista.PANEL_ANCHO/2-ConstantesVista.TAMANIO_TILES, ConstantesVista.PANEL_ALTO, 'l');
+            nivelActual.getCreadorDeEntidad().createEntity('k', ConstantesVista.PANEL_ANCHO/2-ConstantesVista.TAMANIO_TILES*2, ConstantesVista.PANEL_ALTO/2, 'l');
         }
     }
 

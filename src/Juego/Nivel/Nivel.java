@@ -153,6 +153,10 @@ public class Nivel {
             }
         }
         modoDeJuego.iniciarHiloJugador(bro);
+
+        if(indicePiso == ConstantesJuego.PISO_JEFE){
+            eventoPresente = true;
+        }
     }
 
     private void destruirHilosCambioDePiso(){
