@@ -111,7 +111,7 @@ public class PanelPantallaNivel extends PanelVista {
 
 		fondoPanelNivel.add(fondoPanelInformacion,-1);
 
-        // agregarImagenFondo();
+        agregarImagenFondo(0);
 		agregarLabelPiso();
 		
 		add(panelScrollNivel, BorderLayout.CENTER);

@@ -77,20 +77,19 @@ public class Nivel {
             enemigos.remove(enemigo.getID());
             lock.notifyAll();
         }
-        if(enemigosMatables.isEmpty()){
-            
-            modoDeJuego.noQuedanEnemigosVivos();
-        }
+        
     }
 
     public void eliminarEnemigoMatable(Enemigo enemigo){
         synchronized(moviblesColisionantes){
             enemigosMatables.remove(enemigo.getID());
-
             Pair<Integer,Integer> posicion = enemigo.getPosition().clonePair();
             posicion.setFirst(posicion.getFirst()-enemigo.getHitBox()[0]/2);
             posicion.setSecond(posicion.getSecond()-enemigo.getHitBox()[1]/2+ConstantesVista.TAMANIO_TILES);
             spawnearPowerUp(posicion);
+        }
+        if(enemigosMatables.isEmpty()){
+            modoDeJuego.noQuedanEnemigosVivos();
         }
     }
 
