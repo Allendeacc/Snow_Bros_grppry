@@ -17,7 +17,6 @@ import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.JTextArea;
 
 public class PanelPantallaNivel extends PanelVista {
 
@@ -82,7 +81,8 @@ public class PanelPantallaNivel extends PanelVista {
 
 		int pisoActual = Integer.parseInt(labelNroPiso.getText().split(" ")[1]);
 		pisoActual+=1;
-        labelNroPiso.setText("Piso "+pisoActual);
+        labelNroPiso.setText("Piso "+ pisoActual);
+        
     }
 
 	public void reiniciarPiso(){
