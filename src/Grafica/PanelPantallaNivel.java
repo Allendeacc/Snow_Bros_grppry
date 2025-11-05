@@ -21,7 +21,7 @@ import javax.swing.JTextArea;
 
 public class PanelPantallaNivel extends PanelVista {
 
-	private static final int TAMANIO_FUENTE = 24;
+	private static final int TAMANIO_FUENTE = ConstantesVista.TAMANIO_TILES/2;
 
     private int nivelActual;
     private JLabel infoJugador;
@@ -83,11 +83,10 @@ public class PanelPantallaNivel extends PanelVista {
 		int pisoActual = Integer.parseInt(labelNroPiso.getText().split(" ")[1]);
 		pisoActual+=1;
         labelNroPiso.setText("Piso "+pisoActual);
-        
     }
 
 	public void reiniciarPiso(){
-		labelNroPiso = new JLabel("Piso 0");
+		labelNroPiso.setText("Piso 0");
 	}
 	
 	//A chequear los parametros de delimitadores
@@ -98,7 +97,7 @@ public class PanelPantallaNivel extends PanelVista {
 		
 		panelNivel = new JPanel(null);
 		panelNivel.setPreferredSize(new Dimension(ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO));
-		panelNivel.add(fondoPanelNivel);
+		panelNivel.add(fondoPanelNivel,-1);
 		
 		panelScrollNivel = new JScrollPane(panelNivel);
 		panelScrollNivel.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);

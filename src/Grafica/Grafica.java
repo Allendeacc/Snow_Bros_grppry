@@ -269,4 +269,8 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
     public void cargarSonido(String ruta){
         reproductorDeSonidoDeFondo.cargarSonido(ruta);
     }
+
+    public void siguientePiso(){
+        panelNivel.siguientePiso();
+    }
 }

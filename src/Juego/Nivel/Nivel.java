@@ -125,8 +125,6 @@ public class Nivel {
         pisoActual++;
         if (quedanPisos()){
             bro.eliminarse();
-
-            System.out.println("cambiando de piso al piso " + pisoActual);
             
             cargarPiso(pisoActual);
             

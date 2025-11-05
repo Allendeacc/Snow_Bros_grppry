@@ -12,6 +12,7 @@ public class ModoContrarreloj extends ModoDeJuego{
     
     @Override
     public void noQuedanEnemigosVivos() {
+        juego.siguientePiso();
         nivelActual.siguientePiso();
     }
 

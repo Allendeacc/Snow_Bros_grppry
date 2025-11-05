@@ -66,7 +66,7 @@ public class Juego implements ControladorJuego{
     }
 
     public void seleccionarNivel(int nivel) {
-        modoDeJuegoActual.getCargadorDeNivel().setSkinFactory(dominioTexturas); //por si cambie el dominio en algun momento
+        modoDeJuegoActual.getCargadorDeNivel().setSkinFactory(dominioTexturas); // por si cambie el dominio en algun momento
         modoDeJuegoActual.cargarNivel(nivel);
     }
 
@@ -130,5 +130,9 @@ public class Juego implements ControladorJuego{
 
     public void detenerSonido(){
         controladorGrafica.detener();
+    }
+
+    public void siguientePiso(){
+        controladorGrafica.siguientePiso();
     }
 }

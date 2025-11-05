@@ -1,5 +1,7 @@
 package Juego;
 
+import Grafica.ConstantesVista;
+
 public class ConstantesJuego {
     // Constantes para los modos de juego
     public static final int TIEMPO_CONTRARRELOJ = 100; //TODO: chequear valor

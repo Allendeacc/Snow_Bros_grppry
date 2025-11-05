@@ -10,6 +10,7 @@ public class ModoClasico extends ModoDeJuego{
 
     @Override
     public void noQuedanEnemigosVivos() {
+        juego.siguientePiso();
         nivelActual.siguientePiso();
     }
     

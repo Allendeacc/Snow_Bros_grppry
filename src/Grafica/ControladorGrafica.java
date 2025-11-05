@@ -37,4 +37,6 @@ public interface ControladorGrafica {
     public void reproducir();
 
     public void cargarSonido(String ruta);
+
+    public void siguientePiso();
 }
