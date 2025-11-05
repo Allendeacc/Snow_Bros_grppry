@@ -17,10 +17,10 @@ public class ModoSupervivencia extends ModoDeJuego{
     @Override
     public void noQuedanEnemigosVivos() {
         int numeroRandom = RandomGenerator.getDefault().nextInt(4); 
-        
+
         switch (numeroRandom) {
             case 0 -> {
-                nivelActual.getCreadorDeEntidad().createEntity('a', ConstantesVista.TAMANIO_TILES*4, ConstantesVista.TAMANIO_TILES*4, direccion)
+                //nivelActual.getCreadorDeEntidad().createEntity('a', ConstantesVista.TAMANIO_TILES*4, ConstantesVista.TAMANIO_TILES*4, direccion)
             }
             case 1 -> {
             
