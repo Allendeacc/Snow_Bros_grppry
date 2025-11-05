@@ -24,6 +24,5 @@ public class EstadoTrollAmarilloApareciendo extends EstadoTrollAmarillo{
     public void actualizarEstado() {
         trollAmarillo.setPuedeGolpear(true);
         trollAmarillo.setEstado(new EstadoTrollAmarilloEstatico(trollAmarillo));
-        trollAmarillo.setVelocidad(2, 0);
     }
 }

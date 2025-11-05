@@ -15,4 +15,6 @@ public class ConstantesJuego {
     public final static int PISO_JEFE = 10;
     public static final int VELOCIDAD_BOLA_NIEVE_X = 8; //enemigo convertido en bola de nieve
     public static final int REBOTES_MAXIMOS_BOLA_ENEMIGO = 2;
+
+    public static final double PROBABILIDAD_SPAWN_POWERUP = 0.15;
 }

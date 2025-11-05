@@ -24,6 +24,5 @@ public class EstadoRanaDeFuegoApareciendo extends EstadoRanaDeFuego{
     public void actualizarEstado() {
         ranaDeFuego.setPuedeGolpear(true);
         ranaDeFuego.setEstado(new EstadoRanaDeFuegoEstatico(ranaDeFuego));
-        ranaDeFuego.setVelocidad(2, 0);
     }
 }
