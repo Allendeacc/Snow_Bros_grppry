@@ -16,12 +16,14 @@ public abstract class ModoDeJuego{
     protected Juego juego;
     protected HiloJugador hiloJugador;
     protected int nroModo;
+    protected String rutaNiveles;
 
     public ModoDeJuego(Juego juego, int nroModo){
         this.juego=juego;
         cargNivel = new CargadorDeNivel();
         hiloJugador = new HiloJugador();
         this.nroModo = nroModo;
+        rutaNiveles = "";
     }
 
     public Nivel getNivelActual(){
@@ -29,9 +31,10 @@ public abstract class ModoDeJuego{
     }
 
     public Nivel cargarNivel(int nroDeNivel){
-        nivelActual = cargNivel.cargarNivel(nroDeNivel);
+        nivelActual = cargNivel.cargarNivel(nroDeNivel, rutaNiveles);
         nivelActual.setModoDeJuego(this);
         nivelActual.setJugadorActual(juego.getJugadorActual());
+        juego.getJugadorActual().setObserverVida();
         return nivelActual;
     }
 

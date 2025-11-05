@@ -20,7 +20,7 @@ public class CargadorDeNivel {
 
     }
 
-    public Nivel cargarNivel(int nroDeNivel){
+    public Nivel cargarNivel(int nroDeNivel, String rutaNiveles){
         CreadorEntidades creadorEntidades = new CreadorEntidades(skinFactory);
         LinkedList<Piso> pisos = new LinkedList<>();
         LinkedList<char[]> mapaConLista = new LinkedList<>();
@@ -29,7 +29,7 @@ public class CargadorDeNivel {
 
         try {
             
-            lineas = Files.readAllLines(Paths.get("src/Assets/niveles/nivel"+1+".txt")); // rescata todas las lineas del archivo de nivel correspondiente
+            lineas = Files.readAllLines(Paths.get("src/Assets/niveles/"+rutaNiveles+"nivel"+nroDeNivel+".txt")); // rescata todas las lineas del archivo de nivel correspondiente
 
             for (String linea : lineas) {
 

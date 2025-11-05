@@ -22,7 +22,7 @@ public class Jugador{
         vidas = 3;
         puntaje = 0;
         this.juego = juego;
-        observerVida = new ObserverVida(this);
+        observerVida = null;
     }
     /*cuando se crea el jugador, el bro se lo tengo que pedir a nivel
     el nivel sabe donde ubicarlo*/
@@ -87,6 +87,10 @@ public class Jugador{
 
     public void setObserverPuntaje(ObserverPuntaje observerPuntaje){
         this.observerPuntaje = observerPuntaje;
+    }
+
+    public void setObserverVida(){
+        observerVida = new ObserverVida(this);
     }
 
     public void reiniciar(){

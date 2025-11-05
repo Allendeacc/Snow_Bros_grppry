@@ -11,6 +11,7 @@ public class ModoSupervivencia extends ModoDeJuego{
     public ModoSupervivencia(Juego juego) {
         super(juego, 1);
         juego.getJugadorActual().setObserverPuntaje(new ObserverPuntaje(this));
+        rutaNiveles = "supervivencia/";
     }
     
     @Override
