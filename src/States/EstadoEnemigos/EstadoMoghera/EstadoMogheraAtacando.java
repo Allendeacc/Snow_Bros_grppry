@@ -15,6 +15,8 @@ public class EstadoMogheraAtacando extends EstadoMoghera{
         moghera.getSkin().setTexturas("attacking_"+(moghera.getDireccion() == 'r' ? "right" : "left")+".png");
         contadorAcciones++;
         if (contadorAcciones == 1) {
+            moghera.getNivel().reproducirSonido("src/Assets/audio/audioEstadosMoghera/mogheraAtacando.wav");
+
             switch (moghera.getDireccion()){
                 case 'r' -> {
                     moghera.getNivel().getCreadorDeEntidad().createEntity('l', moghera.getPosition().getFirst()+ConstantesVista.TAMANIO_TILES/2 , moghera.getPosition().getSecond()+ConstantesVista.TAMANIO_TILES/2 + 35 , moghera.getDireccion());

@@ -3,6 +3,8 @@ package Sonido;
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
+import javax.sound.sampled.FloatControl;
+
 import java.io.File;
 //import javax.sound.sampled.FloatControl;
 
@@ -29,32 +31,31 @@ public class ReproductorDeSonido {
     }
 
     public void reproducir(){
-        // System.out.println(clip);
-        // if(clip!= null){
-        //     clip.setFramePosition(0);
-        //     clip.start();
-        // }
+        if(clip!= null){
+            clip.setFramePosition(0);
+            clip.start();
+        }
     }
 
     public void detener(){
-        // if(clip != null&& clip.isRunning()){
-        //     clip.stop();
-        //     clip=null;
-        // }
+        if(clip != null&& clip.isRunning()){
+            clip.stop();
+            clip=null;
+        }
     }
 
     public void reproducirEnBucle() {
-        // if (clip != null) {
-        //     clip.loop(Clip.LOOP_CONTINUOUSLY);
-        // }
+        if (clip != null) {
+            clip.loop(Clip.LOOP_CONTINUOUSLY);
+        }
     }
 
-    // public void setVolumen(float volumen) { // valor entre 0.0 y 1.0
-    //     if (clip != null) {
-    //         FloatControl control = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
-    //         float dB = (float) (Math.log(volumen == 0 ? 0.0001 : volumen) / Math.log(10) * 20);
-    //         control.setValue(dB);
-    //     }
-    // }
+    public void setVolumen(float volumen) { // valor entre 0.0 y 1.0
+        if (clip != null) {
+            FloatControl control = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
+            float dB = (float) (Math.log(volumen == 0 ? 0.0001 : volumen) / Math.log(10) * 20);
+            control.setValue(dB);
+        }
+    }
 }
 
