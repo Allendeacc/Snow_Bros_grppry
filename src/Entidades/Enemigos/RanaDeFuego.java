@@ -13,12 +13,7 @@ import Entidades.Skin;
 import Juego.ConstantesJuego;
 import Juego.Nivel.ConstanteEntidades;
 import Juego.Nivel.Nivel;
-import States.EstadoEnemigos.EstadoRanaDeFuego.EstadoRanaDeFuego;
-import States.EstadoEnemigos.EstadoRanaDeFuego.EstadoRanaDeFuegoCongelado;
-import States.EstadoEnemigos.EstadoRanaDeFuego.EstadoRanaDeFuegoEstatica;
-import States.EstadoEnemigos.EstadoRanaDeFuego.EstadoRanaDeFuegoMuriendo;
-import States.EstadoEnemigos.EstadoRanaDeFuego.EstadoRanaDeFuegoSemiCongelada;
-import States.EstadoEnemigos.EstadosDemonioRojo.EstadoDemonioEscalando;
+import States.EstadoEnemigos.EstadoRanaDeFuego.*;
 import Visitor.MovibleColisionante;
 
 public class RanaDeFuego extends EnemigoCongelable{
