@@ -1,5 +1,7 @@
 package Entidades.Proyectiles;
 
+import java.util.random.RandomGenerator;
+
 import Entidades.Skin;
 import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
@@ -20,14 +22,23 @@ public class Bomba extends Proyectil{
 
     public void moverse(){
         nivel.chequearColisiones(this);
-        int nuevaX;
+        int nuevaX = 0;
         int nuevaY;
-        if (direccion == 'r'){
-            nuevaX = (int) (xyposition.getFirst() + velocidadActual.getFirst());
-            nuevaY= (int) (xyposition.getSecond()+ velocidadActual.getSecond());
-        } else {
-            nuevaX = (int) (xyposition.getFirst() - velocidadActual.getFirst());
-            nuevaY= (int) (xyposition.getSecond()+ velocidadActual.getSecond());
+        if (direccion == 'u'){
+            nuevaY= (int) (xyposition.getSecond() + velocidadActual.getSecond());
+            int numeroRandom = RandomGenerator.getDefault().nextInt(2); 
+            switch(numeroRandom) {
+                case 0: {nuevaX = (int) (xyposition.getFirst() + velocidadActual.getFirst());; break;}
+                case 1: {nuevaX = (int) (xyposition.getFirst() - velocidadActual.getFirst());; break;}
+            }
+        }
+        else {
+            int numeroRandom = RandomGenerator.getDefault().nextInt(2); 
+            switch(numeroRandom) {
+                case 0: {nuevaX = (int) (xyposition.getFirst() + velocidadActual.getFirst());; break;}
+                case 1: {nuevaX = (int) (xyposition.getFirst() - velocidadActual.getFirst());; break;}
+            }
+            nuevaY= (int) (xyposition.getSecond() - velocidadActual.getSecond());
         }
         
         xyposition.setFirst(nuevaX);
