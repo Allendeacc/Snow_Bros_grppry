@@ -14,7 +14,6 @@ public class EstadoBroMuriendo extends EstadoBro{
     public EstadoBroMuriendo(Bro bro) {
         super(bro);
         contadorDeFramesTranscurridos = 0;
-        reproductorDeSonidoBro.cargarSonido("src/Assets/audio/audioEstadosBro/broMuriendo.wav");
     }
 
     public String getClaveState() {
@@ -25,9 +24,7 @@ public class EstadoBroMuriendo extends EstadoBro{
         //TODO: chequear si funciona 
         contadorDeFramesTranscurridos++;
         if(contadorDeFramesTranscurridos==1){
-            reproductorDeSonidoBro.detener();
-            System.out.println("hola");//no llega nunca ta raro creo q cambia de estado muy rapido
-            reproductorDeSonidoBro.reproducir();
+            bro.getNivel().reproducirSonido("src/Assets/audio/audioEstadosBro/broMuriendo.wav");
         }
         if (contadorDeFramesTranscurridos==duracionEnFramesDeLaAnimacion){
             bro.setEstado(new EstadoBroApareciendo(bro));

@@ -1,6 +1,5 @@
 package States.EstadoBro;
 
-import java.util.Set;
 
 import Entidades.Bro.Bro;
 import Grafica.ConstantesVista;
@@ -14,8 +13,6 @@ public class EstadoBroApareciendo extends EstadoBro{
     public EstadoBroApareciendo(Bro bro) {
         super(bro);
         contadorDeFramesTranscurridos = 0;
-        reproductorDeSonidoBro.detener();
-        reproductorDeSonidoBro.cargarSonido("src/Assets/audio/audioEstadosBro/broApareciendo.wav");
     }
 
     public String getClaveState() {
@@ -27,7 +24,8 @@ public class EstadoBroApareciendo extends EstadoBro{
         contadorDeFramesTranscurridos++;
         //probando
         if(contadorDeFramesTranscurridos==1){
-            reproductorDeSonidoBro.reproducir();
+            bro.getNivel().reproducirSonido("src/Assets/audio/audioEstadosBro/broApareciendo.wav");
+
         }
         bro.volverAlCheckpoint();
         if (contadorDeFramesTranscurridos==duracionEnFramesDeLaAnimacion){
