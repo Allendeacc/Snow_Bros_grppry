@@ -36,6 +36,8 @@ public class Bro extends Entidad implements MovibleColisionante {
     protected Pair<Integer,Integer> velocidadActual;
     protected Pair<Integer,Integer> checkpoint;
 
+    private EstadoBro estadoActual;
+
     private Set<Character> teclasPresionadas;
     private Set<Character> teclasUnicas;
 
@@ -77,7 +79,7 @@ public class Bro extends Entidad implements MovibleColisionante {
     }
 
     public void accionar(){ 
-        ((EstadoBro) estadoActual).accionar();
+        estadoActual.accionar();
     }
 
     public void moverAIzquierda(){
@@ -316,6 +318,10 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     public boolean getTocandoEscalera() {
         return tocandoEscalera;
+    }
+
+    public void setEstado(EstadoBro estadoActual){
+        this.estadoActual = estadoActual;
     }
 
 }

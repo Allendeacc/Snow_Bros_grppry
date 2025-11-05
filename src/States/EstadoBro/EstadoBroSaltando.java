@@ -9,7 +9,6 @@ public class EstadoBroSaltando extends EstadoBro{
     private boolean primero;
     public EstadoBroSaltando(Bro bro) {
         super(bro);
-        //reproductorDeSonidoBro.cargarSonido("src/Assets/audio/audioEstadosBro/broSaltando.wav");
         primero=true;
     }
 
@@ -35,7 +34,6 @@ public class EstadoBroSaltando extends EstadoBro{
         }
 
         if(primero){
-            //reproductorDeSonidoBro.reproducir();
             bro.getNivel().reproducirSonido("src/Assets/audio/audioEstadosBro/broSaltando.wav");
             primero=false;
         }

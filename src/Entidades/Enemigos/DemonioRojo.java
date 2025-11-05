@@ -13,6 +13,7 @@ import Juego.ConstantesJuego;
 import Juego.Nivel.ConstanteEntidades;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigos.EstadosDemonioRojo.EstadoDemonioCongelado;
+import States.EstadoEnemigos.EstadosDemonioRojo.EstadoDemonioEscalando;
 import States.EstadoEnemigos.EstadosDemonioRojo.EstadoDemonioEstatico;
 import States.EstadoEnemigos.EstadosDemonioRojo.EstadoDemonioMuriendo;
 import States.EstadoEnemigos.EstadosDemonioRojo.EstadoDemonioSemiCongelado;
@@ -21,11 +22,13 @@ import Visitor.MovibleColisionante;
 
 public class DemonioRojo extends EnemigoCongelable {
 
+    private boolean tocandoEscalera;
     private EstadosDemonio estadoActual;
     
     public DemonioRojo(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
         estadoActual = new EstadoDemonioEstatico(this);
+        tocandoEscalera = false;
     }
 
     public void accionar() {
@@ -44,10 +47,11 @@ public class DemonioRojo extends EnemigoCongelable {
      }
 
     public void aplicarGravedad() {
-        if(!tocandoPiso){
+        if(!tocandoPiso && !tocandoEscalera){
             velocidadActual.setSecond(velocidadActual.getSecond() - ConstantesJuego.GRAVEDAD);
             xyposition.setSecond(xyposition.getSecond() + velocidadActual.getSecond());
-        } 
+        }
+        tocandoEscalera = false;
         nivel.chequearColisiones(this);
     }
     
@@ -144,12 +148,12 @@ public class DemonioRojo extends EnemigoCongelable {
 
  
     public void visitEscalera(Escalera escalera) {
-        // TODO
         int numeroAleatorio = (int) (Math.random() * 2) + 1;
-        if(numeroAleatorio==1){
-            //TODO subirEscalera();
+        if(numeroAleatorio == 1){
+            tocandoEscalera = true;
+            setEstado(new EstadoDemonioEscalando(this));
         }
-    } 
+    }
 
     public void visitPared(Pared pared) {
         if(nivelDeCongelamiento == 0){
