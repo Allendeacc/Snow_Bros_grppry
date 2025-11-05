@@ -9,24 +9,11 @@ public class ModoClasico extends ModoDeJuego{
     }
 
     @Override
-    public void seGano() {
-        hiloJugador.destruir();
-        nivelActual.destruirHilos();
-        juego.limpiarPantallaNivel();
-        juego.mostrarSeGano();
-    }
-
-    public void sePerdio() {
-        hiloJugador.destruir();
-        nivelActual.destruirHilos();
-        juego.limpiarPantallaNivel();
-        juego.mostrarSePerdio();  
-    }
-
     public void noQuedanEnemigosVivos() {
         nivelActual.siguientePiso();
     }
-
+    
+    @Override
     public void actualizarModoDeJuego(char tipoNotificacion){
         if(tipoNotificacion!='v' && tipoNotificacion!='z') return;
         

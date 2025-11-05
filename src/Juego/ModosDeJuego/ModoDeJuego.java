@@ -2,6 +2,7 @@ package Juego.ModosDeJuego;
 
 import Entidades.Bro.Bro;
 import Entidades.Entidad;
+import Grafica.ConstantesVista;
 import Hilos.HiloJugador;
 import Juego.*;
 import Juego.Nivel.Nivel;
@@ -66,9 +67,19 @@ public abstract class ModoDeJuego{
 
     public abstract void actualizarModoDeJuego(char tipoNotificacion);
 
-    public abstract void seGano();
+    public void seGano(){
+        hiloJugador.destruir();
+        nivelActual.destruirHilos();
+        juego.limpiarPantallaNivel();
+        juego.mostrarSeGano();
+    }
 
-    public abstract void sePerdio();
+    public void sePerdio(){
+        hiloJugador.destruir();
+        nivelActual.destruirHilos();
+        juego.limpiarPantallaNivel();
+        juego.mostrarSePerdio();  
+    }
 
     public abstract void noQuedanEnemigosVivos();
 
@@ -78,6 +89,14 @@ public abstract class ModoDeJuego{
 
     public void detenerSonido(){
         juego.detenerSonido();
+    }
+
+    public void ejecutarEvento(){
+        nivelActual.getCreadorDeEntidad().createEntity('c', ConstantesVista.PANEL_ANCHO/2-ConstantesVista.TAMANIO_TILES, ConstantesVista.PANEL_ALTO, 'l');
+    }
+
+    public int getCuentaRegresivaEvento(){
+        return ConstantesJuego.TIEMPO_HASTA_CALABAZA;
     }
 
 }
