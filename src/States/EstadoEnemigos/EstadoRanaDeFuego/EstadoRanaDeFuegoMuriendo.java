@@ -12,9 +12,8 @@ public class EstadoRanaDeFuegoMuriendo extends EstadoRanaDeFuego{
         ranaDeFuego.eliminarse();
     }
 
-    public void actualizarEstado() {}
-
-    public String getClaveState() {
-        return "dying";
+    public void actualizarEstado() {
+        //TODO: poner skin
     }
+
 }

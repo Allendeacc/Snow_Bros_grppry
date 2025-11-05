@@ -11,17 +11,16 @@ public class EstadoCalabazaEstatico extends EstadoCalabaza{
     public EstadoCalabazaEstatico(Calabaza calabaza){
         super(calabaza);
     }
-    
-    @Override
+
     public void accionar() {
         contadorAcciones++;
         if (contadorAcciones >= INTERVALO_CAMBIO_ESTADO) {
             actualizarEstado();
         }
     }
-    
-    @Override
+
     public void actualizarEstado(){
+        calabaza.getSkin().setTexturas("static_"+(calabaza.getDireccion() == 'r' ? "right" : "left")+".png");
         if(!calabaza.getEstadoInterrumpido()){
             int r = RandomGenerator.getDefault().nextInt(4);
             switch (r){
@@ -32,10 +31,5 @@ public class EstadoCalabazaEstatico extends EstadoCalabaza{
         else {
             calabaza.setEstado(new EstadoCalabazaAturdido(calabaza));
         }
-    }
-    
-    @Override
-    public String getClaveState() {
-        return "static";
     }
 }

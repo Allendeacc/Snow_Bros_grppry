@@ -14,6 +14,7 @@ public class EstadoMogheraEstatico extends EstadoMoghera{
     }
 
     public void accionar() {
+        moghera.getSkin().setTexturas("static_"+(moghera.getDireccion() == 'r' ? "right" : "left")+".png");
         contadorAcciones++;
         if (contadorAcciones>=INTERVALO_CAMBIO_ESTADO || moghera.getEstadoInterrumpido()){
             actualizarEstado();
@@ -29,9 +30,5 @@ public class EstadoMogheraEstatico extends EstadoMoghera{
                 case 2 -> {moghera.setEstado(new EstadoMogheraSaltando(moghera));}
             }
         } else moghera.setEstado(new EstadoMogheraMuriendo(moghera));
-    }
-        
-    public String getClaveState() {
-        return "static";
     }
 }

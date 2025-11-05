@@ -9,6 +9,7 @@ public class ParedDestructible extends Obstaculo {
     public ParedDestructible(int x, int y, Skin skin, Nivel nivel, char direccion){
         super(x, y, skin, nivel, direccion);
         vida=2; 
+        skin.setTexturas("static.png");
     }
 
     public void restarVida(){ //TODO tiene que morir cdo impacta con un enemigo bola de nieve

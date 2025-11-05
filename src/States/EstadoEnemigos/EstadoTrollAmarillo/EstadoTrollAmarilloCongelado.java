@@ -14,6 +14,7 @@ public class EstadoTrollAmarilloCongelado extends EstadoTrollAmarillo {
     }
 
     public void accionar() {
+        trollAmarillo.getSkin().setTexturas("congelado3.png");
         contadorAcciones++;
         if(trollAmarillo.getVelocidad().getFirst() == 0 && contadorAcciones >= INTERVALO_CAMBIO_ESTADO){
             trollAmarillo.descongelarse();
@@ -31,10 +32,5 @@ public class EstadoTrollAmarilloCongelado extends EstadoTrollAmarillo {
         if(trollAmarillo.getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
             trollAmarillo.setEstado(new EstadoTrollAmarilloSemiCongelado(trollAmarillo));
         }
-    }
-
-    @Override
-    public String getClaveState() {
-        return "frozen";
     }
 }

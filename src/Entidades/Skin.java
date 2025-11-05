@@ -1,19 +1,20 @@
 package Entidades;
-
-import java.util.HashMap;
-
 public class Skin {
-    private HashMap<String,String> texturas;
+    private String dominio;         // Direccion absoluta del dominio en el arbol de archivos
+    private String entidad;         // Directorio de la entidad
+    private String texturaActual;   // Direccion relativa al dominio de la textura actual
 
-    public Skin(){
-        texturas = new HashMap<>();
+    public Skin(String dominio, String entidad){
+        this.dominio = dominio;
+        this.entidad = entidad;
+        texturaActual = "";
     }
 
-    public void setTexturas(String accion, String spriteDeAccion){
-        texturas.put(accion, spriteDeAccion);
+    public void setTexturas(String textura){
+        texturaActual = textura;
     }
 
-    public String getTexturas(String accion){
-        return texturas.get(accion);
+    public String getTexturaActual(){
+        return dominio+entidad+texturaActual;
     }
 }

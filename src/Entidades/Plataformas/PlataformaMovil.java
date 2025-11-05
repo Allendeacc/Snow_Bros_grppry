@@ -4,6 +4,8 @@ import Entidades.*;
 import Entidades.BolaDeNieve.BolaDeNieve;
 import Entidades.Bro.Bro;
 import Entidades.Enemigos.Enemigo;
+import Entidades.Enemigos.EnemigoCongelable;
+import Entidades.Enemigos.EnemigoNoCongelable;
 import Entidades.Obstaculos.Escalera;
 import Entidades.Obstaculos.Pared;
 import Entidades.Obstaculos.ParedDestructible;
@@ -22,6 +24,7 @@ public class PlataformaMovil extends Plataforma implements MovibleColisionante {
     public PlataformaMovil(int x, int y, Skin skin, Nivel nivel){
         super(x,y,skin,nivel);
         velocidad = new Pair<>(1,1);
+        skin.setTexturas("static.png");
     }
 
     public void accept(MovibleColisionante colisionante) {
@@ -99,5 +102,17 @@ public class PlataformaMovil extends Plataforma implements MovibleColisionante {
     @Override
     public void aplicarGravedad() {
         //no aplica
+    }
+
+    @Override
+    public void visitEnemigoCongelable(EnemigoCongelable enemigo) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'visitEnemigoCongelable'");
+    }
+
+    @Override
+    public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'visitEnemigoNoCongelable'");
     }
 }

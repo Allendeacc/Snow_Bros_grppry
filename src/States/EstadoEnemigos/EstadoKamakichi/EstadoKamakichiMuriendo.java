@@ -12,6 +12,7 @@ public class EstadoKamakichiMuriendo extends EstadoKamakichi{
     }
 
     public void accionar() {
+        kamakichi.getSkin().setTexturas("attacking.png");
         contadorAcciones++;
         if (contadorAcciones>=INTERVALO_CAMBIO_ESTADO){
             kamakichi.eliminarse();
@@ -19,9 +20,5 @@ public class EstadoKamakichiMuriendo extends EstadoKamakichi{
     }
 
     public void actualizarEstado(){}
-    
-    //TODO: sacar los getClavesState
-    public String getClaveState() {
-        return "dying";
-    }
+
 }

@@ -9,15 +9,12 @@ public class EstadoBroSaltando extends EstadoBro{
     private boolean primero;
     public EstadoBroSaltando(Bro bro) {
         super(bro);
-        reproductorDeSonidoBro.cargarSonido("src/Assets/audio/audioEstadosBro/broSaltando.wav");
+        //reproductorDeSonidoBro.cargarSonido("src/Assets/audio/audioEstadosBro/broSaltando.wav");
         primero=true;
     }
 
-    public String getClaveState() {
-        return "jumping";
-    }
-
     public void accionar() {
+        bro.getSkin().setTexturas("jumping_"+(bro.getDireccion()=='r'? "right" : "left")+".gif");
 
         bro.aplicarGravedad();
 

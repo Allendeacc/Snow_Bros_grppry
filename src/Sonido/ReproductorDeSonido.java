@@ -29,24 +29,24 @@ public class ReproductorDeSonido {
     }
 
     public void reproducir(){
-        System.out.println(clip);
-        if(clip!= null){
-            clip.setFramePosition(0);
-            clip.start();
-        }
+        // System.out.println(clip);
+        // if(clip!= null){
+        //     clip.setFramePosition(0);
+        //     clip.start();
+        // }
     }
 
     public void detener(){
-        if(clip != null&& clip.isRunning()){
-            clip.stop();
-            clip=null;
-        }
+        // if(clip != null&& clip.isRunning()){
+        //     clip.stop();
+        //     clip=null;
+        // }
     }
 
     public void reproducirEnBucle() {
-        if (clip != null) {
-            clip.loop(Clip.LOOP_CONTINUOUSLY);
-        }
+        // if (clip != null) {
+        //     clip.loop(Clip.LOOP_CONTINUOUSLY);
+        // }
     }
 
     // public void setVolumen(float volumen) { // valor entre 0.0 y 1.0

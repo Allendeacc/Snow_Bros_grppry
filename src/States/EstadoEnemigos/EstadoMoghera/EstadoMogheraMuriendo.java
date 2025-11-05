@@ -12,6 +12,7 @@ public class EstadoMogheraMuriendo extends EstadoMoghera{
     }
 
     public void accionar() {
+        moghera.getSkin().setTexturas("dying_"+(moghera.getDireccion() == 'r' ? "right" : "left")+".gif");
         contadorAcciones++;
         if (contadorAcciones>=INTERVALO_CAMBIO_ESTADO){
             moghera.eliminarse();
@@ -20,10 +21,5 @@ public class EstadoMogheraMuriendo extends EstadoMoghera{
 
     public void actualizarEstado(){
         
-    }
-    
-    //TODO: sacar los getClavesState
-    public String getClaveState() {
-        return "dying";
     }
 }

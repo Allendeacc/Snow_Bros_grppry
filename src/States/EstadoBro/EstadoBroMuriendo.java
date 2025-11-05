@@ -17,11 +17,8 @@ public class EstadoBroMuriendo extends EstadoBro{
         reproductorDeSonidoBro.cargarSonido("src/Assets/audio/audioEstadosBro/broMuriendo.wav");
     }
 
-    public String getClaveState() {
-        return "dying";
-    }
-
     public void accionar() {
+        bro.getSkin().setTexturas("dying_"+(bro.getDireccion()=='r'? "right" : "left")+".gif");
         //TODO: chequear si funciona 
         contadorDeFramesTranscurridos++;
         if(contadorDeFramesTranscurridos==1){

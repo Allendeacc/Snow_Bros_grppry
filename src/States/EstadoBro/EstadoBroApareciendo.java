@@ -18,11 +18,9 @@ public class EstadoBroApareciendo extends EstadoBro{
         reproductorDeSonidoBro.cargarSonido("src/Assets/audio/audioEstadosBro/broApareciendo.wav");
     }
 
-    public String getClaveState() {
-        return "spawning";
-    }
-
     public void accionar() {
+        bro.getSkin().setTexturas("spawning_"+(bro.getDireccion()=='r'? "right" : "left")+".gif");
+
         // TODO: chequear que funcione
         contadorDeFramesTranscurridos++;
         //probando

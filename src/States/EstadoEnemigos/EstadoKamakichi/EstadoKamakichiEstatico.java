@@ -21,6 +21,7 @@ public class EstadoKamakichiEstatico extends EstadoKamakichi{
     }
 
     public void actualizarEstado(){
+        kamakichi.getSkin().setTexturas("static.png");
         if(!kamakichi.getEstadoInterrumpido()){
             int r = RandomGenerator.getDefault().nextInt(2);
             switch (r){
@@ -30,9 +31,5 @@ public class EstadoKamakichiEstatico extends EstadoKamakichi{
         } else {
             kamakichi.setEstado(new EstadoKamakichiMuriendo(kamakichi));
         }
-    }
-        
-    public String getClaveState() {
-        return "static";
     }
 }

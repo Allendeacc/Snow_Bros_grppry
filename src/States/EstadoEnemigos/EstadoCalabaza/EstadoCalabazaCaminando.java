@@ -10,8 +10,8 @@ public class EstadoCalabazaCaminando extends EstadoCalabaza{
         super(calabaza);
     }
     
-    @Override
     public void accionar(){
+        calabaza.getSkin().setTexturas("walking_"+(calabaza.getDireccion() == 'r' ? "right" : "left")+".gif");
         contadorAcciones++;
         if(contadorAcciones==1){
             calabaza.elegirDireccion();
@@ -26,13 +26,7 @@ public class EstadoCalabazaCaminando extends EstadoCalabaza{
             actualizarEstado();
         }
     }
-    
-    @Override
-    public String getClaveState() {
-        return "walking";
-    }
-    
-    @Override
+
     public void actualizarEstado(){
         if(!calabaza.getEstadoInterrumpido() && calabaza.getTocandoPiso()){
             calabaza.setEstado(new EstadoCalabazaEstatico(calabaza));

@@ -9,12 +9,9 @@ public class EstadoDemonioMuriendo extends EstadosDemonio{
     }
 
     public void accionar() {
+        //TODO: hacer animacion de muerte :P
         demonio.eliminarse();
     }
 
     public void actualizarEstado() {}
-
-    public String getClaveState() {
-        return "dying";
-    }
 }

@@ -12,6 +12,7 @@ public class EstadoDemonioCaminando extends EstadosDemonio {
     }
 
     public void accionar(){
+        demonio.getSkin().setTexturas("walking_"+(demonio.getDireccion() == 'r'? "right" : "left")+".gif");
         contadorAcciones++;
         if(contadorAcciones==1){
             demonio.elegirDireccion();
@@ -38,10 +39,5 @@ public class EstadoDemonioCaminando extends EstadosDemonio {
             demonio.setEstado(new EstadoDemonioCayendo(demonio));
         }
     }
-
-    public String getClaveState() {
-        return "walking";
-    }
-    
 }
 

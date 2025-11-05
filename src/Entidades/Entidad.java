@@ -4,7 +4,6 @@ import Grafica.ConstantesVista;
 import Juego.Nivel.Nivel;
 import Observers.ObserverEntidad;
 import States.EstadoEntidad;
-import States.EstadoEstatico;
 import Utilities.Pair;
 import Visitor.Colisionable;
 
@@ -26,7 +25,6 @@ public abstract class Entidad implements Colisionable {
         direccion = 'l';
 
         hitbox = new int[] {ConstantesVista.TAMANIO_TILES, ConstantesVista.TAMANIO_TILES};
-        estadoActual = new EstadoEstatico(this);
     }
 
     public Pair<Integer,Integer> getPosition() {
@@ -84,10 +82,6 @@ public abstract class Entidad implements Colisionable {
 
     public void setEstado(EstadoEntidad estado){
         estadoActual = estado;
-    }
-
-    public String getClaveEstado(){
-        return estadoActual.getClaveState();
     }
 
     public Nivel getNivel(){

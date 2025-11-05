@@ -14,6 +14,7 @@ public class EstadoTrollAmarilloEstatico extends EstadoTrollAmarillo{
     }
 
     public void accionar() {
+        trollAmarillo.getSkin().setTexturas("static_"+(trollAmarillo.getDireccion() == 'r' ? "right" : "left")+".png");
         contadorAcciones++;
         if (contadorAcciones >= INTERVALO_CAMBIO_ESTADO) {
             cambiarEstado();
@@ -31,9 +32,5 @@ public class EstadoTrollAmarilloEstatico extends EstadoTrollAmarillo{
         else {
             trollAmarillo.setEstado(new EstadoTrollAmarilloSemiCongelado(trollAmarillo));
         }
-    }
-
-    public String getClaveState() {
-        return "static";
     }
 }

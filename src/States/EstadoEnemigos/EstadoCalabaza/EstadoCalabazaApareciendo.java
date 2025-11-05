@@ -10,22 +10,17 @@ public class EstadoCalabazaApareciendo extends EstadoCalabaza{
         super(calabaza);
     }
 
-    @Override
     public void accionar() {
+        calabaza.getSkin().setTexturas("spawning_"+(calabaza.getDireccion() == 'r' ? "right" : "left")+".gif");
+        
         contadorAcciones++;
         if(contadorAcciones >= INTERVALO_CAMBIO_ESTADO){
             actualizarEstado();
         }
     }
     
-    @Override
     public void actualizarEstado() {
         calabaza.setEstado(new EstadoCalabazaEstatico(calabaza));
         calabaza.setVelocidad(2, 0);
-    }
-    
-    @Override
-    public String getClaveState() {
-        return "spawning";
     }
 }

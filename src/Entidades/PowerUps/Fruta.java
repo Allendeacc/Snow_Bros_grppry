@@ -7,6 +7,7 @@ import Visitor.MovibleColisionante;
 public class Fruta extends PowerUp {
     public Fruta(int x, int y, Skin skin, Nivel nivel){
         super(x,y,skin,nivel);
+        skin.setTexturas("fruta.png");
     }
     
     public void aplicarEfecto() {
@@ -18,4 +19,7 @@ public class Fruta extends PowerUp {
         colisionante.visitPowerUp(this);
     }
 
+    public void hintVisual(){
+        skin.setTexturas("fruta_despawneando.gif");
+    }
 }

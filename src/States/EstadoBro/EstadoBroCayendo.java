@@ -12,11 +12,10 @@ public class EstadoBroCayendo extends EstadoBro{
         super(bro);
     }
 
-    public String getClaveState() {
-        return "falling";
-    }
-
     public void accionar() {
+        bro.getSkin().setTexturas("falling_"+(bro.getDireccion()=='r'? "right" : "left")+".png");
+        
+
         bro.aplicarGravedad();
 
         if (bro.getTeclasPresionadas().contains(ConstantesTeclado.IZQUIERDA)) bro.moverAIzquierda();
