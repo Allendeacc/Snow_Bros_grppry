@@ -29,10 +29,10 @@ public class CreadorEntidades {
 
     public Entidad createEntity(char entidad, int x, int y, char direccion) {
         Entidad entidadCreada = null;
-        if (entidad != ConstanteEntidades.moghera || entidad != ConstanteEntidades.kamakichi) {x = centrarX(x); y = centrarY(y);}
+        if (entidad != ConstantesEntidades.moghera || entidad != ConstantesEntidades.kamakichi) {x = centrarX(x); y = centrarY(y);}
 
         switch (entidad) {
-            case ConstanteEntidades.bro:{
+            case ConstantesEntidades.bro:{
                 Bro bro = new Bro(x,y,skinFactory.crearSkinBro(),nivel); 
                 entidadCreada = bro;
                 nivel.agregarEntidad(entidadCreada, siguienteID);
@@ -43,7 +43,7 @@ public class CreadorEntidades {
                 break;
             }
 
-            case ConstanteEntidades.bolaDeNieve:{
+            case ConstantesEntidades.bolaDeNieve:{
                 BolaDeNieve bolaDeNieve = new BolaDeNieve(x,y,skinFactory.crearSkinBolaDeNieve(),nivel,direccion);
                 entidadCreada = bolaDeNieve;
                 nivel.agregarEntidad(entidadCreada, siguienteID);
@@ -51,7 +51,7 @@ public class CreadorEntidades {
                 break;
             }
 
-            case ConstanteEntidades.demonioRojo:{
+            case ConstantesEntidades.demonioRojo:{
                 DemonioRojo demonioRojo = new DemonioRojo(x,y,skinFactory.crearSkinDemonioRojo(),nivel);
                 entidadCreada = demonioRojo;
                 nivel.agregarEntidad(entidadCreada, siguienteID);
@@ -61,7 +61,7 @@ public class CreadorEntidades {
                 break;
             }
 
-            case ConstanteEntidades.trollAmarillo:{
+            case ConstantesEntidades.trollAmarillo:{
                 TrollAmarillo trollAmarillo = new TrollAmarillo(x,y,skinFactory.crearSkinTrollAmarillo(),nivel);
                 entidadCreada = trollAmarillo;
                 nivel.agregarEntidad(entidadCreada, siguienteID);
@@ -71,7 +71,7 @@ public class CreadorEntidades {
                 break;
             } 
             
-            case ConstanteEntidades.kamakichi:{
+            case ConstantesEntidades.kamakichi:{
                 Kamakichi kamakichi = new Kamakichi(centrarXJefe(x),centrarYJefe(y),skinFactory.crearSkinKamakichi(),nivel);
                 entidadCreada = kamakichi;
                 nivel.agregarEntidad(entidadCreada, siguienteID);
@@ -85,7 +85,7 @@ public class CreadorEntidades {
                 break;
             }
 
-            case ConstanteEntidades.moghera:{
+            case ConstantesEntidades.moghera:{
                 Moghera moghera = new Moghera(centrarXJefe(x),centrarYJefe(y),skinFactory.crearSkinMoghera(),nivel);
                 entidadCreada = moghera;
                 nivel.agregarEntidad(entidadCreada, siguienteID);
@@ -97,7 +97,7 @@ public class CreadorEntidades {
                 break;
             }
 
-            case ConstanteEntidades.ranaDeFuego:{
+            case ConstantesEntidades.ranaDeFuego:{
                 RanaDeFuego ranaDeFuego = new RanaDeFuego(x,y,skinFactory.crearSkinRanaDeFuego(),nivel);
                 entidadCreada = ranaDeFuego;
                 nivel.agregarEntidad(entidadCreada, siguienteID);
@@ -107,7 +107,7 @@ public class CreadorEntidades {
                 break;
             }
 
-            case ConstanteEntidades.fantasma:{
+            case ConstantesEntidades.fantasma:{
                 Fantasma fantasma = new Fantasma(x,y,skinFactory.crearSkinFantasma(),nivel, direccion);
                 entidadCreada = fantasma;
                 nivel.agregarEntidad(entidadCreada, siguienteID);
@@ -116,7 +116,7 @@ public class CreadorEntidades {
                 break;
             }
 
-            case ConstanteEntidades.calabaza:{
+            case ConstantesEntidades.calabaza:{
                 Calabaza calabaza = new Calabaza(x,y,skinFactory.crearSkinCalabaza(),nivel);
                 entidadCreada = calabaza;
                 nivel.agregarEntidad(entidadCreada, siguienteID);
@@ -125,42 +125,42 @@ public class CreadorEntidades {
                 break;
             }
             
-            case ConstanteEntidades.trampa:{
+            case ConstantesEntidades.trampa:{
                 Trampa trampa = new Trampa(x,y,skinFactory.crearSkinTrampa(),nivel,direccion); 
                 entidadCreada = trampa;
                 nivel.agregarEntidad(entidadCreada, siguienteID);
                 break;
             }
 
-            case ConstanteEntidades.pared:{
+            case ConstantesEntidades.pared:{
                 Pared pared = new Pared(x,y,skinFactory.crearSkinPared(),nivel, direccion);
                 entidadCreada = pared;
                 nivel.agregarEntidad(entidadCreada, siguienteID);
                 break;
             }
 
-            case ConstanteEntidades.paredDestructible:{
+            case ConstantesEntidades.paredDestructible:{
                 ParedDestructible paredDestructible = new ParedDestructible(x,y,skinFactory.crearSkinParedDestructible(),nivel, direccion); 
                 entidadCreada = paredDestructible;
                 nivel.agregarEntidad(entidadCreada, siguienteID);
                 break;
             }
 
-            case ConstanteEntidades.escalera:{
+            case ConstantesEntidades.escalera:{
                 Escalera escalera = new Escalera(x,y,skinFactory.crearSkinEscalera(),nivel, direccion); 
                 entidadCreada = escalera;
                 nivel.agregarEntidad(entidadCreada, siguienteID);
                 break;
             }
 
-            case ConstanteEntidades.sueloResbaladizo:{
+            case ConstantesEntidades.sueloResbaladizo:{
                 SueloResbaladizo sueloResbaladizo = new SueloResbaladizo(x,y,skinFactory.crearSkinSueloResbaladizo(),nivel, direccion); 
                 entidadCreada = sueloResbaladizo;
                 nivel.agregarEntidad(entidadCreada, siguienteID);
                 break;
             }
 
-            case ConstanteEntidades.pocionAzul:{
+            case ConstantesEntidades.pocionAzul:{
                 PocionAzul pocionAzul = new PocionAzul(x,y,skinFactory.crearSkinPocionAzul(),nivel); 
                 entidadCreada = pocionAzul;
                 nivel.agregarEntidad(entidadCreada, siguienteID);
@@ -168,7 +168,7 @@ public class CreadorEntidades {
                 break;
             }
 
-            case ConstanteEntidades.pocionRoja:{
+            case ConstantesEntidades.pocionRoja:{
                 PocionRoja pocionRoja = new PocionRoja(x,y,skinFactory.crearSkinPocionRoja(),nivel); 
                 entidadCreada = pocionRoja;
                 nivel.agregarEntidad(entidadCreada, siguienteID);
@@ -176,7 +176,7 @@ public class CreadorEntidades {
                 break;
             }
 
-            case ConstanteEntidades.pocionVerde:{
+            case ConstantesEntidades.pocionVerde:{
                 PocionVerde pocionVerde = new PocionVerde(x,y,skinFactory.crearSkinPocionVerde(),nivel); 
                 entidadCreada = pocionVerde;
                 nivel.agregarEntidad(entidadCreada, siguienteID);
@@ -184,7 +184,7 @@ public class CreadorEntidades {
                 break;
             }
 
-            case ConstanteEntidades.fruta:{
+            case ConstantesEntidades.fruta:{
                 Fruta fruta = new Fruta(x,y,skinFactory.crearSkinFruta(),nivel); 
                 entidadCreada = fruta;
                 nivel.agregarEntidad(entidadCreada, siguienteID);
@@ -192,7 +192,7 @@ public class CreadorEntidades {
                 break;
             }
 
-            case ConstanteEntidades.vidaExtra:{
+            case ConstantesEntidades.vidaExtra:{
                 VidaExtra vidaExtra = new VidaExtra(x,y,skinFactory.crearSkinVidaExtra(),nivel); 
                 entidadCreada = vidaExtra;
                 nivel.agregarEntidad(entidadCreada, siguienteID);
@@ -200,21 +200,21 @@ public class CreadorEntidades {
                 break;
             }
 
-            case ConstanteEntidades.plataformaQuebradiza:{
+            case ConstantesEntidades.plataformaQuebradiza:{
                 PlataformaQuebradiza plataformaQuebradiza = new PlataformaQuebradiza(x,y,skinFactory.crearSkinPlataformaQuebradiza(),nivel);
                 entidadCreada = plataformaQuebradiza;
                 nivel.agregarEntidad(entidadCreada, siguienteID); 
                 break;
             }
 
-            case ConstanteEntidades.plataformaEstatica:{
+            case ConstantesEntidades.plataformaEstatica:{
                 PlataformaEstatica plataformaEstatica = new PlataformaEstatica(x,y,skinFactory.crearSkinPlataformaEstatica(),nivel);
                 entidadCreada = plataformaEstatica;
                 nivel.agregarEntidad(entidadCreada, siguienteID); 
                 break;
             }
 
-            case ConstanteEntidades.plataformaMovil:{
+            case ConstantesEntidades.plataformaMovil:{
                 PlataformaMovil plataformaMovil = new PlataformaMovil(x,y,skinFactory.crearSkinPlataformaMovible(),nivel);
                 entidadCreada = plataformaMovil;
                 nivel.agregarEntidad(entidadCreada, siguienteID); 
@@ -222,7 +222,7 @@ public class CreadorEntidades {
                 break;
             }
 
-            case ConstanteEntidades.bolaDeFuego:{
+            case ConstantesEntidades.bolaDeFuego:{
                 BolaDeFuego bolaDeFuego = new BolaDeFuego(x,y,skinFactory.crearSkinBolaDeFuego(),nivel,direccion);
                 entidadCreada = bolaDeFuego;
                 nivel.agregarEntidad(entidadCreada, siguienteID);
@@ -230,7 +230,7 @@ public class CreadorEntidades {
                 break;
             }
 
-            case ConstanteEntidades.llamarada:{
+            case ConstantesEntidades.llamarada:{
                 Llamarada llamarada = new Llamarada(x,y,skinFactory.crearSkinLlamarada(),nivel,direccion); 
                 entidadCreada = llamarada;
                 nivel.agregarEntidad(entidadCreada, siguienteID);
@@ -238,7 +238,7 @@ public class CreadorEntidades {
                 break;
             }
 
-            case ConstanteEntidades.bomba:{
+            case ConstantesEntidades.bomba:{
                 Bomba bomba = new Bomba(x,y,skinFactory.crearSkinBomba(),nivel,direccion);
                 entidadCreada = bomba;
                 nivel.agregarEntidad(entidadCreada, siguienteID); 

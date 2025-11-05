@@ -1,6 +1,5 @@
 package Observers;
 
-import Juego.ModosDeJuego.ModoDeJuego;
 import Juego.ModosDeJuego.ModoSupervivencia;
 
 public class ObserverPuntaje implements Observer{

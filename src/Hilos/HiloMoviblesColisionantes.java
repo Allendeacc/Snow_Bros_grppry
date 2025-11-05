@@ -7,8 +7,6 @@ import Visitor.MovibleColisionante;
 import java.util.ArrayList;
 import java.util.Collection;
 
-import Entidades.Entidad;
-
 public class HiloMoviblesColisionantes extends Hilo{
     
     private Nivel nivel;
@@ -28,10 +26,10 @@ public class HiloMoviblesColisionantes extends Hilo{
         while(!destruir){
             Collection<MovibleColisionante> movibles = new ArrayList<>(nivel.getMovibleColisionantes().values());
             for (MovibleColisionante movibleColisionante : movibles){
-                if(!nivel.getEnemigos().containsKey((movibleColisionante.getID())) && movibleColisionante!=nivel.getBro() && !durmiendo){
+                if(!nivel.getEnemigos().containsKey(movibleColisionante.getID()) && movibleColisionante!=nivel.getBro() && !durmiendo){
                     movibleColisionante.accionar();
                     movibleColisionante.aplicarGravedad();
-                } else if (nivel.getEnemigos().containsKey((movibleColisionante.getID())) && !enemigosDurmiendo){
+                } else if (nivel.getEnemigos().containsKey(movibleColisionante.getID()) && !enemigosDurmiendo){
                     movibleColisionante.accionar();
                 }
             }

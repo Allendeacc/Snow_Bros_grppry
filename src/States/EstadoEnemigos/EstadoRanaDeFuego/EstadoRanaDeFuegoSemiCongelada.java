@@ -26,7 +26,7 @@ public class EstadoRanaDeFuegoSemiCongelada extends EstadoRanaDeFuego{
         }
         else{
             ranaDeFuego.setEstado(new EstadoRanaDeFuegoEstatico(ranaDeFuego));
-            ranaDeFuego.setVelocidad(2, 0);
+            ranaDeFuego.resetarVelocidad();
         }
     }  
 }

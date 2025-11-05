@@ -26,7 +26,7 @@ public class EstadoDemonioSemiCongelado extends EstadoDemonio{
         }
         else{
             demonio.setEstado(new EstadoDemonioEstatico(demonio));
-            demonio.setVelocidad(2, 0);
+            demonio.resetarVelocidad();
         }
     }
 }

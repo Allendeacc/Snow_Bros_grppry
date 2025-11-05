@@ -52,12 +52,12 @@ public class ReproductorDeSonido {
         }
     }
 
-    public void setVolumen(float volumen) { // valor entre 0.0 y 1.0
-        if (clip != null) {
-            FloatControl control = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
-            float dB = (float) (Math.log(volumen == 0 ? 0.0001 : volumen) / Math.log(10) * 20);
-            control.setValue(dB);
-        }
-    }
+    // public void setVolumen(float volumen) { // valor entre 0.0 y 1.0
+    //     if (clip != null) {
+    //         FloatControl control = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
+    //         float dB = (float) (Math.log(volumen == 0 ? 0.0001 : volumen) / Math.log(10) * 20);
+    //         control.setValue(dB);
+    //     }
+    // }
 }
 

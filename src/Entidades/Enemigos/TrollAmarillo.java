@@ -15,7 +15,7 @@ import Entidades.Plataformas.PlataformaQuebradiza;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
 import Juego.ConstantesJuego;
-import Juego.Nivel.ConstanteEntidades;
+import Juego.Nivel.ConstantesEntidades;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigos.EstadoTrollAmarillo.*;
 import Visitor.MovibleColisionante;
@@ -114,7 +114,16 @@ public class TrollAmarillo extends EnemigoCongelable{
         
     }
 
-    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {}
+    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {
+        int yPlataforma = plataformaQuebradiza.getPosition().getSecond();
+        
+        // Si viene cayendo y su base cruza la plataforma
+        if (velocidadActual.getSecond() < 0 && xyposition.getSecond() > yPlataforma+plataformaQuebradiza.getHitBox()[1]*2/3) {
+            xyposition.setSecond(yPlataforma + plataformaQuebradiza.getHitBox()[1]/2 + hitbox[1]/2);
+            velocidadActual.setSecond(0);
+            tocandoPiso = true;
+        }
+    }
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
         bolaDeNieve.eliminarse();
@@ -139,7 +148,7 @@ public class TrollAmarillo extends EnemigoCongelable{
         // Si el enemigo visita al bro, es porque esta congelado
         if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && puedeGolpear){
             this.setDireccion(bro.getDireccion());
-            this.setVelocidad(ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_X,0);
+            this.setVelocidad(ConstantesJuego.VELOCIDAD_BOLA_NIEVE_X,0);
         }
         else if(nivelDeCongelamiento<=0){
             bro.restarVida();
@@ -181,6 +190,10 @@ public class TrollAmarillo extends EnemigoCongelable{
         else if(nivelDeCongelamiento == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
             setEstado(new EstadoTrollAmarilloMuriendo(this));
         }
+    }
+
+    public void resetarVelocidad(){
+        setVelocidad(2, 0);
     }
 
 }

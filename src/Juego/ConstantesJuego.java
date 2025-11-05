@@ -13,4 +13,6 @@ public class ConstantesJuego {
     public final static int ALTURA_SALTO = 10;
     public final static int TIEMPO_EN_EL_QUE_LOS_ENEMIGOS_NO_PEGAN = 1;
     public final static int PISO_JEFE = 10;
+    public static final int VELOCIDAD_BOLA_NIEVE_X = 8; //enemigo convertido en bola de nieve
+    public static final int VELOCIDAD_BOLA_NIEVE_Y = 2;
 }

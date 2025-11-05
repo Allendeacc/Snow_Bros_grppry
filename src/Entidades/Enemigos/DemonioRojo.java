@@ -11,7 +11,7 @@ import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
 import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
-import Juego.Nivel.ConstanteEntidades;
+import Juego.Nivel.ConstantesEntidades;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigos.EstadosDemonioRojo.*;
 import Visitor.MovibleColisionante;
@@ -55,7 +55,9 @@ public class DemonioRojo extends EnemigoCongelable {
     
     public void saltar(){}
 
-    public void resetarVelocidad(){}
+    public void resetarVelocidad(){
+        setVelocidad(2, 0);
+    }
     
     public void accept(MovibleColisionante colisionante) {
         colisionante.visitEnemigoCongelable(this);
@@ -104,7 +106,16 @@ public class DemonioRojo extends EnemigoCongelable {
         
     }
 
-    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) { }
+    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {
+        int yPlataforma = plataformaQuebradiza.getPosition().getSecond();
+        
+        // Si viene cayendo y su base cruza la plataforma
+        if (velocidadActual.getSecond() < 0 && xyposition.getSecond() > yPlataforma+plataformaQuebradiza.getHitBox()[1]*2/3) {
+            xyposition.setSecond(yPlataforma + plataformaQuebradiza.getHitBox()[1]/2 + hitbox[1]/2);
+            velocidadActual.setSecond(0);
+            tocandoPiso = true;
+        }
+     }
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
         bolaDeNieve.eliminarse();
@@ -127,7 +138,7 @@ public class DemonioRojo extends EnemigoCongelable {
         // Si el enemigo visita al bro, es porque esta congelado
         if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && puedeGolpear){
             this.setDireccion(bro.getDireccion());
-            this.setVelocidad(ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_X, 0);
+            this.setVelocidad(ConstantesJuego.VELOCIDAD_BOLA_NIEVE_X, 0);
             //accionar();
         }
         else if(nivelDeCongelamiento<=0){

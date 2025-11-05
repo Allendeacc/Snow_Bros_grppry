@@ -3,7 +3,6 @@ package States.EstadoEnemigos.EstadoTrollAmarillo;
 import Entidades.Enemigos.TrollAmarillo;
 import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
-import Juego.Nivel.ConstanteEntidades;
 
 public class EstadoTrollAmarilloCongelado extends EstadoTrollAmarillo {
 
@@ -20,7 +19,7 @@ public class EstadoTrollAmarilloCongelado extends EstadoTrollAmarillo {
             trollAmarillo.descongelarse();
             actualizarEstado();
         }
-        else if (trollAmarillo.getVelocidad().getFirst() == ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_X){
+        else if (trollAmarillo.getVelocidad().getFirst() == ConstantesJuego.VELOCIDAD_BOLA_NIEVE_X){
             // Aplico logica de movimiento si es que tiene velocidad seteada
             switch(trollAmarillo.getDireccion()){
                 case 'l' -> {trollAmarillo.getPosition().setFirst(trollAmarillo.getPosition().getFirst() - trollAmarillo.getVelocidad().getFirst());}

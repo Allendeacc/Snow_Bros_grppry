@@ -20,7 +20,7 @@ public class ModoSupervivencia extends ModoDeJuego{
 
         switch (numeroRandom) {
             case 0 -> {
-                //nivelActual.getCreadorDeEntidad().createEntity('a', ConstantesVista.TAMANIO_TILES*4, ConstantesVista.TAMANIO_TILES*4, direccion)
+                //nivelActual.getCreadorDeEntidad().createEntity('a', ConstantesVista.TAMANIO_TILES*4, ConstantesVista.TAMANIO_TILES*4, 'l')
             }
             case 1 -> {
             
