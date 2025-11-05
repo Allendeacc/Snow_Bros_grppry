@@ -83,18 +83,21 @@ public class RanaDeFuego extends EnemigoCongelable{
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) { }
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
-        estadoInterrumpido = true;
-        setVelocidad(0, 0);
         bolaDeNieve.eliminarse();
-        if(nivelDeCongelamiento<ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
-            nivelDeCongelamiento++;
+        if (puedeGolpear){
+            estadoInterrumpido = true;
+            setVelocidad(0, 0);
+            
+            if(nivelDeCongelamiento<ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+                nivelDeCongelamiento++;
+            }
+            if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+                setEstado(new EstadoRanaDeFuegoCongelado(this));          
+            } else {
+                setEstado(new EstadoRanaDeFuegoSemiCongelada(this));
+            }
+            observer.actualizar();
         }
-        if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
-            setEstado(new EstadoRanaDeFuegoCongelado(this));          
-        } else {
-            setEstado(new EstadoRanaDeFuegoSemiCongelada(this));
-        }
-        observer.actualizar();
     }
 
     public void visitBro(Bro bro) {

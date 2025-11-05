@@ -9,6 +9,7 @@ import Entidades.Obstaculos.*;
 import Entidades.Plataformas.*;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
+import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
 import Juego.Nivel.ConstanteEntidades;
 import Juego.Nivel.Nivel;
@@ -24,10 +25,12 @@ public class DemonioRojo extends EnemigoCongelable {
         super(x, y, skin, nivel);
         estadoActual = new EstadoDemonioApareciendo(this);
         tocandoEscalera = false;
+        hitbox = new int[]{6*ConstantesVista.TAMANIO_TILES/8,ConstantesVista.TAMANIO_TILES};
     }
 
     public void accionar() {
         tocandoPiso = false;
+        tocandoEscalera = false;
         aplicarGravedad();
         estadoActual.accionar();
         observer.actualizar();
@@ -104,18 +107,20 @@ public class DemonioRojo extends EnemigoCongelable {
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) { }
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
-        estadoInterrumpido = true;
-        setVelocidad(0, 0);
         bolaDeNieve.eliminarse();
-        if(nivelDeCongelamiento<ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
-            nivelDeCongelamiento++;
+        if (puedeGolpear){
+            estadoInterrumpido = true;
+            setVelocidad(0, 0);
+            if(nivelDeCongelamiento<ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+                nivelDeCongelamiento++;
+            }
+            if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+                setEstado(new EstadoDemonioCongelado(this));          
+            } else {
+                setEstado(new EstadoDemonioSemiCongelado(this));
+            }
+            observer.actualizar();
         }
-        if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
-            setEstado(new EstadoDemonioCongelado(this));          
-        } else {
-            setEstado(new EstadoDemonioSemiCongelado(this));
-        }
-        observer.actualizar();
     }
 
     public void visitBro(Bro bro) {
@@ -143,7 +148,7 @@ public class DemonioRojo extends EnemigoCongelable {
 
  
     public void visitEscalera(Escalera escalera) {
-        if(tocandoPiso && nivelDeCongelamiento == 0){
+        if((tocandoPiso || tocandoEscalera) && nivelDeCongelamiento == 0){
             int numeroAleatorio = (int) (Math.random() * 2) + 1;
             if(numeroAleatorio == 1){
                 tocandoEscalera = true;

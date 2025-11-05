@@ -76,6 +76,10 @@ public class Nivel {
         synchronized(lock){
             enemigos.remove(enemigo.getID());
             enemigosMatables.remove(enemigo.getID());
+            Pair<Integer,Integer> posicion = enemigo.getPosition().clonePair();
+            posicion.setFirst(posicion.getFirst()+enemigo.getHitBox()[0]/2);
+            posicion.setSecond(posicion.getSecond()+enemigo.getHitBox()[1]/2);
+            spawnearPowerUp(posicion);
             lock.notifyAll();
         }
         if(enemigosMatables.isEmpty()){
@@ -180,12 +184,18 @@ public class Nivel {
         return creadorEntidades;
     }
 
-    public Pair<Integer, Integer> calcularSpawnDePowerUp(){
-        // TODO: armar o bien un algoritmo de spawn random o que lo releve de piso
-        int spawnX = 0;
-        int spawnY = 0;
-        Pair<Integer, Integer> spawn = new Pair<>(spawnX, spawnY);
-        return spawn;
+    public void spawnearPowerUp(Pair<Integer,Integer> posicion){
+        char powerUp = '0';
+        switch ((int)(Math.random()*10)) {
+            case 0 -> powerUp = ConstanteEntidades.fruta;
+            case 1 -> powerUp = ConstanteEntidades.vidaExtra;
+            case 2 -> powerUp = ConstanteEntidades.pocionAzul;
+            case 3 -> powerUp = ConstanteEntidades.pocionRoja;
+            case 4 -> powerUp = ConstanteEntidades.pocionVerde;
+        }
+        if (powerUp!='0'){
+            creadorEntidades.createEntity(powerUp, posicion.getFirst(), posicion.getSecond(), 'l');
+        }
     }
 
     public void chequearColisiones(Entidad colisionante){

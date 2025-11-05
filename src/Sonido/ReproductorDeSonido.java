@@ -34,6 +34,7 @@ public class ReproductorDeSonido {
         if(clip!= null){
             clip.setFramePosition(0);
             clip.start();
+            clip.stop();
         }
     }
 
@@ -47,6 +48,7 @@ public class ReproductorDeSonido {
     public void reproducirEnBucle() {
         if (clip != null) {
             clip.loop(Clip.LOOP_CONTINUOUSLY);
+            clip.stop();
         }
     }
 
