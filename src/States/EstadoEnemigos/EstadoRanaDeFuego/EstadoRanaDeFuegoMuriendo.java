@@ -10,7 +10,7 @@ public class EstadoRanaDeFuegoMuriendo extends EstadoRanaDeFuego{
 
     public void accionar() {
         ranaDeFuego.eliminarse();
-        ranaDeFuego.getNivel().agregarPuntaje(100);
+        ranaDeFuego.getNivel().agregarPuntaje(300);
     }
 
     public void actualizarEstado() {

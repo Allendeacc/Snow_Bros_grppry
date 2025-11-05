@@ -11,7 +11,7 @@ public class EstadoDemonioMuriendo extends EstadoDemonio{
     public void accionar() {
         //TODO: hacer animacion de muerte :P
         demonio.eliminarse();
-        demonio.getNivel().agregarPuntaje(100);
+        demonio.getNivel().agregarPuntaje(300);
     }
 
     public void actualizarEstado() {}

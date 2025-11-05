@@ -10,6 +10,7 @@ public class EstadoRanaDeFuegoCongelado extends EstadoRanaDeFuego{
 
     public EstadoRanaDeFuegoCongelado(RanaDeFuego ranaDeFuego){
         super(ranaDeFuego);
+        ranaDeFuego.getNivel().agregarPuntaje(150);
     }
 
     public void accionar() {

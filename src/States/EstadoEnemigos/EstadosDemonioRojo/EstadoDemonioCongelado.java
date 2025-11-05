@@ -12,6 +12,7 @@ public class EstadoDemonioCongelado extends EstadoDemonio{
     public EstadoDemonioCongelado(DemonioRojo demonio){
         super(demonio);
         contadorRebotes=0;
+        demonio.getNivel().agregarPuntaje(150);
     }
 
     public void accionar() {

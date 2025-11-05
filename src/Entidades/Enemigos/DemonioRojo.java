@@ -11,7 +11,6 @@ import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
 import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
-import Juego.Nivel.ConstantesEntidades;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigos.EstadosDemonioRojo.*;
 import Visitor.MovibleColisionante;

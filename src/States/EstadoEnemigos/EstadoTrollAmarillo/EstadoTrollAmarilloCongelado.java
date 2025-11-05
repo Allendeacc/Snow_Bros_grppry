@@ -10,6 +10,7 @@ public class EstadoTrollAmarilloCongelado extends EstadoTrollAmarillo {
 
     public EstadoTrollAmarilloCongelado(TrollAmarillo trollAmarillo){
         super(trollAmarillo);
+        trollAmarillo.getNivel().agregarPuntaje(150);
     }
 
     public void accionar() {
