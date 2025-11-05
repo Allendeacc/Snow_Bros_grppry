@@ -7,6 +7,8 @@ import Juego.Nivel.Nivel;
 import Observers.Observer;
 import Observers.ObserverEntidad;
 import Observers.ObserverTiempo;
+import Sonido.ReproductorDeSonido;
+
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.FontFormatException;
@@ -27,6 +29,7 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
     private PanelPantallaElegirNivelYModoJuego panelElegirNivelYModoJuego;
     private PanelVista panelActual;
     private int nivelActual;
+    private ReproductorDeSonido reproductorDeSonidoDeFondo;
 
     private ControladorJuego juego;
 
@@ -37,6 +40,7 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
         panelPantallaGameOver = new PanelPantallaGameOver(this);
         panelElegirNivelYModoJuego = new PanelPantallaElegirNivelYModoJuego(this);
         panelActual = panelPrincipal;
+        reproductorDeSonidoDeFondo= new ReproductorDeSonido();
         
         configurarVentana();
         registrarOyenteVentana();
@@ -153,12 +157,16 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
     }
 
     public void mostrarPantallaElegirNivelYModoJuego(){
+
         panelActual = panelElegirNivelYModoJuego;
         ventana.setContentPane(panelElegirNivelYModoJuego);
+        
         refrescar();
     }
     
     public void mostrarPantallaPrincipal(){
+        reproductorDeSonidoDeFondo.cargarSonido("src/Assets/audio/trackInicio.wav");
+        reproductorDeSonidoDeFondo.reproducirEnBucle();
         panelActual = panelPrincipal;
         ventana.setContentPane(panelPrincipal);
         refrescar();
@@ -171,6 +179,10 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
     }
 
     public void mostrarPantallaNivel(){
+        reproductorDeSonidoDeFondo.detener();
+        reproductorDeSonidoDeFondo.cargarSonido("src/Assets/audio/trackJuego.wav");
+        reproductorDeSonidoDeFondo.reproducirEnBucle();
+
         panelNivel.reiniciarPiso();
         panelActual = panelNivel;
         ventana.setContentPane(panelNivel);
@@ -178,6 +190,15 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
     }
 
     public void mostrarPantallaGameOver(boolean gano){
+        reproductorDeSonidoDeFondo.detener();
+        if(!gano){
+            reproductorDeSonidoDeFondo.cargarSonido("src/Assets/audio/trackGameOver.wav");
+        }
+        else{
+            reproductorDeSonidoDeFondo.cargarSonido("src/Assets/audio/trackGano.wav");
+        }
+        reproductorDeSonidoDeFondo.reproducir();
+        
 
         panelActual = panelPantallaGameOver;
         panelPantallaGameOver.displayCondition(gano);
