@@ -56,12 +56,12 @@ public class Alternative1SkinFactory implements SkinFactory{
     // Jefes
 
     public Skin crearSkinMoghera() {
-        Skin res = new Skin(raiz, "moghera/");
+        Skin res = new Skin(raiz, "moghera_giganteNoble/");
         return res;
     }
 
     public Skin crearSkinKamakichi() {
-        Skin res = new Skin(raiz, "kamakichi/");
+        Skin res = new Skin(raiz, "kamakichi_horno/");
         return res;
     }
 
