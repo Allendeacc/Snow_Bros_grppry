@@ -126,7 +126,7 @@ public class Moghera extends Jefe{
         estadoActual = estadoMoghera;
     }
 
-    public void descongelarse() {
+    public void descongelarse() {   
         //TODO
     }
 
@@ -135,6 +135,7 @@ public class Moghera extends Jefe{
         nivel.eliminarMovibleColisionante(this);
         nivel.eliminarEntidad(this);
         observer.eliminarse();
+        nivel.agregarPuntaje(300);
     }
 
     public void visitEnemigoCongelable(EnemigoCongelable enemigo) {

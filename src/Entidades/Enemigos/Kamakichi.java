@@ -112,5 +112,6 @@ public class Kamakichi extends Jefe {
         nivel.eliminarMovibleColisionante(this);
         nivel.eliminarEntidad(this);
         observer.eliminarse();
+        nivel.agregarPuntaje(300);
     }
 }
