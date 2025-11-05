@@ -26,20 +26,15 @@ public class Bomba extends Proyectil{
         int nuevaX = 0;
         int nuevaY;
         if (direccion == 'u'){
-            nuevaY= (int) (xyposition.getSecond() + velocidadActual.getSecond());
-            int numeroRandom = RandomGenerator.getDefault().nextInt(2); 
-            switch(numeroRandom) {
-                case 0: {nuevaX = (int) (xyposition.getFirst() + velocidadActual.getFirst());; break;}
-                case 1: {nuevaX = (int) (xyposition.getFirst() - velocidadActual.getFirst());; break;}
-            }
+            nuevaY= xyposition.getSecond() + velocidadActual.getSecond();
         }
         else {
-            int numeroRandom = RandomGenerator.getDefault().nextInt(2); 
-            switch(numeroRandom) {
-                case 0: {nuevaX = (int) (xyposition.getFirst() + velocidadActual.getFirst());; break;}
-                case 1: {nuevaX = (int) (xyposition.getFirst() - velocidadActual.getFirst());; break;}
-            }
-            nuevaY= (int) (xyposition.getSecond() - velocidadActual.getSecond());
+            nuevaY=xyposition.getSecond() - velocidadActual.getSecond();
+        }
+        int numeroRandom = RandomGenerator.getDefault().nextInt(2); 
+        switch(numeroRandom) {
+            case 0: {nuevaX = xyposition.getFirst() + velocidadActual.getFirst(); break;}
+            case 1: {nuevaX = xyposition.getFirst() - velocidadActual.getFirst(); break;}
         }
         
         xyposition.setFirst(nuevaX);
