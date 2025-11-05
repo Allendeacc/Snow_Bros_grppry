@@ -15,7 +15,6 @@ import Juego.ModosDeJuego.ModoDeJuego;
 import Juego.SistemaDeColisiones;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -39,9 +38,8 @@ public class Nivel {
     private int nroDeNivel;
 
     private HiloTiempo hiloTiempo;
-    private int tiempoRestante;
-    private int cuentaRegresivaCalabaza;
-    private boolean estaCalabazaPresente;
+    private int cuentaRegresivaEvento;
+    private boolean eventoPresente;
 
     private final Object lock = new Object();
 
@@ -145,7 +143,7 @@ public class Nivel {
             destruirHilosCambioDePiso();    
         }
         
-        cuentaRegresivaCalabaza = ConstantesJuego.TIEMPO_HASTA_CALABAZA;
+        cuentaRegresivaEvento = modoDeJuego.getCuentaRegresivaEvento();
         restaurarSistemasPiso();
         char[][] mapaPisoActual = pisos[indicePiso].getMapa();
         for (int i = 0; i < mapaPisoActual.length; i++){
@@ -261,7 +259,7 @@ public class Nivel {
         sisColisiones = new SistemaDeColisiones(this);
 
         creadorEntidades.resetearSiguienteID();
-        estaCalabazaPresente = false;
+        eventoPresente = false;
     }
 
     public void destruirHilos(){
@@ -293,15 +291,15 @@ public class Nivel {
             moviblesColisionantes.remove(id);
         }
 
-        cuentaRegresivaCalabaza = ConstantesJuego.TIEMPO_HASTA_CALABAZA;
-        estaCalabazaPresente = false;
+        cuentaRegresivaEvento = modoDeJuego.getCuentaRegresivaEvento();
+        eventoPresente = false;
     }
 
-    public void restarCuentaRegresivaCalabaza(){
-        cuentaRegresivaCalabaza--;
-        if(cuentaRegresivaCalabaza<=0 && !estaCalabazaPresente){
-            creadorEntidades.createEntity('c', ConstantesVista.PANEL_ANCHO/2, ConstantesVista.PANEL_ALTO, 'l');
-            estaCalabazaPresente = true;
+    public void restarcuentaRegresivaEvento(){
+        cuentaRegresivaEvento--;
+        if(cuentaRegresivaEvento<=0 && !eventoPresente){
+            modoDeJuego.ejecutarEvento();
+            eventoPresente = true;
         }
     }
 

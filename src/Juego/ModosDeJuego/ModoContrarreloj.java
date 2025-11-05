@@ -9,30 +9,13 @@ public class ModoContrarreloj extends ModoDeJuego{
     public ModoContrarreloj(Juego juego) {
         super(juego, 2);
     }
-
+    
     @Override
-    public void seGano() {
-        hiloJugador.destruir();
-        nivelActual.destruirHilos();
-        juego.limpiarPantallaNivel();
-        juego.mostrarSeGano();
-    }
-
-    public void sePerdio() {
-        hiloJugador.destruir();
-        nivelActual.destruirHilos();
-        juego.limpiarPantallaNivel();
-        juego.mostrarSePerdio();  
-    }
-
     public void noQuedanEnemigosVivos() {
         nivelActual.siguientePiso();
     }
 
-    public ObserverTiempo registrarReloj(Nivel nivel){
-        return juego.registrarRelojInvertido(nivel);
-    }
-
+    @Override
     public void actualizarModoDeJuego(char tipoNotificacion){
         if(tipoNotificacion!='v' && tipoNotificacion!='t') return;
 
@@ -41,6 +24,11 @@ public class ModoContrarreloj extends ModoDeJuego{
         } else if(!nivelActual.quedanPisos()){
             seGano();
         }
+    }
+
+    @Override
+    public ObserverTiempo registrarReloj(Nivel nivel){
+        return juego.registrarRelojInvertido(nivel);
     }
 
 }
