@@ -20,6 +20,7 @@ import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigos.EstadoMoghera.EstadoMoghera;
 import States.EstadoEnemigos.EstadoMoghera.EstadoMogheraEstatico;
+import States.EstadoEnemigos.EstadoMoghera.EstadoMogheraMuriendo;
 
 public class Moghera extends Jefe{
     
@@ -117,7 +118,7 @@ public class Moghera extends Jefe{
 
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
         // TODO
-        plataformaMovil.visitEnemigo(this);
+        plataformaMovil.visitEnemigoCongelable(this);
         tocandoPiso = true;
     }
 
@@ -149,7 +150,12 @@ public class Moghera extends Jefe{
     }
 
     public void visitEnemigoCongelable(EnemigoCongelable enemigo) {
-
+        if(getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+            setNivelDeCongelamiento(this.getNivelDeCongelamiento() + 5);
+        }
+        else{
+            setEstado(new EstadoMogheraMuriendo(this));
+        }
     }
 
     public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo) {}

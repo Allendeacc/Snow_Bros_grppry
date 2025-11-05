@@ -12,14 +12,11 @@ import Entidades.Plataformas.PlataformaMovil;
 import Entidades.Plataformas.PlataformaQuebradiza;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
-import Grafica.ConstantesVista;
 
 import java.util.random.RandomGenerator;
 
 import Entidades.Skin;
 import Juego.Nivel.Nivel;
-import States.EstadoEnemigos.EstadoEnemigo;
-import States.EstadoEnemigos.EstadoEnemigoCaminando;
 import States.EstadoEnemigos.EstadoFantasma.EstadoFantasma;
 import States.EstadoEnemigos.EstadoFantasma.EstadoFantasmaCaminando;
 import Visitor.MovibleColisionante;

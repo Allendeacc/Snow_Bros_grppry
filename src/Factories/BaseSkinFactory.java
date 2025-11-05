@@ -144,8 +144,14 @@ public class BaseSkinFactory implements SkinFactory{
     @Override
     public Skin crearSkinKamakichi() {
         Skin res = new Skin();
-        res.setTexturas("static-l",raiz+"kamakichi/static_left.png");
-        res.setTexturas("attacking-l",raiz+"kamakichi/attacking_left.png");
+        res.setTexturas("static-u",raiz+"kamakichi/static.png");
+        res.setTexturas("static-d",raiz+"kamakichi/static.png");
+        res.setTexturas("walking-u",raiz+"kamakichi/static.png");
+        res.setTexturas("walking-d",raiz+"kamakichi/static.png");
+        res.setTexturas("attacking-u",raiz+"kamakichi/attacking.png");
+        res.setTexturas("attacking-d",raiz+"kamakichi/attacking.png");
+        res.setTexturas("dying-u",raiz+"kamakichi/attacking.png");
+        res.setTexturas("dying-d",raiz+"kamakichi/attacking.png");
         setearTexturasCongelamiento(res);
         return res;
     }
@@ -171,8 +177,8 @@ public class BaseSkinFactory implements SkinFactory{
     @Override
     public Skin crearSkinBomba() {
         Skin res = new Skin();
-        res.setTexturas("static-l",raiz+"kamakichi/static_1.png");
-        res.setTexturas("static-r",raiz+"kamakichi/static_1.png");
+        res.setTexturas("static-l",raiz+"kamakichi/static.png");
+        res.setTexturas("static-r",raiz+"kamakichi/static.png");
         res.setTexturas("dying", raiz+"bomba/explosion.png");
         return res;
     }

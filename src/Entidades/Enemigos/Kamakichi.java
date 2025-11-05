@@ -18,58 +18,34 @@ import java.util.random.RandomGenerator;
 
 import Entidades.Skin;
 import Juego.ConstantesJuego;
-import Juego.Nivel.ConstanteEntidades;
 import Juego.Nivel.Nivel;
-import States.EstadoEnemigos.*;
+import States.EstadoEnemigos.EstadoKamakichi.EstadoKamakichi;
+import States.EstadoEnemigos.EstadoKamakichi.EstadoKamakichiEstatico;
+import States.EstadoEnemigos.EstadoKamakichi.EstadoKamakichiMuriendo;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
 
 public class Kamakichi extends Jefe {
 
-    private char movimientoEnY;
-    private int vida = 50;
+    protected EstadoKamakichi estadoActual;
 
     public Kamakichi(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
-        movimientoEnY = 'u';
         velocidadActual = new Pair<Integer,Integer>(0, 2);
 
         hitbox = new int[] {ConstantesVista.TAMANIO_TILES*6, ConstantesVista.TAMANIO_TILES*3};
         tocandoPiso = true;
+        estadoActual = new EstadoKamakichiEstatico(this);
+
+        direccion = 'u';
     }
 
     public void accept(MovibleColisionante colisionante) {
-        colisionante.visitEnemigo(this);
-    }
-
-    public void moverse() {
-        switch (movimientoEnY) {
-            case 'u' -> {moverArriba();}
-            case 'd' -> {moverAbajo();}
-        }
-        elegirDireccion();
-    }
-
-    private void moverArriba(){
-        if(xyposition.getSecond() - hitbox[1]/2 > 0){
-            nivel.chequearColisiones(this);
-            xyposition.setSecond(xyposition.getSecond() - velocidadActual.getSecond());
-        } else {
-            movimientoEnY = 'd';
-        }
-    }
-
-    private void moverAbajo(){
-        if(xyposition.getSecond() + hitbox[1]/2 < ConstantesVista.PANEL_ALTO){
-            nivel.chequearColisiones(this);
-            xyposition.setSecond(xyposition.getSecond() + velocidadActual.getSecond());
-        } else {
-            movimientoEnY = 'u';
-        }
+        colisionante.visitEnemigoCongelable(this);
     }
 
     public void accionar() {
-        ((EstadoEnemigo)estadoActual).accionar();
+        estadoActual.accionar();
         observer.actualizar();
     }
     
@@ -78,29 +54,13 @@ public class Kamakichi extends Jefe {
     public void visitEnemigo(Enemigo enemigo) {}
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
-        estadoInterrumpido = true;
+        nivelDeCongelamiento++;
+        if (nivelDeCongelamiento>30) estadoInterrumpido = true;
         bolaDeNieve.eliminarse();
-        if(nivelDeCongelamiento<ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
-            nivelDeCongelamiento++;
-        }
-
-        if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
-            setEstado(new EstadoEnemigoCongelado(this));          
-        } else {
-            setEstado(new EstadoEnemigoSemiCongelado(this));
-        }
     }
 
     public void visitBro(Bro bro) {
-        // Si el enemigo visita al bro, es porque esta congelado
-        if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
-            this.setDireccion(bro.getDireccion());
-            this.setVelocidad(ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_X, ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_Y);
-            moverse();
-        }
-        else if(nivelDeCongelamiento<=0){
-            bro.restarVida();
-        }
+        bro.restarVida();
     }
 
     public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {}
@@ -110,69 +70,51 @@ public class Kamakichi extends Jefe {
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {}
     public void visitProyectil(Proyectil proyectil) {}
 
-    public void aplicarGravedad() {
-        // if(!tocandoPiso){
-        //     velocidadActual.setSecond(velocidadActual.getSecond() - ConstantesJuego.GRAVEDAD);
-        //     xyposition.setSecond(xyposition.getSecond() + velocidadActual.getSecond());
-        // } 
-        // nivel.chequearColisiones(this);
-    }
-
     public void resetarVelocidad() {}
-
-    public void actualizarEstado() {
-        if(getClaveEstado() == "static"){
-            int numeroRandom = RandomGenerator.getDefault().nextInt(2); 
-            switch (numeroRandom){
-                    case 0:{setEstado(new EstadoEnemigoCaminando(this)); break;}
-                    case 1:{setEstado(new EstadoEnemigoAtacando(this)); break;}
-                }
-        }
-        else{
-            setEstado(new EstadoEnemigoEstatico(this));
-        }
-    }
-
-    public void atacar() {
-        setEstado(new EstadoEnemigoAtacando(this));
-        observer.actualizar();
-        switch (direccion){
-            case 'r' -> {
-                nivel.getCreadorDeEntidad().createEntity('j', xyposition.getFirst()+ConstantesVista.TAMANIO_TILES/2,xyposition.getSecond()+ConstantesVista.TAMANIO_TILES/2,direccion);
-            }
-            case 'l' -> {
-                nivel.getCreadorDeEntidad().createEntity('j', xyposition.getFirst()-ConstantesVista.TAMANIO_TILES/2,xyposition.getSecond()+ConstantesVista.TAMANIO_TILES/2,direccion);
-            }
-        }
-    }
 
     public void elegirDireccion(){
         int numeroAleatorio = RandomGenerator.getDefault().nextInt(2); 
         switch(numeroAleatorio) {
-            case 0: {movimientoEnY = 'u'; break;}
-            case 1: {movimientoEnY = 'd'; break;}
+            case 0: {setDireccion('u'); break;}
+            case 1: {setDireccion('d'); break;}
         }
     }
 
-    @Override
-    public void visitPared(Pared pared) {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
+    public void visitPared(Pared pared) {}
 
-    @Override
-    public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
+    public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {}
 
-    @Override
-    public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
+    public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {}
 
-    @Override
     public void descongelarse() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'descongelarse'");
+        //todo
+    }
+
+    public void visitEnemigoCongelable(EnemigoCongelable enemigo) {
+        if(getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+            setNivelDeCongelamiento(this.getNivelDeCongelamiento() + 5);
+        }
+        else{
+            setEstado(new EstadoKamakichiMuriendo(this));
+        }
+    }
+
+    public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo) {}
+
+    public void aplicarGravedad() {}
+
+    public void setEstado(EstadoKamakichi estadoActual){
+        this.estadoActual = estadoActual;
     }
     
+    public void eliminarse(){
+        nivel.eliminarEnemigo(this);
+        nivel.eliminarMovibleColisionante(this);
+        nivel.eliminarEntidad(this);
+        observer.eliminarse();
+    }
+
+    public String getClaveEstado(){
+        return estadoActual.getClaveState();
+    }
 }
