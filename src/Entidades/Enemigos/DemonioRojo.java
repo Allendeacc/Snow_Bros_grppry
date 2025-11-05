@@ -148,10 +148,12 @@ public class DemonioRojo extends EnemigoCongelable {
 
  
     public void visitEscalera(Escalera escalera) {
-        int numeroAleatorio = (int) (Math.random() * 2) + 1;
-        if(numeroAleatorio == 1){
-            tocandoEscalera = true;
-            setEstado(new EstadoDemonioEscalando(this));
+        if(tocandoPiso && nivelDeCongelamiento == 0){
+            int numeroAleatorio = (int) (Math.random() * 2) + 1;
+            if(numeroAleatorio == 1){
+                tocandoEscalera = true;
+                setEstado(new EstadoDemonioEscalando(this));
+            }
         }
     }
 
