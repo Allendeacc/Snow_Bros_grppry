@@ -312,4 +312,12 @@ public class Nivel {
     public boolean quedanPisos(){ return pisoActual < pisos.length-1; }
 
     public ModoDeJuego getModoDeJuego(){ return modoDeJuego; } //porque se me canta y porque lo necesito para el observer
+
+    public void reproducirSonido(String ruta){
+        modoDeJuego.reproducirSonido(ruta);
+    }
+
+    public void detenerSonido(){
+        modoDeJuego.detenerSonido();
+    }
 }

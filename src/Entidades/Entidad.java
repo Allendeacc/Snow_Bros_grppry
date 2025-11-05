@@ -89,4 +89,8 @@ public abstract class Entidad implements Colisionable {
     public String getClaveEstado(){
         return estadoActual.getClaveState();
     }
+
+    public Nivel getNivel(){
+        return nivel;
+    }
 }

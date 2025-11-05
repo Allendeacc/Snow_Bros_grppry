@@ -71,4 +71,13 @@ public abstract class ModoDeJuego{
     public abstract void sePerdio();
 
     public abstract void noQuedanEnemigosVivos();
+
+    public void reproducirSonido(String ruta){
+        juego.reproducirSonido(ruta);
+    }
+
+    public void detenerSonido(){
+        juego.detenerSonido();
+    }
+
 }

@@ -20,8 +20,9 @@ public class EstadoBroAtacando extends EstadoBro {
     public void accionar() {
         bro.aplicarGravedad();
         if(primero){
-            reproductorDeSonidoBro.detener();
-            reproductorDeSonidoBro.reproducir();
+            // reproductorDeSonidoBro.detener();
+            // reproductorDeSonidoBro.reproducir();
+            bro.getNivel().reproducirSonido("src/Assets/audio/audioEstadosBro/broAtacando.wav");
             primero=false;
         }
         if (bro.getTeclasPresionadas().isEmpty()&&bro.getTocandoPiso()) bro.setEstado(new EstadoBroEstatico(bro));

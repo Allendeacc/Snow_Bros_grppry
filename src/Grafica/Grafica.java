@@ -253,4 +253,20 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
     public void setNombreJugador(String nombre){
         juego.setNombreJugador(nombre);
     }
+
+    public void reproducirEnBucle(){
+        reproductorDeSonidoDeFondo.reproducirEnBucle();
+    }
+
+    public void detener(){
+        reproductorDeSonidoDeFondo.detener();
+    }
+
+    public void reproducir(){
+        reproductorDeSonidoDeFondo.reproducir();
+    }
+
+    public void cargarSonido(String ruta){
+        reproductorDeSonidoDeFondo.cargarSonido(ruta);
+    }
 }

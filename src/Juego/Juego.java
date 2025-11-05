@@ -122,4 +122,13 @@ public class Juego implements ControladorJuego{
     public int getNroModoDeJuegoActual(){
         return modoDeJuegoActual.getNroModo();
     }
+
+    public void reproducirSonido(String ruta){
+        controladorGrafica.cargarSonido(ruta);
+        controladorGrafica.reproducir();
+    }
+
+    public void detenerSonido(){
+        controladorGrafica.detener();
+    }
 }

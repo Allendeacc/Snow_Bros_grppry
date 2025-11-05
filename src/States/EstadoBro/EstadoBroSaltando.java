@@ -38,7 +38,8 @@ public class EstadoBroSaltando extends EstadoBro{
         }
 
         if(primero){
-            reproductorDeSonidoBro.reproducir();
+            //reproductorDeSonidoBro.reproducir();
+            bro.getNivel().reproducirSonido("src/Assets/audio/audioEstadosBro/broSaltando.wav");
             primero=false;
         }
         

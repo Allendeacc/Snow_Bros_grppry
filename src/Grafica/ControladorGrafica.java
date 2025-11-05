@@ -30,4 +30,11 @@ public interface ControladorGrafica {
 
     public void limpiarPantallaNivel();
 
+    public void reproducirEnBucle();
+
+    public void detener();
+
+    public void reproducir();
+
+    public void cargarSonido(String ruta);
 }
