@@ -1,16 +1,16 @@
 package States.EstadoBro;
 
-import java.util.Set;
-
 import Entidades.Bro.Bro;
 import Grafica.ConstantesTeclado;
 import Utilities.Pair;
 
 public class EstadoBroSaltando extends EstadoBro{
     // TODO: implementar haciendo que se quede en este modo hasta que pasen tantos frames como requiere la animacion
-    
+    private boolean primero;
     public EstadoBroSaltando(Bro bro) {
         super(bro);
+        reproductorDeSonidoBro.cargarSonido("src/Assets/audio/audioEstadosBro/broSaltando.wav");
+        primero=true;
     }
 
     public String getClaveState() {
@@ -18,6 +18,7 @@ public class EstadoBroSaltando extends EstadoBro{
     }
 
     public void accionar() {
+
         bro.aplicarGravedad();
 
         if (bro.getVelocidad().getSecond()<0) {
@@ -34,6 +35,11 @@ public class EstadoBroSaltando extends EstadoBro{
         }
         if (bro.getTeclasUnicas().contains(ConstantesTeclado.ATAQUE)) {
             bro.invocar();
+        }
+
+        if(primero){
+            reproductorDeSonidoBro.reproducir();
+            primero=false;
         }
         
         Pair<Integer,Integer> nuevaPosicion = bro.getPosition();

@@ -1,6 +1,7 @@
 package States;
 
 import Entidades.Entidad;
+import Sonido.ReproductorDeSonido;
 
 public class EstadoEstatico implements EstadoEntidad{
     

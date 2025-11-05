@@ -14,6 +14,8 @@ public class EstadoBroApareciendo extends EstadoBro{
     public EstadoBroApareciendo(Bro bro) {
         super(bro);
         contadorDeFramesTranscurridos = 0;
+        reproductorDeSonidoBro.detener();
+        reproductorDeSonidoBro.cargarSonido("src/Assets/audio/audioEstadosBro/broApareciendo.wav");
     }
 
     public String getClaveState() {
@@ -23,6 +25,10 @@ public class EstadoBroApareciendo extends EstadoBro{
     public void accionar() {
         // TODO: chequear que funcione
         contadorDeFramesTranscurridos++;
+        //probando
+        if(contadorDeFramesTranscurridos==1){
+            reproductorDeSonidoBro.reproducir();
+        }
         bro.volverAlCheckpoint();
         if (contadorDeFramesTranscurridos==duracionEnFramesDeLaAnimacion){
             bro.setEstado(new EstadoBroEstatico(bro));

@@ -5,9 +5,12 @@ import Grafica.ConstantesTeclado;
 import Utilities.Pair;
 
 public class EstadoBroAtacando extends EstadoBro {
+    private boolean primero;
 
     public EstadoBroAtacando(Bro bro) {
         super(bro);
+        reproductorDeSonidoBro.cargarSonido("src/Assets/audio/audioEstadosBro/broAtacando.wav");
+        primero=true;
     }
 
     public String getClaveState() {
@@ -16,7 +19,11 @@ public class EstadoBroAtacando extends EstadoBro {
 
     public void accionar() {
         bro.aplicarGravedad();
-
+        if(primero){
+            reproductorDeSonidoBro.detener();
+            reproductorDeSonidoBro.reproducir();
+            primero=false;
+        }
         if (bro.getTeclasPresionadas().isEmpty()&&bro.getTocandoPiso()) bro.setEstado(new EstadoBroEstatico(bro));
         if (bro.getTeclasPresionadas().contains(ConstantesTeclado.DERECHA) || 
             bro.getTeclasPresionadas().contains(ConstantesTeclado.IZQUIERDA)) bro.setEstado(new EstadoBroCaminando(bro));
