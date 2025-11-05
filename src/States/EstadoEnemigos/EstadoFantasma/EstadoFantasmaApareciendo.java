@@ -17,7 +17,7 @@ public class EstadoFantasmaApareciendo extends EstadoFantasma{
         
         contadorAcciones++;
         if(contadorAcciones==1){
-            fantasma.getNivel().reproducirSonido("src/Assets/audio/audioEstadosFantasma/fantasmaApareciendo.wav");
+            //fantasma.getNivel().reproducirSonido("src/Assets/audio/audioEstadosFantasma/fantasmaApareciendo.wav");
         }
         if(contadorAcciones >= INTERVALO_CAMBIO_ESTADO){
             actualizarEstado();

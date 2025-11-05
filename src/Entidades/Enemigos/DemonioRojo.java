@@ -25,12 +25,11 @@ public class DemonioRojo extends EnemigoCongelable {
         super(x, y, skin, nivel);
         estadoActual = new EstadoDemonioApareciendo(this);
         tocandoEscalera = false;
-        hitbox = new int[]{6*ConstantesVista.TAMANIO_TILES/8,ConstantesVista.TAMANIO_TILES};
+        hitbox = new int[]{6*ConstantesVista.TAMANIO_TILES/8,ConstantesVista.TAMANIO_TILES-2};
     }
 
     public void accionar() {
         tocandoPiso = false;
-        tocandoEscalera = false;
         aplicarGravedad();
         estadoActual.accionar();
         observer.actualizar();
@@ -47,10 +46,10 @@ public class DemonioRojo extends EnemigoCongelable {
     public void aplicarGravedad() {
         if(!tocandoPiso && !tocandoEscalera){
             velocidadActual.setSecond(velocidadActual.getSecond() - ConstantesJuego.GRAVEDAD);
-            xyposition.setSecond(xyposition.getSecond() + velocidadActual.getSecond());
         }
         tocandoEscalera = false;
         nivel.chequearColisiones(this);
+        xyposition.setSecond(xyposition.getSecond() + velocidadActual.getSecond());
     }
     
     public void saltar(){}
@@ -121,7 +120,7 @@ public class DemonioRojo extends EnemigoCongelable {
         bolaDeNieve.eliminarse();
         if (puedeGolpear){
             estadoInterrumpido = true;
-            setVelocidad(0, 0);
+
             if(nivelDeCongelamiento<ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
                 nivelDeCongelamiento++;
             }

@@ -6,12 +6,12 @@ import Entidades.Obstaculos.*;
 import Entidades.Plataformas.*;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
+import Grafica.ConstantesVista;
 
 import java.util.random.RandomGenerator;
 
 import Entidades.Skin;
 import Juego.ConstantesJuego;
-import Juego.Nivel.ConstantesEntidades;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigos.EstadoRanaDeFuego.*;
 import Visitor.MovibleColisionante;
@@ -25,6 +25,7 @@ public class RanaDeFuego extends EnemigoCongelable{
         super(x, y, skin, nivel);
         estadoActual = new EstadoRanaDeFuegoApareciendo(this);
         tocandoEscalera = false;
+        hitbox = new int[]{ConstantesVista.TAMANIO_TILES*2/3, ConstantesVista.TAMANIO_TILES-2};
     }
     
     public void accionar() {
@@ -37,10 +38,10 @@ public class RanaDeFuego extends EnemigoCongelable{
     public void aplicarGravedad() {
         if(!tocandoPiso && !tocandoEscalera){
             velocidadActual.setSecond(velocidadActual.getSecond() - ConstantesJuego.GRAVEDAD);
-            xyposition.setSecond(xyposition.getSecond() + velocidadActual.getSecond());
         }
         tocandoEscalera = false;
         nivel.chequearColisiones(this);
+        xyposition.setSecond(xyposition.getSecond() + velocidadActual.getSecond());
     }
     
     public void accept(MovibleColisionante colisionante) {
@@ -95,7 +96,6 @@ public class RanaDeFuego extends EnemigoCongelable{
         bolaDeNieve.eliminarse();
         if (puedeGolpear){
             estadoInterrumpido = true;
-            setVelocidad(0, 0);
             
             if(nivelDeCongelamiento<ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
                 nivelDeCongelamiento++;
@@ -134,10 +134,12 @@ public class RanaDeFuego extends EnemigoCongelable{
 
  
     public void visitEscalera(Escalera escalera) {
-        int numeroAleatorio = (int) (Math.random() * 2) + 1;
-        if(numeroAleatorio == 1){
-            tocandoEscalera = true;
-            setEstado(new EstadoRanaDeFuegoEscalando(this));
+        if((tocandoPiso || tocandoEscalera) && nivelDeCongelamiento == 0){
+            int numeroAleatorio = (int) (Math.random() * 2) + 1;
+            if(numeroAleatorio == 1){
+                tocandoEscalera = true;
+                setEstado(new EstadoRanaDeFuegoEscalando(this));
+            }
         }
     } 
 

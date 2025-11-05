@@ -27,7 +27,7 @@ public class TrollAmarillo extends EnemigoCongelable{
 
     public TrollAmarillo(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
-        hitbox = new int[]{ConstantesVista.TAMANIO_TILES*2/3, ConstantesVista.TAMANIO_TILES};
+        hitbox = new int[]{ConstantesVista.TAMANIO_TILES*2/3, ConstantesVista.TAMANIO_TILES-2};
         estadoActual = new EstadoTrollAmarilloApareciendo(this);
     }
 
@@ -53,9 +53,9 @@ public class TrollAmarillo extends EnemigoCongelable{
     public void aplicarGravedad() {
         if(!tocandoPiso){
             velocidadActual.setSecond(velocidadActual.getSecond() - ConstantesJuego.GRAVEDAD);
-            xyposition.setSecond(xyposition.getSecond() + velocidadActual.getSecond());
         }
         nivel.chequearColisiones(this);
+        xyposition.setSecond(xyposition.getSecond() + velocidadActual.getSecond());
     }
 
     public void descongelarse(){
@@ -127,9 +127,8 @@ public class TrollAmarillo extends EnemigoCongelable{
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
         bolaDeNieve.eliminarse();
-        if (puedeGolpear){
+        if (puedeGolpear ){
             estadoInterrumpido = true;
-            setVelocidad(0, 0);
             
             if(nivelDeCongelamiento<ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
                 nivelDeCongelamiento++;
@@ -166,13 +165,7 @@ public class TrollAmarillo extends EnemigoCongelable{
         }
     }
  
-    public void visitEscalera(Escalera escalera) {
-        // TODO
-        int numeroAleatorio = (int) (Math.random() * 2) + 1;
-        if(numeroAleatorio==1){
-            //TODO subirEscalera();
-        }
-    } 
+    public void visitEscalera(Escalera escalera) {} 
 
     public void visitPared(Pared pared) {
         if(nivelDeCongelamiento == 0){

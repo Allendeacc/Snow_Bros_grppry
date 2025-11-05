@@ -17,7 +17,7 @@ public class EstadoFantasmaCaminando extends EstadoFantasma{
         if(contadorAcciones==1){
             fantasma.elegirDireccion();
         }
-        if (contadorAcciones <= INTERVALO_CAMBIO_ESTADO && fantasma.getTocandoPiso() && !fantasma.getEstadoInterrumpido()){
+        if (contadorAcciones <= INTERVALO_CAMBIO_ESTADO && !fantasma.getEstadoInterrumpido()){
             switch (fantasma.getDireccion()) {
                 case 'r':{
                     moverADere();
