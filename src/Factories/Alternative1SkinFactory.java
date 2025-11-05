@@ -12,7 +12,7 @@ public class Alternative1SkinFactory implements SkinFactory{
     // Bro
 
     public Skin crearSkinBro() {
-        Skin res = new Skin(raiz,"bro/");
+        Skin res = new Skin(raiz,"bro_magoDeHielo/");
         return res;
     }
 
