@@ -91,8 +91,8 @@ public class Moghera extends Jefe{
         bolaDeNieve.eliminarse();
     }
 
-    public void visitBro(Bro bro) {
-        if(puedeGolpear){
+    public void visitBro(Bro bro) {           
+        if(puedeGolpear && nivelDeCongelamiento < 30){
             bro.restarVida();
         }
     }

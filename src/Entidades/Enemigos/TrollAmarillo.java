@@ -15,7 +15,6 @@ import Entidades.Plataformas.PlataformaQuebradiza;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
 import Juego.ConstantesJuego;
-import Juego.Nivel.ConstantesEntidades;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigos.EstadoTrollAmarillo.*;
 import Visitor.MovibleColisionante;
@@ -126,11 +125,14 @@ public class TrollAmarillo extends EnemigoCongelable{
     }
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
+        estadoInterrumpido = true;
+        setVelocidad(0, 0);
         bolaDeNieve.eliminarse();
+        
         if (puedeGolpear){
             estadoInterrumpido = true;
             setVelocidad(0, 0);
-            
+        
             if(nivelDeCongelamiento<ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
                 nivelDeCongelamiento++;
             }
@@ -195,5 +197,4 @@ public class TrollAmarillo extends EnemigoCongelable{
     public void resetarVelocidad(){
         setVelocidad(2, 0);
     }
-
 }
