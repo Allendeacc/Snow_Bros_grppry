@@ -66,7 +66,7 @@ public class Nivel {
 
     public void eliminarMovibleColisionante(MovibleColisionante movibleColisionante){
         synchronized (moviblesColisionantes) {
-            moviblesColisionantes.remove((movibleColisionante).getID());
+            moviblesColisionantes.remove(movibleColisionante.getID());
         }
     }
 
@@ -124,6 +124,8 @@ public class Nivel {
         pisoActual++;
         if (quedanPisos()){
             bro.eliminarse();
+
+            System.out.println("cambiando de piso al piso " + pisoActual);
             
             cargarPiso(pisoActual);
             
@@ -152,10 +154,6 @@ public class Nivel {
             }
         }
         modoDeJuego.iniciarHiloJugador(bro);
-
-        if(indicePiso == ConstantesJuego.PISO_JEFE){
-            eventoPresente = true;
-        }
     }
 
     private void destruirHilosCambioDePiso(){
