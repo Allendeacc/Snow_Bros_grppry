@@ -28,27 +28,27 @@ public class Alternative1SkinFactory implements SkinFactory{
     // Enemigos
 
     public Skin crearSkinDemonioRojo() {
-        Skin res = new Skin(raiz, "demonioRojo/");
+        Skin res = new Skin(raiz, "demonioRojo_caballero/");
         return res;
     }
 
     public Skin crearSkinTrollAmarillo(){
-        Skin res = new Skin(raiz, "trollAmarillo/");
+        Skin res = new Skin(raiz, "trollAmarillo_montaPuercos/");
         return res;
     }
 
     public Skin crearSkinRanaDeFuego() {
-        Skin res = new Skin(raiz, "ranaDeFuego/");
+        Skin res = new Skin(raiz, "ranaDeFuego_magoDeFuego/");
         return res;
     }
 
     public Skin crearSkinFantasma() {
-        Skin res = new Skin(raiz, "fantasma/");;
+        Skin res = new Skin(raiz, "fantasma_murcielago/");;
         return res;
     }
 
     public Skin crearSkinCalabaza() {
-        Skin res = new Skin(raiz, "calabaza/");
+        Skin res = new Skin(raiz, "calabaza_brujaNocturna/");
         return res;
     }
 
