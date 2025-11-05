@@ -20,16 +20,30 @@ public class ModoSupervivencia extends ModoDeJuego{
 
         switch (numeroRandom) {
             case 0 -> {
-                //nivelActual.getCreadorDeEntidad().createEntity('a', ConstantesVista.TAMANIO_TILES*4, ConstantesVista.TAMANIO_TILES*4, 'l')
+                nivelActual.getCreadorDeEntidad().createEntity('d', ConstantesVista.TAMANIO_TILES * 4, ConstantesVista.TAMANIO_TILES * 10, 'l');
+                nivelActual.getCreadorDeEntidad().createEntity('a', ConstantesVista.TAMANIO_TILES * 8, ConstantesVista.TAMANIO_TILES * 9, 'l');
+                nivelActual.getCreadorDeEntidad().createEntity('r', ConstantesVista.TAMANIO_TILES * 12, ConstantesVista.TAMANIO_TILES * 10, 'l');
             }
+    
             case 1 -> {
-            
+                nivelActual.getCreadorDeEntidad().createEntity('r', ConstantesVista.TAMANIO_TILES * 3, ConstantesVista.TAMANIO_TILES * 8, 'l');
+                nivelActual.getCreadorDeEntidad().createEntity('d', ConstantesVista.TAMANIO_TILES * 7, ConstantesVista.TAMANIO_TILES * 8, 'l');
+                nivelActual.getCreadorDeEntidad().createEntity('a', ConstantesVista.TAMANIO_TILES * 10, ConstantesVista.TAMANIO_TILES * 8, 'l');
+                nivelActual.getCreadorDeEntidad().createEntity('r', ConstantesVista.TAMANIO_TILES * 13, ConstantesVista.TAMANIO_TILES * 8, 'l');
             }
+    
             case 2 -> {
-            
+                nivelActual.getCreadorDeEntidad().createEntity('a', ConstantesVista.TAMANIO_TILES * 5, ConstantesVista.TAMANIO_TILES * 4, 'l');
+                nivelActual.getCreadorDeEntidad().createEntity('d', ConstantesVista.TAMANIO_TILES * 8, ConstantesVista.TAMANIO_TILES * 5, 'l');
+                nivelActual.getCreadorDeEntidad().createEntity('r', ConstantesVista.TAMANIO_TILES * 11, ConstantesVista.TAMANIO_TILES * 4, 'l');
             }
+    
             case 3 -> {
-            
+                nivelActual.getCreadorDeEntidad().createEntity('r', ConstantesVista.TAMANIO_TILES * 2, ConstantesVista.TAMANIO_TILES * 9, 'l');
+                nivelActual.getCreadorDeEntidad().createEntity('a', ConstantesVista.TAMANIO_TILES * 5, ConstantesVista.TAMANIO_TILES * 11, 'l');
+                nivelActual.getCreadorDeEntidad().createEntity('d', ConstantesVista.TAMANIO_TILES * 8, ConstantesVista.TAMANIO_TILES * 9, 'l');
+                nivelActual.getCreadorDeEntidad().createEntity('a', ConstantesVista.TAMANIO_TILES * 11, ConstantesVista.TAMANIO_TILES * 11, 'l');
+                nivelActual.getCreadorDeEntidad().createEntity('r', ConstantesVista.TAMANIO_TILES * 14, ConstantesVista.TAMANIO_TILES * 9, 'l');
             }
         }
     }
