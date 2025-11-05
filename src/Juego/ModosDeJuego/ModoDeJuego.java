@@ -34,6 +34,7 @@ public abstract class ModoDeJuego{
         nivelActual = cargNivel.cargarNivel(nroDeNivel, rutaNiveles);
         nivelActual.setModoDeJuego(this);
         nivelActual.setJugadorActual(juego.getJugadorActual());
+        juego.getJugadorActual().setObserverVida();
         return nivelActual;
     }
 
