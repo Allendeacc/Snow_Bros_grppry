@@ -7,9 +7,11 @@ import Juego.ConstantesJuego;
 public class EstadoDemonioCongelado extends EstadoDemonio{ 
     
     private static double INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS*3;
+    private int contadorRebotes;
     
     public EstadoDemonioCongelado(DemonioRojo demonio){
         super(demonio);
+        contadorRebotes=0;
     }
 
     public void accionar() {
