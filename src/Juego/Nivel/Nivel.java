@@ -184,11 +184,11 @@ public class Nivel {
     public void spawnearPowerUp(Pair<Integer,Integer> posicion){
         char powerUp = '0';
         switch ((int)(Math.random()*10)) {
-            case 0 -> powerUp = ConstanteEntidades.fruta;
-            case 1 -> powerUp = ConstanteEntidades.vidaExtra;
-            case 2 -> powerUp = ConstanteEntidades.pocionAzul;
-            case 3 -> powerUp = ConstanteEntidades.pocionRoja;
-            case 4 -> powerUp = ConstanteEntidades.pocionVerde;
+            case 0 -> powerUp = ConstantesEntidades.fruta;
+            case 1 -> powerUp = ConstantesEntidades.vidaExtra;
+            case 2 -> powerUp = ConstantesEntidades.pocionAzul;
+            case 3 -> powerUp = ConstantesEntidades.pocionRoja;
+            case 4 -> powerUp = ConstantesEntidades.pocionVerde;
         }
         if (powerUp!='0'){
             creadorEntidades.createEntity(powerUp, posicion.getFirst(), posicion.getSecond(), 'l');
