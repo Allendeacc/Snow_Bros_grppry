@@ -27,6 +27,5 @@ public class EstadoCalabazaApareciendo extends EstadoCalabaza{
     public void actualizarEstado() {
         calabaza.setPuedeGolpear(true);
         calabaza.setEstado(new EstadoCalabazaEstatico(calabaza));
-        calabaza.setVelocidad(2, 0);
     }
 }

@@ -27,6 +27,5 @@ public class EstadoKamakichiApareciendo extends EstadoKamakichi{
     public void actualizarEstado() {
         kamakichi.setPuedeGolpear(true);
         kamakichi.setEstado(new EstadoKamakichiEstatico(kamakichi));
-        kamakichi.setVelocidad(2, 0);
     }
 }

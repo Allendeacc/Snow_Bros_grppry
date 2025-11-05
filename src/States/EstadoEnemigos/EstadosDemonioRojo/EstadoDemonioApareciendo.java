@@ -24,6 +24,5 @@ public class EstadoDemonioApareciendo extends EstadoDemonio{
     public void actualizarEstado() {
         demonio.setPuedeGolpear(true);
         demonio.setEstado(new EstadoDemonioEstatico(demonio));
-        demonio.setVelocidad(2, 0);
     }
 }

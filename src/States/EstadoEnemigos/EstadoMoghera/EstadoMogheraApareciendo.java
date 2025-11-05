@@ -27,6 +27,5 @@ public class EstadoMogheraApareciendo extends EstadoMoghera{
     public void actualizarEstado() {
         moghera.setPuedeGolpear(true);
         moghera.setEstado(new EstadoMogheraEstatico(moghera));
-        moghera.setVelocidad(2, 0);
     }
 }

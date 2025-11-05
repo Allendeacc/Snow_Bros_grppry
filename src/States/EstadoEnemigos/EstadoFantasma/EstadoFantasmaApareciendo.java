@@ -24,6 +24,5 @@ public class EstadoFantasmaApareciendo extends EstadoFantasma{
     public void actualizarEstado() {
         fantasma.setPuedeGolpear(true);
         fantasma.setEstado(new EstadoFantasmaCaminando(fantasma));
-        fantasma.setVelocidad(2, 0);
     }
 }
