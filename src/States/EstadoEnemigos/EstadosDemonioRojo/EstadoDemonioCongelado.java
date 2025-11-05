@@ -3,7 +3,6 @@ package States.EstadoEnemigos.EstadosDemonioRojo;
 import Entidades.Enemigos.DemonioRojo;
 import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
-import Juego.Nivel.ConstanteEntidades;
 
 public class EstadoDemonioCongelado extends EstadoDemonio{ 
     
@@ -20,7 +19,7 @@ public class EstadoDemonioCongelado extends EstadoDemonio{
             demonio.descongelarse();
             actualizarEstado();
         }
-        else if (demonio.getVelocidad().getFirst() == ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_X){
+        else if (demonio.getVelocidad().getFirst() == ConstantesJuego.VELOCIDAD_BOLA_NIEVE_X){
             // Aplico logica de movimiento si es que tiene velocidad seteada
             switch(demonio.getDireccion()){
                 case 'l' -> {demonio.getPosition().setFirst(demonio.getPosition().getFirst() - demonio.getVelocidad().getFirst());}

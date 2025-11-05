@@ -11,7 +11,7 @@ import java.util.random.RandomGenerator;
 
 import Entidades.Skin;
 import Juego.ConstantesJuego;
-import Juego.Nivel.ConstanteEntidades;
+import Juego.Nivel.ConstantesEntidades;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigos.EstadoRanaDeFuego.*;
 import Visitor.MovibleColisionante;
@@ -101,7 +101,7 @@ public class RanaDeFuego extends EnemigoCongelable{
         // Si el enemigo visita al bro, es porque esta congelado
         if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && puedeGolpear){
             this.setDireccion(bro.getDireccion());
-            this.setVelocidad(ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_X, 0);
+            this.setVelocidad(ConstantesJuego.VELOCIDAD_BOLA_NIEVE_X, 0);
             //accionar();
         }
         else if(nivelDeCongelamiento<=0){

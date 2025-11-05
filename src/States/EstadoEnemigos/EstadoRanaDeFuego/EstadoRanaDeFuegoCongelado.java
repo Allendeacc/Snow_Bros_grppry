@@ -3,7 +3,6 @@ package States.EstadoEnemigos.EstadoRanaDeFuego;
 import Entidades.Enemigos.RanaDeFuego;
 import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
-import Juego.Nivel.ConstanteEntidades;
 
 public class EstadoRanaDeFuegoCongelado extends EstadoRanaDeFuego{
 
@@ -20,7 +19,7 @@ public class EstadoRanaDeFuegoCongelado extends EstadoRanaDeFuego{
             ranaDeFuego.descongelarse();
             actualizarEstado();
         }
-        else if (ranaDeFuego.getVelocidad().getFirst() == ConstanteEntidades.VELOCIDAD_BOLA_NIEVE_X){
+        else if (ranaDeFuego.getVelocidad().getFirst() == ConstantesJuego.VELOCIDAD_BOLA_NIEVE_X){
             // Aplico logica de movimiento si es que tiene velocidad seteada
             switch(ranaDeFuego.getDireccion()){
                 case 'l' -> {ranaDeFuego.getPosition().setFirst(ranaDeFuego.getPosition().getFirst() - ranaDeFuego.getVelocidad().getFirst());}
