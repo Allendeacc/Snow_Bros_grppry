@@ -8,13 +8,7 @@ public class EstadoTrollAmarilloMuriendo extends EstadoTrollAmarillo {
         super(trollAmarillo);
     }
 
-    @Override
     public void accionar() {
         trollAmarillo.eliminarse();
-    }
-
-    @Override
-    public String getClaveState() {
-        return "dying";
     }
 }

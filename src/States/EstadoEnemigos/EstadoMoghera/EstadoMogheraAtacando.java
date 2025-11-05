@@ -11,11 +11,8 @@ public class EstadoMogheraAtacando extends EstadoMoghera{
         super(moghera);
     }
 
-    public String getClaveState() {
-        return "attacking";
-    }
-
     public void accionar() {
+        moghera.getSkin().setTexturas("attacking_"+(moghera.getDireccion() == 'r' ? "right" : "left")+".png");
         contadorAcciones++;
         if (contadorAcciones == 1) {
             switch (moghera.getDireccion()){

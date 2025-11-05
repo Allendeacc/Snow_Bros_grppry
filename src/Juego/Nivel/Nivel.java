@@ -307,7 +307,7 @@ public class Nivel {
 
     public int getTiempoTranscurrido(){ return (int) hiloTiempo.getSegundos(); }
 
-    public boolean quedanPisos(){ return pisoActual < pisos.length-1; }
+    public boolean quedanPisos(){ return pisoActual < pisos.length; }
 
     public ModoDeJuego getModoDeJuego(){ return modoDeJuego; } //porque se me canta y porque lo necesito para el observer
 

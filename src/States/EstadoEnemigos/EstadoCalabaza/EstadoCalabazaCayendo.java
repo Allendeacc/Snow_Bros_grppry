@@ -7,14 +7,13 @@ public class EstadoCalabazaCayendo extends EstadoCalabaza{
         super(calabaza);
     }
     
-    @Override
     public void accionar() {
+        calabaza.getSkin().setTexturas("falling_"+(calabaza.getDireccion() == 'r' ? "right" : "left")+".png");
         if (calabaza.getTocandoPiso()){
             actualizarEstado();
         }
     }
     
-    @Override
     public void actualizarEstado(){
         if(!calabaza.getEstadoInterrumpido()){
             calabaza.setEstado(new EstadoCalabazaEstatico(calabaza));
@@ -22,10 +21,5 @@ public class EstadoCalabazaCayendo extends EstadoCalabaza{
         else {
             calabaza.setEstado(new EstadoCalabazaAturdido(calabaza));
         }
-    }
-    
-    @Override
-    public String getClaveState() {
-        return "falling";
     }
 }

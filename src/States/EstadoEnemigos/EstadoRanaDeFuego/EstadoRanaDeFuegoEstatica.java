@@ -21,6 +21,7 @@ public class EstadoRanaDeFuegoEstatica extends EstadoRanaDeFuego{
     }
 
     public void actualizarEstado(){
+        ranaDeFuego.getSkin().setTexturas("static_"+(ranaDeFuego.getDireccion() == 'r' ? "right" : "left")+".png");
         if(!ranaDeFuego.getEstadoInterrumpido()){
             int r = RandomGenerator.getDefault().nextInt(2);
             switch (r){
@@ -32,8 +33,4 @@ public class EstadoRanaDeFuegoEstatica extends EstadoRanaDeFuego{
             ranaDeFuego.setEstado(new EstadoRanaDeFuegoSemiCongelada(ranaDeFuego));
         }
     }
-
-    public String getClaveState() {
-        return "static";
-    }   
 }

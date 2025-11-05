@@ -10,8 +10,9 @@ public class EstadoCalabazaAtacando extends EstadoCalabaza{
         super(calabaza);
     }
     
-    @Override
     public void accionar() {
+        calabaza.getSkin().setTexturas("attacking_"+(calabaza.getDireccion() == 'r' ? "right" : "left")+".png");
+
         contadorAcciones++;
         if (contadorAcciones == 1) {
             calabaza.getNivel().reproducirSonido("src/Assets/audio/audioEstadosCalabaza/calabazaAtacando.wav");
@@ -31,8 +32,7 @@ public class EstadoCalabazaAtacando extends EstadoCalabaza{
             }
         }
     }
-    
-    @Override
+
     public void actualizarEstado(){
         if(!calabaza.getEstadoInterrumpido()){
             calabaza.setEstado(new EstadoCalabazaEstatico(calabaza));
@@ -40,10 +40,5 @@ public class EstadoCalabazaAtacando extends EstadoCalabaza{
         else {
             calabaza.setEstado(new EstadoCalabazaAturdido(calabaza));
         }
-    }
-    
-    @Override
-    public String getClaveState() {
-        return "attacking";
     }
 }

@@ -12,6 +12,7 @@ public class EstadoTrollAmarilloCaminando extends EstadoTrollAmarillo {
     }
 
     public void accionar(){
+        trollAmarillo.getSkin().setTexturas("walking_"+(trollAmarillo.getDireccion() == 'r' ? "right" : "left")+".gif");
         contadorAcciones++;
         if(contadorAcciones==1){
             trollAmarillo.elegirDireccion();
@@ -25,10 +26,6 @@ public class EstadoTrollAmarilloCaminando extends EstadoTrollAmarillo {
         else {
             actualizarEstado();
         }
-    }
-
-    public String getClaveState() {
-        return "walking";
     }
 
     public void actualizarEstado(){

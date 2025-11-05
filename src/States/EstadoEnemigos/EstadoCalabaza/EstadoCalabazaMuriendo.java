@@ -7,16 +7,11 @@ public class EstadoCalabazaMuriendo extends EstadoCalabaza{
         super(calabaza);
     }
     
-    @Override
     public void accionar() {
         calabaza.eliminarse();
     }
     
-    @Override
-    public void actualizarEstado() {}
-    
-    @Override
-    public String getClaveState() {
-        return "dying";
+    public void actualizarEstado() {
+        calabaza.getSkin().setTexturas("dying_"+(calabaza.getDireccion() == 'r' ? "right" : "left")+".gif");
     }
 }

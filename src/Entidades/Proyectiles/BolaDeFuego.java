@@ -11,6 +11,7 @@ public class BolaDeFuego extends Proyectil  {
     public BolaDeFuego(int x, int y, Skin skin, Nivel nivel, char direccion){
         super(x,y,skin,nivel,direccion);
         contadorAcciones=0;
+        skin.setTexturas("static_"+(direccion=='r'?"right":"left")+".png");
     }
 
     public void accionar(){

@@ -12,15 +12,16 @@ public class EstadoKamakichiAtacando extends EstadoKamakichi{
     }
 
     public void accionar(){
+        kamakichi.getSkin().setTexturas("attacking.png");
         contadorAcciones++;
         if (contadorAcciones == 1) {
             kamakichi.getNivel().reproducirSonido("src/Assets/audio/audioEstadosKamakichi/kamakichiAtacando.wav");
 
             switch (kamakichi.getDireccion()){
-                case 'r' -> {
+                case 'd' -> {
                     kamakichi.getNivel().getCreadorDeEntidad().createEntity('j', kamakichi.getPosition().getFirst()+ConstantesVista.TAMANIO_TILES/2,kamakichi.getPosition().getSecond()+ConstantesVista.TAMANIO_TILES/2,kamakichi.getDireccion());
                 }
-                case 'l' -> {
+                case 'u' -> {
                     kamakichi.getNivel().getCreadorDeEntidad().createEntity('j', kamakichi.getPosition().getFirst()-ConstantesVista.TAMANIO_TILES/2,kamakichi.getPosition().getSecond()+ConstantesVista.TAMANIO_TILES/2,kamakichi.getDireccion());
                 }
             }
@@ -36,9 +37,5 @@ public class EstadoKamakichiAtacando extends EstadoKamakichi{
         if (!kamakichi.getEstadoInterrumpido()){
             kamakichi.setEstado(new EstadoKamakichiEstatico(kamakichi));
         } else kamakichi.setEstado(new EstadoKamakichiMuriendo(kamakichi));
-    }
-
-    public String getClaveState() {
-        return "attacking";
     }
 }

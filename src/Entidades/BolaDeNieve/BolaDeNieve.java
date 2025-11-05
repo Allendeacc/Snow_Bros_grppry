@@ -33,6 +33,7 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
         hitbox = new int[]{ConstantesVista.TAMANIO_TILES/ConstantesVista.ESCALADO_TILES/2,ConstantesVista.TAMANIO_TILES/ConstantesVista.ESCALADO_TILES/2};
         this.direccion = direccion;
         actualizacionesDelMovimiento = 0;
+        skin.setTexturas("snowball_"+(direccion == 'r' ? "right" : "left")+".gif");
     }
 
     public int getDanio(){
@@ -132,7 +133,6 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
         observer.eliminarse();
     }
 
-    @Override
     public void aplicarGravedad() {
         // FUNCA 
         actualizacionesDelMovimiento++;

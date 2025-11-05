@@ -12,6 +12,7 @@ public class EstadoRanaDeFuegoAtacando extends EstadoRanaDeFuego{
     }
 
     public void accionar() {
+        ranaDeFuego.getSkin().setTexturas("attacking_"+(ranaDeFuego.getDireccion() == 'r' ? "right" : "left")+".gif");
         contadorAcciones++;
         if (contadorAcciones == 1) {
             switch (ranaDeFuego.getDireccion()){
@@ -37,9 +38,5 @@ public class EstadoRanaDeFuegoAtacando extends EstadoRanaDeFuego{
         else {
             ranaDeFuego.setEstado(new EstadoRanaDeFuegoSemiCongelada(ranaDeFuego));
         }
-    }
-
-    public String getClaveState() {
-        return "attacking";
     }
 }

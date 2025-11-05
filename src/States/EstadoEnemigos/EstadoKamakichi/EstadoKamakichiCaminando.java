@@ -10,12 +10,9 @@ public class EstadoKamakichiCaminando extends EstadoKamakichi{
     public EstadoKamakichiCaminando(Kamakichi kamakichi){
         super(kamakichi);
     }
-
-    public String getClaveState() {
-        return "walking";
-    }
-
+    
     public void accionar() {
+        kamakichi.getSkin().setTexturas("static.png");
         contadorAcciones++;
         if(contadorAcciones==1){
             kamakichi.elegirDireccion();

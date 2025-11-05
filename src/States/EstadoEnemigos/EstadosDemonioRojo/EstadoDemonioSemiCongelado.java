@@ -13,6 +13,7 @@ public class EstadoDemonioSemiCongelado extends EstadosDemonio{
     }
 
     public void accionar() {
+        demonio.getSkin().setTexturas("congelado"+(demonio.getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX ? "1" : "2")+".png");
         contadorAcciones++;
         if(contadorAcciones >= INTERVALO_CAMBIO_ESTADO){
             actualizarEstado();
@@ -28,8 +29,4 @@ public class EstadoDemonioSemiCongelado extends EstadosDemonio{
             demonio.setVelocidad(2, 0);
         }
     }
-
-    public String getClaveState() {
-        return "semi-frozen" + (demonio.getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX ? "1" : "2");
-    } 
 }

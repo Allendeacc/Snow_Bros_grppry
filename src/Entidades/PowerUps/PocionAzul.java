@@ -10,6 +10,7 @@ public class PocionAzul extends PowerUp{
 
     public PocionAzul(int x, int y, Skin skin, Nivel nivel){
         super(x,y,skin,nivel);
+        skin.setTexturas("pocion_azul.png");
     }
     
     @Override
@@ -23,4 +24,7 @@ public class PocionAzul extends PowerUp{
         colisionante.visitPowerUp(this);
     }
     
+    public void hintVisual(){
+        skin.setTexturas("pocion_azul_despawneando.gif");
+    }
 }

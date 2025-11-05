@@ -9,11 +9,9 @@ public class EstadoBroEscalando extends EstadoBro{
         super(bro);
     }
 
-    public String getClaveState() {
-        return "falling";
-    }
-
     public void accionar() {
+        bro.getSkin().setTexturas("falling_"+(bro.getDireccion()=='r'? "right" : "left")+".png");
+
         bro.setVelocidad(bro.getVelocidad().getFirst(), 0);
         if (bro.getTeclasPresionadas().contains(ConstantesTeclado.IZQUIERDA)) bro.moverAIzquierda();
         if (bro.getTeclasPresionadas().contains(ConstantesTeclado.DERECHA)) bro.moverADerecha();

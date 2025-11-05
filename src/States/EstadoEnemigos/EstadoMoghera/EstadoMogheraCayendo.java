@@ -9,6 +9,7 @@ public class EstadoMogheraCayendo extends EstadoMoghera{
     }
 
     public void accionar() {
+        moghera.getSkin().setTexturas("jumping_"+(moghera.getDireccion() == 'r' ? "right" : "left")+".png");
         if (moghera.getTocandoPiso() || moghera.getEstadoInterrumpido()){
             actualizarEstado();
         }
@@ -18,9 +19,5 @@ public class EstadoMogheraCayendo extends EstadoMoghera{
         if (!moghera.getEstadoInterrumpido()){
             moghera.setEstado(new EstadoMogheraEstatico(moghera));
         } else moghera.setEstado(new EstadoMogheraMuriendo(moghera));
-    }
-    
-    public String getClaveState() {
-        return "falling";
     }
 }

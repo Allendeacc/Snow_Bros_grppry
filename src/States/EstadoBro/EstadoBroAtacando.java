@@ -12,11 +12,9 @@ public class EstadoBroAtacando extends EstadoBro {
         primero=true;
     }
 
-    public String getClaveState() {
-        return "attacking";
-    }
-
     public void accionar() {
+        bro.getSkin().setTexturas("attacking_"+(bro.getDireccion()=='r'? "right" : "left")+".gif");
+
         bro.aplicarGravedad();
         if(primero){
             bro.getNivel().reproducirSonido("src/Assets/audio/audioEstadosBro/broAtacando.wav");

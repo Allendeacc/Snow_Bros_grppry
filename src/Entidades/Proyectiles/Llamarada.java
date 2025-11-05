@@ -10,6 +10,7 @@ public class Llamarada extends Proyectil {
 
     public Llamarada(int x, int y, Skin skin, Nivel nivel, char direccion) {
         super(x, y, skin, nivel, direccion);
+        skin.setTexturas("static_"+(direccion=='r'?"right":"left")+".png");
     }
 
     public void accionar(){

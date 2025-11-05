@@ -12,11 +12,8 @@ public class EstadoBroSaltando extends EstadoBro{
         primero=true;
     }
 
-    public String getClaveState() {
-        return "jumping";
-    }
-
     public void accionar() {
+        bro.getSkin().setTexturas("jumping_"+(bro.getDireccion()=='r'? "right" : "left")+".gif");
 
         bro.aplicarGravedad();
 

@@ -13,6 +13,7 @@ public class Bomba extends Proyectil{
     public Bomba(int x, int y, Skin skin, Nivel nivel,char direccion){
         super(x,y,skin,nivel,direccion);
         setVelocidad(8, 1);
+        skin.setTexturas("static.png");
     }
 
     public void accionar(){

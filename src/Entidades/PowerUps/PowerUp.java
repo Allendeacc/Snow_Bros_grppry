@@ -26,6 +26,9 @@ public abstract class PowerUp extends Entidad {
         tiempoRestanteEnPantalla--;
         if (tiempoRestanteEnPantalla == 0){
             hiloEfectosPowerUps.eliminarPowerUp(this);
+        } else if (tiempoRestanteEnPantalla == ConstantesVista.FPS * 3) {
+            hintVisual();
+            observer.actualizar();
         }
     }
 
@@ -34,5 +37,7 @@ public abstract class PowerUp extends Entidad {
     }
 
     public abstract void aplicarEfecto();
+
+    public abstract void hintVisual();
     
 }

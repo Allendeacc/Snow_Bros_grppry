@@ -12,7 +12,6 @@ public class EstadoTrollAmarilloSaltando extends EstadoTrollAmarillo {
         preparado = false;
     }
 
-    @Override
     public void accionar() {
         if (!preparado && trollAmarillo.getTocandoPiso()) {
             preparandoParaSaltar(); // setea la velocidad en y
@@ -27,12 +26,7 @@ public class EstadoTrollAmarilloSaltando extends EstadoTrollAmarillo {
     private void cambiarEstado() {
         if(trollAmarillo.getVelocidad().getSecond()<0){ 
             trollAmarillo.setEstado(new EstadoTrollAmarilloCayendo(trollAmarillo));
-        }
-    }
-
-    @Override
-    public String getClaveState() {
-        return "jumping";
+        } else if (trollAmarillo.getTocandoPiso()) trollAmarillo.setEstado(new EstadoTrollAmarilloEstatico(trollAmarillo));
     }
 
     private void preparandoParaSaltar(){

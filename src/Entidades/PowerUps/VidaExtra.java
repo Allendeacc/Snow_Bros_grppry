@@ -8,6 +8,7 @@ public class VidaExtra extends PowerUp{
 
     public VidaExtra(int x, int y, Skin skin, Nivel nivel){
         super(x,y,skin,nivel);
+        skin.setTexturas("vida_extra.png");
     }
 
     @Override
@@ -19,5 +20,9 @@ public class VidaExtra extends PowerUp{
 
     public void accept(MovibleColisionante colisionante) {
         colisionante.visitPowerUp(this);
+    }
+
+    public void hintVisual(){
+        skin.setTexturas("vida_extra_despawneando.gif");
     }
 }

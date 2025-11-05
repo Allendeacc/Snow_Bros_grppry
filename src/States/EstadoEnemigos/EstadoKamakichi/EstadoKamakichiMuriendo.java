@@ -12,6 +12,7 @@ public class EstadoKamakichiMuriendo extends EstadoKamakichi{
     }
 
     public void accionar() {
+        kamakichi.getSkin().setTexturas("attacking.png");
         contadorAcciones++;
         if(contadorAcciones==1){
             kamakichi.getNivel().reproducirSonido("src/Assets/audio/audioEstadosKamakichi/kamakichiMuriendo.wav");
@@ -23,9 +24,5 @@ public class EstadoKamakichiMuriendo extends EstadoKamakichi{
     }
 
     public void actualizarEstado(){}
-    
-    //TODO: sacar los getClavesState
-    public String getClaveState() {
-        return "dying";
-    }
+
 }

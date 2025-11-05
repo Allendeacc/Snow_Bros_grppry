@@ -12,6 +12,7 @@ public class EstadoRanaDeFuegoCaminando extends EstadoRanaDeFuego{
     }
     
     public void accionar(){
+        ranaDeFuego.getSkin().setTexturas("walking_"+(ranaDeFuego.getDireccion() == 'r' ? "right" : "left")+".gif");
         contadorAcciones++;
         if(contadorAcciones==1){
             ranaDeFuego.elegirDireccion();
@@ -25,10 +26,6 @@ public class EstadoRanaDeFuegoCaminando extends EstadoRanaDeFuego{
         else {
             actualizarEstado();
         }
-    }
-
-    public String getClaveState() {
-        return "walking";
     }
 
     public void actualizarEstado(){

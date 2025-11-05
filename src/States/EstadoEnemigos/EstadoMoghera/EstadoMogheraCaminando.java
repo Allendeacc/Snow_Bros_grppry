@@ -11,11 +11,8 @@ public class EstadoMogheraCaminando extends EstadoMoghera{
         super(moghera);
     }
 
-    public String getClaveState() {
-        return "walking";
-    }
-
     public void accionar() {
+        moghera.getSkin().setTexturas("walking_"+(moghera.getDireccion() == 'r' ? "right" : "left")+".gif");
         contadorAcciones++;
         if(contadorAcciones==1){
             moghera.elegirDireccion();

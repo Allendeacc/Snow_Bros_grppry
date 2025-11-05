@@ -12,6 +12,7 @@ public class EstadoFantasmaCaminando extends EstadoFantasma{
     }
     
     public void accionar(){
+        fantasma.getSkin().setTexturas("walking_"+(fantasma.getDireccion() == 'r' ? "right" : "left")+".gif");
         contadorAcciones++;
         if(contadorAcciones==1){
             fantasma.elegirDireccion();
@@ -67,11 +68,7 @@ public class EstadoFantasmaCaminando extends EstadoFantasma{
             fantasma.getPosition().setSecond(fantasma.getPosition().getSecond()+fantasma.getVelocidad().getSecond());
         }
     }
-
-    public String getClaveState() {
-        return "walking";
-    }
-
+    
     public void actualizarEstado(){
         fantasma.setEstado(new EstadoFantasmaCaminando(fantasma));
     }

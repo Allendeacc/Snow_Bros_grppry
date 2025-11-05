@@ -14,6 +14,7 @@ public class EstadoRanaDeFuegoCongelado extends EstadoRanaDeFuego{
     }
 
     public void accionar() {
+        ranaDeFuego.getSkin().setTexturas("congelado3.png");
         contadorAcciones++;
         if(ranaDeFuego.getVelocidad().getFirst() == 0 && contadorAcciones >= INTERVALO_CAMBIO_ESTADO){
             ranaDeFuego.descongelarse();
@@ -33,9 +34,4 @@ public class EstadoRanaDeFuegoCongelado extends EstadoRanaDeFuego{
             ranaDeFuego.setEstado(new EstadoRanaDeFuegoSemiCongelada(ranaDeFuego));
         }
     }
-
-    public String getClaveState() {
-        return "frozen";
-    }
-    
 }

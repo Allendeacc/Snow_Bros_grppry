@@ -10,6 +10,7 @@ public class PlataformaQuebradiza extends Plataforma{
 
     public PlataformaQuebradiza(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
+        skin.setTexturas("static_middle.png");
     }
 
     public void accept(MovibleColisionante colisionante) {

@@ -12,12 +12,10 @@ public class EstadoMogheraSaltando extends EstadoMoghera{
         super(moghera);
         primeraVez = true;
     }
-
-    public String getClaveState() {
-        return "jumping";
-    }
-
+    
     public void accionar() {
+        //TODO: mepa que no hace bien el salto
+        moghera.getSkin().setTexturas("jumping_"+(moghera.getDireccion() == 'r' ? "right" : "left")+".png");
         if (!moghera.getEstadoInterrumpido()){
             if (primeraVez){
                 moghera.getVelocidad().setSecond(ConstantesJuego.ALTURA_SALTO*2);

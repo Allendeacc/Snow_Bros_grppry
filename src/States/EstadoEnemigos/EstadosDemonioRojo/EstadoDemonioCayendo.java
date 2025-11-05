@@ -15,15 +15,12 @@ public class EstadoDemonioCayendo extends EstadosDemonio {
     }
 
     public void actualizarEstado(){
+        demonio.getSkin().setTexturas("falling_"+(demonio.getDireccion() == 'r'? "right" : "left")+".png");
         if(!demonio.getEstadoInterrumpido()){
             demonio.setEstado(new EstadoDemonioEstatico(demonio));
         }
         else {
             demonio.setEstado(new EstadoDemonioSemiCongelado(demonio));
         }
-    }
-    
-    public String getClaveState() {
-        return "falling";
     }
 }

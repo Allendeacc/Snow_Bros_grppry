@@ -10,6 +10,9 @@ public class EstadoBroEstatico extends EstadoBro{
     }
 
     public void accionar(){
+        bro.getSkin().setTexturas("static_"+(bro.getDireccion()=='r'? "right" : "left")+".png");
+        bro.getObserver().actualizar();
+
         bro.aplicarGravedad();
 
         if (bro.getTeclasPresionadas().contains(ConstantesTeclado.IZQUIERDA)) {
@@ -28,11 +31,7 @@ public class EstadoBroEstatico extends EstadoBro{
             bro.setEstado(new EstadoBroCayendo(bro));
         }
     }
-
-    public String getClaveState() {
-        return "static";
-    }
-
+    
     public void onEnter() {
 
     }

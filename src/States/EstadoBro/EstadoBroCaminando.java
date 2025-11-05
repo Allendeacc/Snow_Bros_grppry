@@ -10,11 +10,10 @@ public class EstadoBroCaminando extends EstadoBro{
         super(bro);
     }
 
-    public String getClaveState() {
-        return "walking";
-    }
-
     public void accionar() {
+        bro.getSkin().setTexturas("walking_"+(bro.getDireccion()=='r'? "right" : "left")+".gif");
+        bro.getObserver().actualizar();
+
         bro.aplicarGravedad();
 
         if (bro.getTeclasPresionadas().contains(ConstantesTeclado.IZQUIERDA)) bro.moverAIzquierda();

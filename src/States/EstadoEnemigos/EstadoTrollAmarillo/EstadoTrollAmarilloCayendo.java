@@ -9,6 +9,7 @@ public class EstadoTrollAmarilloCayendo extends EstadoTrollAmarillo{
     }
 
     public void accionar() {
+        trollAmarillo.getSkin().setTexturas("falling_"+(trollAmarillo.getDireccion() == 'r' ? "right" : "left")+".png");
         if (trollAmarillo.getTocandoPiso()){
             actualizarEstado();
         }
@@ -21,9 +22,5 @@ public class EstadoTrollAmarilloCayendo extends EstadoTrollAmarillo{
         else {
             trollAmarillo.setEstado(new EstadoTrollAmarilloCongelado(trollAmarillo));
         }
-    }
-
-    public String getClaveState() {
-        return "falling";
     }
 }

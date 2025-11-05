@@ -30,10 +30,9 @@ public class ObserverEntidad extends ObserverGrafico{
     public void actualizar() {
         if (eliminado) return;
         // Actualiza la imagen
-        String clave = entidadObservada.getClaveEstado() + "-" + entidadObservada.getDireccion();
-		String texturaActual = entidadObservada.getSkin().getTexturas(clave);
+        String texturaActual = entidadObservada.getSkin().getTexturaActual();
 
-        if (texturaActual != texturaPrevia){
+        if (!texturaActual.equals(texturaPrevia)){
             ImageIcon icono = new ImageIcon(texturaActual);
             Image imagenEscalada = icono.getImage().getScaledInstance(escalado.getFirst(), escalado.getSecond(), Image.SCALE_DEFAULT);
             Icon iconoImagenEscalada = new ImageIcon(imagenEscalada);

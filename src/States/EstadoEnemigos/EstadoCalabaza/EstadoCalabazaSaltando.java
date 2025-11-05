@@ -10,14 +10,9 @@ public class EstadoCalabazaSaltando extends EstadoCalabaza{
         super(calabaza);
         primeraVez = true;
     }
-
-    @Override
-    public String getClaveState() {
-        return "jumping";
-    }
     
-    @Override
     public void accionar() {
+        calabaza.getSkin().setTexturas("jumping_"+(calabaza.getDireccion() == 'r' ? "right" : "left")+".png");
         if (!calabaza.getEstadoInterrumpido()){
             if (primeraVez){
                 calabaza.getVelocidad().setSecond(ConstantesJuego.ALTURA_SALTO);
@@ -31,7 +26,6 @@ public class EstadoCalabazaSaltando extends EstadoCalabaza{
         }
     }
     
-    @Override
     public void actualizarEstado(){
         if (calabaza.getEstadoInterrumpido()){
             calabaza.setEstado(new EstadoCalabazaMuriendo(calabaza));
