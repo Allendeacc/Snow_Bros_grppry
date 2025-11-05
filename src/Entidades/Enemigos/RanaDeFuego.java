@@ -18,15 +18,18 @@ import States.EstadoEnemigos.EstadoRanaDeFuego.EstadoRanaDeFuegoCongelado;
 import States.EstadoEnemigos.EstadoRanaDeFuego.EstadoRanaDeFuegoEstatica;
 import States.EstadoEnemigos.EstadoRanaDeFuego.EstadoRanaDeFuegoMuriendo;
 import States.EstadoEnemigos.EstadoRanaDeFuego.EstadoRanaDeFuegoSemiCongelada;
+import States.EstadoEnemigos.EstadosDemonioRojo.EstadoDemonioEscalando;
 import Visitor.MovibleColisionante;
 
 public class RanaDeFuego extends EnemigoCongelable{
 
+    private boolean tocandoEscalera;
     private EstadoRanaDeFuego estadoActual;
 
     public RanaDeFuego(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
         estadoActual = new EstadoRanaDeFuegoEstatica(this);
+        tocandoEscalera = false;
     }
     
     public void accionar() {
@@ -37,10 +40,11 @@ public class RanaDeFuego extends EnemigoCongelable{
     }
 
     public void aplicarGravedad() {
-        if(!tocandoPiso){
+        if(!tocandoPiso && !tocandoEscalera){
             velocidadActual.setSecond(velocidadActual.getSecond() - ConstantesJuego.GRAVEDAD);
             xyposition.setSecond(xyposition.getSecond() + velocidadActual.getSecond());
-        } 
+        }
+        tocandoEscalera = false;
         nivel.chequearColisiones(this);
     }
     
@@ -123,10 +127,10 @@ public class RanaDeFuego extends EnemigoCongelable{
 
  
     public void visitEscalera(Escalera escalera) {
-        // TODO
         int numeroAleatorio = (int) (Math.random() * 2) + 1;
-        if(numeroAleatorio==1){
-            //TODO subirEscalera();
+        if(numeroAleatorio == 1){
+            tocandoEscalera = true;
+            setEstado(new EstadoRanaDeFuegoEscalando(this));
         }
     } 
 
