@@ -52,7 +52,9 @@ public class DemonioRojo extends EnemigoCongelable {
     
     public void saltar(){}
 
-    public void resetarVelocidad(){}
+    public void resetarVelocidad(){
+        setVelocidad(2, 0);
+    }
     
     public void accept(MovibleColisionante colisionante) {
         colisionante.visitEnemigoCongelable(this);

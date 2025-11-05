@@ -177,4 +177,7 @@ public class RanaDeFuego extends EnemigoCongelable{
 
     public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo) {}
     
+    public void resetarVelocidad(){
+        setVelocidad(2, 0);
+    }
 }

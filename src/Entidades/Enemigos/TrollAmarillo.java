@@ -180,4 +180,8 @@ public class TrollAmarillo extends EnemigoCongelable{
         }
     }
 
+    public void resetarVelocidad(){
+        setVelocidad(2, 0);
+    }
+
 }
