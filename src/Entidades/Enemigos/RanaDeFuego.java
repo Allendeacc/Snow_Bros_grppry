@@ -14,6 +14,7 @@ import Entidades.Skin;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigos.EstadoRanaDeFuego.*;
+import States.EstadoEnemigos.EstadosDemonioRojo.EstadoDemonioMuriendo;
 import Visitor.MovibleColisionante;
 
 public class RanaDeFuego extends EnemigoCongelable{
@@ -122,13 +123,17 @@ public class RanaDeFuego extends EnemigoCongelable{
     }
 
     public void visitParedDestructible(ParedDestructible paredDestructible) {
-        if (paredDestructible.getPosition().getFirst()>xyposition.getFirst()){
-            xyposition.setFirst(xyposition.getFirst()-1);
-            setDireccion('l');
-        }
-        else {
-            xyposition.setFirst(xyposition.getFirst()+1);
-            setDireccion('r');
+        if(nivelDeCongelamiento == 0){
+            if (paredDestructible.getPosition().getFirst()>xyposition.getFirst()){
+                xyposition.setFirst(xyposition.getFirst()-1);
+                setDireccion('l');
+            }
+            else { 
+                xyposition.setFirst(xyposition.getFirst()+1);
+                setDireccion('r');
+            }
+        } else if(nivelDeCongelamiento == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+            paredDestructible.eliminarse();
         }
     }
 
@@ -153,9 +158,14 @@ public class RanaDeFuego extends EnemigoCongelable{
                 xyposition.setFirst(xyposition.getFirst()+1);
                 setDireccion('r');
             }
-        }
-        else if(nivelDeCongelamiento == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
-            setEstado(new EstadoRanaDeFuegoMuriendo(this));
+        } else if(nivelDeCongelamiento == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && !(xyposition.getSecond()<=ConstantesVista.TAMANIO_TILES*3)){
+            if(direccion=='r'){
+                direccion='l';
+            } else{
+                direccion='r';
+            }
+        } else{
+            estadoActual = new EstadoRanaDeFuegoMuriendo(this);
         }
     }
 

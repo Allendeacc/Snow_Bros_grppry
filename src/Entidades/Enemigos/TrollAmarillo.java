@@ -17,6 +17,7 @@ import Entidades.Proyectiles.Proyectil;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigos.EstadoTrollAmarillo.*;
+import States.EstadoEnemigos.EstadosDemonioRojo.EstadoDemonioMuriendo;
 import Visitor.MovibleColisionante;
 import java.util.random.RandomGenerator;
 
@@ -156,13 +157,17 @@ public class TrollAmarillo extends EnemigoCongelable{
     }
 
     public void visitParedDestructible(ParedDestructible paredDestructible) {
-        if (paredDestructible.getPosition().getFirst()>xyposition.getFirst()){
-            xyposition.setFirst(xyposition.getFirst()-1);
-            setDireccion('l');
-        }
-        else {
-            xyposition.setFirst(xyposition.getFirst()+1);
-            setDireccion('r');
+        if(nivelDeCongelamiento == 0){
+            if (paredDestructible.getPosition().getFirst()>xyposition.getFirst()){
+                xyposition.setFirst(xyposition.getFirst()-1);
+                setDireccion('l');
+            }
+            else { 
+                xyposition.setFirst(xyposition.getFirst()+1);
+                setDireccion('r');
+            }
+        } else if(nivelDeCongelamiento == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+            paredDestructible.eliminarse();
         }
     }
  
@@ -173,16 +178,19 @@ public class TrollAmarillo extends EnemigoCongelable{
             if (pared.getPosition().getFirst()>xyposition.getFirst()){
                 xyposition.setFirst(xyposition.getFirst()-1);
                 setDireccion('l');
-                //accionar();
             }
             else { 
                 xyposition.setFirst(xyposition.getFirst()+1);
                 setDireccion('r');
-                //accionar();
             }
-        }
-        else if(nivelDeCongelamiento == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
-            setEstado(new EstadoTrollAmarilloMuriendo(this));
+        } else if(nivelDeCongelamiento == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && !(xyposition.getSecond()<=ConstantesVista.TAMANIO_TILES*3)){
+            if(direccion=='r'){
+                direccion='l';
+            } else{
+                direccion='r';
+            }
+        } else{
+            estadoActual = new EstadoTrollAmarilloMuriendo(this);
         }
     }
 
