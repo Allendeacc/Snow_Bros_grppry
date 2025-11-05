@@ -74,10 +74,10 @@ public class PlataformaMovil extends Plataforma implements MovibleColisionante {
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {}
 
     public void moverse(){
-        int numero= (int)(Math.random()*10) % 10;
-        switch (direccion){
-            case 'r':{moverADere(); break;}
-            case 'l':{moverAIzq(); break;}
+        int numero= (int)(Math.random()*2);
+        switch (numero){
+            case '0':{moverseVerticalmente(); break;}
+            case '1':{moverseHorizontalmente(); break;}
        }
     }
     
