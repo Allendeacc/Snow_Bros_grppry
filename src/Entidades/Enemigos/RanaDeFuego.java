@@ -14,6 +14,7 @@ import Entidades.Skin;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigos.EstadoRanaDeFuego.*;
+import States.EstadoEnemigos.EstadosDemonioRojo.EstadoDemonioMuriendo;
 import Visitor.MovibleColisionante;
 
 public class RanaDeFuego extends EnemigoCongelable{
@@ -130,11 +131,11 @@ public class RanaDeFuego extends EnemigoCongelable{
     }
 
     public void visitBro(Bro bro) {
+        int yBro = bro.getPosition().getSecond();
         // Si el enemigo visita al bro, es porque esta congelado
-        if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && puedeGolpear){
+        if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && puedeGolpear && yBro >= xyposition.getSecond()){
             this.setDireccion(bro.getDireccion());
             this.setVelocidad(ConstantesJuego.VELOCIDAD_BOLA_NIEVE_X, 0);
-            //accionar();
         }
         else if(nivelDeCongelamiento<=0){
             bro.restarVida();
@@ -148,18 +149,20 @@ public class RanaDeFuego extends EnemigoCongelable{
         if (xPared-paredDestructible.getHitBox()[0]/2>xyposition.getFirst()+hitbox[0]/3) {
             xyposition.setFirst(xPared - paredDestructible.getHitBox()[0]/2 - hitbox[0]/2);
             direccion = 'l';
+            nivel.chequearColisiones(this);
         } else if (xPared+paredDestructible.getHitBox()[0]/2<xyposition.getFirst()-hitbox[0]/3) {
             xyposition.setFirst(xPared + paredDestructible.getHitBox()[0]/2 + hitbox[0]/2);
             direccion = 'r';
+            nivel.chequearColisiones(this);
         } else if (yPared-paredDestructible.getHitBox()[1]/2>xyposition.getSecond()+hitbox[1]/3){
             xyposition.setSecond(yPared - paredDestructible.getHitBox()[1]/2 - hitbox[1]/2);
             velocidadActual.setSecond(0);
 
-        } else {
+        } else if (yPared+paredDestructible.getHitBox()[1]/2<xyposition.getSecond()-hitbox[1]/3){
             xyposition.setSecond(yPared + paredDestructible.getHitBox()[1]/2 + hitbox[1]/2);
             velocidadActual.setSecond(0);
             tocandoPiso = true;
-        } 
+        }
         
         if(nivelDeCongelamiento == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
             paredDestructible.eliminarse();
@@ -178,20 +181,22 @@ public class RanaDeFuego extends EnemigoCongelable{
     } 
 
     public void visitPared(Pared pared) {
-        int xPared = pared.getPosition().getFirst();
+       int xPared = pared.getPosition().getFirst();
         int yPared = pared.getPosition().getSecond();
 
-        if (xPared-pared.getHitBox()[0]/2>xyposition.getFirst()+hitbox[0]/3) {
+        if (xPared-pared.getHitBox()[0]/2>xyposition.getFirst()) {
             xyposition.setFirst(xPared - pared.getHitBox()[0]/2 - hitbox[0]/2);
             direccion = 'l';
-        } else if (xPared+pared.getHitBox()[0]/2<xyposition.getFirst()-hitbox[0]/3) {
+            nivel.chequearColisiones(this);
+        } else if (xPared+pared.getHitBox()[0]/2<xyposition.getFirst()) {
             xyposition.setFirst(xPared + pared.getHitBox()[0]/2 + hitbox[0]/2);
             direccion = 'r';
+            nivel.chequearColisiones(this);
         } else if (yPared-pared.getHitBox()[1]/2>xyposition.getSecond()+hitbox[1]/3){
             xyposition.setSecond(yPared - pared.getHitBox()[1]/2 - hitbox[1]/2);
             velocidadActual.setSecond(0);
 
-        } else {
+        } else if (yPared+pared.getHitBox()[1]/2<xyposition.getSecond()-hitbox[1]/3){
             xyposition.setSecond(yPared + pared.getHitBox()[1]/2 + hitbox[1]/2);
             velocidadActual.setSecond(0);
             tocandoPiso = true;

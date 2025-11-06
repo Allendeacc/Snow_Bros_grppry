@@ -149,11 +149,11 @@ public class DemonioRojo extends EnemigoCongelable {
     }
 
     public void visitBro(Bro bro) {
+        int yBro = bro.getPosition().getSecond();
         // Si el enemigo visita al bro, es porque esta congelado
-        if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && puedeGolpear){ //TODO && velocidadActual.getFirst()==0 no se por que no anda poner esto
+        if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && puedeGolpear && yBro >= xyposition.getSecond()){
             this.setDireccion(bro.getDireccion());
             this.setVelocidad(ConstantesJuego.VELOCIDAD_BOLA_NIEVE_X, 0);
-            //accionar();
         }
         else if(nivelDeCongelamiento<=0){
             bro.restarVida();
@@ -161,16 +161,28 @@ public class DemonioRojo extends EnemigoCongelable {
     }
 
     public void visitParedDestructible(ParedDestructible paredDestructible) {
-        if(nivelDeCongelamiento == 0){
-            if (paredDestructible.getPosition().getFirst()>xyposition.getFirst()){
-                xyposition.setFirst(xyposition.getFirst()-1);
-                setDireccion('l');
-            }
-            else { 
-                xyposition.setFirst(xyposition.getFirst()+1);
-                setDireccion('r');
-            }
-        } else if(nivelDeCongelamiento == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+        int xPared = paredDestructible.getPosition().getFirst();
+        int yPared = paredDestructible.getPosition().getSecond();
+
+        if (xPared-paredDestructible.getHitBox()[0]/2>xyposition.getFirst()+hitbox[0]/3) {
+            xyposition.setFirst(xPared - paredDestructible.getHitBox()[0]/2 - hitbox[0]/2);
+            direccion = 'l';
+            nivel.chequearColisiones(this);
+        } else if (xPared+paredDestructible.getHitBox()[0]/2<xyposition.getFirst()-hitbox[0]/3) {
+            xyposition.setFirst(xPared + paredDestructible.getHitBox()[0]/2 + hitbox[0]/2);
+            direccion = 'r';
+            nivel.chequearColisiones(this);
+        } else if (yPared-paredDestructible.getHitBox()[1]/2>xyposition.getSecond()+hitbox[1]/3){
+            xyposition.setSecond(yPared - paredDestructible.getHitBox()[1]/2 - hitbox[1]/2);
+            velocidadActual.setSecond(0);
+
+        } else if (yPared+paredDestructible.getHitBox()[1]/2<xyposition.getSecond()-hitbox[1]/3){
+            xyposition.setSecond(yPared + paredDestructible.getHitBox()[1]/2 + hitbox[1]/2);
+            velocidadActual.setSecond(0);
+            tocandoPiso = true;
+        }
+        
+        if(nivelDeCongelamiento == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
             paredDestructible.eliminarse();
         }
     }
@@ -190,17 +202,19 @@ public class DemonioRojo extends EnemigoCongelable {
         int xPared = pared.getPosition().getFirst();
         int yPared = pared.getPosition().getSecond();
 
-        if (xPared-pared.getHitBox()[0]/2>xyposition.getFirst()+hitbox[0]/3) {
+        if (xPared-pared.getHitBox()[0]/2>xyposition.getFirst()) {
             xyposition.setFirst(xPared - pared.getHitBox()[0]/2 - hitbox[0]/2);
             direccion = 'l';
-        } else if (xPared+pared.getHitBox()[0]/2<xyposition.getFirst()-hitbox[0]/3) {
+            nivel.chequearColisiones(this);
+        } else if (xPared+pared.getHitBox()[0]/2<xyposition.getFirst()) {
             xyposition.setFirst(xPared + pared.getHitBox()[0]/2 + hitbox[0]/2);
             direccion = 'r';
+            nivel.chequearColisiones(this);
         } else if (yPared-pared.getHitBox()[1]/2>xyposition.getSecond()+hitbox[1]/3){
             xyposition.setSecond(yPared - pared.getHitBox()[1]/2 - hitbox[1]/2);
             velocidadActual.setSecond(0);
 
-        } else {
+        } else if (yPared+pared.getHitBox()[1]/2<xyposition.getSecond()-hitbox[1]/3){
             xyposition.setSecond(yPared + pared.getHitBox()[1]/2 + hitbox[1]/2);
             velocidadActual.setSecond(0);
             tocandoPiso = true;

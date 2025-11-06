@@ -26,14 +26,18 @@ public class SistemaDeColisiones {
         }
         Collection<Pair<Colisionable, MovibleColisionante>> colisiones = new LinkedList<>();
         for (Entidad entidad : entidadesClonada) {
-            if (entidad!=entidadColisionante && seSuperponenAnticipado(entidad, entidadColisionante)) colisiones.add(new Pair<>(entidad, colisionante));
+            if (entidad!=entidadColisionante && seSuperponenAnticipado(entidad, entidadColisionante)) {
+                colisiones.add(new Pair<>(entidad, colisionante));
+            }
         }
         solveCollisions(colisiones);
         return colisiones;
     }
     
     private boolean seSuperponenAnticipado(Entidad colisionable, Entidad entidadColisionante){
-        if (colisionable == entidadColisionante || colisionable == null || entidadColisionante == null) return false;
+        if (colisionable == entidadColisionante || colisionable == null || entidadColisionante == null) {
+            return false;
+        }
     
         MovibleColisionante colisionante;
         synchronized (nivel.getMovibleColisionantes()) {

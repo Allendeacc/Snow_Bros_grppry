@@ -49,7 +49,9 @@ public class Jugador{
 
     public void sumarPuntaje(int n){
         puntaje += n;
-        if (observerPuntaje != null) observerPuntaje.actualizar();
+        if (observerPuntaje != null) {
+            observerPuntaje.actualizar();
+        }
         observerJugador.actualizar();
     }
 

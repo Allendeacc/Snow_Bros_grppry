@@ -60,8 +60,8 @@ public class Juego implements ControladorJuego{
     
     public void cambiarDominio(String dominio) {
         switch (dominio) {
-            case "Clasico":{ dominioTexturas = new BaseSkinFactory(); break;}
-            case "Alternativo":{ dominioTexturas = new Alternative1SkinFactory(); break;}
+            case "Clasico" -> {dominioTexturas = new BaseSkinFactory();}
+            case "Alternativo" -> { dominioTexturas = new Alternative1SkinFactory();}
         }
     }
 
