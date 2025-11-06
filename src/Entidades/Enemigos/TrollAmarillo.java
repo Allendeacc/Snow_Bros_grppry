@@ -16,7 +16,6 @@ import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
-import States.EstadoEnemigos.EstadoRanaDeFuego.EstadoRanaDeFuegoMuriendo;
 import States.EstadoEnemigos.EstadoTrollAmarillo.*;
 import Visitor.MovibleColisionante;
 import java.util.random.RandomGenerator;
@@ -125,7 +124,12 @@ public class TrollAmarillo extends EnemigoCongelable{
             velocidadActual.setSecond(0);
             tocandoPiso = true;
         }
-        
+        else if (velocidadActual.getSecond() < 0 && xyposition.getSecond() <= yPlataforma+plataformaEstatica.getHitBox()[1]*2/3 && xyposition.getSecond() >yPlataforma+plataformaEstatica.getHitBox()[1]*1/3 && nivelDeCongelamiento >= ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+            switch (direccion) {
+                case 'l' -> {direccion = 'r';}
+                case 'r' -> {direccion = 'l';}
+            }
+        }
     }
 
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {
