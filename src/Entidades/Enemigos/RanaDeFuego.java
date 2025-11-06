@@ -14,7 +14,6 @@ import Entidades.Skin;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigos.EstadoRanaDeFuego.*;
-import States.EstadoEnemigos.EstadosDemonioRojo.EstadoDemonioMuriendo;
 import Visitor.MovibleColisionante;
 
 public class RanaDeFuego extends EnemigoCongelable{
@@ -81,7 +80,7 @@ public class RanaDeFuego extends EnemigoCongelable{
 
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
         // TODO
-        plataformaMovil.visitEnemigo(this);
+        plataformaMovil.visitEnemigoCongelable(this);
         tocandoPiso = true;
     }
 
@@ -230,7 +229,7 @@ public class RanaDeFuego extends EnemigoCongelable{
     }
 
     public void visitEnemigoCongelable(EnemigoCongelable enemigo) {
-        if(enemigo.getNivelDeCongelamiento()>= ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+        if(enemigo.getNivelDeCongelamiento()>= ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && enemigo.getVelocidad().getFirst() != 0){
             setEstado(new EstadoRanaDeFuegoMuriendo(this));
         }
     }

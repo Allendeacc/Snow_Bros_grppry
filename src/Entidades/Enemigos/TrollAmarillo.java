@@ -17,7 +17,6 @@ import Entidades.Proyectiles.Proyectil;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigos.EstadoTrollAmarillo.*;
-import States.EstadoEnemigos.EstadosDemonioRojo.EstadoDemonioMuriendo;
 import Visitor.MovibleColisionante;
 import java.util.random.RandomGenerator;
 
@@ -92,7 +91,7 @@ public class TrollAmarillo extends EnemigoCongelable{
     public void visitProyectil(Proyectil proyectil) {}
 
     public void visitEnemigoCongelable(EnemigoCongelable enemigo) {
-        if(enemigo.getNivelDeCongelamiento()>= ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+        if(enemigo.getNivelDeCongelamiento()>= ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && enemigo.getVelocidad().getFirst() != 0){
             setEstado(new EstadoTrollAmarilloMuriendo(this));
         }
     }
@@ -112,7 +111,7 @@ public class TrollAmarillo extends EnemigoCongelable{
 
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
         // TODO
-        plataformaMovil.visitEnemigo(this);
+        plataformaMovil.visitEnemigoCongelable(this);
         tocandoPiso = true;
     }
 

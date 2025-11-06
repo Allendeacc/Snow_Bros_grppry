@@ -79,7 +79,7 @@ public class DemonioRojo extends EnemigoCongelable {
     public void visitProyectil(Proyectil proyectil) {}
 
     public void visitEnemigoCongelable(EnemigoCongelable enemigo) {
-        if(enemigo.getNivelDeCongelamiento() >= ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+        if(enemigo.getNivelDeCongelamiento() >= ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && enemigo.getVelocidad().getFirst() != 0){
             setEstado(new EstadoDemonioMuriendo(this));
         }
     }
@@ -99,7 +99,7 @@ public class DemonioRojo extends EnemigoCongelable {
 
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
         // TODO
-        plataformaMovil.visitEnemigo(this);
+        plataformaMovil.visitEnemigoCongelable(this);
         tocandoPiso = true;
     }
 

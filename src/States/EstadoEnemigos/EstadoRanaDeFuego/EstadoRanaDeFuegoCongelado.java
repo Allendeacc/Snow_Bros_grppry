@@ -15,6 +15,7 @@ public class EstadoRanaDeFuegoCongelado extends EstadoRanaDeFuego{
         contadorRebotes = 0;
         direccionPrevia = ranaDeFuego.getDireccion();
         ranaDeFuego.getNivel().agregarPuntaje(150);
+        ranaDeFuego.setVelocidad(0, 0);
     }
 
     public void accionar() {
@@ -28,6 +29,7 @@ public class EstadoRanaDeFuegoCongelado extends EstadoRanaDeFuego{
         contadorAcciones++;
         if(ranaDeFuego.getVelocidad().getFirst() == 0 && contadorAcciones >= INTERVALO_CAMBIO_ESTADO){
             ranaDeFuego.descongelarse();
+            ranaDeFuego.resetarVelocidad();
             actualizarEstado();
         }
         else if (ranaDeFuego.getVelocidad().getFirst() == ConstantesJuego.VELOCIDAD_BOLA_NIEVE_X){
