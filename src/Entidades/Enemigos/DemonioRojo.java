@@ -18,6 +18,7 @@ import Visitor.MovibleColisionante;
 public class DemonioRojo extends EnemigoCongelable {
 
     private boolean tocandoEscalera;
+    private boolean eliminado;
     private EstadoDemonio estadoActual;
     
     public DemonioRojo(int x, int y, Skin skin, Nivel nivel) {
@@ -25,6 +26,7 @@ public class DemonioRojo extends EnemigoCongelable {
         estadoActual = new EstadoDemonioApareciendo(this);
         tocandoEscalera = false;
         hitbox = new int[]{6*ConstantesVista.TAMANIO_TILES/8,ConstantesVista.TAMANIO_TILES-2};
+        eliminado = false;
     }
 
     public void accionar() {
@@ -82,6 +84,7 @@ public class DemonioRojo extends EnemigoCongelable {
     public void visitProyectil(Proyectil proyectil) {}
 
     public void visitEnemigoCongelable(EnemigoCongelable enemigo) {
+        if (eliminado) return;
         if(enemigo.getNivelDeCongelamiento() >= ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && enemigo.getVelocidad().getFirst() != 0){
             setEstado(new EstadoDemonioMuriendo(this));
         }
@@ -150,12 +153,12 @@ public class DemonioRojo extends EnemigoCongelable {
      }
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
+        if (eliminado) return;
         bolaDeNieve.eliminarse();
         if (puedeGolpear){
             estadoInterrumpido = true;
-
             if(nivelDeCongelamiento<ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
-                nivelDeCongelamiento++;
+                nivelDeCongelamiento += bolaDeNieve.getDanio();
                 if(nivelDeCongelamiento==1){
                     setEstado(new EstadoDemonioSemiCongelado(this));          
                 } else if (nivelDeCongelamiento == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
@@ -251,5 +254,9 @@ public class DemonioRojo extends EnemigoCongelable {
 
     public void setEstado(EstadoDemonio estadoActual){
         this.estadoActual = estadoActual;
+    }
+
+    public void setEliminado(){
+        eliminado = true;
     }
 }

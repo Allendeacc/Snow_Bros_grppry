@@ -68,6 +68,10 @@ public abstract class ModoDeJuego{
         juego.mostrarSePerdio();  
     }
 
+    public void reiniciarDebug(){
+        nivelActual.destruirHilos();
+    }
+
     public abstract void noQuedanEnemigosVivos();
 
     public void reproducirSonido(String ruta){

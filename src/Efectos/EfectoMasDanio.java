@@ -2,6 +2,7 @@ package Efectos;
 
 import Entidades.Bro.Bro;
 import Grafica.ConstantesVista;
+import Juego.ConstantesJuego;
 
 public class EfectoMasDanio extends Efecto {
 
@@ -9,7 +10,7 @@ public class EfectoMasDanio extends Efecto {
 
     public EfectoMasDanio(Bro bro){
         sujetoAfectado = bro;
-        tiempoDeDuracionEnIntervalosDeActualizacion = ConstantesVista.FPS * 4;
+        tiempoDeDuracionEnIntervalosDeActualizacion = ConstantesVista.FPS * ConstantesJuego.TIEMPO_ESTANDAR_POCION;
     }
 
     public void eliminarEfecto() {
@@ -17,7 +18,7 @@ public class EfectoMasDanio extends Efecto {
     }
 
     public void aplicarEfecto() {
-        sujetoAfectado.alterarDanio(2);
+        sujetoAfectado.alterarDanio(3);
     }
     
 }

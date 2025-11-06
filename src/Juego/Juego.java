@@ -135,4 +135,11 @@ public class Juego implements ControladorJuego{
     public void siguientePiso(){
         controladorGrafica.siguientePiso();
     }
+
+    public void reiniciarDebug(){
+        modoDeJuegoActual.reiniciarDebug();
+    }
+    public void siguientePisoDebug(){
+        modoDeJuegoActual.noQuedanEnemigosVivos();
+    }
 }

@@ -7,7 +7,7 @@ import Grafica.ConstantesVista;
 
 public class EstadoTrollAmarilloEstatico extends EstadoTrollAmarillo{
 
-    private static double INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS*0.6;
+    private static double INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS*0.4;
 
     public EstadoTrollAmarilloEstatico(TrollAmarillo trollAmarillo){
         super(trollAmarillo);

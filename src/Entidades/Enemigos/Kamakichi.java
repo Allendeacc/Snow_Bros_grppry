@@ -50,7 +50,7 @@ public class Kamakichi extends Jefe {
     public void visitEnemigo(Enemigo enemigo) {}
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
-        nivelDeCongelamiento++;
+        nivelDeCongelamiento += bolaDeNieve.getDanio();
         if (nivelDeCongelamiento>30) estadoInterrumpido = true;
         bolaDeNieve.eliminarse();
     }
