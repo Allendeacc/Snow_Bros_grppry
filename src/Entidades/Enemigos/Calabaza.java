@@ -14,6 +14,7 @@ import Entidades.Skin;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigos.EstadoCalabaza.*;
+import States.EstadoEnemigos.EstadoTrollAmarillo.EstadoTrollAmarilloMuriendo;
 public class Calabaza extends EnemigoNoCongelable{
     private EstadoCalabaza estadoActual;
     
@@ -41,7 +42,16 @@ public class Calabaza extends EnemigoNoCongelable{
 
     public void visitPowerUp(PowerUp powerUp) {}
 
-    public void visitTrampa(Trampa trampa) {}
+    public void visitTrampa(Trampa trampa) {
+        int yTrampa = trampa.getPosition().getSecond();
+        
+        // Si viene cayendo y su base cruza la plataforma
+        if (velocidadActual.getSecond() < 0 && xyposition.getSecond() > yTrampa+trampa.getHitBox()[1]*2/3) {
+            xyposition.setSecond(yTrampa + trampa.getHitBox()[1]/2 + hitbox[1]/2);
+            velocidadActual.setSecond(0);
+            tocandoPiso = true;
+        }
+    }
 
     public void visitProyectil(Proyectil proyectil) {}
 
@@ -137,7 +147,7 @@ public class Calabaza extends EnemigoNoCongelable{
 
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
         // TODO
-        plataformaMovil.visitEnemigo(this);
+        plataformaMovil.visitEnemigoNoCongelable(this);
         tocandoPiso = true;
     }
 

@@ -1,5 +1,5 @@
+Nombre:   - Puntaje: 12000
 Nombre:   - Puntaje: 7800
 Nombre: a - Puntaje: 1800
 Nombre: Enter a nickname - Puntaje: 1800
 Nombre: a - Puntaje: 1500
-Nombre: Enter a nickname - Puntaje: 1200
