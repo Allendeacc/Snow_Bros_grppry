@@ -31,10 +31,10 @@ public class HiloMoviblesColisionantes extends Hilo{
                 }
                 
                 for (MovibleColisionante movibleColisionante : movibles){
-                    if(!nivel.getEnemigos().containsKey(movibleColisionante.getID()) && movibleColisionante!=nivel.getBro()){
+                    if(!nivel.getEnemigos().containsKey(movibleColisionante.getID())){
                         movibleColisionante.accionar();
-                        movibleColisionante.aplicarGravedad();
-                    } else if (nivel.getEnemigos().containsKey(movibleColisionante.getID()) && !enemigosDurmiendo){
+                        //movibleColisionante.aplicarGravedad();
+                    } else if (!enemigosDurmiendo){
                         movibleColisionante.accionar();
                     }
                 }
@@ -50,11 +50,11 @@ public class HiloMoviblesColisionantes extends Hilo{
         }
     }
 
-    public void dormirEnemigos(){
+    public synchronized void dormirEnemigos(){
         enemigosDurmiendo = true;
     }
 
-    public void despertarEnemigos(){
+    public synchronized void despertarEnemigos(){
         enemigosDurmiendo = false;
     }
 }

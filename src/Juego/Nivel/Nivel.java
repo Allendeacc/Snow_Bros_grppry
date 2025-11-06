@@ -163,16 +163,11 @@ public class Nivel {
                     
                 }
         }
-        modoDeJuego.iniciarHiloJugador(bro);
     }
 
     private void destruirHilosCambioDePiso(){
         hiloMoviblesColisionantes.pausar();
         hiloEfectosYPowerUps.pausar();
-        synchronized(lock){
-            modoDeJuego.destruirHiloJugador(); 
-            lock.notifyAll();
-        }
     }
 
     public Map<Integer, Enemigo> getEnemigos(){
@@ -284,7 +279,6 @@ public class Nivel {
             hiloMoviblesColisionantes.destruir();
             hiloEfectosYPowerUps.destruir();
             hiloTiempo.destruir();
-            modoDeJuego.destruirHiloJugador(); 
             lock.notifyAll();
         }  
     }

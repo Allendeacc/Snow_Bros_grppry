@@ -137,7 +137,7 @@ public class Calabaza extends EnemigoNoCongelable{
 
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
         // TODO
-        plataformaMovil.visitEnemigo(this);
+        //plataformaMovil.visitEnemigo(this);
         tocandoPiso = true;
     }
 
