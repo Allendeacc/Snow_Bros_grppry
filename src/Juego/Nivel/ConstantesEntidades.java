@@ -23,7 +23,8 @@ public class ConstantesEntidades {
     public static final char vidaExtra = '5';
     public static final char plataformaQuebradiza = 'q';
     public static final char plataformaEstatica = 'z';
-    public static final char plataformaMovil = 'x';
+    public static final char plataformaMovilHorizontalmente = 'h';
+    public static final char plataformaMovilVerticalmente='v';
     public static final char bolaDeFuego = 'g';
     public static final char llamarada = 'l';
     public static final char bomba = 'j';

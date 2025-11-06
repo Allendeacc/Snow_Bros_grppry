@@ -120,7 +120,7 @@ public class BaseSkinFactory implements SkinFactory{
     }
 
     public Skin crearSkinPlataformaMovible() {
-        Skin res = new Skin(raiz, "plataformaMovible/");
+        Skin res = new Skin(raiz, "plataformaMovil/");
         return res;
     }
 

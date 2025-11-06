@@ -214,8 +214,16 @@ public class CreadorEntidades {
                 break;
             }
 
-            case ConstantesEntidades.plataformaMovil:{
-                PlataformaMovil plataformaMovil = new PlataformaMovil(x,y,skinFactory.crearSkinPlataformaMovible(),nivel);
+            case ConstantesEntidades.plataformaMovilHorizontalmente:{
+                PlataformaMovil plataformaMovil = new PlataformaMovil(x,y,skinFactory.crearSkinPlataformaMovible(),nivel,'h');
+                entidadCreada = plataformaMovil;
+                nivel.agregarEntidad(entidadCreada, siguienteID); 
+                nivel.agregarMovibleColisionante(plataformaMovil, siguienteID); 
+                break;
+            }
+
+            case ConstantesEntidades.plataformaMovilVerticalmente:{
+                PlataformaMovil plataformaMovil = new PlataformaMovil(x,y,skinFactory.crearSkinPlataformaMovible(),nivel,'v');
                 entidadCreada = plataformaMovil;
                 nivel.agregarEntidad(entidadCreada, siguienteID); 
                 nivel.agregarMovibleColisionante(plataformaMovil, siguienteID); 
