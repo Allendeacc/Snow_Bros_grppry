@@ -17,6 +17,7 @@ import Entidades.Proyectiles.Proyectil;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigos.EstadoTrollAmarillo.*;
+import Utilities.Pair;
 import Visitor.MovibleColisionante;
 import java.util.random.RandomGenerator;
 
@@ -27,6 +28,7 @@ public class TrollAmarillo extends EnemigoCongelable{
     public TrollAmarillo(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
         hitbox = new int[]{ConstantesVista.TAMANIO_TILES*2/3, ConstantesVista.TAMANIO_TILES-2};
+        velocidadActual = new Pair<>(4, 0);
         estadoActual = new EstadoTrollAmarilloApareciendo(this);
     }
 
