@@ -116,41 +116,10 @@ public class PlataformaMovil extends Plataforma implements MovibleColisionante {
     }
 
     @Override
-    public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {
-    }
-
-    @Override
-    public void visitParedDestructible(ParedDestructible paredDestructible) {
-    }
-
-    @Override
-    public void visitTrampa(Trampa trampa) {
-    }
-
-    @Override
-    public void visitEscalera(Escalera escalera) {
-    }
-
-    @Override
-    public void visitPared(Pared pared) {
-    }
-
-    @Override
-    public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
-    }
-
-    @Override
-    public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {
-    }
-
-    @Override
-    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {
-    }
-
-    @Override
     public void visitProyectil(Proyectil proyectil) {
+        nivel.eliminarEntidad(proyectil);
     }
-
+    
     @Override
     public void setVelocidad(int velocidadX, int velocidadY) {
         velocidad.setFirst(velocidadX);
@@ -163,7 +132,17 @@ public class PlataformaMovil extends Plataforma implements MovibleColisionante {
     }
 
     @Override
-    public void aplicarGravedad() {
-    }
+    public void aplicarGravedad() {}
+
+    //metodos que no son necesarios implementar 
+    public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {}
+    public void visitParedDestructible(ParedDestructible paredDestructible) {}
+    public void visitTrampa(Trampa trampa) {}
+    public void visitEscalera(Escalera escalera) {}
+    public void visitPared(Pared pared) {}
+    public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {}
+    public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {}
+    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {}
+
 
 }

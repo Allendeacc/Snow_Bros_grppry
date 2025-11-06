@@ -10,6 +10,7 @@ public class EstadoBroEstatico extends EstadoBro{
     }
 
     public void accionar(){
+        bro.getNivel().chequearColisiones(bro);
         bro.getSkin().setTexturas("static_"+(bro.getDireccion()=='r'? "right" : "left")+".png");
         bro.getObserver().actualizar();
 
