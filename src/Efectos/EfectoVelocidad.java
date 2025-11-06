@@ -17,7 +17,7 @@ public class EfectoVelocidad extends Efecto{
     }
 
     public void aplicarEfecto() {
-        sujetoAfectado.alterarVelocidad(7,0);
+        sujetoAfectado.alterarVelocidad(4,0);
     }
 
     
