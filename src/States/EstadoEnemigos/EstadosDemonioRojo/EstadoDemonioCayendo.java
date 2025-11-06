@@ -9,13 +9,14 @@ public class EstadoDemonioCayendo extends EstadoDemonio {
     }
 
     public void accionar() {
+        demonio.getSkin().setTexturas("falling_"+(demonio.getDireccion() == 'r'? "right" : "left")+".png");
         if (demonio.getTocandoPiso()){
             actualizarEstado();
         }
     }
 
     public void actualizarEstado(){
-        demonio.getSkin().setTexturas("falling_"+(demonio.getDireccion() == 'r'? "right" : "left")+".png");
+        demonio.getSkin().setTexturas("static_"+(demonio.getDireccion() == 'r'? "right" : "left")+".png");
         if(!demonio.getEstadoInterrumpido()){
             demonio.setEstado(new EstadoDemonioEstatico(demonio));
         }

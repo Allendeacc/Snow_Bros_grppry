@@ -16,6 +16,7 @@ public class EstadoTrollAmarilloCayendo extends EstadoTrollAmarillo{
     }
 
     public void actualizarEstado(){
+        trollAmarillo.getSkin().setTexturas("static_"+(trollAmarillo.getDireccion() == 'r'? "right" : "left")+".png");
         if(!trollAmarillo.getEstadoInterrumpido()){
             trollAmarillo.setEstado(new EstadoTrollAmarilloEstatico(trollAmarillo));
         }

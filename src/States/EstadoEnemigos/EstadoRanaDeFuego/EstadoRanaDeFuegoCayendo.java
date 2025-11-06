@@ -9,14 +9,15 @@ public class EstadoRanaDeFuegoCayendo extends EstadoRanaDeFuego{
     }
 
     public void accionar() {
+        ranaDeFuego.getSkin().setTexturas("falling_"+(ranaDeFuego.getDireccion() == 'r' ? "right" : "left")+".png");
         if (ranaDeFuego.getTocandoPiso()){
             actualizarEstado();
         }
     }
 
     public void actualizarEstado(){
-        ranaDeFuego.getSkin().setTexturas("falling_"+(ranaDeFuego.getDireccion() == 'r' ? "right" : "left")+".png");
-        if(!ranaDeFuego.getEstadoInterrumpido()){
+        ranaDeFuego.getSkin().setTexturas("static_"+(ranaDeFuego.getDireccion() == 'r'? "right" : "left")+".png");
+        if(!ranaDeFuego.getEstadoInterrumpido() && ranaDeFuego.getTocandoPiso()){
             ranaDeFuego.setEstado(new EstadoRanaDeFuegoEstatico(ranaDeFuego));
         }
         else {

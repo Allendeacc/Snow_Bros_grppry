@@ -50,8 +50,6 @@ public class DemonioRojo extends EnemigoCongelable {
         nivel.chequearColisiones(this);
         xyposition.setSecond(xyposition.getSecond() + velocidadActual.getSecond());
     }
-    
-    public void saltar(){}
 
     public void resetarVelocidad(){
         setVelocidad(2, 0);

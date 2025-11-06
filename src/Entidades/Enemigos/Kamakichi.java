@@ -26,16 +26,14 @@ import Visitor.MovibleColisionante;
 public class Kamakichi extends Jefe {
 
     protected EstadoKamakichi estadoActual;
+    private char aplicoMovimientoEnY;
 
     public Kamakichi(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
         velocidadActual = new Pair<>(0, 2);
-
         hitbox = new int[] {ConstantesVista.TAMANIO_TILES*6, ConstantesVista.TAMANIO_TILES*3};
         tocandoPiso = true;
         estadoActual = new EstadoKamakichiApareciendo(this);
-
-        direccion = 'u';
     }
 
     public void accept(MovibleColisionante colisionante) {
