@@ -17,8 +17,6 @@ import Entidades.Proyectiles.Proyectil;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigos.EstadoTrollAmarillo.*;
-import States.EstadoEnemigos.EstadosDemonioRojo.EstadoDemonioCongelado;
-import States.EstadoEnemigos.EstadosDemonioRojo.EstadoDemonioSemiCongelado;
 import Visitor.MovibleColisionante;
 import java.util.random.RandomGenerator;
 
@@ -52,7 +50,7 @@ public class TrollAmarillo extends EnemigoCongelable{
     }
 
     public void aplicarGravedad() {
-        if(!tocandoPiso){
+        if(!tocandoPiso && velocidadActual.getSecond()>ConstantesJuego.VELOCIDAD_MAXIMA_CAIDA){
             velocidadActual.setSecond(velocidadActual.getSecond() - ConstantesJuego.GRAVEDAD);
         }
         nivel.chequearColisiones(this);

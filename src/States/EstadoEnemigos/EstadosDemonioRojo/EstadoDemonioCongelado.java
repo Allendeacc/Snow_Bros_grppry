@@ -25,7 +25,9 @@ public class EstadoDemonioCongelado extends EstadoDemonio{
             contadorRebotes++;
         }
 
-        demonio.getSkin().setTexturas("congelado3.png");
+        if (demonio.getVelocidad().getFirst()==0) demonio.getSkin().setTexturas("congelado3.png");
+        else demonio.getSkin().setTexturas("rolling_"+(demonio.getDireccion()=='r'?"right":"left")+".gif");
+
         contadorAcciones++;
         if(demonio.getVelocidad().getFirst() == 0 && contadorAcciones >= INTERVALO_CAMBIO_ESTADO){
             demonio.descongelarse();

@@ -90,6 +90,9 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
                     if (e.getKeyCode() == KeyEvent.VK_SPACE){
                         juego.addTecla(ConstantesTeclado.ATAQUE);
                     }
+                    if (e.getKeyCode() == KeyEvent.VK_R){
+
+                    }
                 }
             }
 
@@ -109,6 +112,9 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
                     }
                     if (e.getKeyCode() == KeyEvent.VK_SPACE){
                         juego.removeTecla(ConstantesTeclado.ATAQUE);
+                    }
+                    if (e.getKeyCode() == KeyEvent.VK_R){
+                        
                     }
                     
                 }

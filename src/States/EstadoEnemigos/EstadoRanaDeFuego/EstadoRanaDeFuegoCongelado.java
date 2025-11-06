@@ -25,7 +25,9 @@ public class EstadoRanaDeFuegoCongelado extends EstadoRanaDeFuego{
             contadorRebotes++;
         }
 
-        ranaDeFuego.getSkin().setTexturas("congelado3.png");
+        if (ranaDeFuego.getVelocidad().getFirst()==0) ranaDeFuego.getSkin().setTexturas("congelado3.png");
+        else ranaDeFuego.getSkin().setTexturas("rolling_"+(ranaDeFuego.getDireccion()=='r'?"right":"left")+".gif");
+
         contadorAcciones++;
         if(ranaDeFuego.getVelocidad().getFirst() == 0 && contadorAcciones >= INTERVALO_CAMBIO_ESTADO){
             ranaDeFuego.descongelarse();

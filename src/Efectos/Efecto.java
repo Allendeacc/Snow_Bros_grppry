@@ -9,7 +9,7 @@ public abstract class Efecto {
     
     public void decrementarTiempo(){
         tiempoDeDuracionEnIntervalosDeActualizacion--;
-        if (tiempoDeDuracionEnIntervalosDeActualizacion == 0){
+        if (tiempoDeDuracionEnIntervalosDeActualizacion <= 0){
             hiloEfectosPowerUps.eliminarEfecto(this);
         }
     }

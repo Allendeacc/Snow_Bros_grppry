@@ -24,8 +24,9 @@ public class EstadoTrollAmarilloCongelado extends EstadoTrollAmarillo {
         } else if(direccionPrevia != trollAmarillo.getDireccion()){
             contadorRebotes++;
         }
+        if (trollAmarillo.getVelocidad().getFirst()==0) trollAmarillo.getSkin().setTexturas("congelado3.png");
+        else trollAmarillo.getSkin().setTexturas("rolling_"+(trollAmarillo.getDireccion()=='r'?"right":"left")+".gif");
 
-        trollAmarillo.getSkin().setTexturas("congelado3.png");
         contadorAcciones++;
         if(trollAmarillo.getVelocidad().getFirst() == 0 && contadorAcciones >= INTERVALO_CAMBIO_ESTADO){
             trollAmarillo.descongelarse();

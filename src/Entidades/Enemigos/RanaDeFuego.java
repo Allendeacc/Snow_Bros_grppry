@@ -14,8 +14,6 @@ import Entidades.Skin;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigos.EstadoRanaDeFuego.*;
-import States.EstadoEnemigos.EstadosDemonioRojo.EstadoDemonioCongelado;
-import States.EstadoEnemigos.EstadosDemonioRojo.EstadoDemonioSemiCongelado;
 import Visitor.MovibleColisionante;
 
 public class RanaDeFuego extends EnemigoCongelable{
@@ -38,7 +36,7 @@ public class RanaDeFuego extends EnemigoCongelable{
     }
 
     public void aplicarGravedad() {
-        if(!tocandoPiso && !tocandoEscalera){
+        if(!tocandoPiso && !tocandoEscalera && velocidadActual.getSecond()>ConstantesJuego.VELOCIDAD_MAXIMA_CAIDA){
             velocidadActual.setSecond(velocidadActual.getSecond() - ConstantesJuego.GRAVEDAD);
         }
         tocandoEscalera = false;
