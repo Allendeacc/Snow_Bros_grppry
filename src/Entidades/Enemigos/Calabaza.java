@@ -14,7 +14,6 @@ import Entidades.Skin;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigos.EstadoCalabaza.*;
-import States.EstadoEnemigos.EstadoTrollAmarillo.EstadoTrollAmarilloMuriendo;
 public class Calabaza extends EnemigoNoCongelable{
     private EstadoCalabaza estadoActual;
     
@@ -114,7 +113,7 @@ public class Calabaza extends EnemigoNoCongelable{
                 case 'l' -> {direccion = 'r';}
                 case 'r' -> {direccion = 'l';}
             }
-        }
+        }   
     }
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
@@ -151,7 +150,6 @@ public class Calabaza extends EnemigoNoCongelable{
     }
 
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
-<<<<<<< HEAD
         int yPlataforma = plataformaMovil.getPosition().getSecond();
         
         // Si viene cayendo y su base cruza la plataforma
@@ -166,15 +164,6 @@ public class Calabaza extends EnemigoNoCongelable{
                 case 'r' -> {direccion = 'l';}
             }
         }
-=======
-        // TODO
-<<<<<<< HEAD
-        plataformaMovil.visitEnemigoNoCongelable(this);
-=======
-        //plataformaMovil.visitEnemigo(this);
->>>>>>> 1d68a4d1c929b57098fc8d9842544942f0c59a25
-        tocandoPiso = true;
->>>>>>> 8e8359a30bd0601afc44acbb1ac5f45638904e05
     }
 
     public void elegirDireccion() {
