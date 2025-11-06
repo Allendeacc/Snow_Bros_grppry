@@ -113,9 +113,20 @@ public class TrollAmarillo extends EnemigoCongelable{
     }
 
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
-        // TODO
-        plataformaMovil.visitEnemigoCongelable(this);
-        tocandoPiso = true;
+        int yPlataforma = plataformaMovil.getPosition().getSecond();
+        
+        // Si viene cayendo y su base cruza la plataforma
+        if (velocidadActual.getSecond() < 0 && xyposition.getSecond() > yPlataforma+plataformaMovil.getHitBox()[1]*2/3) {
+            xyposition.setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2 + hitbox[1]/2);
+            velocidadActual.setSecond(0);
+            tocandoPiso = true;
+        }
+        else if (velocidadActual.getSecond() < 0 && xyposition.getSecond() <= yPlataforma+plataformaMovil.getHitBox()[1]*2/3 && xyposition.getSecond() >yPlataforma+plataformaMovil.getHitBox()[1]*1/6){
+            switch (direccion) {
+                case 'l' -> {direccion = 'r';}
+                case 'r' -> {direccion = 'l';}
+            }
+        }
     }
 
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {
@@ -127,7 +138,7 @@ public class TrollAmarillo extends EnemigoCongelable{
             velocidadActual.setSecond(0);
             tocandoPiso = true;
         }
-        else if (velocidadActual.getSecond() < 0 && xyposition.getSecond() <= yPlataforma+plataformaEstatica.getHitBox()[1]*2/3 && xyposition.getSecond() >yPlataforma+plataformaEstatica.getHitBox()[1]*1/3){
+        else if (velocidadActual.getSecond() < 0 && xyposition.getSecond() <= yPlataforma+plataformaEstatica.getHitBox()[1]*2/3 && xyposition.getSecond() >yPlataforma+plataformaEstatica.getHitBox()[1]*1/6){
             switch (direccion) {
                 case 'l' -> {direccion = 'r';}
                 case 'r' -> {direccion = 'l';}

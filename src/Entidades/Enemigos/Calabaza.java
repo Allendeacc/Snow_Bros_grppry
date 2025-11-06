@@ -109,7 +109,12 @@ public class Calabaza extends EnemigoNoCongelable{
             velocidadActual.setSecond(0);
             tocandoPiso = true;
         }
-        
+        else if (velocidadActual.getSecond() < 0 && xyposition.getSecond() <= yPlataforma+plataformaEstatica.getHitBox()[1]*2/3 && xyposition.getSecond() >yPlataforma+plataformaEstatica.getHitBox()[1]*1/6){
+            switch (direccion) {
+                case 'l' -> {direccion = 'r';}
+                case 'r' -> {direccion = 'l';}
+            }
+        }
     }
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
@@ -146,9 +151,30 @@ public class Calabaza extends EnemigoNoCongelable{
     }
 
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
+<<<<<<< HEAD
+        int yPlataforma = plataformaMovil.getPosition().getSecond();
+        
+        // Si viene cayendo y su base cruza la plataforma
+        if (velocidadActual.getSecond() < 0 && xyposition.getSecond() > yPlataforma+plataformaMovil.getHitBox()[1]*2/3) {
+            xyposition.setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2 + hitbox[1]/2);
+            velocidadActual.setSecond(0);
+            tocandoPiso = true;
+        }
+        else if (velocidadActual.getSecond() < 0 && xyposition.getSecond() <= yPlataforma+plataformaMovil.getHitBox()[1]*2/3 && xyposition.getSecond() >yPlataforma+plataformaMovil.getHitBox()[1]*1/6){
+            switch (direccion) {
+                case 'l' -> {direccion = 'r';}
+                case 'r' -> {direccion = 'l';}
+            }
+        }
+=======
         // TODO
+<<<<<<< HEAD
         plataformaMovil.visitEnemigoNoCongelable(this);
+=======
+        //plataformaMovil.visitEnemigo(this);
+>>>>>>> 1d68a4d1c929b57098fc8d9842544942f0c59a25
         tocandoPiso = true;
+>>>>>>> 8e8359a30bd0601afc44acbb1ac5f45638904e05
     }
 
     public void elegirDireccion() {

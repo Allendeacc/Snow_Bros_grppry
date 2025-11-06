@@ -91,22 +91,28 @@ public class PlataformaMovil extends Plataforma implements MovibleColisionante {
 
     @Override
     public void visitPowerUp(PowerUp powerUp) {
+        powerUp.getPosition().setFirst(xyposition.getFirst());
+        powerUp.getPosition().setSecond(xyposition.getSecond()+hitbox[1]/2);
     }
 
     @Override
     public void visitEnemigoCongelable(EnemigoCongelable enemigo) {
+        enemigo.visitPlataformaMovil(this);
     }
 
     @Override
     public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo) {
+        enemigo.visitPlataformaMovil(this);
     }
 
     @Override
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
+        bolaDeNieve.visitPlataformaMovil(this);
     }
 
     @Override
     public void visitBro(Bro bro) {
+        bro.visitPlataformaMovil(this);
     }
 
     @Override
