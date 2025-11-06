@@ -171,22 +171,26 @@ public class DemonioRojo extends EnemigoCongelable {
     }
 
     public void visitPared(Pared pared) {
-        if(nivelDeCongelamiento == 0){
-            if (pared.getPosition().getFirst()>xyposition.getFirst()){
-                xyposition.setFirst(xyposition.getFirst()-1);
-                setDireccion('l');
-            }
-            else { 
-                xyposition.setFirst(xyposition.getFirst()+1);
-                setDireccion('r');
-            }
-        } else if(nivelDeCongelamiento == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && !(xyposition.getSecond()<=ConstantesVista.TAMANIO_TILES*3)){
-            if(direccion=='r'){
-                direccion='l';
-            } else{
-                direccion='r';
-            }
-        } else{
+        int xPared = pared.getPosition().getFirst();
+        int yPared = pared.getPosition().getSecond();
+
+        if (xPared-pared.getHitBox()[0]/2>xyposition.getFirst()+hitbox[0]/3) {
+            xyposition.setFirst(xPared - pared.getHitBox()[0]/2 - hitbox[0]/2);
+            direccion = 'l';
+        } else if (xPared+pared.getHitBox()[0]/2<xyposition.getFirst()-hitbox[0]/3) {
+            xyposition.setFirst(xPared + pared.getHitBox()[0]/2 + hitbox[0]/2);
+            direccion = 'r';
+        } else if (yPared-pared.getHitBox()[1]/2>xyposition.getSecond()+hitbox[1]/3){
+            xyposition.setSecond(yPared - pared.getHitBox()[1]/2 - hitbox[1]/2);
+            velocidadActual.setSecond(0);
+
+        } else {
+            xyposition.setSecond(yPared + pared.getHitBox()[1]/2 + hitbox[1]/2);
+            velocidadActual.setSecond(0);
+            tocandoPiso = true;
+        }
+
+        if(nivelDeCongelamiento == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && (xyposition.getSecond()<=ConstantesVista.TAMANIO_TILES*3)){
             estadoActual = new EstadoDemonioMuriendo(this);
         }
     }

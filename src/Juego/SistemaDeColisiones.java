@@ -53,7 +53,7 @@ public class SistemaDeColisiones {
         int vy = colisionante.getVelocidad().getSecond();
     
         // Proyección simple (suma de vx, vy)
-        int xFuturo = x + vx;
+        int xFuturo = x + (entidadColisionante.getDireccion() == 'r' ? vx : -vx);
         int yFuturo = y + vy;
     
         // Posición del otro
