@@ -54,11 +54,9 @@ public class PlataformaMovil extends Plataforma implements MovibleColisionante {
         }
         else{
             if(xyposition.getFirst() == posicionDeInicioEnX+(2*ConstantesVista.TAMANIO_TILES)){
-                System.out.println("a izq");
                 direccion='l';
             }
             else if(xyposition.getFirst()==posicionDeInicioEnX){
-                System.out.println("a dere");
                 direccion='r';
             }
         }

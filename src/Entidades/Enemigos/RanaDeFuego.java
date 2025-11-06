@@ -52,7 +52,10 @@ public class RanaDeFuego extends EnemigoCongelable{
     public void visitPowerUp(PowerUp powerUp) {}
 
     public void visitTrampa(Trampa trampa) {
-        if(nivelDeCongelamiento < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+        if(nivelDeCongelamiento < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && xyposition.getSecond() >= trampa.getPosition().getSecond() + trampa.getHitBox()[1]/2){
+            setEstado(new EstadoRanaDeFuegoMuriendo(this));
+        }
+        else if(xyposition.getSecond() < trampa.getPosition().getSecond() + trampa.getHitBox()[1]/2){
             if(direccion == 'r'){
                 direccion = 'l';
             }
@@ -60,7 +63,7 @@ public class RanaDeFuego extends EnemigoCongelable{
                 direccion = 'r';
             }
         }
-        else{
+        else if(nivelDeCongelamiento >= ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
             setEstado(new EstadoRanaDeFuegoMuriendo(this));
         }
     }
