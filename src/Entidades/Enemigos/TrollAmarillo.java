@@ -167,7 +167,7 @@ public class TrollAmarillo extends EnemigoCongelable{
             estadoInterrumpido = true;
 
             if(nivelDeCongelamiento<ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
-                nivelDeCongelamiento++;
+                nivelDeCongelamiento += bolaDeNieve.getDanio();
                 if(nivelDeCongelamiento==1){
                     setEstado(new EstadoTrollAmarilloSemiCongelado(this));          
                 } else if (nivelDeCongelamiento == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){

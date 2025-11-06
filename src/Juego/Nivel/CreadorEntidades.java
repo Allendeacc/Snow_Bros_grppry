@@ -48,6 +48,8 @@ public class CreadorEntidades {
                 entidadCreada = bolaDeNieve;
                 nivel.agregarEntidad(entidadCreada, siguienteID);
                 nivel.agregarMovibleColisionante(bolaDeNieve, siguienteID);
+
+                bolaDeNieve.setDanio(nivel.getBro().getDanio()); //esto no es drama porque las bolas de nieve solo existen cuando existe un bro
                 break;
             }
 

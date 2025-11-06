@@ -2,6 +2,7 @@ package Efectos;
 
 import Entidades.Bro.Bro;
 import Grafica.ConstantesVista;
+import Juego.ConstantesJuego;
 
 public class EfectoVelocidad extends Efecto{
 
@@ -9,7 +10,7 @@ public class EfectoVelocidad extends Efecto{
 
     public EfectoVelocidad(Bro bro){
         sujetoAfectado = bro;
-        tiempoDeDuracionEnIntervalosDeActualizacion = ConstantesVista.FPS * 5;
+        tiempoDeDuracionEnIntervalosDeActualizacion = ConstantesVista.FPS * ConstantesJuego.TIEMPO_ESTANDAR_POCION;
     }
 
     public void eliminarEfecto() {

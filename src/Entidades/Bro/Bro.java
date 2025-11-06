@@ -358,4 +358,8 @@ public class Bro extends Entidad implements MovibleColisionante {
         this.estadoActual = estadoActual;
     }
 
+    public int getDanio(){
+        return danio;
+    }
+
 }

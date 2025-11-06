@@ -153,9 +153,8 @@ public class DemonioRojo extends EnemigoCongelable {
         bolaDeNieve.eliminarse();
         if (puedeGolpear){
             estadoInterrumpido = true;
-
             if(nivelDeCongelamiento<ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
-                nivelDeCongelamiento++;
+                nivelDeCongelamiento += bolaDeNieve.getDanio();
                 if(nivelDeCongelamiento==1){
                     setEstado(new EstadoDemonioSemiCongelado(this));          
                 } else if (nivelDeCongelamiento == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
