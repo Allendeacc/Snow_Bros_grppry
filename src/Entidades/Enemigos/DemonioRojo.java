@@ -205,7 +205,7 @@ public class DemonioRojo extends EnemigoCongelable {
         }
 
         if(nivelDeCongelamiento == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && (xyposition.getSecond()<=ConstantesVista.TAMANIO_TILES*3)){
-            estadoActual = new EstadoDemonioMuriendo(this);
+            setEstado(new EstadoDemonioMuriendo(this));
         }
     }
 

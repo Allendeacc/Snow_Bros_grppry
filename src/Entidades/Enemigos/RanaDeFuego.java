@@ -136,16 +136,26 @@ public class RanaDeFuego extends EnemigoCongelable{
     }
 
     public void visitParedDestructible(ParedDestructible paredDestructible) {
-        if(nivelDeCongelamiento == 0){
-            if (paredDestructible.getPosition().getFirst()>xyposition.getFirst()){
-                xyposition.setFirst(xyposition.getFirst()-1);
-                setDireccion('l');
-            }
-            else { 
-                xyposition.setFirst(xyposition.getFirst()+1);
-                setDireccion('r');
-            }
-        } else if(nivelDeCongelamiento == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+        int xPared = paredDestructible.getPosition().getFirst();
+        int yPared = paredDestructible.getPosition().getSecond();
+
+        if (xPared-paredDestructible.getHitBox()[0]/2>xyposition.getFirst()+hitbox[0]/3) {
+            xyposition.setFirst(xPared - paredDestructible.getHitBox()[0]/2 - hitbox[0]/2);
+            direccion = 'l';
+        } else if (xPared+paredDestructible.getHitBox()[0]/2<xyposition.getFirst()-hitbox[0]/3) {
+            xyposition.setFirst(xPared + paredDestructible.getHitBox()[0]/2 + hitbox[0]/2);
+            direccion = 'r';
+        } else if (yPared-paredDestructible.getHitBox()[1]/2>xyposition.getSecond()+hitbox[1]/3){
+            xyposition.setSecond(yPared - paredDestructible.getHitBox()[1]/2 - hitbox[1]/2);
+            velocidadActual.setSecond(0);
+
+        } else {
+            xyposition.setSecond(yPared + paredDestructible.getHitBox()[1]/2 + hitbox[1]/2);
+            velocidadActual.setSecond(0);
+            tocandoPiso = true;
+        } 
+        
+        if(nivelDeCongelamiento == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
             paredDestructible.eliminarse();
         }
     }
@@ -162,17 +172,27 @@ public class RanaDeFuego extends EnemigoCongelable{
     } 
 
     public void visitPared(Pared pared) {
-        if(nivelDeCongelamiento == 0){
-            if (pared.getPosition().getFirst()>xyposition.getFirst()){
-                xyposition.setFirst(xyposition.getFirst()-1);
-                setDireccion('l');
-            }
-            else { 
-                xyposition.setFirst(xyposition.getFirst()+1);
-                setDireccion('r');
-            }
-        } else if(nivelDeCongelamiento == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && !(xyposition.getSecond()<=ConstantesVista.TAMANIO_TILES*3)){
-            estadoActual = new EstadoRanaDeFuegoMuriendo(this);
+        int xPared = pared.getPosition().getFirst();
+        int yPared = pared.getPosition().getSecond();
+
+        if (xPared-pared.getHitBox()[0]/2>xyposition.getFirst()+hitbox[0]/3) {
+            xyposition.setFirst(xPared - pared.getHitBox()[0]/2 - hitbox[0]/2);
+            direccion = 'l';
+        } else if (xPared+pared.getHitBox()[0]/2<xyposition.getFirst()-hitbox[0]/3) {
+            xyposition.setFirst(xPared + pared.getHitBox()[0]/2 + hitbox[0]/2);
+            direccion = 'r';
+        } else if (yPared-pared.getHitBox()[1]/2>xyposition.getSecond()+hitbox[1]/3){
+            xyposition.setSecond(yPared - pared.getHitBox()[1]/2 - hitbox[1]/2);
+            velocidadActual.setSecond(0);
+
+        } else {
+            xyposition.setSecond(yPared + pared.getHitBox()[1]/2 + hitbox[1]/2);
+            velocidadActual.setSecond(0);
+            tocandoPiso = true;
+        }
+
+        if(nivelDeCongelamiento == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && (xyposition.getSecond()<=ConstantesVista.TAMANIO_TILES*3)){
+            setEstado(new EstadoRanaDeFuegoMuriendo(this));
         }
     }
 
