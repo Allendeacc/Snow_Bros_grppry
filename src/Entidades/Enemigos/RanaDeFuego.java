@@ -96,10 +96,9 @@ public class RanaDeFuego extends EnemigoCongelable{
                 case 'r' -> {direccion = 'l';}
             }
         }
-        if( velocidadActual.getSecond()==0 && xyposition.getSecond()> yPlataforma){  
-            velocidadActual.setSecond(plataformaMovil.getVelocidad().getSecond());
-            velocidadActual.setFirst(plataformaMovil.getVelocidad().getFirst());
+        if( velocidadActual.getSecond()==0 && xyposition.getSecond()> yPlataforma){
             xyposition.setFirst(plataformaMovil.getPosition().getFirst());
+            xyposition.setSecond(plataformaMovil.getPosition().getSecond()+ plataformaMovil.getHitBox()[1]/2);
         }
     }
 
