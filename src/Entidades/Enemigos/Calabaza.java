@@ -153,9 +153,7 @@ public class Calabaza extends EnemigoNoCongelable{
         estadoActual = estadoCalabaza;
     }
 
-    public void descongelarse() {
-        //TODO
-    }
+    public void descongelarse() {}
 
     public void visitEnemigoCongelable(EnemigoCongelable enemigo) {
 

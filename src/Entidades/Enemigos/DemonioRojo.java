@@ -107,7 +107,6 @@ public class DemonioRojo extends EnemigoCongelable {
 
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {
         int yPlataforma = plataformaEstatica.getPosition().getSecond();
-        tocandoPiso=true;
         
         // Si viene cayendo y su base cruza la plataforma
         if (velocidadActual.getSecond() < 0 && xyposition.getSecond() > yPlataforma+plataformaEstatica.getHitBox()[1]*2/3) {
@@ -115,7 +114,12 @@ public class DemonioRojo extends EnemigoCongelable {
             velocidadActual.setSecond(0);
             tocandoPiso = true;
         }
-        
+        else if (velocidadActual.getSecond() < 0 && xyposition.getSecond() <= yPlataforma+plataformaEstatica.getHitBox()[1]*2/3 && xyposition.getSecond() >yPlataforma+plataformaEstatica.getHitBox()[1]*1/3 && nivelDeCongelamiento >= ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+            switch (direccion) {
+                case 'l' -> {direccion = 'r';}
+                case 'r' -> {direccion = 'l';}
+            }
+        }
     }
 
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {
