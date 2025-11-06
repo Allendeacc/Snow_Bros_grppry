@@ -109,11 +109,16 @@ public class DemonioRojo extends EnemigoCongelable {
             velocidadActual.setSecond(0);
             tocandoPiso = true;
         }
-        else if (velocidadActual.getSecond() < 0 && xyposition.getSecond() <= yPlataforma+plataformaMovil.getHitBox()[1]*2/3 && xyposition.getSecond() >yPlataforma+plataformaMovil.getHitBox()[1]*1/6){
+        if (velocidadActual.getSecond() < 0 && xyposition.getSecond() <= yPlataforma+plataformaMovil.getHitBox()[1]*2/3 && xyposition.getSecond() >yPlataforma+plataformaMovil.getHitBox()[1]*1/6){
             switch (direccion) {
                 case 'l' -> {direccion = 'r';}
                 case 'r' -> {direccion = 'l';}
             }
+        }
+        if( velocidadActual.getSecond()==0 && xyposition.getSecond()> yPlataforma){  
+            velocidadActual.setSecond(plataformaMovil.getVelocidad().getSecond());
+            velocidadActual.setFirst(plataformaMovil.getVelocidad().getFirst());
+            xyposition.setFirst(plataformaMovil.getPosition().getFirst());
         }
     }
 
