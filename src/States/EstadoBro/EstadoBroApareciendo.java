@@ -22,12 +22,12 @@ public class EstadoBroApareciendo extends EstadoBro{
         //probando
         if(contadorDeFramesTranscurridos==1){
             bro.getNivel().reproducirSonido("src/Assets/audio/audioEstadosBro/broApareciendo.wav");
-
         }
         bro.volverAlCheckpoint();
         if (contadorDeFramesTranscurridos==duracionEnFramesDeLaAnimacion){
             bro.setEstado(new EstadoBroEstatico(bro));
             bro.setInvulnerable(false);
+            bro.getVelocidad().setSecond(0);
         }
         bro.getObserver().actualizar();
     }

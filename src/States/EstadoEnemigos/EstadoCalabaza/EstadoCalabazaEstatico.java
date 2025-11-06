@@ -24,8 +24,8 @@ public class EstadoCalabazaEstatico extends EstadoCalabaza{
         if(!calabaza.getEstadoInterrumpido()){
             int r = RandomGenerator.getDefault().nextInt(4);
             switch (r){
-                case 0 -> {calabaza.setEstado(new EstadoCalabazaCaminando(calabaza));}
-                case 1,2,3 -> {calabaza.setEstado(new EstadoCalabazaAtacando(calabaza));}
+                case 0 -> {calabaza.setEstado(new EstadoCalabazaAtacando(calabaza));}
+                case 1,2,3 -> {calabaza.setEstado(new EstadoCalabazaCaminando(calabaza));}
             }
         }
         else {
