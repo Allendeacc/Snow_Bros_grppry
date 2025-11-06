@@ -111,11 +111,11 @@ public class RanaDeFuego extends EnemigoCongelable{
     }
 
     public void visitBro(Bro bro) {
+        int yBro = bro.getPosition().getSecond();
         // Si el enemigo visita al bro, es porque esta congelado
-        if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && puedeGolpear){
+        if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && puedeGolpear && yBro >= xyposition.getSecond()){
             this.setDireccion(bro.getDireccion());
             this.setVelocidad(ConstantesJuego.VELOCIDAD_BOLA_NIEVE_X, 0);
-            //accionar();
         }
         else if(nivelDeCongelamiento<=0){
             bro.restarVida();
@@ -136,7 +136,7 @@ public class RanaDeFuego extends EnemigoCongelable{
             xyposition.setSecond(yPared - paredDestructible.getHitBox()[1]/2 - hitbox[1]/2);
             velocidadActual.setSecond(0);
 
-        } else {
+        } else if (yPared+paredDestructible.getHitBox()[1]/2<xyposition.getSecond()-hitbox[1]/3){
             xyposition.setSecond(yPared + paredDestructible.getHitBox()[1]/2 + hitbox[1]/2);
             velocidadActual.setSecond(0);
             tocandoPiso = true;
@@ -172,7 +172,7 @@ public class RanaDeFuego extends EnemigoCongelable{
             xyposition.setSecond(yPared - pared.getHitBox()[1]/2 - hitbox[1]/2);
             velocidadActual.setSecond(0);
 
-        } else {
+        } else if (yPared+pared.getHitBox()[1]/2<xyposition.getSecond()-hitbox[1]/3){
             xyposition.setSecond(yPared + pared.getHitBox()[1]/2 + hitbox[1]/2);
             velocidadActual.setSecond(0);
             tocandoPiso = true;

@@ -24,7 +24,11 @@ public class HiloMoviblesColisionantes extends Hilo{
         double intervaloAccion = 1000000000/ConstantesVista.FPS;
         double proximoIntervaloAccion = System.nanoTime() + intervaloAccion;
         while(!destruir){
-            Collection<MovibleColisionante> movibles = new ArrayList<>(nivel.getMovibleColisionantes().values());
+            Collection<MovibleColisionante> movibles;
+            synchronized (nivel.getMovibleColisionantes()){
+                movibles = new ArrayList<>(nivel.getMovibleColisionantes().values());
+            }
+            
             for (MovibleColisionante movibleColisionante : movibles){
                 if(!nivel.getEnemigos().containsKey(movibleColisionante.getID()) && movibleColisionante!=nivel.getBro() && !durmiendo){
                     movibleColisionante.accionar();

@@ -173,7 +173,7 @@ public class Bro extends Entidad implements MovibleColisionante {
             xyposition.setSecond(yPared - paredDestructible.getHitBox()[1]/2 - hitbox[1]/2);
             velocidadActual.setSecond(0);
 
-        } else {
+        } else if (yPared+paredDestructible.getHitBox()[1]/2<xyposition.getSecond()-hitbox[1]/3){
             xyposition.setSecond(yPared + paredDestructible.getHitBox()[1]/2 + hitbox[1]/2);
             velocidadActual.setSecond(0);
             tocandoPiso = true;
@@ -201,7 +201,7 @@ public class Bro extends Entidad implements MovibleColisionante {
             xyposition.setSecond(yPared - pared.getHitBox()[1]/2 - hitbox[1]/2);
             velocidadActual.setSecond(0);
 
-        } else {
+        } else if (yPared+pared.getHitBox()[1]/2<xyposition.getSecond()-hitbox[1]/3){
             xyposition.setSecond(yPared + pared.getHitBox()[1]/2 + hitbox[1]/2);
             velocidadActual.setSecond(0);
             tocandoPiso = true;
