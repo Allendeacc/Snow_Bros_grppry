@@ -27,6 +27,7 @@ public class EstadoBroEscalando extends EstadoBro{
         bro.getObserver().actualizar();
 
         if(!bro.getTocandoEscalera()){
+            bro.getVelocidad().setSecond(0);
             bro.setEstado(new EstadoBroEstatico(bro));
         }
 

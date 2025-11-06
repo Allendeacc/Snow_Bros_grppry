@@ -8,7 +8,7 @@ public class Escalera extends Obstaculo {
 
     public Escalera(int x, int y, Skin skin, Nivel nivel, char direccion){
         super(x, y, skin, nivel, direccion);
-        hitbox = new int[] {ConstantesVista.TAMANIO_TILES*2/3,ConstantesVista.TAMANIO_TILES};
+        hitbox = new int[] {ConstantesVista.TAMANIO_TILES/3,ConstantesVista.TAMANIO_TILES};
         skin.setTexturas("escalera.png");
     }
 
