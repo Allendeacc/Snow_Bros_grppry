@@ -24,17 +24,19 @@ public class HiloMoviblesColisionantes extends Hilo{
         double intervaloAccion = 1000000000/ConstantesVista.FPS;
         double proximoIntervaloAccion = System.nanoTime() + intervaloAccion;
         while(!destruir){
-            Collection<MovibleColisionante> movibles;
-            synchronized (nivel.getMovibleColisionantes()){
-                movibles = new ArrayList<>(nivel.getMovibleColisionantes().values());
-            }
-            
-            for (MovibleColisionante movibleColisionante : movibles){
-                if(!nivel.getEnemigos().containsKey(movibleColisionante.getID()) && movibleColisionante!=nivel.getBro() && !durmiendo){
-                    movibleColisionante.accionar();
-                    movibleColisionante.aplicarGravedad();
-                } else if (nivel.getEnemigos().containsKey(movibleColisionante.getID()) && !enemigosDurmiendo){
-                    movibleColisionante.accionar();
+            if (!durmiendo){
+                Collection<MovibleColisionante> movibles;
+                synchronized (nivel.getMovibleColisionantes()){
+                    movibles = new ArrayList<>(nivel.getMovibleColisionantes().values());
+                }
+                
+                for (MovibleColisionante movibleColisionante : movibles){
+                    if(!nivel.getEnemigos().containsKey(movibleColisionante.getID()) && movibleColisionante!=nivel.getBro()){
+                        movibleColisionante.accionar();
+                        movibleColisionante.aplicarGravedad();
+                    } else if (nivel.getEnemigos().containsKey(movibleColisionante.getID()) && !enemigosDurmiendo){
+                        movibleColisionante.accionar();
+                    }
                 }
             }
             try {
