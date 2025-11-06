@@ -121,7 +121,7 @@ public class PanelPantallaPrincipal extends PanelVista {
 
     protected void decorarBotonCambiarDominio(){
         transparentarBoton(botonCambiarDominio);
-        botonCambiarDominio.setBounds(0, ConstantesVista.PANEL_ALTO - 90, 50, 50);
+        botonCambiarDominio.setBounds(0, ConstantesVista.PANEL_ALTO-140, 100, 100);
         botonCambiarDominio.setFocusable(false);
 
         aparienciaBotonCambiarDominioDominioClasico();
@@ -169,11 +169,11 @@ public class PanelPantallaPrincipal extends PanelVista {
         ImageIcon iconoImagenCambiarDominioDominioClasico = 
             new ImageIcon("src/Assets/img/dominioclasico/icono_dominio_clasico.png");
         Image imagenCambiarDominioDominioClasico = 
-            iconoImagenCambiarDominioDominioClasico.getImage().getScaledInstance(ConstantesVista.TAMANIO_TILES/2, ConstantesVista.TAMANIO_TILES/2, 0);
+            iconoImagenCambiarDominioDominioClasico.getImage().getScaledInstance(ConstantesVista.TAMANIO_TILES, ConstantesVista.TAMANIO_TILES, 0);
         Icon iconoImagenEscaladaCambiarDominioDominioClasico = 
             new ImageIcon(imagenCambiarDominioDominioClasico);
         botonCambiarDominio.setIcon(iconoImagenEscaladaCambiarDominioDominioClasico);
-        
+
         botonCambiarDominio.revalidate();
         botonCambiarDominio.repaint();
     }
@@ -182,7 +182,7 @@ public class PanelPantallaPrincipal extends PanelVista {
         ImageIcon iconoImagenCambiarDominioDominioAlternativo = 
             new ImageIcon("src/Assets/img/dominioAlternativo/icono_dominio_alternativo.png");
         Image imagenEscaladaCambiarDominioDominioAlternativo = 
-            iconoImagenCambiarDominioDominioAlternativo.getImage().getScaledInstance(ConstantesVista.TAMANIO_TILES/2, ConstantesVista.TAMANIO_TILES/2, 0);
+            iconoImagenCambiarDominioDominioAlternativo.getImage().getScaledInstance(ConstantesVista.TAMANIO_TILES, ConstantesVista.TAMANIO_TILES, 0);
         Icon iconoImagenEscaladaCambiarDominioDominioAlternativo = 
             new ImageIcon(imagenEscaladaCambiarDominioDominioAlternativo);
         botonCambiarDominio.setIcon(iconoImagenEscaladaCambiarDominioDominioAlternativo);
