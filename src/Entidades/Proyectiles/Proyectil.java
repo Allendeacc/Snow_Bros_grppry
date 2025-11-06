@@ -68,7 +68,9 @@ public abstract class Proyectil extends Entidad implements MovibleColisionante{
         observer.eliminarse();
     }
 
-    public void visitTrampa(Trampa trampa){}
+    public void visitTrampa(Trampa trampa) {
+        this.eliminarse();
+    }
 
     public void visitParedDestructible(ParedDestructible plataforma){
         nivel.eliminarMovibleColisionante(this);

@@ -14,7 +14,6 @@ import Entidades.Skin;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigos.EstadoRanaDeFuego.*;
-import States.EstadoEnemigos.EstadosDemonioRojo.EstadoDemonioMuriendo;
 import Visitor.MovibleColisionante;
 
 public class RanaDeFuego extends EnemigoCongelable{
@@ -51,7 +50,21 @@ public class RanaDeFuego extends EnemigoCongelable{
 
     // visits que no son necesarios implementar
     public void visitPowerUp(PowerUp powerUp) {}
-    public void visitTrampa(Trampa trampa) {}
+
+    public void visitTrampa(Trampa trampa) {
+        if(nivelDeCongelamiento < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+            if(direccion == 'r'){
+                direccion = 'l';
+            }
+            else {
+                direccion = 'r';
+            }
+        }
+        else{
+            setEstado(new EstadoRanaDeFuegoMuriendo(this));
+        }
+    }
+    
     public void visitProyectil(Proyectil proyectil) {}
 
     public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {
