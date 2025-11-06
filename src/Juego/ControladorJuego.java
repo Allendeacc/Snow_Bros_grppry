@@ -13,4 +13,8 @@ public interface ControladorJuego {
     public void setNombreJugador(String nombre);
     public int getNroModoDeJuegoActual();
     public Jugador getJugadorActual();
+
+    // TODO : quizas sacar
+    public void reiniciarDebug();
+    public void siguientePisoDebug();
 }

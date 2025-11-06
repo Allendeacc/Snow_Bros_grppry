@@ -91,7 +91,13 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
                         juego.addTecla(ConstantesTeclado.ATAQUE);
                     }
                     if (e.getKeyCode() == KeyEvent.VK_R){
-
+                        limpiarPantallaNivel();
+                        juego.reiniciarDebug();
+                        reintentarNivel();
+                        accionarInicioJuego();
+                    }
+                    if (e.getKeyCode() == KeyEvent.VK_P){
+                        juego.siguientePisoDebug();
                     }
                 }
             }
@@ -112,11 +118,7 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
                     }
                     if (e.getKeyCode() == KeyEvent.VK_SPACE){
                         juego.removeTecla(ConstantesTeclado.ATAQUE);
-                    }
-                    if (e.getKeyCode() == KeyEvent.VK_R){
-                        
-                    }
-                    
+                    }                    
                 }
             }
         });
