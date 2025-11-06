@@ -21,6 +21,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+import javax.swing.SwingUtilities;
+
 public class Nivel {
     private Bro bro;
     private Piso[] pisos;
@@ -75,9 +77,8 @@ public class Nivel {
 
     public void eliminarEnemigo(Enemigo enemigo){
         // Si tenemos multiples hilos que se ejecutan (movibles y enemigos) para eliminar un enemigo (sin importar que sea el ultimo que lo comunique)
-        synchronized(lock){
+        synchronized(moviblesColisionantes){
             enemigos.remove(enemigo.getID());
-            lock.notifyAll();
         }
         
     }
@@ -89,9 +90,9 @@ public class Nivel {
             posicion.setFirst(posicion.getFirst()-enemigo.getHitBox()[0]/2);
             posicion.setSecond(posicion.getSecond()-enemigo.getHitBox()[1]/2+ConstantesVista.TAMANIO_TILES);
             spawnearPowerUp(posicion);
-        }
-        if(enemigosMatables.isEmpty()){
-            modoDeJuego.noQuedanEnemigosVivos();
+            if(enemigosMatables.isEmpty()){
+                SwingUtilities.invokeLater(() -> modoDeJuego.noQuedanEnemigosVivos());
+            }      
         }
     }
 
