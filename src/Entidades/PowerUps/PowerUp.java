@@ -10,7 +10,7 @@ public abstract class PowerUp extends Entidad {
 
     protected HiloEfectosPowerUps hiloEfectosPowerUps;
     protected final int puntajeObtenido = 300;
-    protected final int tiempoEnPantalla = ConstantesVista.FPS * 10;
+    protected final int tiempoEnPantalla = ConstantesVista.FPS * 20;
     protected int tiempoRestanteEnPantalla;   
 
     public PowerUp(int x, int y, Skin skin, Nivel nivel){

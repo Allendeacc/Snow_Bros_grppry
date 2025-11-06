@@ -6,6 +6,7 @@ import Entidades.Obstaculos.*;
 import Entidades.Plataformas.*;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
+import Grafica.ConstantesVista;
 
 import java.util.random.RandomGenerator;
 
@@ -19,6 +20,7 @@ public class Calabaza extends EnemigoNoCongelable{
     public Calabaza(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
         estadoActual = new EstadoCalabazaApareciendo(this);
+        hitbox = new int[]{6*ConstantesVista.TAMANIO_TILES/8,ConstantesVista.TAMANIO_TILES-2};
     }
 
     public void accionar() {

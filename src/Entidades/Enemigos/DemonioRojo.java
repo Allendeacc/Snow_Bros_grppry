@@ -63,7 +63,21 @@ public class DemonioRojo extends EnemigoCongelable {
 
     // visits que no son necesarios implementar
     public void visitPowerUp(PowerUp powerUp) {}
-    public void visitTrampa(Trampa trampa) {}
+
+    public void visitTrampa(Trampa trampa) {
+        if(nivelDeCongelamiento < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+            if(direccion == 'r'){
+                direccion = 'l';
+            }
+            else {
+                direccion = 'r';
+            }
+        }
+        else{
+            setEstado(new EstadoDemonioMuriendo(this));
+        }
+    }
+    
     public void visitProyectil(Proyectil proyectil) {}
 
     public void visitEnemigoCongelable(EnemigoCongelable enemigo) {
