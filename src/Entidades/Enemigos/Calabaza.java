@@ -68,13 +68,23 @@ public class Calabaza extends EnemigoNoCongelable{
     }
 
     public void visitPared(Pared pared) {
-        if (pared.getPosition().getFirst()>xyposition.getFirst()){
-            xyposition.setFirst(xyposition.getFirst()-1);
-            setDireccion('l');
-        }
-        else { 
-            xyposition.setFirst(xyposition.getFirst()+1);
-            setDireccion('r');
+        int xPared = pared.getPosition().getFirst();
+        int yPared = pared.getPosition().getSecond();
+
+        if (xPared-pared.getHitBox()[0]/2>xyposition.getFirst()+hitbox[0]/3) {
+            xyposition.setFirst(xPared - pared.getHitBox()[0]/2 - hitbox[0]/2);
+            direccion = 'l';
+        } else if (xPared+pared.getHitBox()[0]/2<xyposition.getFirst()-hitbox[0]/3) {
+            xyposition.setFirst(xPared + pared.getHitBox()[0]/2 + hitbox[0]/2);
+            direccion = 'r';
+        } else if (yPared-pared.getHitBox()[1]/2>xyposition.getSecond()+hitbox[1]/3){
+            xyposition.setSecond(yPared - pared.getHitBox()[1]/2 - hitbox[1]/2);
+            velocidadActual.setSecond(0);
+
+        } else {
+            xyposition.setSecond(yPared + pared.getHitBox()[1]/2 + hitbox[1]/2);
+            velocidadActual.setSecond(0);
+            tocandoPiso = true;
         }
     }
 
@@ -103,15 +113,23 @@ public class Calabaza extends EnemigoNoCongelable{
     }
 
     public void visitParedDestructible(ParedDestructible paredDestructible) {
-        if (paredDestructible.getPosition().getFirst()>xyposition.getFirst()){
-            xyposition.setFirst(xyposition.getFirst()-1);
-            setDireccion('l');
-            //moverse();
-        }
-        else {
-            xyposition.setFirst(xyposition.getFirst()+1);
-            setDireccion('r');
-            //moverse();
+        int xPared = paredDestructible.getPosition().getFirst();
+        int yPared = paredDestructible.getPosition().getSecond();
+
+        if (xPared-paredDestructible.getHitBox()[0]/2>xyposition.getFirst()+hitbox[0]/3) {
+            xyposition.setFirst(xPared - paredDestructible.getHitBox()[0]/2 - hitbox[0]/2);
+            direccion = 'l';
+        } else if (xPared+paredDestructible.getHitBox()[0]/2<xyposition.getFirst()-hitbox[0]/3) {
+            xyposition.setFirst(xPared + paredDestructible.getHitBox()[0]/2 + hitbox[0]/2);
+            direccion = 'r';
+        } else if (yPared-paredDestructible.getHitBox()[1]/2>xyposition.getSecond()+hitbox[1]/3){
+            xyposition.setSecond(yPared - paredDestructible.getHitBox()[1]/2 - hitbox[1]/2);
+            velocidadActual.setSecond(0);
+
+        } else {
+            xyposition.setSecond(yPared + paredDestructible.getHitBox()[1]/2 + hitbox[1]/2);
+            velocidadActual.setSecond(0);
+            tocandoPiso = true;
         }
     }
 
