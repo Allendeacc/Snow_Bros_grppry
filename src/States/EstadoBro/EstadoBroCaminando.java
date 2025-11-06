@@ -33,7 +33,7 @@ public class EstadoBroCaminando extends EstadoBro{
             bro.setEstado(new EstadoBroCayendo(bro));
         }
 
-        bro.setTocandoPiso(false);
+        //bro.setTocandoPiso(false);
         bro.getTeclasUnicas().clear();
         if (bro.getInvulnerable()){
             bro.setEstado(new EstadoBroApareciendo(bro));

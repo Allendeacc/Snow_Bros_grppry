@@ -110,7 +110,9 @@ public class DemonioRojo extends EnemigoCongelable {
         if (velocidadActual.getSecond() < 0 && xyposition.getSecond() > yPlataforma+plataformaMovil.getHitBox()[1]*2/3) {
             xyposition.setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2 + hitbox[1]/2);
             velocidadActual.setSecond(0);
-            tocandoPiso = true;
+            tocandoPiso = true; 
+            xyposition.setFirst(plataformaMovil.getPosition().getFirst());
+            xyposition.setSecond(plataformaMovil.getPosition().getSecond()+ plataformaMovil.getHitBox()[1]);
         }
         if (velocidadActual.getSecond() < 0 && xyposition.getSecond() <= yPlataforma+plataformaMovil.getHitBox()[1]*2/3 && xyposition.getSecond() >yPlataforma+plataformaMovil.getHitBox()[1]*1/6){
             switch (direccion) {
@@ -118,10 +120,7 @@ public class DemonioRojo extends EnemigoCongelable {
                 case 'r' -> {direccion = 'l';}
             }
         }
-        if( velocidadActual.getSecond()==0 && xyposition.getSecond()> yPlataforma){
-            xyposition.setFirst(plataformaMovil.getPosition().getFirst());
-            xyposition.setSecond(plataformaMovil.getPosition().getSecond()+ plataformaMovil.getHitBox()[1]/2);
-        }
+    
     }
 
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {

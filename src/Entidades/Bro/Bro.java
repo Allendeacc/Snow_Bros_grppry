@@ -80,6 +80,8 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     public void accionar(){ 
         estadoActual.accionar();
+        
+        tocandoPiso=false;
     }
 
     public void moverAIzquierda(){
@@ -218,7 +220,6 @@ public class Bro extends Entidad implements MovibleColisionante {
             velocidadActual.setSecond(0);
             tocandoPiso = true;
         }
-        System.out.println("lo hace");
         xyposition.setFirst(plataformaMovil.getPosition().getFirst());
         xyposition.setSecond(plataformaMovil.getPosition().getSecond()+ plataformaMovil.getHitBox()[1]);
     }
@@ -232,6 +233,7 @@ public class Bro extends Entidad implements MovibleColisionante {
             velocidadActual.setSecond(0);
             tocandoPiso = true;
         }
+        
         
     }
 
