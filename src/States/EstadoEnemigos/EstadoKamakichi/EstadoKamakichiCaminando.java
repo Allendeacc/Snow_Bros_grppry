@@ -18,7 +18,7 @@ public class EstadoKamakichiCaminando extends EstadoKamakichi{
             kamakichi.elegirDireccion();
         }
         if (contadorAcciones <= INTERVALO_CAMBIO_ESTADO && !kamakichi.getEstadoInterrumpido()){
-            switch (kamakichi.getDireccion()) {
+            switch (kamakichi.getIntencionVertical()) {
                 case 'u' -> {moverArriba();}
                 case 'd' -> {moverAbajo();}
                 }
@@ -42,7 +42,7 @@ public class EstadoKamakichiCaminando extends EstadoKamakichi{
             kamakichi.getNivel().chequearColisiones(kamakichi);
             kamakichi.getPosition().setSecond(kamakichi.getPosition().getSecond() + kamakichi.getVelocidad().getSecond());
         } else {
-            kamakichi.setDireccion('u');
+            kamakichi.setIntencionVertical('u');
         }
     }
 
@@ -51,7 +51,7 @@ public class EstadoKamakichiCaminando extends EstadoKamakichi{
             kamakichi.getNivel().chequearColisiones(kamakichi);
             kamakichi.getPosition().setSecond(kamakichi.getPosition().getSecond() - kamakichi.getVelocidad().getSecond());
         } else {
-            kamakichi.setDireccion('d');
+            kamakichi.setIntencionVertical('d');
         }
     }
 }

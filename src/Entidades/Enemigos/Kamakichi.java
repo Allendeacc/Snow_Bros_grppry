@@ -73,9 +73,17 @@ public class Kamakichi extends Jefe {
     public void elegirDireccion(){
         int numeroAleatorio = RandomGenerator.getDefault().nextInt(2); 
         switch(numeroAleatorio) {
-            case 0: {setDireccion('u'); break;}
-            case 1: {setDireccion('d'); break;}
+            case 0: {aplicoMovimientoEnY = 'u'; break;}
+            case 1: {aplicoMovimientoEnY = 'd'; break;}
         }
+    }
+
+    public char getIntencionVertical(){
+        return aplicoMovimientoEnY;
+    }
+
+    public void setIntencionVertical(char intencion){
+        aplicoMovimientoEnY = intencion;
     }
 
     public void visitPared(Pared pared) {}

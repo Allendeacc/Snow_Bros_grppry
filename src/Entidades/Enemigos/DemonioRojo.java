@@ -157,10 +157,10 @@ public class DemonioRojo extends EnemigoCongelable {
             if(nivelDeCongelamiento<ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
                 nivelDeCongelamiento++;
             }
-            if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
-                setEstado(new EstadoDemonioCongelado(this));          
-            } else {
-                setEstado(new EstadoDemonioSemiCongelado(this));
+            if(nivelDeCongelamiento==1){
+                setEstado(new EstadoDemonioSemiCongelado(this));          
+            } else if (nivelDeCongelamiento == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+                setEstado(new EstadoDemonioCongelado(this));
             }
             observer.actualizar();
         }
@@ -183,13 +183,11 @@ public class DemonioRojo extends EnemigoCongelable {
         int yPared = paredDestructible.getPosition().getSecond();
 
         if (xPared-paredDestructible.getHitBox()[0]/2>xyposition.getFirst()+hitbox[0]/3) {
-            xyposition.setFirst(xPared - paredDestructible.getHitBox()[0]/2 - hitbox[0]/2);
+            xyposition.setFirst(xPared - paredDestructible.getHitBox()[0]/2 - hitbox[0]/2 - velocidadActual.getFirst());
             direccion = 'l';
-            nivel.chequearColisiones(this);
         } else if (xPared+paredDestructible.getHitBox()[0]/2<xyposition.getFirst()-hitbox[0]/3) {
-            xyposition.setFirst(xPared + paredDestructible.getHitBox()[0]/2 + hitbox[0]/2);
+            xyposition.setFirst(xPared + paredDestructible.getHitBox()[0]/2 + hitbox[0]/2 + velocidadActual.getFirst());
             direccion = 'r';
-            nivel.chequearColisiones(this);
         } else if (yPared-paredDestructible.getHitBox()[1]/2>xyposition.getSecond()+hitbox[1]/3){
             xyposition.setSecond(yPared - paredDestructible.getHitBox()[1]/2 - hitbox[1]/2);
             velocidadActual.setSecond(0);
@@ -220,14 +218,12 @@ public class DemonioRojo extends EnemigoCongelable {
         int xPared = pared.getPosition().getFirst();
         int yPared = pared.getPosition().getSecond();
 
-        if (xPared-pared.getHitBox()[0]/2>xyposition.getFirst()) {
-            xyposition.setFirst(xPared - pared.getHitBox()[0]/2 - hitbox[0]/2);
+        if (xPared-pared.getHitBox()[0]/2>xyposition.getFirst()+hitbox[0]/3) {
+            xyposition.setFirst(xPared - pared.getHitBox()[0]/2 - velocidadActual.getFirst() - hitbox[0]/2);
             direccion = 'l';
-            nivel.chequearColisiones(this);
-        } else if (xPared+pared.getHitBox()[0]/2<xyposition.getFirst()) {
-            xyposition.setFirst(xPared + pared.getHitBox()[0]/2 + hitbox[0]/2);
+        } else if (xPared+pared.getHitBox()[0]/2<xyposition.getFirst()-hitbox[0]/3) {
+            xyposition.setFirst(xPared + pared.getHitBox()[0]/2 + velocidadActual.getFirst() + hitbox[0]/2);
             direccion = 'r';
-            nivel.chequearColisiones(this);
         } else if (yPared-pared.getHitBox()[1]/2>xyposition.getSecond()+hitbox[1]/3){
             xyposition.setSecond(yPared - pared.getHitBox()[1]/2 - hitbox[1]/2);
             velocidadActual.setSecond(0);
