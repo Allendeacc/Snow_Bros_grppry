@@ -165,9 +165,11 @@ public class DemonioRojo extends EnemigoCongelable {
         if (xPared-paredDestructible.getHitBox()[0]/2>xyposition.getFirst()+hitbox[0]/3) {
             xyposition.setFirst(xPared - paredDestructible.getHitBox()[0]/2 - hitbox[0]/2);
             direccion = 'l';
+            nivel.chequearColisiones(this);
         } else if (xPared+paredDestructible.getHitBox()[0]/2<xyposition.getFirst()-hitbox[0]/3) {
             xyposition.setFirst(xPared + paredDestructible.getHitBox()[0]/2 + hitbox[0]/2);
             direccion = 'r';
+            nivel.chequearColisiones(this);
         } else if (yPared-paredDestructible.getHitBox()[1]/2>xyposition.getSecond()+hitbox[1]/3){
             xyposition.setSecond(yPared - paredDestructible.getHitBox()[1]/2 - hitbox[1]/2);
             velocidadActual.setSecond(0);
@@ -198,12 +200,14 @@ public class DemonioRojo extends EnemigoCongelable {
         int xPared = pared.getPosition().getFirst();
         int yPared = pared.getPosition().getSecond();
 
-        if (xPared-pared.getHitBox()[0]/2>xyposition.getFirst()+hitbox[0]/3) {
+        if (xPared-pared.getHitBox()[0]/2>xyposition.getFirst()) {
             xyposition.setFirst(xPared - pared.getHitBox()[0]/2 - hitbox[0]/2);
             direccion = 'l';
-        } else if (xPared+pared.getHitBox()[0]/2<xyposition.getFirst()-hitbox[0]/3) {
+            nivel.chequearColisiones(this);
+        } else if (xPared+pared.getHitBox()[0]/2<xyposition.getFirst()) {
             xyposition.setFirst(xPared + pared.getHitBox()[0]/2 + hitbox[0]/2);
             direccion = 'r';
+            nivel.chequearColisiones(this);
         } else if (yPared-pared.getHitBox()[1]/2>xyposition.getSecond()+hitbox[1]/3){
             xyposition.setSecond(yPared - pared.getHitBox()[1]/2 - hitbox[1]/2);
             velocidadActual.setSecond(0);
