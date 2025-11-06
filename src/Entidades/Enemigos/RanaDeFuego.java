@@ -14,6 +14,8 @@ import Entidades.Skin;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigos.EstadoRanaDeFuego.*;
+import States.EstadoEnemigos.EstadosDemonioRojo.EstadoDemonioCongelado;
+import States.EstadoEnemigos.EstadosDemonioRojo.EstadoDemonioSemiCongelado;
 import Visitor.MovibleColisionante;
 
 public class RanaDeFuego extends EnemigoCongelable{
@@ -134,14 +136,14 @@ public class RanaDeFuego extends EnemigoCongelable{
         bolaDeNieve.eliminarse();
         if (puedeGolpear){
             estadoInterrumpido = true;
-            
+
             if(nivelDeCongelamiento<ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
                 nivelDeCongelamiento++;
-            }
-            if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
-                setEstado(new EstadoRanaDeFuegoCongelado(this));          
-            } else {
-                setEstado(new EstadoRanaDeFuegoSemiCongelada(this));
+                if(nivelDeCongelamiento==1){
+                    setEstado(new EstadoRanaDeFuegoSemiCongelada(this));          
+                } else if (nivelDeCongelamiento == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+                    setEstado(new EstadoRanaDeFuegoCongelado(this));
+                }
             }
             observer.actualizar();
         }
@@ -150,7 +152,7 @@ public class RanaDeFuego extends EnemigoCongelable{
     public void visitBro(Bro bro) {
         int yBro = bro.getPosition().getSecond();
         // Si el enemigo visita al bro, es porque esta congelado
-        if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && puedeGolpear && yBro >= xyposition.getSecond()){
+        if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && puedeGolpear && yBro >= xyposition.getSecond() && velocidadActual.getFirst()==0){
             this.setDireccion(bro.getDireccion());
             this.setVelocidad(ConstantesJuego.VELOCIDAD_BOLA_NIEVE_X, 0);
         }

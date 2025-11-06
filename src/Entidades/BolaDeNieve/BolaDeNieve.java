@@ -135,11 +135,11 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
     public void aplicarGravedad() {
         // FUNCA 
         actualizacionesDelMovimiento++;
-        if(actualizacionesDelMovimiento>2*ConstantesVista.FPS && actualizacionesDelMovimiento % 2 == 0){
+        if(actualizacionesDelMovimiento>ConstantesVista.FPS ){
             velocidadActual.setSecond(velocidadActual.getSecond()-ConstantesJuego.GRAVEDAD);
             xyposition.setSecond(xyposition.getSecond()+velocidadActual.getSecond());
         }
-        if (actualizacionesDelMovimiento % 20 == 0 && velocidadActual.getFirst() > 0){
+        if (actualizacionesDelMovimiento % 15 == 0 && velocidadActual.getFirst() > 0){
             velocidadActual.setFirst(velocidadActual.getFirst() - 1);
         }
         nivel.chequearColisiones(this); 

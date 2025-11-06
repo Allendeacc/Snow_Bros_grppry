@@ -17,6 +17,8 @@ import Entidades.Proyectiles.Proyectil;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigos.EstadoTrollAmarillo.*;
+import States.EstadoEnemigos.EstadosDemonioRojo.EstadoDemonioCongelado;
+import States.EstadoEnemigos.EstadosDemonioRojo.EstadoDemonioSemiCongelado;
 import Visitor.MovibleColisionante;
 import java.util.random.RandomGenerator;
 
@@ -162,20 +164,17 @@ public class TrollAmarillo extends EnemigoCongelable{
     }
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
-        estadoInterrumpido = true;
-        setVelocidad(0, 0);
         bolaDeNieve.eliminarse();
-        if (puedeGolpear ){
+        if (puedeGolpear){
             estadoInterrumpido = true;
-            
+
             if(nivelDeCongelamiento<ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
                 nivelDeCongelamiento++;
-            }
-
-            if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
-                setEstado(new EstadoTrollAmarilloCongelado(this));          
-            } else {
-                setEstado(new EstadoTrollAmarilloSemiCongelado(this));
+                if(nivelDeCongelamiento==1){
+                    setEstado(new EstadoTrollAmarilloSemiCongelado(this));          
+                } else if (nivelDeCongelamiento == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+                    setEstado(new EstadoTrollAmarilloCongelado(this));
+                }
             }
             observer.actualizar();
         }
@@ -184,7 +183,7 @@ public class TrollAmarillo extends EnemigoCongelable{
     public void visitBro(Bro bro) {
         int yBro = bro.getPosition().getSecond();
         // Si el enemigo visita al bro, es porque esta congelado
-        if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && puedeGolpear && yBro >= xyposition.getSecond()){
+        if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && puedeGolpear && yBro >= xyposition.getSecond() && velocidadActual.getFirst()==0){
             this.setDireccion(bro.getDireccion());
             this.setVelocidad(ConstantesJuego.VELOCIDAD_BOLA_NIEVE_X, 0);
         }

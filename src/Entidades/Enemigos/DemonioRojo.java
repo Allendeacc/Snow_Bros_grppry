@@ -156,11 +156,11 @@ public class DemonioRojo extends EnemigoCongelable {
 
             if(nivelDeCongelamiento<ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
                 nivelDeCongelamiento++;
-            }
-            if(nivelDeCongelamiento==1){
-                setEstado(new EstadoDemonioSemiCongelado(this));          
-            } else if (nivelDeCongelamiento == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
-                setEstado(new EstadoDemonioCongelado(this));
+                if(nivelDeCongelamiento==1){
+                    setEstado(new EstadoDemonioSemiCongelado(this));          
+                } else if (nivelDeCongelamiento == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+                    setEstado(new EstadoDemonioCongelado(this));
+                }
             }
             observer.actualizar();
         }
@@ -169,7 +169,7 @@ public class DemonioRojo extends EnemigoCongelable {
     public void visitBro(Bro bro) {
         int yBro = bro.getPosition().getSecond();
         // Si el enemigo visita al bro, es porque esta congelado
-        if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && puedeGolpear && yBro >= xyposition.getSecond()){
+        if(nivelDeCongelamiento>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && puedeGolpear && yBro >= xyposition.getSecond() && velocidadActual.getFirst()==0){
             this.setDireccion(bro.getDireccion());
             this.setVelocidad(ConstantesJuego.VELOCIDAD_BOLA_NIEVE_X, 0);
         }
