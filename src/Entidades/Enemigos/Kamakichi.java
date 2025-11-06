@@ -115,6 +115,7 @@ public class Kamakichi extends Jefe {
     
     public void eliminarse(){
         nivel.eliminarEnemigo(this);
+        nivel.eliminarEnemigoMatable(this);
         nivel.eliminarMovibleColisionante(this);
         nivel.eliminarEntidad(this);
         observer.eliminarse();

@@ -92,7 +92,9 @@ public class Nivel {
             spawnearPowerUp(posicion);
             if(enemigosMatables.isEmpty()){
                 SwingUtilities.invokeLater(() -> modoDeJuego.noQuedanEnemigosVivos());
-            }      
+                System.out.println("entre");
+            }
+
         }
     }
 
