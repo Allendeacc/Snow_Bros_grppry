@@ -3,6 +3,8 @@ package Grafica;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
+import java.util.List;
 
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
@@ -12,7 +14,7 @@ import javax.swing.Timer;
 
 public class PanelPantallaPrincipal extends PanelVista {
     
-    private static final int DELAY_BOTONES = 1500; // delay con el que aparecen los botones para concordar con la animacion del fondo
+    private static final int DELAY_BOTONES = 2000; // delay con el que aparecen los botones para concordar con la animacion del fondo
     
     private JLabel fondo;
     private JButton botonElegirNivel;
@@ -20,23 +22,34 @@ public class PanelPantallaPrincipal extends PanelVista {
     private JButton botonDominioClasico;
     private JButton botonDominioAlternativo;
     private boolean dominioClasico;
+    private List<JButton> listaBotones;
     
     public PanelPantallaPrincipal(ControladorVistas controladorVistas){
         super(controladorVistas);
         dominioClasico = true;
         setSize(ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO);
         setLayout(null);
+        listaBotones = new ArrayList<>();
         
-       
+        agregarBotonElegirNivel();
+        agregarBotonPuntajes();
+        agregarBotonCambiarDominio();
 
-        // retrasa la aparicion de los botones para permitir la correcta visualizacion de la animacion inicial
-        new Timer(DELAY_BOTONES, new ActionListener() {
-            public void actionPerformed(ActionEvent e){
-                agregarBotonElegirNivel();
-                agregarBotonPuntajes();
-                agregarBotonCambiarDominio();
+        new javax.swing.Timer(DELAY_BOTONES, e -> {
+            for (JButton button : listaBotones) {
+                button.setVisible(true);
+                button.revalidate(); button.repaint();
             }
         }).start();
+
+        // retrasa la aparicion de los botones para permitir la correcta visualizacion de la animacion inicial
+        // new Timer(DELAY_BOTONES, new ActionListener() {
+        //     public void actionPerformed(ActionEvent e){
+        //         agregarBotonElegirNivel();
+        //         agregarBotonPuntajes();
+        //         agregarBotonCambiarDominio();
+        //     }
+        // }).start();
 
         agregarImagenFondo();
     
@@ -57,6 +70,8 @@ public class PanelPantallaPrincipal extends PanelVista {
         decorarBotonElegirNivel();
         registrarOyenteBotonElegirNivel();
         add(botonElegirNivel,0);
+        botonElegirNivel.setVisible(false);
+        listaBotones.add(botonElegirNivel);
     }
 
     protected void agregarBotonPuntajes(){
@@ -64,6 +79,8 @@ public class PanelPantallaPrincipal extends PanelVista {
         decorarBotonPuntajes();
         registrarOyenteBotonPuntajes();
         add(botonPuntajes,0);
+        botonPuntajes.setVisible(false);
+        listaBotones.add(botonPuntajes);
     }
 
     protected void agregarBotonCambiarDominio(){
@@ -85,6 +102,10 @@ public class PanelPantallaPrincipal extends PanelVista {
 
         add(botonDominioClasico,0);
         add(botonDominioAlternativo,0);
+        botonDominioClasico.setVisible(false);
+        botonDominioAlternativo.setVisible(false);
+        listaBotones.add(botonDominioClasico);
+        listaBotones.add(botonDominioAlternativo);
     }
 
     
