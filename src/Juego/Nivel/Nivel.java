@@ -53,6 +53,8 @@ public class Nivel {
         moviblesColisionantes = new ConcurrentHashMap<>();
         enemigos = new ConcurrentHashMap<>();
         enemigosMatables = new ConcurrentHashMap<>();
+        hiloMoviblesColisionantes = new HiloMoviblesColisionantes(this);
+        hiloEfectosYPowerUps = new HiloEfectosPowerUps();
     }
 
     public Bro getBro(){
@@ -102,8 +104,9 @@ public class Nivel {
     public void agregarEntidad(Entidad entidad, int id){
         synchronized (entidadesActivas) {
             entidadesActivas.put(id, entidad);
+            entidad.setObserver(modoDeJuego.registrarEntidad(entidad));
         }
-        entidad.setObserver(modoDeJuego.registrarEntidad(entidad)); // chequear si hace falta el setObserver (creo que lo llama grafica ya)
+         // chequear si hace falta el setObserver (creo que lo llama grafica ya)
     }
 
     public void agregarReloj(){
@@ -134,45 +137,37 @@ public class Nivel {
         pisoActual++;
         if (quedanPisos()){
             bro.eliminarse();
-
-            System.out.println("cambiando de piso al piso " + pisoActual);
             
+            destruirHilosCambioDePiso(); 
             cargarPiso(pisoActual);
-            
 
-            hiloMoviblesColisionantes.start();
-            hiloEfectosYPowerUps.start();
         } else {
             modoDeJuego.actualizarModoDeJuego('z');
         }
     }
 
     private void cargarPiso(int indicePiso){
-        if (indicePiso != 0){
-            destruirHilosCambioDePiso();    
-        }
-        
+      
         cuentaRegresivaEvento = modoDeJuego.getCuentaRegresivaEvento();
         restaurarSistemasPiso();
-        char[][] mapaPisoActual = pisos[indicePiso].getMapa();
-        for (int i = 0; i < mapaPisoActual.length; i++){
-            for(int j = 0; j < mapaPisoActual[0].length; j++){
-                char entidad = mapaPisoActual[i][j];
-                if (entidad != ' ') {
-                    creadorEntidades.createEntity(entidad, j*ConstantesVista.PANEL_ANCHO/mapaPisoActual[0].length, (mapaPisoActual.length-i)*ConstantesVista.PANEL_ALTO/mapaPisoActual.length,'l');
+        
+        if (entidadesActivas.size()==0)  {
+            char[][] mapaPisoActual = pisos[indicePiso].getMapa();
+            for (int i = 0; i < mapaPisoActual.length; i++){
+                for(int j = 0; j < mapaPisoActual[0].length; j++){
+                        char entidad = mapaPisoActual[i][j];
+                        if (entidad != ' ') {
+                            creadorEntidades.createEntity(entidad, j*ConstantesVista.PANEL_ANCHO/mapaPisoActual[0].length, (mapaPisoActual.length-i)*ConstantesVista.PANEL_ALTO/mapaPisoActual.length,'l');
+                        }
+                    }
+                    
                 }
-            }
         }
-        modoDeJuego.iniciarHiloJugador(bro);
     }
 
     private void destruirHilosCambioDePiso(){
-        synchronized(lock){
-            hiloMoviblesColisionantes.destruir();
-            hiloEfectosYPowerUps.destruir();
-            modoDeJuego.destruirHiloJugador(); 
-            lock.notifyAll();
-        }
+        hiloMoviblesColisionantes.pausar();
+        hiloEfectosYPowerUps.pausar();
     }
 
     public Map<Integer, Enemigo> getEnemigos(){
@@ -260,22 +255,23 @@ public class Nivel {
 
     private void restaurarSistemasPiso(){
 
-        hiloEfectosYPowerUps = new HiloEfectosPowerUps();
-        hiloMoviblesColisionantes = new HiloMoviblesColisionantes(this);
+        if (hiloMoviblesColisionantes.isAlive()) hiloMoviblesColisionantes.reanudar();
+        if (hiloEfectosYPowerUps.isAlive()) hiloEfectosYPowerUps.reanudar();
 
         for (Entidad entidad : entidadesActivas.values()) {
             entidad.getObserver().eliminarse();
         }
 
-        entidadesActivas = new HashMap<>(); 
-        moviblesColisionantes = new HashMap<>(); 
-        enemigos = new HashMap<>(); 
-        enemigosMatables = new HashMap<>(); 
+        entidadesActivas.clear(); 
+        moviblesColisionantes.clear();
+        enemigos.clear();
+        enemigosMatables.clear();
 
         sisColisiones = new SistemaDeColisiones(this);
 
         creadorEntidades.resetearSiguienteID();
         eventoPresente = false;
+
     }
 
     public void destruirHilos(){
@@ -283,7 +279,6 @@ public class Nivel {
             hiloMoviblesColisionantes.destruir();
             hiloEfectosYPowerUps.destruir();
             hiloTiempo.destruir();
-            modoDeJuego.destruirHiloJugador(); 
             lock.notifyAll();
         }  
     }

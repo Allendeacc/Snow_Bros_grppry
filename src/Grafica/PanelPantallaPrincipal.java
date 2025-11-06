@@ -1,7 +1,5 @@
 package Grafica;
 
-import java.awt.Color;
-import java.awt.Font;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -19,7 +17,8 @@ public class PanelPantallaPrincipal extends PanelVista {
     private JLabel fondo;
     private JButton botonElegirNivel;
     private JButton botonPuntajes;
-    private JButton botonCambiarDominio;
+    private JButton botonDominioClasico;
+    private JButton botonDominioAlternativo;
     private boolean dominioClasico;
     
     public PanelPantallaPrincipal(ControladorVistas controladorVistas){
@@ -68,12 +67,26 @@ public class PanelPantallaPrincipal extends PanelVista {
     }
 
     protected void agregarBotonCambiarDominio(){
-        // TODO: implementar como el resto (añadir imagenes y cersiorar el correcto funcionamiento)
-        botonCambiarDominio = new JButton();
-        decorarBotonCambiarDominio();
-        registrarOyenteBotonCambiarDominio();
-        add(botonCambiarDominio,0);
+        botonDominioClasico = new JButton();
+        botonDominioAlternativo = new JButton();
+
+        transparentarBoton(botonDominioClasico);
+        transparentarBoton(botonDominioAlternativo);
+
+        // posiciones separadas
+        botonDominioClasico.setBounds(20, ConstantesVista.PANEL_ALTO - 140, 100, 100);
+        botonDominioAlternativo.setBounds(80, ConstantesVista.PANEL_ALTO - 140, 100, 100);
+
+        decorarBotonDominioClasico(true);   // empieza activo
+        decorarBotonDominioAlternativo(false);
+
+        registrarOyenteDominioClasico();
+        registrarOyenteDominioAlternativo();
+
+        add(botonDominioClasico,0);
+        add(botonDominioAlternativo,0);
     }
+
     
     protected void decorarBotonElegirNivel(){
         transparentarBoton(botonElegirNivel); 
@@ -119,28 +132,36 @@ public class PanelPantallaPrincipal extends PanelVista {
         botonPuntajes.setRolloverIcon(iconoImagenEscaladaPuntajesSeleccionado);
     }
 
-    protected void decorarBotonCambiarDominio(){
-        transparentarBoton(botonCambiarDominio);
-        botonCambiarDominio.setBounds(0, ConstantesVista.PANEL_ALTO-140, 100, 100);
-        botonCambiarDominio.setFocusable(false);
+    protected void registrarOyenteDominioClasico(){
+        botonDominioClasico.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
 
-        aparienciaBotonCambiarDominioDominioClasico();
+                if(!dominioClasico){
+                    dominioClasico = true;
+
+                    controladorVista.cambiarDominio("Clasico");
+
+                    decorarBotonDominioClasico(true);
+                    decorarBotonDominioAlternativo(false);
+                }
+            }
+        });
     }
 
-    protected void registrarOyenteBotonCambiarDominio(){
-        botonCambiarDominio.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) { 
-                if (dominioClasico==true){
-                    dominioClasico=false;
-                   	controladorVista.cambiarDominio("Alternativo"); 
-                    aparienciaBotonCambiarDominioDominioAlternativo();
-                }else{
-                    dominioClasico=true;
-                    controladorVista.cambiarDominio("Clasico");
-                    aparienciaBotonCambiarDominioDominioClasico();
+    protected void registrarOyenteDominioAlternativo(){
+        botonDominioAlternativo.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+
+                if(dominioClasico){
+                    dominioClasico = false;
+
+                    controladorVista.cambiarDominio("Alternativo");
+
+                    decorarBotonDominioClasico(false);
+                    decorarBotonDominioAlternativo(true);
                 }
-			}
-		}); 
+            }
+        });
     }
 
     protected void registrarOyenteBotonPuntajes(){
@@ -165,29 +186,23 @@ public class PanelPantallaPrincipal extends PanelVista {
 		boton.setBorderPainted(false);
     }
 
-    protected void aparienciaBotonCambiarDominioDominioClasico(){
-        ImageIcon iconoImagenCambiarDominioDominioClasico = 
-            new ImageIcon("src/Assets/img/dominioclasico/icono_dominio_clasico.png");
-        Image imagenCambiarDominioDominioClasico = 
-            iconoImagenCambiarDominioDominioClasico.getImage().getScaledInstance(ConstantesVista.TAMANIO_TILES, ConstantesVista.TAMANIO_TILES, 0);
-        Icon iconoImagenEscaladaCambiarDominioDominioClasico = 
-            new ImageIcon(imagenCambiarDominioDominioClasico);
-        botonCambiarDominio.setIcon(iconoImagenEscaladaCambiarDominioDominioClasico);
+    protected void decorarBotonDominioClasico(boolean activo){
+        String ruta = activo ?
+            "src/Assets/img/dominioclasico/icono_dominio_clasico.png" :
+            "src/Assets/img/dominioclasico/icono_dominio_clasico.png";
 
-        botonCambiarDominio.revalidate();
-        botonCambiarDominio.repaint();
+        ImageIcon img = new ImageIcon(ruta);
+        Image esc = img.getImage().getScaledInstance(ConstantesVista.TAMANIO_TILES, ConstantesVista.TAMANIO_TILES, 0);
+        botonDominioClasico.setIcon(new ImageIcon(esc));
     }
 
-    protected void aparienciaBotonCambiarDominioDominioAlternativo(){
-        ImageIcon iconoImagenCambiarDominioDominioAlternativo = 
-            new ImageIcon("src/Assets/img/dominioAlternativo/icono_dominio_alternativo.png");
-        Image imagenEscaladaCambiarDominioDominioAlternativo = 
-            iconoImagenCambiarDominioDominioAlternativo.getImage().getScaledInstance(ConstantesVista.TAMANIO_TILES, ConstantesVista.TAMANIO_TILES, 0);
-        Icon iconoImagenEscaladaCambiarDominioDominioAlternativo = 
-            new ImageIcon(imagenEscaladaCambiarDominioDominioAlternativo);
-        botonCambiarDominio.setIcon(iconoImagenEscaladaCambiarDominioDominioAlternativo);
+    protected void decorarBotonDominioAlternativo(boolean activo){
+        String ruta = activo ?
+            "src/Assets/img/dominioAlternativo/icono_dominio_alternativo.png" :
+            "src/Assets/img/dominioAlternativo/icono_dominio_alternativo.png";
 
-        botonCambiarDominio.revalidate();
-        botonCambiarDominio.repaint();
+        ImageIcon img = new ImageIcon(ruta);
+        Image esc = img.getImage().getScaledInstance(ConstantesVista.TAMANIO_TILES, ConstantesVista.TAMANIO_TILES, 0);
+        botonDominioAlternativo.setIcon(new ImageIcon(esc));
     }
 }

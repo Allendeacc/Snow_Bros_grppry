@@ -1,9 +1,7 @@
 package Juego.ModosDeJuego;
 
-import Entidades.Bro.Bro;
 import Entidades.Entidad;
 import Grafica.ConstantesVista;
-import Hilos.HiloJugador;
 import Juego.*;
 import Juego.Nivel.Nivel;
 import Observers.ObserverEntidad;
@@ -14,14 +12,12 @@ public abstract class ModoDeJuego{
     protected Nivel nivelActual;
     protected CargadorDeNivel cargNivel;
     protected Juego juego;
-    protected HiloJugador hiloJugador;
     protected int nroModo;
     protected String rutaNiveles;
 
     public ModoDeJuego(Juego juego, int nroModo){
         this.juego=juego;
         cargNivel = new CargadorDeNivel();
-        hiloJugador = new HiloJugador();
         this.nroModo = nroModo;
         rutaNiveles = "";
     }
@@ -58,27 +54,15 @@ public abstract class ModoDeJuego{
         return nroModo;
     }
 
-    public void destruirHiloJugador(){
-        hiloJugador.destruir();
-    }
-
-    public void iniciarHiloJugador(Bro bro){
-        hiloJugador = new HiloJugador();
-        hiloJugador.setBro(bro);
-        hiloJugador.start();
-    }
-
     public abstract void actualizarModoDeJuego(char tipoNotificacion);
 
     public void seGano(){
-        hiloJugador.destruir();
         nivelActual.destruirHilos();
         juego.limpiarPantallaNivel();
         juego.mostrarSeGano();
     }
 
     public void sePerdio(){
-        hiloJugador.destruir();
         nivelActual.destruirHilos();
         juego.limpiarPantallaNivel();
         juego.mostrarSePerdio();  
