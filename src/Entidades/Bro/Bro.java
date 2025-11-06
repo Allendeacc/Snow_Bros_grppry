@@ -219,7 +219,7 @@ public class Bro extends Entidad implements MovibleColisionante {
             tocandoPiso = true;
         }
 
-        if( velocidadActual.getSecond()==0 && xyposition.getSecond()> yPlataforma){
+        if( velocidadActual.getSecond()==0 && xyposition.getSecond()> yPlataforma){  
             velocidadActual.setSecond(plataformaMovil.getVelocidad().getSecond());
             velocidadActual.setFirst(plataformaMovil.getVelocidad().getFirst());
             xyposition.setFirst(plataformaMovil.getPosition().getFirst());
