@@ -15,6 +15,7 @@ public class EstadoTrollAmarilloCongelado extends EstadoTrollAmarillo {
         contadorRebotes = 0;
         direccionPrevia = trollAmarillo.getDireccion();
         trollAmarillo.getNivel().agregarPuntaje(150);
+        trollAmarillo.setVelocidad(0, 0);
     }
 
     public void accionar() {
@@ -28,6 +29,7 @@ public class EstadoTrollAmarilloCongelado extends EstadoTrollAmarillo {
         contadorAcciones++;
         if(trollAmarillo.getVelocidad().getFirst() == 0 && contadorAcciones >= INTERVALO_CAMBIO_ESTADO){
             trollAmarillo.descongelarse();
+            trollAmarillo.resetarVelocidad();
             actualizarEstado();
         }
         else if (trollAmarillo.getVelocidad().getFirst() == ConstantesJuego.VELOCIDAD_BOLA_NIEVE_X){

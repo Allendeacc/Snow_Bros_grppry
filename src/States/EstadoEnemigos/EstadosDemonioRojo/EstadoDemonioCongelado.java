@@ -15,6 +15,7 @@ public class EstadoDemonioCongelado extends EstadoDemonio{
         contadorRebotes = 0;
         direccionPrevia = demonio.getDireccion();
         demonio.getNivel().agregarPuntaje(150);
+        demonio.setVelocidad(0, 0);
     }
 
     public void accionar() {
@@ -28,6 +29,7 @@ public class EstadoDemonioCongelado extends EstadoDemonio{
         contadorAcciones++;
         if(demonio.getVelocidad().getFirst() == 0 && contadorAcciones >= INTERVALO_CAMBIO_ESTADO){
             demonio.descongelarse();
+            demonio.resetarVelocidad();
             actualizarEstado();
         }
         else if (demonio.getVelocidad().getFirst() == ConstantesJuego.VELOCIDAD_BOLA_NIEVE_X){
