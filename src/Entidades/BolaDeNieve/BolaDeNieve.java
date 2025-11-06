@@ -62,7 +62,6 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
 
     public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo){
         enemigo.visitBolaDeNieve(this);
-        eliminarse();
     }
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){}

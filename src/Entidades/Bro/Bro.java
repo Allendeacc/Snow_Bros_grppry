@@ -315,7 +315,7 @@ public class Bro extends Entidad implements MovibleColisionante {
     }
 
     public void aplicarGravedad() {
-        if(!tocandoPiso && !tocandoEscalera){
+        if(!tocandoPiso && !tocandoEscalera && velocidadActual.getSecond()>=ConstantesJuego.VELOCIDAD_MAXIMA_CAIDA){
             velocidadActual.setSecond(velocidadActual.getSecond() - ConstantesJuego.GRAVEDAD);
         } 
 
