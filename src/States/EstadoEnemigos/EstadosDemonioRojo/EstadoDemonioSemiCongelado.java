@@ -13,7 +13,7 @@ public class EstadoDemonioSemiCongelado extends EstadoDemonio{
     }
 
     public void accionar() {
-        demonio.getSkin().setTexturas("congelado"+(demonio.getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX ? "1" : "2")+".png");
+        demonio.getSkin().setTexturas("congelado"+(demonio.getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX/2 ? "1" : "2")+".png");
         contadorAcciones++;
         if(contadorAcciones >= INTERVALO_CAMBIO_ESTADO){
             actualizarEstado();

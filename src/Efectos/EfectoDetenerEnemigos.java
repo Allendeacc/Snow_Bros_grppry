@@ -19,7 +19,4 @@ public class EfectoDetenerEnemigos extends Efecto{
     public void aplicarEfecto() {
         nivel.detenerHiloEnemigos();
     }
-
-    
-    
 }

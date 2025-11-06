@@ -13,7 +13,7 @@ public class EstadoRanaDeFuegoSemiCongelada extends EstadoRanaDeFuego{
     }
 
     public void accionar() {
-        ranaDeFuego.getSkin().setTexturas("congelado"+(ranaDeFuego.getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX ? "1" : "2")+".png");
+        ranaDeFuego.getSkin().setTexturas("congelado"+(ranaDeFuego.getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX/2 ? "1" : "2")+".png");
         contadorAcciones++;
         if(contadorAcciones >= INTERVALO_CAMBIO_ESTADO){
             actualizarEstado();
