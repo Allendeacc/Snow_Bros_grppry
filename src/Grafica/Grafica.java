@@ -99,6 +99,11 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
                     if (e.getKeyCode() == KeyEvent.VK_P){
                         juego.siguientePisoDebug();
                     }
+                    if (e.getKeyCode() == KeyEvent.VK_ESCAPE){
+                        limpiarPantallaNivel();
+                        juego.reiniciarDebug();
+                        mostrarPantallaPrincipal();
+                    }
                 }
             }
 
