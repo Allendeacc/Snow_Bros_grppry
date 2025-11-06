@@ -124,10 +124,7 @@ public class PanelPantallaPrincipal extends PanelVista {
         botonCambiarDominio.setBounds(0, ConstantesVista.PANEL_ALTO - 90, 50, 50);
         botonCambiarDominio.setFocusable(false);
 
-        // TODO: eliminar esto una vez este bien implementado el otro dominio
-        botonCambiarDominio.setText("que miras");
-        botonCambiarDominio.setForeground(Color.MAGENTA);
-        botonCambiarDominio.setFont(new Font("Seriff", 1, 20));
+        aparienciaBotonCambiarDominioDominioClasico();
     }
 
     protected void registrarOyenteBotonCambiarDominio(){
@@ -136,9 +133,11 @@ public class PanelPantallaPrincipal extends PanelVista {
                 if (dominioClasico==true){
                     dominioClasico=false;
                    	controladorVista.cambiarDominio("Alternativo"); 
+                    aparienciaBotonCambiarDominioDominioAlternativo();
                 }else{
                     dominioClasico=true;
                     controladorVista.cambiarDominio("Clasico");
+                    aparienciaBotonCambiarDominioDominioClasico();
                 }
 			}
 		}); 
@@ -164,5 +163,31 @@ public class PanelPantallaPrincipal extends PanelVista {
         boton.setOpaque(false);
 		boton.setContentAreaFilled(false);
 		boton.setBorderPainted(false);
+    }
+
+    protected void aparienciaBotonCambiarDominioDominioClasico(){
+        ImageIcon iconoImagenCambiarDominioDominioClasico = 
+            new ImageIcon("src/Assets/img/dominioclasico/icono_dominio_clasico.png");
+        Image imagenCambiarDominioDominioClasico = 
+            iconoImagenCambiarDominioDominioClasico.getImage().getScaledInstance(ConstantesVista.TAMANIO_TILES/2, ConstantesVista.TAMANIO_TILES/2, 0);
+        Icon iconoImagenEscaladaCambiarDominioDominioClasico = 
+            new ImageIcon(imagenCambiarDominioDominioClasico);
+        botonCambiarDominio.setIcon(iconoImagenEscaladaCambiarDominioDominioClasico);
+        
+        botonCambiarDominio.revalidate();
+        botonCambiarDominio.repaint();
+    }
+
+    protected void aparienciaBotonCambiarDominioDominioAlternativo(){
+        ImageIcon iconoImagenCambiarDominioDominioAlternativo = 
+            new ImageIcon("src/Assets/img/dominioAlternativo/icono_dominio_alternativo.png");
+        Image imagenEscaladaCambiarDominioDominioAlternativo = 
+            iconoImagenCambiarDominioDominioAlternativo.getImage().getScaledInstance(ConstantesVista.TAMANIO_TILES/2, ConstantesVista.TAMANIO_TILES/2, 0);
+        Icon iconoImagenEscaladaCambiarDominioDominioAlternativo = 
+            new ImageIcon(imagenEscaladaCambiarDominioDominioAlternativo);
+        botonCambiarDominio.setIcon(iconoImagenEscaladaCambiarDominioDominioAlternativo);
+
+        botonCambiarDominio.revalidate();
+        botonCambiarDominio.repaint();
     }
 }
