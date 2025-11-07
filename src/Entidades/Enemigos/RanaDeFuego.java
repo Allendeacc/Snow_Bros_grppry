@@ -130,7 +130,7 @@ public class RanaDeFuego extends EnemigoCongelable{
     }
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
-        if (puedeGolpear){
+        if (puedeGolpear && nivelDeCongelamiento!=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
             bolaDeNieve.eliminarse();
             if (nivelDeCongelamiento<=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX) {      
                 if(nivelDeCongelamiento==0){
