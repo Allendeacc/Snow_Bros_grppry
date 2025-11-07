@@ -9,6 +9,7 @@ public class EstadoBolaDeNieveMuriendo extends EstadoBolaDeNieve{
     public EstadoBolaDeNieveMuriendo(BolaDeNieve bolaDeNieve) {
         super(bolaDeNieve);
         contadorAcciones=0;
+        bolaDeNieve.setEstadoInterrumpido(true);
     }
 
     @Override
