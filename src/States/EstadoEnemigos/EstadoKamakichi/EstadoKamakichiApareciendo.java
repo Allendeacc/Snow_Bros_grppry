@@ -17,7 +17,8 @@ public class EstadoKamakichiApareciendo extends EstadoKamakichi{
         
         contadorAcciones++;
         if(contadorAcciones==1){
-            // kamakichi.getNivel().reproducirSonido("src/Assets/audio/audioEstadosKamakichi/kamakichiApareciendo.wav");
+            kamakichi.getNivel().cargarSonido("kamakichiApareciendo", "src/Assets/audio/audioEstadosKamakichi/kamakichiApareciendo.wav");
+            kamakichi.getNivel().reproducirSonido("kamakichiApareciendo", false);
         }
         if(contadorAcciones >= INTERVALO_CAMBIO_ESTADO){
             actualizarEstado();
