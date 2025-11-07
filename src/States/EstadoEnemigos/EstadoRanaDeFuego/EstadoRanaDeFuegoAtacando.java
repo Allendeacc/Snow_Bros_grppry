@@ -15,9 +15,6 @@ public class EstadoRanaDeFuegoAtacando extends EstadoRanaDeFuego{
         ranaDeFuego.getSkin().setTexturas("attacking_"+(ranaDeFuego.getDireccion() == 'r' ? "right" : "left")+".gif");
         contadorAcciones++;
         if (contadorAcciones == 1) {
-            //ranaDeFuego.getNivel().reproducirSonido("src/Assets/audio/audioEstadosRanaDeFuego/ranaDeFuegoAtacando.wav");
-            ranaDeFuego.getNivel().cargarSonido("ranaDeFuegoAtacando", "src/Assets/audio/audioEstadosRanaDeFuego/ranaDeFuegoAtacando.wav");
-            ranaDeFuego.getNivel().reproducirSonido("ranaDeFuegoAtacando", false);
         
             switch (ranaDeFuego.getDireccion()){
                 case 'r' -> {
