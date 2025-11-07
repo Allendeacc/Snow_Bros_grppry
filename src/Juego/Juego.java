@@ -123,13 +123,16 @@ public class Juego implements ControladorJuego{
         return modoDeJuegoActual.getNroModo();
     }
 
-    public void reproducirSonido(String ruta){
-        controladorGrafica.cargarSonido(ruta);
-        controladorGrafica.reproducir();
+    public void reproducirSonido(String nombreSonido, boolean enBucle){
+        controladorGrafica.reproducirSonido(nombreSonido, enBucle);
     }
 
-    public void detenerSonido(){
-        controladorGrafica.detener();
+    public void eliminarSonido(String nombreSonido){
+        controladorGrafica.eliminarSonido(nombreSonido);
+    }
+    
+    public void cargarSonido(String nombreSonido, String ruta){
+        controladorGrafica.cargarSonido(nombreSonido, ruta);
     }
 
     public void siguientePiso(){

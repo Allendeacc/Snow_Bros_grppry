@@ -74,12 +74,16 @@ public abstract class ModoDeJuego{
 
     public abstract void noQuedanEnemigosVivos();
 
-    public void reproducirSonido(String ruta){
-        juego.reproducirSonido(ruta);
+    public void reproducirSonido(String nombreSonido, boolean enBucle){
+        juego.reproducirSonido(nombreSonido, enBucle);
     }
 
-    public void detenerSonido(){
-        juego.detenerSonido();
+    public void eliminarSonido(String nombreSonido){
+        juego.eliminarSonido(nombreSonido);
+    }
+    
+    public void cargarSonido(String nombreSonido, String ruta){
+        juego.cargarSonido(nombreSonido, ruta);
     }
 
     public void ejecutarEvento(){

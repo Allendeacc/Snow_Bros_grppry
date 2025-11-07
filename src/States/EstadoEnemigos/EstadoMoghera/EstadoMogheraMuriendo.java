@@ -15,7 +15,8 @@ public class EstadoMogheraMuriendo extends EstadoMoghera{
         moghera.getSkin().setTexturas("dying_"+(moghera.getDireccion() == 'r' ? "right" : "left")+".gif");
         contadorAcciones++;
         if(contadorAcciones==1){
-            moghera.getNivel().reproducirSonido("src/Assets/audio/audioEstadosMoghera/mogheraMuriendo.wav");
+            moghera.getNivel().cargarSonido("mogheraMuriendo", "src/Assets/audio/audioEstadosMoghera/mogheraMuriendo.wav");
+            moghera.getNivel().reproducirSonido("mogheraMuriendo", false);
         }
         if (contadorAcciones>=INTERVALO_CAMBIO_ESTADO){
             moghera.eliminarse();

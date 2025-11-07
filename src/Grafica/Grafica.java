@@ -29,7 +29,7 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
     private PanelPantallaElegirNivelYModoJuego panelElegirNivelYModoJuego;
     private PanelVista panelActual;
     private int nivelActual;
-    private ReproductorDeSonido reproductorDeSonidoDeFondo;
+    private ReproductorDeSonido reproductorDeSonido;
 
     private ControladorJuego juego;
 
@@ -40,7 +40,7 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
         panelPantallaGameOver = new PanelPantallaGameOver(this);
         panelElegirNivelYModoJuego = new PanelPantallaElegirNivelYModoJuego(this);
         panelActual = panelPrincipal;
-        reproductorDeSonidoDeFondo= new ReproductorDeSonido();
+        reproductorDeSonido= new ReproductorDeSonido();
         
         configurarVentana();
         registrarOyenteVentana();
@@ -178,23 +178,24 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
     }
     
     public void mostrarPantallaPrincipal(){
-        reproductorDeSonidoDeFondo.cargarSonido("src/Assets/audio/trackInicio.wav");
-        reproductorDeSonidoDeFondo.reproducirEnBucle();
+        reproductorDeSonido.cargarSonido("principal","src/Assets/audio/trackInicio.wav");
+        reproductorDeSonido.reproducir("principal", true);
         panelActual = panelPrincipal;
         ventana.setContentPane(panelPrincipal);
         refrescar();
     }
 
     public void mostrarPantallaPuntaje(){
+        reproductorDeSonido.eliminarTodos();
         panelActual = panelPuntaje;
         ventana.setContentPane(panelPuntaje);
         refrescar();
     }
 
     public void mostrarPantallaNivel(){
-        reproductorDeSonidoDeFondo.detener();
-        reproductorDeSonidoDeFondo.cargarSonido("src/Assets/audio/trackJuego.wav");
-        reproductorDeSonidoDeFondo.reproducirEnBucle();
+        reproductorDeSonido.eliminarTodos();
+        reproductorDeSonido.cargarSonido("nivel","src/Assets/audio/trackJuego.wav");
+        reproductorDeSonido.reproducir("nivel", true);
 
         panelNivel.reiniciarPiso();
         panelActual = panelNivel;
@@ -203,14 +204,16 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
     }
 
     public void mostrarPantallaGameOver(boolean gano){
-        reproductorDeSonidoDeFondo.detener();
+        reproductorDeSonido.eliminarTodos();
         if(!gano){
-            reproductorDeSonidoDeFondo.cargarSonido("src/Assets/audio/trackGameOver.wav");
+            reproductorDeSonido.cargarSonido("gameOver","src/Assets/audio/trackGameOver.wav");
+            reproductorDeSonido.reproducir("gameOver", false);
         }
         else{
-            reproductorDeSonidoDeFondo.cargarSonido("src/Assets/audio/trackGano.wav");
+            reproductorDeSonido.cargarSonido("win","src/Assets/audio/trackGano.wav");
+            reproductorDeSonido.reproducir("win", false);
         }
-        reproductorDeSonidoDeFondo.reproducir();
+        
         
 
         panelActual = panelPantallaGameOver;
@@ -267,20 +270,16 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
         juego.setNombreJugador(nombre);
     }
 
-    public void reproducirEnBucle(){
-        reproductorDeSonidoDeFondo.reproducirEnBucle();
+    public void reproducirSonido(String nombreSonido, boolean enBucle){
+        reproductorDeSonido.reproducir(nombreSonido, enBucle);
     }
 
-    public void detener(){
-        reproductorDeSonidoDeFondo.detener();
+    public void eliminarSonido(String nombreSonido){
+        reproductorDeSonido.eliminarClip(nombreSonido);
     }
 
-    public void reproducir(){
-        reproductorDeSonidoDeFondo.reproducir();
-    }
-
-    public void cargarSonido(String ruta){
-        reproductorDeSonidoDeFondo.cargarSonido(ruta);
+    public void cargarSonido(String nombreSonido, String ruta){
+        reproductorDeSonido.cargarSonido(nombreSonido,ruta);
     }
 
     public void siguientePiso(){

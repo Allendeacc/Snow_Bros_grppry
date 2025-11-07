@@ -2,7 +2,6 @@ package States.EstadoBro;
 
 import Entidades.Bro.Bro;
 import Grafica.ConstantesTeclado;
-import Juego.ConstantesJuego;
 import Utilities.Pair;
 
 public class EstadoBroSaltando extends EstadoBro{
@@ -35,7 +34,8 @@ public class EstadoBroSaltando extends EstadoBro{
         }
 
         if(primero){
-            bro.getNivel().reproducirSonido("src/Assets/audio/audioEstadosBro/broSaltando.wav");
+            bro.getNivel().cargarSonido("saltando", "src/Assets/audio/audioEstadosBro/broSaltando.wav");
+            bro.getNivel().reproducirSonido("saltando", false);
             primero=false;
         }
         
@@ -53,7 +53,7 @@ public class EstadoBroSaltando extends EstadoBro{
         if (bro.getTocandoEscalera()){
             bro.setEstado(new EstadoBroEscalando(bro));
         }
-        if (bro.getFramesDeInvulnerabilidadRestantes()==ConstantesJuego.SEGUNDOS_DE_INVULNERABILIDAD_BRO){
+        if (bro.getInvulnerable()){
             bro.setEstado(new EstadoBroApareciendo(bro));
         }
     }

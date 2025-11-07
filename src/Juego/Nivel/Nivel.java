@@ -323,12 +323,16 @@ public class Nivel {
 
     public ModoDeJuego getModoDeJuego(){ return modoDeJuego; } //porque se me canta y porque lo necesito para el observer
 
-    public void reproducirSonido(String ruta){
-        modoDeJuego.reproducirSonido(ruta);
+    public void reproducirSonido(String nombreSonido, boolean enBucle){
+        modoDeJuego.reproducirSonido(nombreSonido, enBucle);
     }
 
-    public void detenerSonido(){
-        modoDeJuego.detenerSonido();
+    public void eliminarSonido(String nombreSonido){
+        modoDeJuego.eliminarSonido(nombreSonido);
+    }
+    
+    public void cargarSonido(String nombreSonido, String ruta){
+        modoDeJuego.cargarSonido(nombreSonido, ruta);
     }
 
     public void setEventoPresente(boolean eventoPresente){

@@ -15,8 +15,9 @@ public class EstadoKamakichiMuriendo extends EstadoKamakichi{
         kamakichi.getSkin().setTexturas("attacking.png");
         contadorAcciones++;
         if(contadorAcciones==1){
-            kamakichi.getNivel().reproducirSonido("src/Assets/audio/audioEstadosKamakichi/kamakichiMuriendo.wav");
-
+            kamakichi.getNivel().cargarSonido("kamakichiMuriendo", "src/Assets/audio/audioEstadosKamakichi/kamakichiMuriendo.wav");
+            kamakichi.getNivel().reproducirSonido("kamakichiMuriendo", false);
+        
         }
         if (contadorAcciones>=INTERVALO_CAMBIO_ESTADO){
             kamakichi.eliminarse();

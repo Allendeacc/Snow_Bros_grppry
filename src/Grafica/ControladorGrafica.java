@@ -30,13 +30,11 @@ public interface ControladorGrafica {
 
     public void limpiarPantallaNivel();
 
-    public void reproducirEnBucle();
+    public void reproducirSonido(String nombreSonido, boolean enBucle);
 
-    public void detener();
-
-    public void reproducir();
-
-    public void cargarSonido(String ruta);
+    public void eliminarSonido(String nombreSonido);
+    
+    public void cargarSonido(String nombreSonido, String ruta);
 
     public void siguientePiso();
 }

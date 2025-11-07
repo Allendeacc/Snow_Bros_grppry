@@ -2,7 +2,6 @@ package States.EstadoBro;
 
 import Entidades.Bro.Bro;
 import Grafica.ConstantesTeclado;
-import Juego.ConstantesJuego;
 import Utilities.Pair;
 
 public class EstadoBroAtacando extends EstadoBro {
@@ -18,7 +17,8 @@ public class EstadoBroAtacando extends EstadoBro {
 
         bro.aplicarGravedad();
         if(primero){
-            bro.getNivel().reproducirSonido("src/Assets/audio/audioEstadosBro/broAtacando.wav");
+            bro.getNivel().cargarSonido("atacando", "src/Assets/audio/audioEstadosBro/broAtacando.wav");
+            bro.getNivel().reproducirSonido("atacando", false);
             primero=false;
         }
         if (bro.getTeclasPresionadas().isEmpty()&&bro.getTocandoPiso()) bro.setEstado(new EstadoBroEstatico(bro));
@@ -36,7 +36,7 @@ public class EstadoBroAtacando extends EstadoBro {
 
         bro.setTocandoPiso(false);
         bro.getTeclasUnicas().clear();
-        if (bro.getFramesDeInvulnerabilidadRestantes()==ConstantesJuego.SEGUNDOS_DE_INVULNERABILIDAD_BRO){
+        if (bro.getInvulnerable()){
             bro.setEstado(new EstadoBroApareciendo(bro));
         }
     }
