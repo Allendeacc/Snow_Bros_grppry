@@ -1,0 +1,31 @@
+package States.EstadoProyectil.EstadoBomba;
+
+import Entidades.Proyectiles.Bomba;
+import Grafica.ConstantesVista;
+
+public class EstadoBombaMuriendo extends EstadoBomba{
+    private int contadorAcciones;
+    
+    public EstadoBombaMuriendo(Bomba bomba) {
+        super(bomba);
+        contadorAcciones=0;
+        bomba.setEstadoInterrumpido(true);
+    }
+
+    @Override
+    public void accionar() {
+        contadorAcciones++;
+
+        bomba.getSkin().setTexturas("dying.png");
+        if (contadorAcciones>=ConstantesVista.FPS/4){
+            bomba.eliminarse();
+        }
+    }
+
+    @Override
+    public void onEnter() {}
+
+    @Override
+    public void onExit() {}
+    
+}
