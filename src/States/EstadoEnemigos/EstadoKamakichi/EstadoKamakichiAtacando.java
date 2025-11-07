@@ -19,10 +19,12 @@ public class EstadoKamakichiAtacando extends EstadoKamakichi{
 
             switch (kamakichi.getIntencionVertical()){
                 case 'd' -> {
-                    kamakichi.getNivel().getCreadorDeEntidad().createEntity('j', kamakichi.getPosition().getFirst()+ConstantesVista.TAMANIO_TILES/2,kamakichi.getPosition().getSecond()+ConstantesVista.TAMANIO_TILES/2,kamakichi.getDireccion());
+                    kamakichi.getNivel().getCreadorDeEntidad().createEntity('j', kamakichi.getPosition().getFirst()-ConstantesVista.TAMANIO_TILES/2,kamakichi.getPosition().getSecond()+ConstantesVista.TAMANIO_TILES/2,'l');
+                    kamakichi.getNivel().getCreadorDeEntidad().createEntity('j', kamakichi.getPosition().getFirst()+ConstantesVista.TAMANIO_TILES/2,kamakichi.getPosition().getSecond()+ConstantesVista.TAMANIO_TILES/2,'r');
                 }
                 case 'u' -> {
-                    kamakichi.getNivel().getCreadorDeEntidad().createEntity('j', kamakichi.getPosition().getFirst()-ConstantesVista.TAMANIO_TILES/2,kamakichi.getPosition().getSecond()+ConstantesVista.TAMANIO_TILES/2,kamakichi.getDireccion());
+                    kamakichi.getNivel().getCreadorDeEntidad().createEntity('j', kamakichi.getPosition().getFirst()-ConstantesVista.TAMANIO_TILES/2,kamakichi.getPosition().getSecond()+ConstantesVista.TAMANIO_TILES/2,'l');
+                    kamakichi.getNivel().getCreadorDeEntidad().createEntity('j', kamakichi.getPosition().getFirst()+ConstantesVista.TAMANIO_TILES/2,kamakichi.getPosition().getSecond()+ConstantesVista.TAMANIO_TILES/2,'r');
                 }
             }
         }
