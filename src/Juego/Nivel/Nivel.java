@@ -25,11 +25,11 @@ public class Nivel {
     private Bro bro;
     private Piso[] pisos;
     private SistemaDeColisiones sisColisiones;
-    private Map<Integer, Entidad> entidadesActivas;
-    private Map<Integer, MovibleColisionante> moviblesColisionantes;
-    private Map<Integer, Enemigo> enemigos;
-    private Map<Integer, Enemigo> enemigosMatables;
-    private CreadorEntidades creadorEntidades;
+    private final Map<Integer, Entidad> entidadesActivas;
+    private final Map<Integer, MovibleColisionante> moviblesColisionantes;
+    private final Map<Integer, Enemigo> enemigos;
+    private final Map<Integer, Enemigo> enemigosMatables;
+    private final CreadorEntidades creadorEntidades;
     private HiloMoviblesColisionantes hiloMoviblesColisionantes;
     private HiloEfectosPowerUps hiloEfectosYPowerUps;
     private Jugador jugadorActual;
@@ -151,17 +151,17 @@ public class Nivel {
         cuentaRegresivaEvento = modoDeJuego.getCuentaRegresivaEvento();
         restaurarSistemasPiso();
         
-        if (entidadesActivas.size()==0)  {
+        if (entidadesActivas.isEmpty())  {
             char[][] mapaPisoActual = pisos[indicePiso].getMapa();
             for (int i = 0; i < mapaPisoActual.length; i++){
                 for(int j = 0; j < mapaPisoActual[0].length; j++){
-                        char entidad = mapaPisoActual[i][j];
-                        if (entidad != ' ') {
-                            creadorEntidades.createEntity(entidad, j*ConstantesVista.PANEL_ANCHO/mapaPisoActual[0].length, (mapaPisoActual.length-i)*ConstantesVista.PANEL_ALTO/mapaPisoActual.length,'l');
-                        }
+                    char entidad = mapaPisoActual[i][j];
+                    if (entidad != ' ') {
+                        creadorEntidades.createEntity(entidad, j*ConstantesVista.PANEL_ANCHO/mapaPisoActual[0].length, (mapaPisoActual.length-i)*ConstantesVista.PANEL_ALTO/mapaPisoActual.length,'l');
                     }
-                    
                 }
+                    
+            }
         }
     }
 
@@ -184,13 +184,14 @@ public class Nivel {
 
     public void spawnearPowerUp(Pair<Integer,Integer> posicion){
         char powerUp = '0';
-        if (Math.random()<=ConstantesJuego.PROBABILIDAD_SPAWN_POWERUP)
-        switch ((int)(Math.random()*5)) {
-            case 0 -> powerUp = ConstantesEntidades.fruta;
-            case 1 -> powerUp = ConstantesEntidades.vidaExtra;
-            case 2 -> powerUp = ConstantesEntidades.pocionAzul;
-            case 3 -> powerUp = ConstantesEntidades.pocionRoja;
-            case 4 -> powerUp = ConstantesEntidades.pocionVerde;
+        if (Math.random()<=ConstantesJuego.PROBABILIDAD_SPAWN_POWERUP){
+            switch ((int)(Math.random()*5)) {
+                case 0 -> powerUp = ConstantesEntidades.fruta;
+                case 1 -> powerUp = ConstantesEntidades.vidaExtra;
+                case 2 -> powerUp = ConstantesEntidades.pocionAzul;
+                case 3 -> powerUp = ConstantesEntidades.pocionRoja;
+                case 4 -> powerUp = ConstantesEntidades.pocionVerde;
+            }
         }
         if (powerUp!='0'){
             creadorEntidades.createEntity(powerUp, posicion.getFirst(), posicion.getSecond(), 'l');
