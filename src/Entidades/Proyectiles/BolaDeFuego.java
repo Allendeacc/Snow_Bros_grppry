@@ -86,5 +86,9 @@ public class BolaDeFuego extends Proyectil{
     public void accept(MovibleColisionante colisionante){
         colisionante.visitProyectil(this);
     }
+
+    public void setEstado(EstadoBolaDeFuego estadoBolaDeFuego){
+        estadoActual = estadoBolaDeFuego;
+    }
 }
 

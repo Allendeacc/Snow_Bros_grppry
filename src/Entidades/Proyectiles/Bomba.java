@@ -121,4 +121,8 @@ public class Bomba extends Proyectil{
     public void accept(MovibleColisionante colisionante){
         colisionante.visitProyectil(this);
     }
+
+    public void setEstado(EstadoBomba estadoBomba){
+        estadoActual = estadoBomba;
+    }
 }

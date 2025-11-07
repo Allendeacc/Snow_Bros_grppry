@@ -86,4 +86,8 @@ public class Llamarada extends Proyectil {
     public void accept(MovibleColisionante colisionante){
         colisionante.visitProyectil(this);
     }
+
+    public void setEstado(EstadoLlamarada estadoLlamarada){
+        estadoActual = estadoLlamarada;
+    }
 }

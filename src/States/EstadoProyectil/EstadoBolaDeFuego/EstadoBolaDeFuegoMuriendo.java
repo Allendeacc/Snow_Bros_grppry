@@ -15,11 +15,11 @@ public class EstadoBolaDeFuegoMuriendo extends EstadoBolaDeFuego{
     @Override
     public void accionar() {
         contadorAcciones++;
-
         bolaDeFuego.getSkin().setTexturas("dying.png");
         if (contadorAcciones>=ConstantesVista.FPS/4){
             bolaDeFuego.eliminarse();
         }
+        bolaDeFuego.getObserver().actualizar();
     }
 
     @Override
