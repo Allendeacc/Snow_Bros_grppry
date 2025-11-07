@@ -26,6 +26,9 @@ public class EstadoDemonioCaminando extends EstadoDemonio {
         else {
             actualizarEstado();
         }
+        if(demonio.getVelocidad().getFirst() == 1){
+            demonio.resetarVelocidad();
+        }
     }
 
     public void actualizarEstado(){

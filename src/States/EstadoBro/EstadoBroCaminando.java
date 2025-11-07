@@ -39,6 +39,10 @@ public class EstadoBroCaminando extends EstadoBro{
         if (bro.getFramesDeInvulnerabilidadRestantes()==ConstantesJuego.SEGUNDOS_DE_INVULNERABILIDAD_BRO){
             bro.setEstado(new EstadoBroApareciendo(bro));
         }
+
+        if(bro.getVelocidad().getFirst() == 1){
+            bro.resetarVelocidad();
+        }
     }
 
     public void onEnter() {

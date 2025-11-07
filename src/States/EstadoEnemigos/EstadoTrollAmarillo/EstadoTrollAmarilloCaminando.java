@@ -26,6 +26,9 @@ public class EstadoTrollAmarilloCaminando extends EstadoTrollAmarillo {
         else {
             actualizarEstado();
         }
+        if(trollAmarillo.getVelocidad().getFirst() == 1){
+            trollAmarillo.resetarVelocidad();
+        }
     }
 
     public void actualizarEstado(){
