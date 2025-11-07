@@ -16,6 +16,7 @@ import Juego.SistemaDeColisiones;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -29,6 +30,7 @@ public class Nivel {
     private final Map<Integer, MovibleColisionante> moviblesColisionantes;
     private final Map<Integer, Enemigo> enemigos;
     private final Map<Integer, Enemigo> enemigosMatables;
+    private final Map<Integer, Entidad> entidadesPisables;
     private final CreadorEntidades creadorEntidades;
     private HiloMoviblesColisionantes hiloMoviblesColisionantes;
     private HiloEfectosPowerUps hiloEfectosYPowerUps;
@@ -53,6 +55,7 @@ public class Nivel {
         moviblesColisionantes = new ConcurrentHashMap<>();
         enemigos = new ConcurrentHashMap<>();
         enemigosMatables = new ConcurrentHashMap<>();
+        entidadesPisables = new ConcurrentHashMap<>();
         hiloMoviblesColisionantes = new HiloMoviblesColisionantes(this);
         hiloEfectosYPowerUps = new HiloEfectosPowerUps();
     }
@@ -125,12 +128,24 @@ public class Nivel {
         } 
     }
 
+    public void agregarEntidadPisable(Entidad entidadPisable, int id){
+        synchronized (entidadesPisables){
+            entidadesPisables.put(id, entidadPisable);
+        }
+    }
+
     public void agregarEfecto(Efecto efecto, Character identificadorEfecto){
         hiloEfectosYPowerUps.agregarEfecto(efecto, identificadorEfecto);
     }
 
     public void agregarPuntaje(int puntaje){
         jugadorActual.sumarPuntaje(puntaje);
+    }
+
+    public void eliminarEntidadPisable(Entidad entidadPisable){
+        synchronized (entidadesPisables){
+            entidadesPisables.remove(entidadPisable.getID());
+        }
     }
 
     public void siguientePiso(){
@@ -176,6 +191,10 @@ public class Nivel {
 
     public Map<Integer, Entidad> getEntidades(){
         return entidadesActivas;
+    }
+
+    public Map<Integer, Entidad> getEntidadesPisables(){
+        return entidadesPisables;
     }
 
     public CreadorEntidades getCreadorDeEntidad(){
@@ -267,6 +286,7 @@ public class Nivel {
         moviblesColisionantes.clear();
         enemigos.clear();
         enemigosMatables.clear();
+        entidadesPisables.clear();
 
         sisColisiones = new SistemaDeColisiones(this);
 
@@ -337,5 +357,9 @@ public class Nivel {
 
     public void setEventoPresente(boolean eventoPresente){
         this.eventoPresente = eventoPresente;
+    }
+
+    public boolean puedeSaltar(Entidad entidad){
+        return sisColisiones.puedeSaltar(entidad);
     }
 }

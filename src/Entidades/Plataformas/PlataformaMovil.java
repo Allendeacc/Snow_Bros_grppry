@@ -155,4 +155,11 @@ public class PlataformaMovil extends Plataforma implements MovibleColisionante {
         return tipoDeMovimiento;
     }
 
+    public void eliminarse(){
+        nivel.eliminarEntidad(this);
+        nivel.eliminarEntidadPisable(this);
+        nivel.eliminarMovibleColisionante(this);
+        
+        observer.eliminarse();
+    }
 }

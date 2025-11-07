@@ -23,11 +23,13 @@ public class EstadoTrollAmarilloEstatico extends EstadoTrollAmarillo{
 
     private void cambiarEstado() {
         if(!trollAmarillo.getEstadoInterrumpido()){
-            int r = RandomGenerator.getDefault().nextInt(2);
-            switch (r){
-                case 0 -> {trollAmarillo.setEstado(new EstadoTrollAmarilloCaminando(trollAmarillo));}
-                case 1 -> {trollAmarillo.setEstado(new EstadoTrollAmarilloSaltando(trollAmarillo));}
-            }
+            int r = RandomGenerator.getDefault().nextInt(3);
+            if (trollAmarillo.getNivel().puedeSaltar(trollAmarillo)){
+                switch (r){
+                    case 0,1 -> {trollAmarillo.setEstado(new EstadoTrollAmarilloCaminando(trollAmarillo));}
+                    case 2 -> {trollAmarillo.setEstado(new EstadoTrollAmarilloSaltando(trollAmarillo));}
+                }
+            } else trollAmarillo.setEstado(new EstadoTrollAmarilloCaminando(trollAmarillo));
         }
         else {
             trollAmarillo.setEstado(new EstadoTrollAmarilloSemiCongelado(trollAmarillo));

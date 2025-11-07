@@ -19,4 +19,11 @@ public class SueloResbaladizo extends Obstaculo{
     public int getVelocidadReducida(){
         return VELOCIDAD_REDUCIDA;
     }
+
+    public void eliminarse(){
+        nivel.eliminarEntidad(this);
+        nivel.eliminarEntidadPisable(this);
+
+        observer.eliminarse();
+    }
 }

@@ -14,4 +14,11 @@ public class PlataformaEstatica extends Plataforma{
     public void accept(MovibleColisionante colisionante) {
         colisionante.visitPlataformaEstatica(this);
     }
+
+    public void eliminarse(){
+        nivel.eliminarEntidad(this);
+        nivel.eliminarEntidadPisable(this);
+        
+        observer.eliminarse();
+    }
 }

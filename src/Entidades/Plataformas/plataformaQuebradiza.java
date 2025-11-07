@@ -19,7 +19,11 @@ public class PlataformaQuebradiza extends Plataforma{
 
     public void eliminarse(){
         nivel.agregarPuntaje(puntaje);
+
         nivel.eliminarEntidad(this);
+        nivel.eliminarEntidadPisable(this);
+        
         observer.eliminarse();
     }
+
 }

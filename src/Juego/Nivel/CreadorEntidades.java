@@ -148,6 +148,7 @@ public class CreadorEntidades {
                 SueloResbaladizo sueloResbaladizo = new SueloResbaladizo(x,y,skinFactory.crearSkinSueloResbaladizo(),nivel, direccion); 
                 entidadCreada = sueloResbaladizo;
                 nivel.agregarEntidad(entidadCreada, siguienteID);
+                nivel.agregarEntidadPisable(sueloResbaladizo, siguienteID);
             }
 
             case ConstantesEntidades.pocionAzul -> {
@@ -189,12 +190,14 @@ public class CreadorEntidades {
                 PlataformaQuebradiza plataformaQuebradiza = new PlataformaQuebradiza(x,y,skinFactory.crearSkinPlataformaQuebradiza(),nivel);
                 entidadCreada = plataformaQuebradiza;
                 nivel.agregarEntidad(entidadCreada, siguienteID); 
+                nivel.agregarEntidadPisable(plataformaQuebradiza, siguienteID);
             }
 
             case ConstantesEntidades.plataformaEstatica -> {
                 PlataformaEstatica plataformaEstatica = new PlataformaEstatica(x,y,skinFactory.crearSkinPlataformaEstatica(),nivel);
                 entidadCreada = plataformaEstatica;
                 nivel.agregarEntidad(entidadCreada, siguienteID); 
+                nivel.agregarEntidadPisable(plataformaEstatica, siguienteID);
             }
 
             case ConstantesEntidades.plataformaMovilHorizontalmente -> {
@@ -202,6 +205,7 @@ public class CreadorEntidades {
                 entidadCreada = plataformaMovil;
                 nivel.agregarEntidad(entidadCreada, siguienteID); 
                 nivel.agregarMovibleColisionante(plataformaMovil, siguienteID); 
+                nivel.agregarEntidadPisable(plataformaMovil, siguienteID);
             }
 
             case ConstantesEntidades.plataformaMovilVerticalmente -> {
@@ -209,6 +213,7 @@ public class CreadorEntidades {
                 entidadCreada = plataformaMovil;
                 nivel.agregarEntidad(entidadCreada, siguienteID); 
                 nivel.agregarMovibleColisionante(plataformaMovil, siguienteID); 
+                nivel.agregarEntidadPisable(plataformaMovil, siguienteID);
             }
 
             case ConstantesEntidades.bolaDeFuego -> {

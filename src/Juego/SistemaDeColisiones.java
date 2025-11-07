@@ -1,11 +1,13 @@
 package Juego;
 
 import Entidades.Entidad;
+import Grafica.ConstantesVista;
 import Juego.Nivel.Nivel;
 import Utilities.Pair;
 import Visitor.*;
 
 import java.util.Collection;
+import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.Map;
 
@@ -71,6 +73,43 @@ public class SistemaDeColisiones {
             yFuturo + hitboxColisionante[1]/2 > yCol - hitboxColisionable[1]/2;
         
         return superposicion;
+    }
+
+    public boolean puedeSaltar(Entidad entidad){
+        boolean hayPlataformaArriba = false;
+        
+        int xEntidad = entidad.getPosition().getFirst();
+        int yEntidad = entidad.getPosition().getSecond();
+
+        int anchoEntidad = entidad.getHitBox()[0];
+        int altoEntidad = entidad.getHitBox()[1];
+
+        //synchronized(nivel.getEntidadesPisables()){
+            Iterator<Entidad> entidadesPisables = nivel.getEntidadesPisables().values().iterator();
+
+            while (!hayPlataformaArriba && entidadesPisables.hasNext()){
+                Entidad entidadPisable = entidadesPisables.next();
+    
+                int xEntidadPisable = entidadPisable.getPosition().getFirst();
+                int yEntidadPisable = entidadPisable.getPosition().getSecond();
+    
+                int anchoEntidadPisable = entidadPisable.getHitBox()[0];
+                int altoEntidadPisable = entidadPisable.getHitBox()[1];
+    
+                boolean compartenX = 
+                    (xEntidad + anchoEntidad / 2 >= xEntidadPisable - anchoEntidadPisable / 2) &&
+                    (xEntidad - anchoEntidad / 2 <= xEntidadPisable + anchoEntidadPisable / 2);
+
+                boolean estanADistanciaSaltable =
+                    (yEntidad < yEntidadPisable) && (yEntidadPisable + altoEntidadPisable/2 <= yEntidad - altoEntidad/2 + ConstantesVista.TAMANIO_TILES*2);
+
+                if  (compartenX && estanADistanciaSaltable){
+                    hayPlataformaArriba = true;
+                } 
+            }
+        //}
+
+        return hayPlataformaArriba;
     }
 
 

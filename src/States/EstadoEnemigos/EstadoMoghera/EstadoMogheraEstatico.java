@@ -23,11 +23,19 @@ public class EstadoMogheraEstatico extends EstadoMoghera{
 
     public void actualizarEstado(){
         if(!moghera.getEstadoInterrumpido()){
-            int r = RandomGenerator.getDefault().nextInt(3);
-            switch (r){
-                case 0 -> {moghera.setEstado(new EstadoMogheraCaminando(moghera));}
-                case 1 -> {moghera.setEstado(new EstadoMogheraAtacando(moghera));}
-                case 2 -> {moghera.setEstado(new EstadoMogheraSaltando(moghera));}
+            if (moghera.getNivel().puedeSaltar(moghera)){
+                int r = RandomGenerator.getDefault().nextInt(3);
+                switch (r){
+                    case 0 -> {moghera.setEstado(new EstadoMogheraCaminando(moghera));}
+                    case 1 -> {moghera.setEstado(new EstadoMogheraAtacando(moghera));}
+                    case 2 -> {moghera.setEstado(new EstadoMogheraSaltando(moghera));}
+                }
+            } else {
+                int r = RandomGenerator.getDefault().nextInt(2);
+                switch (r){
+                    case 0 -> {moghera.setEstado(new EstadoMogheraCaminando(moghera));}
+                    case 1 -> {moghera.setEstado(new EstadoMogheraAtacando(moghera));}
+                }
             }
         } else moghera.setEstado(new EstadoMogheraMuriendo(moghera));
     }
