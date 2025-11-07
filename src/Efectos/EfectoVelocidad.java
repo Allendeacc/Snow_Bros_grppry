@@ -21,5 +21,7 @@ public class EfectoVelocidad extends Efecto{
         sujetoAfectado.alterarVelocidad(4,0);
     }
 
-    
+    public EfectoVelocidad getEfectoVelocidad(){
+        return this;
+    }
 }

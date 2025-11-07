@@ -17,28 +17,28 @@ public class ReproductorDeSonido {
     public ReproductorDeSonido(){}
 
     public void cargarSonido(String nombre, String ruta) {
-        try {
-            File archivoSonido = new File(ruta);
-            AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(archivoSonido);
-            Clip clip = AudioSystem.getClip();
-            clip.open(audioInputStream);
-            sonidos.put(nombre, clip);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        // try {
+        //     File archivoSonido = new File(ruta);
+        //     AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(archivoSonido);
+        //     Clip clip = AudioSystem.getClip();
+        //     clip.open(audioInputStream);
+        //     sonidos.put(nombre, clip);
+        // } catch (Exception e) {
+        //     e.printStackTrace();
+        // }
     }
 
     public void reproducir(String nombre, boolean enBucle) {
-        Clip clip = sonidos.get(nombre);
-        if (clip != null) {
-            clip.setFramePosition(0);
-            if (enBucle)
-                clip.loop(Clip.LOOP_CONTINUOUSLY);
-            else{
-                clip.start();
-            }
+        // Clip clip = sonidos.get(nombre);
+        // if (clip != null) {
+        //     clip.setFramePosition(0);
+        //     if (enBucle)
+        //         clip.loop(Clip.LOOP_CONTINUOUSLY);
+        //     else{
+        //         clip.start();
+        //     }
                 
-        }
+        // }
     }
 
     public void eliminarClip(String nombre) {

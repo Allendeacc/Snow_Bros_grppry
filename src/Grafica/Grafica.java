@@ -5,6 +5,7 @@ import Juego.ControladorJuego;
 import Juego.Jugador;
 import Juego.Nivel.Nivel;
 import Observers.Observer;
+import Observers.ObserverEfectos;
 import Observers.ObserverEntidad;
 import Observers.ObserverTiempo;
 import Sonido.ReproductorDeSonido;
@@ -284,5 +285,17 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
 
     public void siguientePiso(){
         panelNivel.siguientePiso();
+    }
+
+    public ObserverEfectos getObserverEfectoAzul(){
+        return panelNivel.getObserverEfectoAzul();
+    }
+
+    public ObserverEfectos getObserverEfectoVerde(){
+        return panelNivel.getObserverEfectoVerde();
+    }
+
+    public ObserverEfectos getObserverEfectoRojo(){
+        return panelNivel.getObserverEfectoRojo();
     }
 }

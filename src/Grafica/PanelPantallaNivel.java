@@ -2,6 +2,7 @@ package Grafica;
 
 import Entidades.Entidad;
 import Juego.Jugador;
+import Observers.ObserverEfectos;
 import Observers.ObserverEntidad;
 import Observers.ObserverJugador;
 import Observers.ObserverTiempo;
@@ -31,6 +32,10 @@ public class PanelPantallaNivel extends PanelVista {
 	private JLabel labelReloj;
 	private JLabel fondoPanelInformacion;
 
+	private ObserverEfectos efectoA;
+	private ObserverEfectos efectoV;
+	private ObserverEfectos efectoR;
+
 
 	public PanelPantallaNivel(ControladorVistas controladorVista) {
 		super(controladorVista);
@@ -38,6 +43,7 @@ public class PanelPantallaNivel extends PanelVista {
 		setLayout(new BorderLayout());
 		setDoubleBuffered(true);
 		agregarPanelNivelConFondoYScroll();
+		agregarPocionesActivas();
 	}
 
 	public ObserverTiempo incorporarReloj(){
@@ -71,6 +77,48 @@ public class PanelPantallaNivel extends PanelVista {
         decorarInfoJugador();
         return observerJugador;
     }
+
+	public void agregarPocionesActivas(){
+		int escalado = ConstantesVista.TAMANIO_TILES/2;
+		efectoR = new ObserverEfectos();
+		efectoV = new ObserverEfectos();
+		efectoA = new ObserverEfectos();
+		ImageIcon iconoRojo = new ImageIcon("src/Assets/img/dominioclasico/pocionRoja/pocion_roja.png");
+		ImageIcon iconoVerde = new ImageIcon("src/Assets/img/dominioclasico/pocionVerde/pocion_verde.png");
+		ImageIcon iconoAzul = new ImageIcon("src/Assets/img/dominioclasico/pocionAzul/pocion_azul.png");
+		Image imagenEscaladaR = iconoRojo.getImage().getScaledInstance(escalado, escalado, Image.SCALE_DEFAULT);
+		Image imagenEscaladaV = iconoVerde.getImage().getScaledInstance(escalado, escalado, Image.SCALE_DEFAULT);
+		Image imagenEscaladaA = iconoAzul.getImage().getScaledInstance(escalado, escalado, Image.SCALE_DEFAULT);
+		Icon iconoImagenEscaladaR = new ImageIcon(imagenEscaladaR);
+		Icon iconoImagenEscaladaV = new ImageIcon(imagenEscaladaV);
+		Icon iconoImagenEscaladaA = new ImageIcon(imagenEscaladaA);
+		efectoR.setIcon(iconoImagenEscaladaR);
+		efectoV.setIcon(iconoImagenEscaladaV);
+		efectoA.setIcon(iconoImagenEscaladaA);
+		efectoR.setBounds(ConstantesVista.PANEL_ANCHO-ConstantesVista.TAMANIO_TILES*10/3, escalado/2, escalado , escalado);
+		efectoV.setBounds(ConstantesVista.PANEL_ANCHO-ConstantesVista.TAMANIO_TILES*10/3, escalado*3/2, escalado , escalado);
+		efectoA.setBounds(ConstantesVista.PANEL_ANCHO-ConstantesVista.TAMANIO_TILES*10/3, escalado*5/2, escalado , escalado);
+		
+
+		fondoPanelNivel.add(efectoR,0);
+		fondoPanelNivel.add(efectoV,0);
+		fondoPanelNivel.add(efectoA,0);
+		efectoR.setVisible(false);
+		efectoV.setVisible(false);
+		efectoA.setVisible(false);
+	}
+
+	public ObserverEfectos getObserverEfectoVerde(){
+		return efectoV;
+	}
+
+	public ObserverEfectos getObserverEfectoRojo(){
+		return efectoR;
+	}
+
+	public ObserverEfectos getObserverEfectoAzul(){
+		return efectoA;
+	}
 
     public void setNivelActual(int nivel){
         nivelActual = nivel;

@@ -20,5 +20,8 @@ public class EfectoMasDanio extends Efecto {
     public void aplicarEfecto() {
         sujetoAfectado.alterarDanio(3);
     }
-    
+
+    public EfectoMasDanio getEfectoMasDanio(){
+        return this;
+    }
 }

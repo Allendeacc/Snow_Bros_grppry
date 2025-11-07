@@ -5,6 +5,7 @@ import Juego.ControladorJuego;
 import Juego.Jugador;
 import Juego.Nivel.Nivel;
 import Observers.Observer;
+import Observers.ObserverEfectos;
 import Observers.ObserverEntidad;
 import Observers.ObserverTiempo;
 
@@ -37,4 +38,10 @@ public interface ControladorGrafica {
     public void cargarSonido(String nombreSonido, String ruta);
 
     public void siguientePiso();
+
+    public ObserverEfectos getObserverEfectoAzul();
+
+    public ObserverEfectos getObserverEfectoVerde();
+
+    public ObserverEfectos getObserverEfectoRojo();
 }

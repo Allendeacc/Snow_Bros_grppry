@@ -12,6 +12,7 @@ import Hilos.HiloTiempo;
 import Juego.ConstantesJuego;
 import Juego.Jugador;
 import Juego.ModosDeJuego.ModoDeJuego;
+import Observers.ObserverEfectos;
 import Juego.SistemaDeColisiones;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
@@ -54,7 +55,7 @@ public class Nivel {
         enemigos = new ConcurrentHashMap<>();
         enemigosMatables = new ConcurrentHashMap<>();
         hiloMoviblesColisionantes = new HiloMoviblesColisionantes(this);
-        hiloEfectosYPowerUps = new HiloEfectosPowerUps();
+        hiloEfectosYPowerUps = new HiloEfectosPowerUps(this);
     }
 
     public Bro getBro(){
@@ -337,5 +338,17 @@ public class Nivel {
 
     public void setEventoPresente(boolean eventoPresente){
         this.eventoPresente = eventoPresente;
+    }
+    
+    public ObserverEfectos getObserverEfectoAzul(){
+        return modoDeJuego.getObserverEfectoAzul();
+    }
+    
+    public ObserverEfectos getObserverEfectoVerde(){
+        return modoDeJuego.getObserverEfectoVerde();
+    }
+
+    public ObserverEfectos getObserverEfectoRojo(){
+        return modoDeJuego.getObserverEfectoRojo();
     }
 }
