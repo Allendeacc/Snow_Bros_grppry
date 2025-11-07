@@ -86,9 +86,11 @@ public class Moghera extends Jefe{
     }
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
-        nivelDeCongelamiento += bolaDeNieve.getDanio();
-        if (nivelDeCongelamiento>30) estadoInterrumpido = true;
-        bolaDeNieve.setEstado(new EstadoBolaDeNieveMuriendo(bolaDeNieve));
+        if(!bolaDeNieve.getEstadoInterrumpido()){
+            nivelDeCongelamiento += bolaDeNieve.getDanio();
+            if (nivelDeCongelamiento>30) estadoInterrumpido = true;
+            bolaDeNieve.setEstado(new EstadoBolaDeNieveMuriendo(bolaDeNieve));
+        }
     }
 
     public void visitBro(Bro bro) {           
