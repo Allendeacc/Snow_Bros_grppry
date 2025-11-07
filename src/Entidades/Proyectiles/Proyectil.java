@@ -1,33 +1,30 @@
 package Entidades.Proyectiles;
 
-import Entidades.Entidad;
-import Entidades.Skin;
 import Entidades.BolaDeNieve.BolaDeNieve;
 import Entidades.Bro.Bro;
-import Entidades.Enemigos.EnemigoCongelable;
-import Entidades.Enemigos.EnemigoNoCongelable;
-import Entidades.Obstaculos.Escalera;
-import Entidades.Obstaculos.Pared;
-import Entidades.Obstaculos.ParedDestructible;
-import Entidades.Obstaculos.SueloResbaladizo;
-import Entidades.Obstaculos.Trampa;
-import Entidades.Plataformas.PlataformaEstatica;
-import Entidades.Plataformas.PlataformaMovil;
-import Entidades.Plataformas.PlataformaQuebradiza;
+import Entidades.Enemigos.*;
+import Entidades.Entidad;
+import Entidades.Obstaculos.*;
+import Entidades.Plataformas.*;
 import Entidades.PowerUps.PowerUp;
+import Entidades.Skin;
 import Grafica.ConstantesVista;
 import Juego.Nivel.Nivel;
+import States.EstadoProyectil.EstadoProyectil;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
 
 public abstract class Proyectil extends Entidad implements MovibleColisionante{ 
     protected Pair<Integer,Integer> velocidadActual;
+    protected EstadoProyectil estadoActual;
 
     public Proyectil(int x, int y, Skin skin, Nivel nivel, char direccion){
         super(x,y,skin,nivel);
         velocidadActual = new Pair<>(8, 0);
         hitbox = new int[]{ConstantesVista.TAMANIO_TILES/ConstantesVista.ESCALADO_TILES/2,ConstantesVista.TAMANIO_TILES/ConstantesVista.ESCALADO_TILES/2};
         this.direccion = direccion;
+
+        
     }
 
     public void setVelocidad(int vx, int vy) {

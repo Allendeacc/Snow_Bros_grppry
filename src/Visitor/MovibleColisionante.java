@@ -2,7 +2,6 @@ package Visitor;
 
 import Entidades.BolaDeNieve.BolaDeNieve;
 import Entidades.Bro.Bro;
-import Entidades.Enemigos.Enemigo;
 import Entidades.Enemigos.EnemigoCongelable;
 import Entidades.Enemigos.EnemigoNoCongelable;
 import Entidades.Obstaculos.Escalera;
