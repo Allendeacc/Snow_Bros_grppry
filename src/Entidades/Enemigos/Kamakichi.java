@@ -12,16 +12,15 @@ import Entidades.Plataformas.PlataformaMovil;
 import Entidades.Plataformas.PlataformaQuebradiza;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
-import Grafica.ConstantesVista;
-
-import java.util.random.RandomGenerator;
-
 import Entidades.Skin;
+import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
+import States.EstadoBolaDeNieve.EstadoBolaDeNieveMuriendo;
 import States.EstadoEnemigos.EstadoKamakichi.*;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
+import java.util.random.RandomGenerator;
 
 public class Kamakichi extends Jefe {
 
@@ -50,9 +49,11 @@ public class Kamakichi extends Jefe {
     public void visitEnemigo(Enemigo enemigo) {}
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
-        nivelDeCongelamiento += bolaDeNieve.getDanio();
-        if (nivelDeCongelamiento>30) estadoInterrumpido = true;
-        bolaDeNieve.eliminarse();
+        if(!bolaDeNieve.getEstadoInterrumpido()){
+            nivelDeCongelamiento += bolaDeNieve.getDanio();
+            if (nivelDeCongelamiento>30) estadoInterrumpido = true;
+            bolaDeNieve.setEstado(new EstadoBolaDeNieveMuriendo(bolaDeNieve));
+        }
     }
 
     public void visitBro(Bro bro) {

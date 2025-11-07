@@ -116,9 +116,11 @@ public class Calabaza extends EnemigoNoCongelable{
     }
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
-        estadoInterrumpido = true;
-        bolaDeNieve.setEstado(new EstadoBolaDeNieveMuriendo(bolaDeNieve));
-        setEstado(new EstadoCalabazaAturdido(this));         
+        if(!bolaDeNieve.getEstadoInterrumpido()){
+            estadoInterrumpido = true;
+            bolaDeNieve.setEstado(new EstadoBolaDeNieveMuriendo(bolaDeNieve));
+            setEstado(new EstadoCalabazaAturdido(this));  
+        }       
     }
 
     public void visitBro(Bro bro) {

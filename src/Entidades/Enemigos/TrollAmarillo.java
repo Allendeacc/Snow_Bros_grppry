@@ -16,6 +16,7 @@ import Entidades.Skin;
 import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
+import States.EstadoBolaDeNieve.EstadoBolaDeNieveMuriendo;
 import States.EstadoEnemigos.EstadoTrollAmarillo.*;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
@@ -168,7 +169,8 @@ public class TrollAmarillo extends EnemigoCongelable{
     }
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
-        if (puedeGolpear && nivelDeCongelamiento!=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+        if (puedeGolpear && nivelDeCongelamiento!=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && !bolaDeNieve.getEstadoInterrumpido()){
+            bolaDeNieve.setEstado(new EstadoBolaDeNieveMuriendo(bolaDeNieve));
             if (nivelDeCongelamiento<=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX) {      
                 if(nivelDeCongelamiento==0){
                     setEstado(new EstadoTrollAmarilloSemiCongelado(this));

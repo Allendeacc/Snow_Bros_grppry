@@ -27,6 +27,7 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
     protected Pair<Integer, Integer> velocidadActual;
     protected int actualizacionesDelMovimiento;
     protected EstadoBolaDeNieve estadoActual;
+    protected boolean estadoInterrumpido;
 
     public BolaDeNieve(int x, int y, Skin skin, Nivel nivel, char direccion){
         super(x, y, skin, nivel);
@@ -34,6 +35,7 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
         hitbox = new int[]{ConstantesVista.TAMANIO_TILES/ConstantesVista.ESCALADO_TILES/2,ConstantesVista.TAMANIO_TILES/ConstantesVista.ESCALADO_TILES/2};
         this.direccion = direccion;
         actualizacionesDelMovimiento = 0;
+        estadoInterrumpido = false;
         
         estadoActual = new EstadoBolaDeNieveDesplazandose(this);
     }
@@ -58,12 +60,13 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
     public void visitPowerUp(PowerUp powerUp){}
 
     public void visitEnemigoCongelable(EnemigoCongelable enemigo){
-        enemigo.visitBolaDeNieve(this);
+        if(!estadoInterrumpido) enemigo.visitBolaDeNieve(this);
         estadoActual = new EstadoBolaDeNieveMuriendo(this);
     }
 
     public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo){
-        enemigo.visitBolaDeNieve(this);
+        if(!estadoInterrumpido) enemigo.visitBolaDeNieve(this);
+        estadoActual = new EstadoBolaDeNieveMuriendo(this);
     }
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){}
@@ -147,5 +150,13 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
         }
         nivel.chequearColisiones(this); 
         observer.actualizar();
+    }
+
+    public boolean getEstadoInterrumpido() {
+        return estadoInterrumpido;
+    }
+
+    public void setEstadoInterrumpido(boolean estadoInterrumpido){
+        this.estadoInterrumpido=estadoInterrumpido;
     }
 }

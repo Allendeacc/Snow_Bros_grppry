@@ -10,6 +10,7 @@ import Entidades.Skin;
 import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
+import States.EstadoBolaDeNieve.EstadoBolaDeNieveMuriendo;
 import States.EstadoEnemigos.EstadosDemonioRojo.*;
 import Visitor.MovibleColisionante;
 import java.util.random.RandomGenerator;
@@ -154,7 +155,8 @@ public class DemonioRojo extends EnemigoCongelable {
      }
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
-        if (puedeGolpear && nivelDeCongelamiento!=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+        if (!bolaDeNieve.getEstadoInterrumpido() && puedeGolpear && nivelDeCongelamiento!=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+            bolaDeNieve.setEstado(new EstadoBolaDeNieveMuriendo(bolaDeNieve));
             if (nivelDeCongelamiento<ConstantesJuego.NIVEL_CONGELAMIENTO_MAX) {      
                 if(nivelDeCongelamiento==0){
                     setEstado(new EstadoDemonioSemiCongelado(this));

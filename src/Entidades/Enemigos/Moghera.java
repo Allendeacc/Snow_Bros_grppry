@@ -10,6 +10,7 @@ import Entidades.Skin;
 import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
+import States.EstadoBolaDeNieve.EstadoBolaDeNieveMuriendo;
 import States.EstadoEnemigos.EstadoMoghera.*;
 import java.util.random.RandomGenerator;
 
@@ -85,8 +86,11 @@ public class Moghera extends Jefe{
     }
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
-        nivelDeCongelamiento += bolaDeNieve.getDanio();
-        if (nivelDeCongelamiento>30) estadoInterrumpido = true;
+        if(!bolaDeNieve.getEstadoInterrumpido()){
+            nivelDeCongelamiento += bolaDeNieve.getDanio();
+            if (nivelDeCongelamiento>30) estadoInterrumpido = true;
+            bolaDeNieve.setEstado(new EstadoBolaDeNieveMuriendo(bolaDeNieve));
+        }
     }
 
     public void visitBro(Bro bro) {           

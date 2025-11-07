@@ -9,6 +9,7 @@ public class EstadoBolaDeFuegoMuriendo extends EstadoBolaDeFuego{
     public EstadoBolaDeFuegoMuriendo(BolaDeFuego bolaDeFuego) {
         super(bolaDeFuego);
         contadorAcciones=0;
+        bolaDeFuego.setEstadoInterrumpido(true);
     }
 
     @Override
