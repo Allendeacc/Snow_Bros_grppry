@@ -12,11 +12,11 @@ import Hilos.HiloTiempo;
 import Juego.ConstantesJuego;
 import Juego.Jugador;
 import Juego.ModosDeJuego.ModoDeJuego;
+import Observers.ObserverEfectos;
 import Juego.SistemaDeColisiones;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
 import java.util.ArrayList;
-import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -57,7 +57,7 @@ public class Nivel {
         enemigosMatables = new ConcurrentHashMap<>();
         entidadesPisables = new ConcurrentHashMap<>();
         hiloMoviblesColisionantes = new HiloMoviblesColisionantes(this);
-        hiloEfectosYPowerUps = new HiloEfectosPowerUps();
+        hiloEfectosYPowerUps = new HiloEfectosPowerUps(this);
     }
 
     public Bro getBro(){
@@ -361,5 +361,17 @@ public class Nivel {
 
     public boolean puedeSaltar(Entidad entidad){
         return sisColisiones.puedeSaltar(entidad);
+    }
+    
+    public ObserverEfectos getObserverEfectoAzul(){
+        return modoDeJuego.getObserverEfectoAzul();
+    }
+    
+    public ObserverEfectos getObserverEfectoVerde(){
+        return modoDeJuego.getObserverEfectoVerde();
+    }
+
+    public ObserverEfectos getObserverEfectoRojo(){
+        return modoDeJuego.getObserverEfectoRojo();
     }
 }

@@ -1,11 +1,13 @@
 package Efectos;
 
 import Hilos.HiloEfectosPowerUps;
+import Observers.ObserverEfectos;
 
 public abstract class Efecto {
 
     protected HiloEfectosPowerUps hiloEfectosPowerUps;
     protected long tiempoDeDuracionEnIntervalosDeActualizacion;
+    protected ObserverEfectos observerEfecto;
     
     public void decrementarTiempo(){
         tiempoDeDuracionEnIntervalosDeActualizacion--;
@@ -20,4 +22,8 @@ public abstract class Efecto {
 
     public abstract void eliminarEfecto();
     public abstract void aplicarEfecto();
+
+    public void setObserverEfecto(ObserverEfectos observerEfecto){
+        this.observerEfecto = observerEfecto;
+    }
 }

@@ -1,7 +1,6 @@
 package Efectos;
 
 import Grafica.ConstantesVista;
-import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
 
 public class EfectoDetenerEnemigos extends Efecto{
@@ -19,5 +18,9 @@ public class EfectoDetenerEnemigos extends Efecto{
 
     public void aplicarEfecto() {
         nivel.detenerHiloEnemigos();
+    }
+
+    public EfectoDetenerEnemigos getEfectoDetenerEnemigos(){
+        return this;
     }
 }
