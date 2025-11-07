@@ -81,11 +81,11 @@ public class PanelPantallaNivel extends PanelVista {
 		int pisoActual = Integer.parseInt(labelNroPiso.getText().split(" ")[1]);
 		pisoActual += 1;
         labelNroPiso.setText("Piso "+ pisoActual);
-		if(pisoActual >= 5 && pisoActual < 10){
-			conjuntoPisos++;
+		if(pisoActual >= 5 && pisoActual <9){
+			conjuntoPisos = 2;
 		}
-		else if (pisoActual == 10){
-			conjuntoPisos++;
+		else if (pisoActual == 9){
+			conjuntoPisos = 3;
 		}
         agregarImagenFondo(conjuntoPisos);
     }
