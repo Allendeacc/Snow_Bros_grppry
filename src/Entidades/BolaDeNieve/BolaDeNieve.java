@@ -18,6 +18,7 @@ import Entidades.Skin;
 import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
+import States.EstadoBolaDeNieve.*;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
 
@@ -25,6 +26,7 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
     protected int danio;
     protected Pair<Integer, Integer> velocidadActual;
     protected int actualizacionesDelMovimiento;
+    protected EstadoBolaDeNieve estadoActual;
 
     public BolaDeNieve(int x, int y, Skin skin, Nivel nivel, char direccion){
         super(x, y, skin, nivel);
@@ -32,7 +34,8 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
         hitbox = new int[]{ConstantesVista.TAMANIO_TILES/ConstantesVista.ESCALADO_TILES/2,ConstantesVista.TAMANIO_TILES/ConstantesVista.ESCALADO_TILES/2};
         this.direccion = direccion;
         actualizacionesDelMovimiento = 0;
-        skin.setTexturas("snowball_"+(direccion == 'r' ? "right" : "left")+".gif");
+        
+        estadoActual = new EstadoBolaDeNieveDesplazando(this);
     }
 
     public int getDanio(){
@@ -56,7 +59,7 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
 
     public void visitEnemigoCongelable(EnemigoCongelable enemigo){
         enemigo.visitBolaDeNieve(this);
-        eliminarse();
+        estadoActual = new EstadoBolaDeNieveMuriendo(this);
     }
 
     public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo){
@@ -68,15 +71,15 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
     public void visitBro(Bro bro){}
 
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil){
-        eliminarse();
+        estadoActual = new EstadoBolaDeNieveMuriendo(this);
     }
 
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica){
-        eliminarse();
+        estadoActual = new EstadoBolaDeNieveMuriendo(this);
     }
 
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza){
-        eliminarse();
+        estadoActual = new EstadoBolaDeNieveMuriendo(this);
         plataformaQuebradiza.eliminarse();
     }
     
@@ -101,26 +104,26 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
     }
 
     public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo){
-        eliminarse();
+        estadoActual = new EstadoBolaDeNieveMuriendo(this);
     }
 
     public void visitParedDestructible(ParedDestructible paredDestructible){
         paredDestructible.restarVida();
-        eliminarse();
+        estadoActual = new EstadoBolaDeNieveMuriendo(this);
     }
 
     public void visitTrampa(Trampa trampa){
-        eliminarse();
+        estadoActual = new EstadoBolaDeNieveMuriendo(this);
     }
 
     public void visitEscalera(Escalera escalera){}
 
     public void visitPared(Pared pared) {
-        eliminarse();
+        estadoActual = new EstadoBolaDeNieveMuriendo(this);
     }
 
     public void accionar(){
-        this.moverse();
+        estadoActual.accionar();
         observer.actualizar();
     }
 

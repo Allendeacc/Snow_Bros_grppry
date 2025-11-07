@@ -1,7 +1,5 @@
 package Entidades.Enemigos;
 
-import Grafica.ConstantesVista;
-import Entidades.Skin;
 import Entidades.BolaDeNieve.BolaDeNieve;
 import Entidades.Bro.Bro;
 import Entidades.Obstaculos.Escalera;
@@ -14,6 +12,8 @@ import Entidades.Plataformas.PlataformaMovil;
 import Entidades.Plataformas.PlataformaQuebradiza;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
+import Entidades.Skin;
+import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigos.EstadoTrollAmarillo.*;
@@ -169,7 +169,6 @@ public class TrollAmarillo extends EnemigoCongelable{
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
         if (puedeGolpear && nivelDeCongelamiento!=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
-            bolaDeNieve.eliminarse();
             if (nivelDeCongelamiento<=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX) {      
                 if(nivelDeCongelamiento==0){
                     setEstado(new EstadoTrollAmarilloSemiCongelado(this));

@@ -1,12 +1,9 @@
 package States.EstadoEnemigos.EstadoRanaDeFuego;
 
-import Entidades.Skin;
 import Entidades.Enemigos.RanaDeFuego;
 import States.EstadoEntidad;
 
 public abstract class EstadoRanaDeFuego implements EstadoEntidad{
-
-    protected Skin skin;
     protected RanaDeFuego ranaDeFuego;
     protected int contadorAcciones;
 
