@@ -33,9 +33,11 @@ public class PlataformaMovil extends Plataforma implements MovibleColisionante {
         this.tipoDeMovimiento=tipoDeMovimiento;
         if(tipoDeMovimiento=='h'){
             direccion='r';
+            velocidad.setSecond(0);
         }
         else{
             direccion='u';
+            velocidad.setFirst(0);
         }
     }
 
@@ -48,23 +50,27 @@ public class PlataformaMovil extends Plataforma implements MovibleColisionante {
         if(tipoDeMovimiento=='v'){
             if(xyposition.getSecond() == posicionDeInicioEnY+(2*ConstantesVista.TAMANIO_TILES)){
                 direccion='d';
+                velocidad.setSecond(-1);
             }
             else if(xyposition.getSecond()==posicionDeInicioEnY){
                 direccion='u';
+                velocidad.setSecond(1);
             }
         }
         else{
             if(xyposition.getFirst() == posicionDeInicioEnX+(2*ConstantesVista.TAMANIO_TILES)){
                 direccion='l';
+                velocidad.setFirst(-1);
             }
             else if(xyposition.getFirst()==posicionDeInicioEnX){
                 direccion='r';
+                velocidad.setFirst(1);
             }
         }
 
         switch (direccion) {
             case 'd':{
-                xyposition.setSecond(xyposition.getSecond()-velocidad.getSecond());
+                xyposition.setSecond(xyposition.getSecond()+ velocidad.getSecond());
                 break;
             }
         
@@ -74,7 +80,7 @@ public class PlataformaMovil extends Plataforma implements MovibleColisionante {
             }
 
             case 'l':{
-                xyposition.setFirst(xyposition.getFirst()- velocidad.getFirst());
+                xyposition.setFirst(xyposition.getFirst()+ velocidad.getFirst());
                 break;
             }
 
@@ -145,5 +151,8 @@ public class PlataformaMovil extends Plataforma implements MovibleColisionante {
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {}
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {}
 
+    public char getTipoDeMovimiento(){
+        return tipoDeMovimiento;
+    }
 
 }

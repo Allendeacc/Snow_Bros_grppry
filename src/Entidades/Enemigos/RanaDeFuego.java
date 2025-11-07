@@ -14,8 +14,6 @@ import Entidades.Skin;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigos.EstadoRanaDeFuego.*;
-import States.EstadoEnemigos.EstadosDemonioRojo.EstadoDemonioCongelado;
-import States.EstadoEnemigos.EstadosDemonioRojo.EstadoDemonioSemiCongelado;
 import Visitor.MovibleColisionante;
 
 public class RanaDeFuego extends EnemigoCongelable{
@@ -85,22 +83,21 @@ public class RanaDeFuego extends EnemigoCongelable{
 
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
         int yPlataforma = plataformaMovil.getPosition().getSecond();
-        
+
         // Si viene cayendo y su base cruza la plataforma
-        if (velocidadActual.getSecond() < 0 && xyposition.getSecond() > yPlataforma+plataformaMovil.getHitBox()[1]*2/3) {
+        if (velocidadActual.getSecond() < 0 && xyposition.getSecond() > yPlataforma+plataformaMovil.getHitBox()[1]/2) {
             xyposition.setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2 + hitbox[1]/2);
+            xyposition.setSecond(xyposition.getSecond() + plataformaMovil.getVelocidad().getSecond());
             velocidadActual.setSecond(0);
             tocandoPiso = true;
         }
+        xyposition.setFirst(xyposition.getFirst() + plataformaMovil.getVelocidad().getFirst());
+        
         if (velocidadActual.getSecond() < 0 && xyposition.getSecond() <= yPlataforma+plataformaMovil.getHitBox()[1]*2/3 && xyposition.getSecond() >yPlataforma+plataformaMovil.getHitBox()[1]*1/6){
             switch (direccion) {
                 case 'l' -> {direccion = 'r';}
                 case 'r' -> {direccion = 'l';}
             }
-        }
-        if( velocidadActual.getSecond()==0 && xyposition.getSecond()> yPlataforma){
-            xyposition.setFirst(plataformaMovil.getPosition().getFirst());
-            xyposition.setSecond(plataformaMovil.getPosition().getSecond()+ plataformaMovil.getHitBox()[1]/2);
         }
     }
 

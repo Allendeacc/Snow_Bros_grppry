@@ -151,13 +151,16 @@ public class Calabaza extends EnemigoNoCongelable{
 
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
         int yPlataforma = plataformaMovil.getPosition().getSecond();
-        
+
         // Si viene cayendo y su base cruza la plataforma
-        if (velocidadActual.getSecond() < 0 && xyposition.getSecond() > yPlataforma+plataformaMovil.getHitBox()[1]*2/3) {
+        if (velocidadActual.getSecond() < 0 && xyposition.getSecond() > yPlataforma+plataformaMovil.getHitBox()[1]/2) {
             xyposition.setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2 + hitbox[1]/2);
+            xyposition.setSecond(xyposition.getSecond() + plataformaMovil.getVelocidad().getSecond());
             velocidadActual.setSecond(0);
             tocandoPiso = true;
         }
+        xyposition.setFirst(xyposition.getFirst() + plataformaMovil.getVelocidad().getFirst());
+        
         if (velocidadActual.getSecond() < 0 && xyposition.getSecond() <= yPlataforma+plataformaMovil.getHitBox()[1]*2/3 && xyposition.getSecond() >yPlataforma+plataformaMovil.getHitBox()[1]*1/6){
             switch (direccion) {
                 case 'l' -> {direccion = 'r';}
