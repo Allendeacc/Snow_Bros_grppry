@@ -30,6 +30,7 @@ public class PlataformaMovil extends Plataforma implements MovibleColisionante {
         skin.setTexturas("static.png");
         posicionDeInicioEnX=x;
         posicionDeInicioEnY=y;
+        this.tipoDeMovimiento = tipoDeMovimiento;
         if(tipoDeMovimiento=='h'){
             direccion='r';
         }

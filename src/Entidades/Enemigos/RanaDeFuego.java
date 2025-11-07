@@ -14,6 +14,8 @@ import Entidades.Skin;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
 import States.EstadoEnemigos.EstadoRanaDeFuego.*;
+import States.EstadoEnemigos.EstadosDemonioRojo.EstadoDemonioCongelado;
+import States.EstadoEnemigos.EstadosDemonioRojo.EstadoDemonioSemiCongelado;
 import Visitor.MovibleColisionante;
 
 public class RanaDeFuego extends EnemigoCongelable{
@@ -131,16 +133,16 @@ public class RanaDeFuego extends EnemigoCongelable{
     }
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
-        bolaDeNieve.eliminarse();
         if (puedeGolpear){
-            estadoInterrumpido = true;
-
-            if(nivelDeCongelamiento<ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
-                nivelDeCongelamiento += bolaDeNieve.getDanio();
-                if(nivelDeCongelamiento==1){
-                    setEstado(new EstadoRanaDeFuegoSemiCongelada(this));          
+            bolaDeNieve.eliminarse();
+            if (nivelDeCongelamiento<=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX) {
+                nivelDeCongelamiento = (nivelDeCongelamiento+bolaDeNieve.getDanio()<ConstantesJuego.NIVEL_CONGELAMIENTO_MAX ? nivelDeCongelamiento+bolaDeNieve.getDanio() : ConstantesJuego.NIVEL_CONGELAMIENTO_MAX);
+                if(nivelDeCongelamiento<=bolaDeNieve.getDanio()){
+                    setEstado(new EstadoRanaDeFuegoSemiCongelada(this));
+                    estadoInterrumpido = true;   
                 } else if (nivelDeCongelamiento == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
                     setEstado(new EstadoRanaDeFuegoCongelado(this));
+                    estadoInterrumpido = true;
                 }
             }
             observer.actualizar();
@@ -154,7 +156,7 @@ public class RanaDeFuego extends EnemigoCongelable{
             this.setDireccion(bro.getDireccion());
             this.setVelocidad(ConstantesJuego.VELOCIDAD_BOLA_NIEVE_X, 0);
         }
-        else if(nivelDeCongelamiento<=0){
+        else if(nivelDeCongelamiento<=0 && puedeGolpear){
             bro.restarVida();
         }
     }
