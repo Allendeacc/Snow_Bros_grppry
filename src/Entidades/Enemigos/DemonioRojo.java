@@ -94,12 +94,14 @@ public class DemonioRojo extends EnemigoCongelable {
         int yPlataforma = sueloResbaladizo.getPosition().getSecond();
         
         // Si viene cayendo y su base cruza la plataforma
-        if (velocidadActual.getSecond() < 0 && xyposition.getSecond() > yPlataforma+sueloResbaladizo.getHitBox()[1]*2/3) {
+        if (velocidadActual.getSecond() < 0 && xyposition.getSecond() > yPlataforma+sueloResbaladizo.getHitBox()[1]*2/3 ) {
             xyposition.setSecond(yPlataforma + sueloResbaladizo.getHitBox()[1]/2 + hitbox[1]/2);
             velocidadActual.setSecond(0);
             tocandoPiso = true;
 
-            velocidadActual.setFirst( 1);
+            if(getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+                velocidadActual.setFirst( 1);
+            }
         }
     }
 

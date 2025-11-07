@@ -104,6 +104,7 @@ public class TrollAmarillo extends EnemigoCongelable{
     public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo){}
 
     public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {
+        
         int yPlataforma = sueloResbaladizo.getPosition().getSecond();
         
         // Si viene cayendo y su base cruza la plataforma
@@ -112,7 +113,9 @@ public class TrollAmarillo extends EnemigoCongelable{
             velocidadActual.setSecond(0);
             tocandoPiso = true;
 
-            velocidadActual.setFirst( 1);
+            if(getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+                velocidadActual.setFirst( 1);
+            }
         }
     }
 

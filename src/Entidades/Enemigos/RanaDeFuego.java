@@ -79,7 +79,9 @@ public class RanaDeFuego extends EnemigoCongelable{
             velocidadActual.setSecond(0);
             tocandoPiso = true;
 
-            velocidadActual.setFirst( 1);
+            if(getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+                velocidadActual.setFirst( 1);
+            }
         }
     }
 

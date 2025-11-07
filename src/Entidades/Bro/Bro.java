@@ -258,7 +258,7 @@ public class Bro extends Entidad implements MovibleColisionante {
             tocandoPiso = true;
 
             if(velocidadActual.getFirst() >= 2){
-                velocidadActual.setFirst(velocidadActual.getFirst() - 1);
+                velocidadActual.setFirst(1);
             }
         }
     }
