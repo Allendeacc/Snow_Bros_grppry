@@ -106,6 +106,16 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
                         mostrarPantallaPrincipal();
                     }
                 }
+                if (e.getKeyCode() == KeyEvent.VK_M){
+                    if (reproductorDeSonido.getVolumenActual()==0) reproductorDeSonido.desmutearSonidos();
+                    else reproductorDeSonido.mutearSonidos();
+                }
+                if (e.getKeyCode() == KeyEvent.VK_PLUS){
+                        reproductorDeSonido.aumentarVolumen();
+                }
+                if (e.getKeyCode() == KeyEvent.VK_MINUS){
+                        reproductorDeSonido.bajarVolumen();
+                }
             }
 
             public void keyReleased(KeyEvent e){

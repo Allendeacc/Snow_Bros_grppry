@@ -9,6 +9,7 @@ public class EstadoMogheraMuriendo extends EstadoMoghera{
 
     public EstadoMogheraMuriendo(Moghera moghera) {
         super(moghera);
+        moghera.setPuedeGolpear(false);
     }
 
     public void accionar() {

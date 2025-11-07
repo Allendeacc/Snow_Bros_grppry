@@ -41,8 +41,10 @@ public class BolaDeFuego extends Proyectil{
     public void visitBolaDeNieve(BolaDeNieve boladenieve){}
 
     public void visitBro(Bro bro){
-        bro.restarVida();
-        estadoActual = new EstadoBolaDeFuegoMuriendo(this);
+        if(!estadoInterrumpido){
+            bro.restarVida();
+            estadoActual = new EstadoBolaDeFuegoMuriendo(this);
+        }
     }
 
     public void visitTrampa(Trampa trampa) {
@@ -83,6 +85,10 @@ public class BolaDeFuego extends Proyectil{
 
     public void accept(MovibleColisionante colisionante){
         colisionante.visitProyectil(this);
+    }
+
+    public void setEstado(EstadoBolaDeFuego estadoBolaDeFuego){
+        estadoActual = estadoBolaDeFuego;
     }
 }
 

@@ -9,16 +9,17 @@ public class EstadoBolaDeFuegoMuriendo extends EstadoBolaDeFuego{
     public EstadoBolaDeFuegoMuriendo(BolaDeFuego bolaDeFuego) {
         super(bolaDeFuego);
         contadorAcciones=0;
+        bolaDeFuego.setEstadoInterrumpido(true);
     }
 
     @Override
     public void accionar() {
         contadorAcciones++;
-
         bolaDeFuego.getSkin().setTexturas("dying.png");
         if (contadorAcciones>=ConstantesVista.FPS/4){
             bolaDeFuego.eliminarse();
         }
+        bolaDeFuego.getObserver().actualizar();
     }
 
     @Override

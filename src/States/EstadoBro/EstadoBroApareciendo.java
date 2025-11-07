@@ -12,6 +12,8 @@ public class EstadoBroApareciendo extends EstadoBro{
     public EstadoBroApareciendo(Bro bro) {
         super(bro);
         contadorDeFramesTranscurridos = 0;
+        bro.resetearFramesDeInvulnerabilidad();
+        bro.volverAlCheckpoint();
     }
 
     public void accionar() {
@@ -25,7 +27,7 @@ public class EstadoBroApareciendo extends EstadoBro{
             bro.getNivel().reproducirSonido("apareciendo", false);
             
         }
-        bro.volverAlCheckpoint();
+
         if (contadorDeFramesTranscurridos==duracionEnFramesDeLaAnimacion){
             bro.setEstado(new EstadoBroEstatico(bro));
             //bro.setInvulnerable(false);

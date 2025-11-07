@@ -12,6 +12,7 @@ public class EstadoCalabazaAturdido extends EstadoCalabaza{
     
     public void accionar() {
         //TODO: hacer texturas para los stunned
+        
         calabaza.getSkin().setTexturas("static_"+(calabaza.getDireccion() == 'r' ? "right" : "left")+".png");
         contadorAcciones++;
         if(contadorAcciones >= INTERVALO_CAMBIO_ESTADO){
@@ -20,6 +21,7 @@ public class EstadoCalabazaAturdido extends EstadoCalabaza{
     }
     
     public void actualizarEstado() {
+        calabaza.setEstadoInterrumpido(false);
         calabaza.setEstado(new EstadoCalabazaEstatico(calabaza));
         calabaza.setVelocidad(2, 0);
     }

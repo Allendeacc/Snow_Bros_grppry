@@ -9,6 +9,7 @@ public class EstadoKamakichiMuriendo extends EstadoKamakichi{
     
     public EstadoKamakichiMuriendo(Kamakichi kamakichi){
         super(kamakichi);
+        kamakichi.setPuedeGolpear(false);
     }
 
     public void accionar() {

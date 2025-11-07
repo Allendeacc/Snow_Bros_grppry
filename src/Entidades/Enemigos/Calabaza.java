@@ -193,4 +193,8 @@ public class Calabaza extends EnemigoNoCongelable{
     }
 
     public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo) {}
+
+    public void setEstadoInterrumpido(boolean interrumpido){
+        estadoInterrumpido = interrumpido;
+    }
 }

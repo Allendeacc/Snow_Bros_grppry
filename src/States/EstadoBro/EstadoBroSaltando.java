@@ -2,6 +2,7 @@ package States.EstadoBro;
 
 import Entidades.Bro.Bro;
 import Grafica.ConstantesTeclado;
+import Juego.ConstantesJuego;
 import Utilities.Pair;
 
 public class EstadoBroSaltando extends EstadoBro{
@@ -53,7 +54,7 @@ public class EstadoBroSaltando extends EstadoBro{
         if (bro.getTocandoEscalera()){
             bro.setEstado(new EstadoBroEscalando(bro));
         }
-        if (bro.getInvulnerable()){
+        if (bro.getFramesDeInvulnerabilidadRestantes()==ConstantesJuego.SEGUNDOS_DE_INVULNERABILIDAD_BRO){
             bro.setEstado(new EstadoBroApareciendo(bro));
         }
     }
