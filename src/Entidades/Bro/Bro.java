@@ -31,7 +31,7 @@ public class Bro extends Entidad implements MovibleColisionante {
     private static final int VELOCIDAD_BASE_Y = 0;
 
     private boolean tocandoEscalera;
-    private boolean invulnerable;
+    private int framesDeInvunerabilidadRestantes;
     protected int danio;
     protected Pair<Integer,Integer> velocidadActual;
     protected Pair<Integer,Integer> checkpoint;
@@ -48,8 +48,8 @@ public class Bro extends Entidad implements MovibleColisionante {
         hitbox = new int[]{ConstantesVista.TAMANIO_TILES*2/3, ConstantesVista.TAMANIO_TILES-2};
         teclasPresionadas = new HashSet<>();
         teclasUnicas = new HashSet<>();
+        checkpoint = xyposition.clonePair();
         estadoActual = new EstadoBroApareciendo(this);
-        invulnerable = false;
         tocandoEscalera = false;
     }
 
@@ -61,24 +61,16 @@ public class Bro extends Entidad implements MovibleColisionante {
         jugador.sumarVida();
     }
 
-    public void restarVida(){ //TODO SACAR EFECTOS TAMBIEN
-        if (!invulnerable){
+    public void restarVida(){
+        if (framesDeInvunerabilidadRestantes==0){
             setEstado(new EstadoBroMuriendo(this));
-            jugador.restarVida();
-            invulnerable = true;
-            
-            nivel.purgarNoMatables();
-            nivel.purgarEfectos();
-            if (jugador.getVidas() == 0) {
-                eliminarse();
-            }
-            
             observer.actualizar();
         }
         
     }
 
     public void accionar(){ 
+        if (getInvulnerable()) disminuirFramesDeInvulnerabilidadRestantes();
         estadoActual.accionar();
         tocandoPiso=false;
     }
@@ -308,7 +300,6 @@ public class Bro extends Entidad implements MovibleColisionante {
     public void volverAlCheckpoint(){
         tocandoPiso = true;
         xyposition = checkpoint.clonePair();
-        observer.actualizar();
     }
 
     public void aplicarGravedad() {
@@ -339,11 +330,7 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     public boolean getTocandoPiso(){return tocandoPiso;}
 
-    public void setInvulnerable(boolean invulnerable){
-        this.invulnerable = invulnerable;
-    }
-
-    public boolean getInvulnerable() {return invulnerable; }
+    public boolean getInvulnerable() {return framesDeInvunerabilidadRestantes != 0; }
 
     public Pair<Integer,Integer> getCheckpoint(){return checkpoint;}
 
@@ -359,4 +346,19 @@ public class Bro extends Entidad implements MovibleColisionante {
         return danio;
     }
 
+    public int getFramesDeInvulnerabilidadRestantes(){
+        return framesDeInvunerabilidadRestantes;
+    }
+
+    public void disminuirFramesDeInvulnerabilidadRestantes(){
+        framesDeInvunerabilidadRestantes--;
+    }
+
+    public void resetearFramesDeInvulnerabilidad(){
+        framesDeInvunerabilidadRestantes = ConstantesJuego.SEGUNDOS_DE_INVULNERABILIDAD_BRO;
+    }
+
+    public Jugador getJugadorActual(){
+        return jugador;
+    }
 }
