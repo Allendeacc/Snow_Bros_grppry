@@ -12,6 +12,8 @@ public class EstadoBroMuriendo extends EstadoBro{
     public EstadoBroMuriendo(Bro bro) {
         super(bro);
         contadorDeFramesTranscurridos = 0;
+        bro.resetearFramesDeInvulnerabilidad();
+        bro.getJugadorActual().restarVida();
     }
 
     public void accionar() {

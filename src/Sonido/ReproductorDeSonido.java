@@ -3,6 +3,7 @@ package Sonido;
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
+import javax.sound.sampled.FloatControl;
 
 import java.io.File;
 //import javax.sound.sampled.FloatControl;
@@ -13,8 +14,14 @@ import java.util.Map;
 public class ReproductorDeSonido {
 
     private Map<String, Clip> sonidos = new HashMap<>();
+    private final static float VOLUMEN_BASE = 0.4f; 
+    private float volumenActual;
+    private float volumenPrevio;
 
-    public ReproductorDeSonido(){}
+    public ReproductorDeSonido(){
+        volumenActual = VOLUMEN_BASE;
+        volumenPrevio = volumenActual;
+    }
 
     public void cargarSonido(String nombre, String ruta) {
         try {
@@ -22,6 +29,8 @@ public class ReproductorDeSonido {
             AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(archivoSonido);
             Clip clip = AudioSystem.getClip();
             clip.open(audioInputStream);
+            FloatControl gainControl = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);        
+            gainControl.setValue(20f * (float) Math.log10(volumenActual));
             sonidos.put(nombre, clip);
         } catch (Exception e) {
             e.printStackTrace();
@@ -37,7 +46,6 @@ public class ReproductorDeSonido {
             else{
                 clip.start();
             }
-                
         }
     }
 
@@ -61,6 +69,41 @@ public class ReproductorDeSonido {
         sonidos.clear();
     }
 
+    public void mutearSonidos(){
+        volumenPrevio = volumenActual;
+        volumenActual = 0f;
+        aplicarNuevoVolumen();
+    }
+
+    public void desmutearSonidos(){
+        volumenActual = volumenPrevio;
+        aplicarNuevoVolumen();
+    }
+
+    public void aumentarVolumen(){
+        if (volumenActual+0.05f<=1f){
+            volumenActual += 0.05f;
+            aplicarNuevoVolumen();
+        }
+    }
+
+    public float getVolumenActual(){
+        return volumenActual;
+    }
+
+    public void bajarVolumen(){
+        if (volumenActual-0.05f>=0f){
+            volumenActual -= 0.05f;
+            aplicarNuevoVolumen();
+        }
+    }
+
+    private void aplicarNuevoVolumen(){
+        for (Clip clip : sonidos.values()) {
+                FloatControl gainControl = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);        
+                gainControl.setValue(20f * (float) Math.log10(volumenActual));
+        }
+    }
     //private Clip clip; 
 
     // public void cargarSonido(String ruta){
