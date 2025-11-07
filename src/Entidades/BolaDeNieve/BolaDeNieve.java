@@ -35,7 +35,7 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
         this.direccion = direccion;
         actualizacionesDelMovimiento = 0;
         
-        estadoActual = new EstadoBolaDeNieveDesplazando(this);
+        estadoActual = new EstadoBolaDeNieveDesplazandose(this);
     }
 
     public int getDanio(){
