@@ -19,7 +19,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-
 import javax.swing.SwingUtilities;
 
 public class Nivel {
@@ -329,5 +328,9 @@ public class Nivel {
 
     public void detenerSonido(){
         modoDeJuego.detenerSonido();
+    }
+
+    public void setEventoPresente(boolean eventoPresente){
+        this.eventoPresente = eventoPresente;
     }
 }

@@ -29,7 +29,7 @@ public class CreadorEntidades {
 
     public Entidad createEntity(char entidad, int x, int y, char direccion) {
         Entidad entidadCreada = null;
-        if (entidad != ConstantesEntidades.moghera || entidad != ConstantesEntidades.kamakichi) {x = centrarX(x); y = centrarY(y);}
+        if (entidad != ConstantesEntidades.moghera && entidad != ConstantesEntidades.kamakichi) {x = centrarX(x); y = centrarY(y);}
 
         switch (entidad) {
             case ConstantesEntidades.bro -> {
@@ -76,6 +76,7 @@ public class CreadorEntidades {
                 nivel.agregarEnemigo(kamakichi, siguienteID); 
                 nivel.agregarEnemigoMatable(kamakichi, siguienteID);
                 nivel.agregarMovibleColisionante(kamakichi, siguienteID); 
+                nivel.setEventoPresente(true);
 
                 ObserverEntidad obs = entidadCreada.getObserver();
                 obs.setEscalado(new Pair<>(ConstantesVista.TAMANIO_TILES*6, ConstantesVista.TAMANIO_TILES*6)); //cambiar escalado a gusto
@@ -89,6 +90,7 @@ public class CreadorEntidades {
                 nivel.agregarEnemigo(moghera, siguienteID); 
                 nivel.agregarEnemigoMatable(moghera, siguienteID);
                 nivel.agregarMovibleColisionante(moghera,siguienteID); 
+                nivel.setEventoPresente(true);
 
                 entidadCreada.getObserver().setEscalado(new Pair<>(ConstantesVista.TAMANIO_TILES*4, ConstantesVista.TAMANIO_TILES*4)); //cambiar escalado a gusto
             }
