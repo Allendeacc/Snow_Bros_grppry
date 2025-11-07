@@ -6,7 +6,6 @@ public class EstadoDemonioMuriendo extends EstadoDemonio{
 
   public EstadoDemonioMuriendo(DemonioRojo demonio){
         super(demonio);
-        contadorAcciones = 0;
         demonio.setPuedeGolpear(false);
     }
 

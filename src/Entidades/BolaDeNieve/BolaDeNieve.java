@@ -127,6 +127,7 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
     public void eliminarse(){
         nivel.eliminarEntidad(this);
         nivel.eliminarMovibleColisionante(this);
+        skin.setTexturas("snowball_dying.png");
         if (observer != null)
         observer.eliminarse();
     }
