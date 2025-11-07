@@ -26,6 +26,9 @@ public class EstadoRanaDeFuegoCaminando extends EstadoRanaDeFuego{
         else {
             actualizarEstado();
         }
+        if(ranaDeFuego.getVelocidad().getFirst() == 1){
+            ranaDeFuego.resetarVelocidad();
+        }
     }
 
     public void actualizarEstado(){

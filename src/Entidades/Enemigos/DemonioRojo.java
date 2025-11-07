@@ -97,6 +97,8 @@ public class DemonioRojo extends EnemigoCongelable {
             xyposition.setSecond(yPlataforma + sueloResbaladizo.getHitBox()[1]/2 + hitbox[1]/2);
             velocidadActual.setSecond(0);
             tocandoPiso = true;
+
+            velocidadActual.setFirst( 1);
         }
     }
 
