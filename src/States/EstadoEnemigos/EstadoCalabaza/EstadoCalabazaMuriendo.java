@@ -5,6 +5,7 @@ import Entidades.Enemigos.Calabaza;
 public class EstadoCalabazaMuriendo extends EstadoCalabaza{
     public EstadoCalabazaMuriendo(Calabaza calabaza){
         super(calabaza);
+        calabaza.setPuedeGolpear(false);
     }
     
     public void accionar() {
