@@ -44,30 +44,75 @@ public class Kamakichi extends Jefe {
         observer.actualizar();
     }
     
-    public void visitPowerUp(PowerUp powerUp) {}
-
-    public void visitEnemigo(Enemigo enemigo) {}
-
-    public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
-        if(!bolaDeNieve.getEstadoInterrumpido()){
-            nivelDeCongelamiento += bolaDeNieve.getDanio();
-            if (nivelDeCongelamiento>30) estadoInterrumpido = true;
-            bolaDeNieve.setEstado(new EstadoBolaDeNieveMuriendo(bolaDeNieve));
-        }
+    @Override
+    public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){
+        estadoActual.visitBolaDeNieve(bolaDeNieve);
     }
 
-    public void visitBro(Bro bro) {
-        if(puedeGolpear){
-            bro.restarVida();
-        }
+    @Override
+    public void visitBro(Bro bro){
+        estadoActual.visitBro(bro);
     }
 
-    public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {}
-    public void visitParedDestructible(ParedDestructible paredDestructible) {}
-    public void visitTrampa(Trampa trampa) {}
-    public void visitEscalera(Escalera escalera) {}
-    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {}
-    public void visitProyectil(Proyectil proyectil) {}
+    @Override
+    public void visitEnemigoCongelable(EnemigoCongelable enemigo){
+        estadoActual.visitEnemigoCongelable(enemigo);
+    }
+
+    @Override
+    public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo){
+        estadoActual.visitEnemigoNoCongelable(enemigo);
+    }
+    
+    @Override
+    public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica){
+        estadoActual.visitPlataformaEstatica(plataformaEstatica);
+    }
+
+    @Override
+    public void visitPlataformaMovil(PlataformaMovil plataformaMovil){
+        estadoActual.visitPlataformaMovil(plataformaMovil);
+    }
+
+    @Override
+    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza){
+        estadoActual.visitPlataformaQuebradiza(plataformaQuebradiza);
+    }
+
+    @Override
+    public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo){
+        estadoActual.visitSueloResbaladizo(sueloResbaladizo);
+    }
+
+    @Override
+    public void visitParedDestructible(ParedDestructible paredDestructible){
+        estadoActual.visitParedDestructible(paredDestructible);
+    }
+
+    @Override
+    public void visitPared(Pared pared){
+        estadoActual.visitPared(pared);
+    }
+
+    @Override
+    public void visitPowerUp(PowerUp powerUp){
+        estadoActual.visitPowerUp(powerUp);
+    }
+
+    @Override
+    public void visitTrampa(Trampa trampa){
+        estadoActual.visitTrampa(trampa);
+    }
+
+    @Override
+    public void visitEscalera(Escalera escalera){
+        estadoActual.visitEscalera(escalera);
+    }
+
+    @Override
+    public void visitProyectil(Proyectil proyectil){
+        estadoActual.visitProyectil(proyectil);
+    }
 
     public void resetarVelocidad() {}
 
@@ -87,26 +132,9 @@ public class Kamakichi extends Jefe {
         aplicoMovimientoEnY = intencion;
     }
 
-    public void visitPared(Pared pared) {}
-
-    public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {}
-
-    public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {}
-
     public void descongelarse() {
         //todo
     }
-
-    public void visitEnemigoCongelable(EnemigoCongelable enemigo) {
-        if(getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
-            setNivelDeCongelamiento(this.getNivelDeCongelamiento() + 5);
-        }
-        else{
-            setEstado(new EstadoKamakichiMuriendo(this));
-        }
-    }
-
-    public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo) {}
 
     public void aplicarGravedad() {}
 
@@ -121,5 +149,13 @@ public class Kamakichi extends Jefe {
         nivel.eliminarEntidad(this);
         observer.eliminarse();
         nivel.agregarPuntaje(5000);
+    }
+
+    public boolean getPuedeGolpear() {
+        return puedeGolpear;
+    }
+
+    public void setEstadoInterrumpido(boolean estadoInterrumpido) {
+        this.estadoInterrumpido = estadoInterrumpido;
     }
 }

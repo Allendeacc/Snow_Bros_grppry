@@ -10,7 +10,6 @@ import Entidades.Skin;
 import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
-import States.EstadoBolaDeNieve.EstadoBolaDeNieveMuriendo;
 import States.EstadoEnemigos.EstadoMoghera.*;
 import java.util.random.RandomGenerator;
 
@@ -40,80 +39,74 @@ public class Moghera extends Jefe{
         nivel.chequearColisiones(this);
     }
 
-
-    public void visitPowerUp(PowerUp powerUp) {}
-
-    public void visitTrampa(Trampa trampa) {}
-
-    public void visitProyectil(Proyectil proyectil) {}
-
-    public void visitEscalera(Escalera escalera) {}
-
-    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {}
-
-    public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {
-        int yPlataforma = sueloResbaladizo.getPosition().getSecond();
-        
-        // Si viene cayendo y su base cruza la plataforma
-        if (velocidadActual.getSecond() < 0 && xyposition.getSecond() > yPlataforma+sueloResbaladizo.getHitBox()[1]*2/3) {
-            xyposition.setSecond(yPlataforma + sueloResbaladizo.getHitBox()[1]/2 + hitbox[1]/2);
-            velocidadActual.setSecond(0);
-            tocandoPiso = true;
-        }
+    @Override
+    public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){
+        estadoActual.visitBolaDeNieve(bolaDeNieve);
     }
 
-    public void visitPared(Pared pared) {
-        if (pared.getPosition().getFirst()>xyposition.getFirst()){
-            xyposition.setFirst(xyposition.getFirst()-1);
-            setDireccion('l');
-        }
-        else { 
-            xyposition.setFirst(xyposition.getFirst()+1);
-            setDireccion('r');
-        }
+    @Override
+    public void visitBro(Bro bro){
+        estadoActual.visitBro(bro);
     }
 
-    public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {
-        int yPlataforma = plataformaEstatica.getPosition().getSecond();
-        
-        // Si viene cayendo y su base cruza la plataforma
-        if (velocidadActual.getSecond() < 0 && xyposition.getSecond() > yPlataforma+plataformaEstatica.getHitBox()[1]*2/3) {
-            xyposition.setSecond(yPlataforma + plataformaEstatica.getHitBox()[1]/2 + hitbox[1]/2);
-            velocidadActual.setSecond(0);
-            tocandoPiso = true;
-        }
-        
+    @Override
+    public void visitEnemigoCongelable(EnemigoCongelable enemigo){
+        estadoActual.visitEnemigoCongelable(enemigo);
     }
 
-    public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {
-        if(!bolaDeNieve.getEstadoInterrumpido()){
-            nivelDeCongelamiento += bolaDeNieve.getDanio();
-            if (nivelDeCongelamiento>30) estadoInterrumpido = true;
-            bolaDeNieve.setEstado(new EstadoBolaDeNieveMuriendo(bolaDeNieve));
-        }
+    @Override
+    public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo){
+        estadoActual.visitEnemigoNoCongelable(enemigo);
+    }
+    
+    @Override
+    public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica){
+        estadoActual.visitPlataformaEstatica(plataformaEstatica);
     }
 
-    public void visitBro(Bro bro) {           
-        if(puedeGolpear && nivelDeCongelamiento < 30){
-            bro.restarVida();
-        }
+    @Override
+    public void visitPlataformaMovil(PlataformaMovil plataformaMovil){
+        estadoActual.visitPlataformaMovil(plataformaMovil);
     }
 
-    public void visitParedDestructible(ParedDestructible paredDestructible) {
-        if (paredDestructible.getPosition().getFirst()>xyposition.getFirst()){
-            xyposition.setFirst(xyposition.getFirst()-1);
-            setDireccion('l');
-        }
-        else {
-            xyposition.setFirst(xyposition.getFirst()+1);
-            setDireccion('r');
-        }
+    @Override
+    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza){
+        estadoActual.visitPlataformaQuebradiza(plataformaQuebradiza);
     }
 
-    public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
-        // TODO
-        plataformaMovil.visitEnemigoCongelable(this);
-        tocandoPiso = true;
+    @Override
+    public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo){
+        estadoActual.visitSueloResbaladizo(sueloResbaladizo);
+    }
+
+    @Override
+    public void visitParedDestructible(ParedDestructible paredDestructible){
+        estadoActual.visitParedDestructible(paredDestructible);
+    }
+
+    @Override
+    public void visitPared(Pared pared){
+        estadoActual.visitPared(pared);
+    }
+
+    @Override
+    public void visitPowerUp(PowerUp powerUp){
+        estadoActual.visitPowerUp(powerUp);
+    }
+
+    @Override
+    public void visitTrampa(Trampa trampa){
+        estadoActual.visitTrampa(trampa);
+    }
+
+    @Override
+    public void visitEscalera(Escalera escalera){
+        estadoActual.visitEscalera(escalera);
+    }
+
+    @Override
+    public void visitProyectil(Proyectil proyectil){
+        estadoActual.visitProyectil(proyectil);
     }
 
     public void elegirDireccion() {
@@ -141,15 +134,12 @@ public class Moghera extends Jefe{
         nivel.agregarPuntaje(5000);
     }
 
-    public void visitEnemigoCongelable(EnemigoCongelable enemigo) {
-        if(getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
-            setNivelDeCongelamiento(this.getNivelDeCongelamiento() + 5);
-        }
-        else{
-            setEstado(new EstadoMogheraMuriendo(this));
-        }
+    public void setEstadoInterrumpido(boolean estadoInterrumpido) {
+        this.estadoInterrumpido = estadoInterrumpido;
     }
 
-    public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo) {}
+    public boolean getPuedeGolpear() {
+        return puedeGolpear;
+    }
 
 }

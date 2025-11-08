@@ -1,11 +1,15 @@
 package States.EstadoBro;
 
 import Entidades.Bro.Bro;
+import Entidades.Enemigos.EnemigoCongelable;
+import Entidades.Enemigos.EnemigoNoCongelable;
+import Entidades.Obstaculos.Trampa;
+import Entidades.Proyectiles.Proyectil;
 import Grafica.ConstantesVista;
 
 public class EstadoBroApareciendo extends EstadoBro{
 
-    private static final int duracionEnFramesDeLaAnimacion = ConstantesVista.FPS*1; // ver bien que multiplicador poner para la correcta duracion de la animacion
+    private static final int duracionEnFramesDeLaAnimacion = ConstantesVista.FPS*1;
     
     private int contadorDeFramesTranscurridos;
 
@@ -19,9 +23,7 @@ public class EstadoBroApareciendo extends EstadoBro{
     public void accionar() {
         bro.getSkin().setTexturas("spawning_"+(bro.getDireccion()=='r'? "right" : "left")+".gif");
 
-        // TODO: chequear que funcione
         contadorDeFramesTranscurridos++;
-        //probando
         if(contadorDeFramesTranscurridos==1){
             bro.getNivel().cargarSonido("apareciendo", "src/Assets/audio/audioEstadosBro/broApareciendo.wav");
             bro.getNivel().reproducirSonido("apareciendo", false);
@@ -30,7 +32,6 @@ public class EstadoBroApareciendo extends EstadoBro{
 
         if (contadorDeFramesTranscurridos==duracionEnFramesDeLaAnimacion){
             bro.setEstado(new EstadoBroEstatico(bro));
-            //bro.setInvulnerable(false);
             bro.getVelocidad().setSecond(0);
         }
         bro.getObserver().actualizar();
@@ -43,4 +44,16 @@ public class EstadoBroApareciendo extends EstadoBro{
     public void onExit() {
         
     }
+
+    @Override
+    public void visitEnemigoCongelable(EnemigoCongelable enemigo){}
+
+    @Override
+    public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo){}
+
+    @Override
+    public void visitTrampa(Trampa trampa){}
+
+    @Override
+    public void visitProyectil(Proyectil proyectil){}
 }

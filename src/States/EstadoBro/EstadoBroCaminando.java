@@ -1,6 +1,7 @@
 package States.EstadoBro;
 
 import Entidades.Bro.Bro;
+import Entidades.Obstaculos.SueloResbaladizo;
 import Grafica.ConstantesTeclado;
 import Juego.ConstantesJuego;
 import Utilities.Pair;
@@ -51,5 +52,21 @@ public class EstadoBroCaminando extends EstadoBro{
 
     public void onExit() {
         
+    }
+
+    @Override
+    public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo){
+        int yPlataforma = sueloResbaladizo.getPosition().getSecond();
+        
+        // Si viene cayendo y su base cruza la plataforma
+        if (bro.getVelocidad().getSecond() < 0 && bro.getPosition().getSecond() > yPlataforma+sueloResbaladizo.getHitBox()[1]/2) {
+            bro.getPosition().setSecond(yPlataforma + sueloResbaladizo.getHitBox()[1]/2 + bro.getHitBox()[1]/2);
+            bro.getVelocidad().setSecond(0);
+            bro.setTocandoPiso(true);
+
+            if(bro.getVelocidad().getFirst() >= 2){
+                bro.getVelocidad().setFirst(1);
+            }
+        }
     }
 }

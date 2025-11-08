@@ -57,36 +57,74 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
         velocidadActual.setSecond(velocidadY);
     }
 
-    public void visitPowerUp(PowerUp powerUp){}
+    @Override
+    public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){
+        estadoActual.visitBolaDeNieve(bolaDeNieve);
+    }
 
+    @Override
+    public void visitBro(Bro bro){
+        estadoActual.visitBro(bro);
+    }
+
+    @Override
     public void visitEnemigoCongelable(EnemigoCongelable enemigo){
-        if(!estadoInterrumpido) enemigo.visitBolaDeNieve(this);
-        estadoActual = new EstadoBolaDeNieveMuriendo(this);
+        estadoActual.visitEnemigoCongelable(enemigo);
     }
 
+    @Override
     public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo){
-        if(!estadoInterrumpido) enemigo.visitBolaDeNieve(this);
-        estadoActual = new EstadoBolaDeNieveMuriendo(this);
-    }
-
-    public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){}
-
-    public void visitBro(Bro bro){}
-
-    public void visitPlataformaMovil(PlataformaMovil plataformaMovil){
-        estadoActual = new EstadoBolaDeNieveMuriendo(this);
-    }
-
-    public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica){
-        estadoActual = new EstadoBolaDeNieveMuriendo(this);
-    }
-
-    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza){
-        estadoActual = new EstadoBolaDeNieveMuriendo(this);
-        plataformaQuebradiza.eliminarse();
+        estadoActual.visitEnemigoNoCongelable(enemigo);
     }
     
+    @Override
+    public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica){
+        estadoActual.visitPlataformaEstatica(plataformaEstatica);
+    }
+
+    @Override
+    public void visitPlataformaMovil(PlataformaMovil plataformaMovil){
+        estadoActual.visitPlataformaMovil(plataformaMovil);
+    }
+
+    @Override
+    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza){
+        estadoActual.visitPlataformaQuebradiza(plataformaQuebradiza);
+    }
+
+    @Override
+    public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo){
+        estadoActual.visitSueloResbaladizo(sueloResbaladizo);
+    }
+
+    @Override
+    public void visitParedDestructible(ParedDestructible paredDestructible){
+        estadoActual.visitParedDestructible(paredDestructible);
+    }
+
+    @Override
+    public void visitPared(Pared pared){
+        estadoActual.visitPared(pared);
+    }
+
+    @Override
+    public void visitPowerUp(PowerUp powerUp){
+        estadoActual.visitPowerUp(powerUp);
+    }
+
+    @Override
+    public void visitTrampa(Trampa trampa){
+        estadoActual.visitTrampa(trampa);
+    }
+
+    @Override
+    public void visitEscalera(Escalera escalera){
+        estadoActual.visitEscalera(escalera);
+    }
+
+    @Override
     public void visitProyectil(Proyectil proyectil){
+        estadoActual.visitProyectil(proyectil);
     }
 
     public void moverse(){
@@ -104,25 +142,6 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
 
     public void accept(MovibleColisionante colisionante) {
         colisionante.visitBolaDeNieve(this);
-    }
-
-    public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo){
-        estadoActual = new EstadoBolaDeNieveMuriendo(this);
-    }
-
-    public void visitParedDestructible(ParedDestructible paredDestructible){
-        paredDestructible.restarVida();
-        estadoActual = new EstadoBolaDeNieveMuriendo(this);
-    }
-
-    public void visitTrampa(Trampa trampa){
-        estadoActual = new EstadoBolaDeNieveMuriendo(this);
-    }
-
-    public void visitEscalera(Escalera escalera){}
-
-    public void visitPared(Pared pared) {
-        estadoActual = new EstadoBolaDeNieveMuriendo(this);
     }
 
     public void accionar(){
@@ -158,5 +177,9 @@ public class BolaDeNieve extends Entidad implements MovibleColisionante{
 
     public void setEstadoInterrumpido(boolean estadoInterrumpido){
         this.estadoInterrumpido=estadoInterrumpido;
+    }
+
+    public void setEstado(EstadoBolaDeNieve estado){
+        estadoActual = estado;
     }
 }
