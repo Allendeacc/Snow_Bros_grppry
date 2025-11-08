@@ -383,4 +383,8 @@ public class Nivel {
     public ObserverEfectos getObserverEfectoRojo(){
         return modoDeJuego.getObserverEfectoRojo();
     }
+
+    public int getNroPisoActual(){
+        return pisoActual+1;
+    }
 }
