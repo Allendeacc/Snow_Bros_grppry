@@ -100,10 +100,13 @@ public abstract class EstadoDemonio implements EstadoEntidad, EstadoMovibleColis
 
     @Override
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil){
+        int xPlataform = plataformaMovil.getPosition().getFirst();
         int yPlataforma = plataformaMovil.getPosition().getSecond();
 
         // Si viene cayendo y su base cruza la plataforma
-        if (demonio.getVelocidad().getSecond() < 0 && demonio.getPosition().getSecond() > yPlataforma+plataformaMovil.getHitBox()[1]/2) {
+        if (demonio.getVelocidad().getSecond() < 0 && demonio.getPosition().getSecond() > yPlataforma || ((demonio.getPosition().getFirst() > xPlataform - plataformaMovil.getHitBox()[0]/2) 
+            && (demonio.getPosition().getFirst() < xPlataform + plataformaMovil.getHitBox()[0]/2) && (demonio.getPosition().getSecond()+demonio.getHitBox()[1]/2> yPlataforma+plataformaMovil.getHitBox()[1]*3/4))){
+
             demonio.getPosition().setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2 + demonio.getHitBox()[1]/2);
             demonio.getPosition().setSecond(demonio.getPosition().getSecond() + plataformaMovil.getVelocidad().getSecond());
             demonio.getVelocidad().setSecond(0);

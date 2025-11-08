@@ -73,10 +73,13 @@ public abstract class EstadoCalabaza implements EstadoEntidad, EstadoMovibleColi
 
     @Override
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil){
+        int xPlataform = plataformaMovil.getPosition().getFirst();
         int yPlataforma = plataformaMovil.getPosition().getSecond();
 
         // Si viene cayendo y su base cruza la plataforma
-        if (calabaza.getVelocidad().getSecond() < 0 && calabaza.getPosition().getSecond() > yPlataforma+plataformaMovil.getHitBox()[1]/2) {
+        if (calabaza.getVelocidad().getSecond() < 0 && calabaza.getPosition().getSecond() > yPlataforma || ((calabaza.getPosition().getFirst() > xPlataform - plataformaMovil.getHitBox()[0]/2) 
+            && (calabaza.getPosition().getFirst() < xPlataform + plataformaMovil.getHitBox()[0]/2) && (calabaza.getPosition().getSecond()+calabaza.getHitBox()[1]/2> yPlataforma+plataformaMovil.getHitBox()[1]*3/4))){
+
             calabaza.getPosition().setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2 + calabaza.getHitBox()[1]/2);
             calabaza.getPosition().setSecond(calabaza.getPosition().getSecond() + plataformaMovil.getVelocidad().getSecond());
             calabaza.getVelocidad().setSecond(0);
@@ -89,10 +92,6 @@ public abstract class EstadoCalabaza implements EstadoEntidad, EstadoMovibleColi
                 case 'l' -> {calabaza.setDireccion('r');}
                 case 'r' -> {calabaza.setDireccion('l');}
             }
-        }
-        if( calabaza.getVelocidad().getSecond()==0 && calabaza.getPosition().getSecond()> yPlataforma){
-            calabaza.getPosition().setFirst(plataformaMovil.getPosition().getFirst());
-            calabaza.getPosition().setSecond(plataformaMovil.getPosition().getSecond()+ plataformaMovil.getHitBox()[1]/2);
         }
     }
 

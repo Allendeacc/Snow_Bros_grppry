@@ -8,6 +8,7 @@ public class EstadoRanaDeFuegoMuriendo extends EstadoRanaDeFuego{
     public EstadoRanaDeFuegoMuriendo(RanaDeFuego ranaDeFuego){
         super(ranaDeFuego);
         ranaDeFuego.setPuedeGolpear(false);
+        ranaDeFuego.setNivelDeCongelamiento(0);
     }
 
     public void accionar() {

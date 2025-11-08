@@ -99,10 +99,13 @@ public abstract class EstadoTrollAmarillo implements EstadoEntidad, EstadoMovibl
 
     @Override
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil){
+        int xPlataform = plataformaMovil.getPosition().getFirst();
         int yPlataforma = plataformaMovil.getPosition().getSecond();
 
         // Si viene cayendo y su base cruza la plataforma
-        if (!trollAmarillo.getBajando() && trollAmarillo.getVelocidad().getSecond() < 0 && trollAmarillo.getPosition().getSecond() > yPlataforma+plataformaMovil.getHitBox()[1]/2) {
+        if (!trollAmarillo.getBajando() && (trollAmarillo.getVelocidad().getSecond() < 0 && trollAmarillo.getPosition().getSecond() > yPlataforma || ((trollAmarillo.getPosition().getFirst() > xPlataform - plataformaMovil.getHitBox()[0]/2) 
+            && (trollAmarillo.getPosition().getFirst() < xPlataform + plataformaMovil.getHitBox()[0]/2) && (trollAmarillo.getPosition().getSecond()+trollAmarillo.getHitBox()[1]/2> yPlataforma+plataformaMovil.getHitBox()[1]*3/4)))){
+
             trollAmarillo.getPosition().setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2 + trollAmarillo.getHitBox()[1]/2);
             trollAmarillo.getPosition().setSecond(trollAmarillo.getPosition().getSecond() + plataformaMovil.getVelocidad().getSecond());
             trollAmarillo.getVelocidad().setSecond(0);
@@ -110,6 +113,7 @@ public abstract class EstadoTrollAmarillo implements EstadoEntidad, EstadoMovibl
         }
         trollAmarillo.getPosition().setFirst(trollAmarillo.getPosition().getFirst() + plataformaMovil.getVelocidad().getFirst());
         
+        // TODO: que carajos hace esto? osea porque
         if (trollAmarillo.getVelocidad().getSecond() < 0 && trollAmarillo.getPosition().getSecond() <= yPlataforma+plataformaMovil.getHitBox()[1]*2/3 && trollAmarillo.getPosition().getSecond() >yPlataforma+plataformaMovil.getHitBox()[1]*1/6){
             switch (trollAmarillo.getDireccion()) {
                 case 'l' -> {trollAmarillo.setDireccion('r');}

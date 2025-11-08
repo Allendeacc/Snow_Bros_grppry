@@ -8,6 +8,7 @@ public class EstadoTrollAmarilloMuriendo extends EstadoTrollAmarillo {
     public EstadoTrollAmarilloMuriendo(TrollAmarillo trollAmarillo){
         super(trollAmarillo);
         trollAmarillo.setPuedeGolpear(false);
+        trollAmarillo.setNivelDeCongelamiento(0);
     }
 
     public void accionar() {

@@ -100,17 +100,20 @@ public abstract class EstadoRanaDeFuego implements EstadoEntidad, EstadoMovibleC
 
     @Override
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil){
+        int xPlataform = plataformaMovil.getPosition().getFirst();
         int yPlataforma = plataformaMovil.getPosition().getSecond();
 
         // Si viene cayendo y su base cruza la plataforma
-        if (ranaDeFuego.getVelocidad().getSecond() < 0 && ranaDeFuego.getPosition().getSecond() > yPlataforma+plataformaMovil.getHitBox()[1]/2) {
+        if (ranaDeFuego.getVelocidad().getSecond() < 0 && ranaDeFuego.getPosition().getSecond() > yPlataforma || ((ranaDeFuego.getPosition().getFirst() > xPlataform - plataformaMovil.getHitBox()[0]/2) 
+            && (ranaDeFuego.getPosition().getFirst() < xPlataform + plataformaMovil.getHitBox()[0]/2) && (ranaDeFuego.getPosition().getSecond()+ranaDeFuego.getHitBox()[1]/2> yPlataforma+plataformaMovil.getHitBox()[1]*3/4))){
+
             ranaDeFuego.getPosition().setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2 + ranaDeFuego.getHitBox()[1]/2);
             ranaDeFuego.getPosition().setSecond(ranaDeFuego.getPosition().getSecond() + plataformaMovil.getVelocidad().getSecond());
             ranaDeFuego.getVelocidad().setSecond(0);
             ranaDeFuego.setTocandoPiso(true);
         }
         ranaDeFuego.getPosition().setFirst(ranaDeFuego.getPosition().getFirst() + plataformaMovil.getVelocidad().getFirst());
-        
+
         if (ranaDeFuego.getVelocidad().getSecond() < 0 && ranaDeFuego.getPosition().getSecond() <= yPlataforma+plataformaMovil.getHitBox()[1]*2/3 && ranaDeFuego.getPosition().getSecond() >yPlataforma+plataformaMovil.getHitBox()[1]*1/6){
             switch (ranaDeFuego.getDireccion()) {
                 case 'l' -> {ranaDeFuego.setDireccion('r');}
