@@ -23,13 +23,26 @@ public class EstadoTrollAmarilloEstatico extends EstadoTrollAmarillo{
 
     private void cambiarEstado() {
         if(!trollAmarillo.getEstadoInterrumpido()){
-            int r = RandomGenerator.getDefault().nextInt(3);
-            if (trollAmarillo.getNivel().puedeSaltar(trollAmarillo)){
+            int r = RandomGenerator.getDefault().nextInt(4);
+            if (trollAmarillo.getNivel().puedeSaltar(trollAmarillo) && trollAmarillo.getNivel().puedeBajar(trollAmarillo)){
                 switch (r){
                     case 0,1 -> {trollAmarillo.setEstado(new EstadoTrollAmarilloCaminando(trollAmarillo));}
                     case 2 -> {trollAmarillo.setEstado(new EstadoTrollAmarilloSaltando(trollAmarillo));}
+                    case 3 -> {trollAmarillo.setEstado(new EstadoTrollAmarilloCayendo(trollAmarillo)); trollAmarillo.setBajando(true);}
                 }
-            } else trollAmarillo.setEstado(new EstadoTrollAmarilloCaminando(trollAmarillo));
+            } else if (trollAmarillo.getNivel().puedeSaltar(trollAmarillo)){
+                switch (r % 3){
+                    case 0,1 -> {trollAmarillo.setEstado(new EstadoTrollAmarilloCaminando(trollAmarillo));}
+                    case 2 -> {trollAmarillo.setEstado(new EstadoTrollAmarilloSaltando(trollAmarillo));}
+                }
+            } else if (trollAmarillo.getNivel().puedeBajar(trollAmarillo)){
+                switch (r % 3){
+                    case 0,1 -> {trollAmarillo.setEstado(new EstadoTrollAmarilloCaminando(trollAmarillo));}
+                    case 2 -> {trollAmarillo.setEstado(new EstadoTrollAmarilloCayendo(trollAmarillo)); trollAmarillo.setBajando(true);}
+                }
+            } else{
+                trollAmarillo.setEstado(new EstadoTrollAmarilloCaminando(trollAmarillo));
+            }    
         }
         else {
             trollAmarillo.setEstado(new EstadoTrollAmarilloSemiCongelado(trollAmarillo));

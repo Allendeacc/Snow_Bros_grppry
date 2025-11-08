@@ -6,11 +6,17 @@ public class EstadoTrollAmarilloCayendo extends EstadoTrollAmarillo{
 
     public EstadoTrollAmarilloCayendo(TrollAmarillo trollAmarillo){
         super(trollAmarillo);
+        contadorAcciones = 0;
     }
 
     public void accionar() {
         trollAmarillo.getSkin().setTexturas("falling_"+(trollAmarillo.getDireccion() == 'r' ? "right" : "left")+".png");
-        if (trollAmarillo.getTocandoPiso()){
+        if (trollAmarillo.getBajando() == true && contadorAcciones<10){
+            contadorAcciones++;
+        } else{
+            trollAmarillo.setBajando(false);
+        }
+        if (trollAmarillo.getTocandoPiso() && !trollAmarillo.getBajando()){
             actualizarEstado();
         }
     }

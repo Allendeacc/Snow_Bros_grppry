@@ -84,7 +84,7 @@ public abstract class EstadoTrollAmarillo implements EstadoEntidad, EstadoMovibl
         int yPlataforma = plataformaEstatica.getPosition().getSecond();
         
         // Si viene cayendo y su base cruza la plataforma
-        if (trollAmarillo.getVelocidad().getSecond() < 0 && trollAmarillo.getPosition().getSecond() > yPlataforma+plataformaEstatica.getHitBox()[1]*2/3) {
+        if (!trollAmarillo.getBajando() && trollAmarillo.getVelocidad().getSecond() < 0 && trollAmarillo.getPosition().getSecond() > yPlataforma+plataformaEstatica.getHitBox()[1]*2/3) {
             trollAmarillo.getPosition().setSecond(yPlataforma + plataformaEstatica.getHitBox()[1]/2 + trollAmarillo.getHitBox()[1]/2);
             trollAmarillo.getVelocidad().setSecond(0);
             trollAmarillo.setTocandoPiso(true);
@@ -102,7 +102,7 @@ public abstract class EstadoTrollAmarillo implements EstadoEntidad, EstadoMovibl
         int yPlataforma = plataformaMovil.getPosition().getSecond();
 
         // Si viene cayendo y su base cruza la plataforma
-        if (trollAmarillo.getVelocidad().getSecond() < 0 && trollAmarillo.getPosition().getSecond() > yPlataforma+plataformaMovil.getHitBox()[1]/2) {
+        if (!trollAmarillo.getBajando() && trollAmarillo.getVelocidad().getSecond() < 0 && trollAmarillo.getPosition().getSecond() > yPlataforma+plataformaMovil.getHitBox()[1]/2) {
             trollAmarillo.getPosition().setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2 + trollAmarillo.getHitBox()[1]/2);
             trollAmarillo.getPosition().setSecond(trollAmarillo.getPosition().getSecond() + plataformaMovil.getVelocidad().getSecond());
             trollAmarillo.getVelocidad().setSecond(0);
@@ -123,7 +123,7 @@ public abstract class EstadoTrollAmarillo implements EstadoEntidad, EstadoMovibl
         int yPlataforma = plataformaQuebradiza.getPosition().getSecond();
         
         // Si viene cayendo y su base cruza la plataforma
-        if (trollAmarillo.getVelocidad().getSecond() < 0 && trollAmarillo.getPosition().getSecond() > yPlataforma+plataformaQuebradiza.getHitBox()[1]*2/3) {
+        if (!trollAmarillo.getBajando() && trollAmarillo.getVelocidad().getSecond() < 0 && trollAmarillo.getPosition().getSecond() > yPlataforma+plataformaQuebradiza.getHitBox()[1]*2/3) {
             trollAmarillo.getPosition().setSecond(yPlataforma + plataformaQuebradiza.getHitBox()[1]/2 + trollAmarillo.getHitBox()[1]/2);
             trollAmarillo.getVelocidad().setSecond(0);
             trollAmarillo.setTocandoPiso(true);
@@ -135,7 +135,7 @@ public abstract class EstadoTrollAmarillo implements EstadoEntidad, EstadoMovibl
         int yPlataforma = sueloResbaladizo.getPosition().getSecond();
         
         // Si viene cayendo y su base cruza la plataforma
-        if (trollAmarillo.getVelocidad().getSecond() < 0 && trollAmarillo.getPosition().getSecond() > yPlataforma+sueloResbaladizo.getHitBox()[1]*2/3) {
+        if (!trollAmarillo.getBajando() && trollAmarillo.getVelocidad().getSecond() < 0 && trollAmarillo.getPosition().getSecond() > yPlataforma+sueloResbaladizo.getHitBox()[1]*2/3) {
             trollAmarillo.getPosition().setSecond(yPlataforma + sueloResbaladizo.getHitBox()[1]/2 + trollAmarillo.getHitBox()[1]/2);
             trollAmarillo.getVelocidad().setSecond(0);
             trollAmarillo.setTocandoPiso(true);

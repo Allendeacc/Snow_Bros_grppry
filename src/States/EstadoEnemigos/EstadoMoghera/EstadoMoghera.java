@@ -68,7 +68,7 @@ public abstract class EstadoMoghera implements EstadoEntidad, EstadoMovibleColis
         int yPlataforma = plataformaEstatica.getPosition().getSecond();
         
         // Si viene cayendo y su base cruza la plataforma
-        if (moghera.getVelocidad().getSecond() < 0 && moghera.getPosition().getSecond() > yPlataforma+plataformaEstatica.getHitBox()[1]*2/3) {
+        if (!moghera.getBajando() && moghera.getVelocidad().getSecond() < 0 && moghera.getPosition().getSecond() > yPlataforma+plataformaEstatica.getHitBox()[1]*2/3) {
             moghera.getPosition().setSecond(yPlataforma + plataformaEstatica.getHitBox()[1]/2 + moghera.getHitBox()[1]/2);
             moghera.getVelocidad().setSecond(0);
             moghera.setTocandoPiso(true);
@@ -83,14 +83,23 @@ public abstract class EstadoMoghera implements EstadoEntidad, EstadoMovibleColis
     }
 
     @Override
-    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza){}
+    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza){
+        int yPlataforma = plataformaQuebradiza.getPosition().getSecond();
+        
+        // Si viene cayendo y su base cruza la plataforma
+        if (!moghera.getBajando() && moghera.getVelocidad().getSecond() < 0 && moghera.getPosition().getSecond() > yPlataforma+plataformaQuebradiza.getHitBox()[1]*2/3) {
+            moghera.getPosition().setSecond(yPlataforma + plataformaQuebradiza.getHitBox()[1]/2 + moghera.getHitBox()[1]/2);
+            moghera.getVelocidad().setSecond(0);
+            moghera.setTocandoPiso(true);
+        }
+    }
 
     @Override
     public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo){
         int yPlataforma = sueloResbaladizo.getPosition().getSecond();
         
         // Si viene cayendo y su base cruza la plataforma
-        if (moghera.getVelocidad().getSecond() < 0 && moghera.getPosition().getSecond() > yPlataforma+sueloResbaladizo.getHitBox()[1]*2/3) {
+        if (!moghera.getBajando() && moghera.getVelocidad().getSecond() < 0 && moghera.getPosition().getSecond() > yPlataforma+sueloResbaladizo.getHitBox()[1]*2/3) {
             moghera.getPosition().setSecond(yPlataforma + sueloResbaladizo.getHitBox()[1]/2 + moghera.getHitBox()[1]/2);
             moghera.getVelocidad().setSecond(0);
             moghera.setTocandoPiso(true);

@@ -24,12 +24,14 @@ import java.util.random.RandomGenerator;
 public class TrollAmarillo extends EnemigoCongelable{
 
     private EstadoTrollAmarillo estadoActual;
+    private boolean bajando;
 
     public TrollAmarillo(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
         hitbox = new int[]{ConstantesVista.TAMANIO_TILES*2/3, ConstantesVista.TAMANIO_TILES-2};
         velocidadActual = new Pair<>(4, 0);
         estadoActual = new EstadoTrollAmarilloApareciendo(this);
+        bajando = false;
     }
 
     public void setEstado(EstadoTrollAmarillo estado){
@@ -73,72 +75,58 @@ public class TrollAmarillo extends EnemigoCongelable{
         colisionante.visitEnemigoCongelable(this);
     }
 
-    @Override
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){
         estadoActual.visitBolaDeNieve(bolaDeNieve);
     }
 
-    @Override
     public void visitBro(Bro bro){
         estadoActual.visitBro(bro);
     }
 
-    @Override
     public void visitEnemigoCongelable(EnemigoCongelable enemigo){
         estadoActual.visitEnemigoCongelable(enemigo);
     }
 
-    @Override
     public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo){
         estadoActual.visitEnemigoNoCongelable(enemigo);
     }
     
-    @Override
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica){
         estadoActual.visitPlataformaEstatica(plataformaEstatica);
     }
 
-    @Override
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil){
         estadoActual.visitPlataformaMovil(plataformaMovil);
     }
 
-    @Override
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza){
         estadoActual.visitPlataformaQuebradiza(plataformaQuebradiza);
     }
 
-    @Override
     public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo){
         estadoActual.visitSueloResbaladizo(sueloResbaladizo);
     }
 
-    @Override
     public void visitParedDestructible(ParedDestructible paredDestructible){
         estadoActual.visitParedDestructible(paredDestructible);
     }
 
-    @Override
     public void visitPared(Pared pared){
         estadoActual.visitPared(pared);
     }
 
-    @Override
     public void visitPowerUp(PowerUp powerUp){
         estadoActual.visitPowerUp(powerUp);
     }
 
-    @Override
     public void visitTrampa(Trampa trampa){
         estadoActual.visitTrampa(trampa);
     }
 
-    @Override
     public void visitEscalera(Escalera escalera){
         estadoActual.visitEscalera(escalera);
     }
 
-    @Override
     public void visitProyectil(Proyectil proyectil){
         estadoActual.visitProyectil(proyectil);
     }
@@ -153,5 +141,13 @@ public class TrollAmarillo extends EnemigoCongelable{
 
     public void setEstadoInterrumpido(boolean estadoInterrumpido){
         this.estadoInterrumpido = estadoInterrumpido;
+    }
+
+    public void setBajando(boolean bajando){
+        this.bajando = bajando;
+    }
+
+    public boolean getBajando(){
+        return bajando;
     }
 }

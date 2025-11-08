@@ -16,12 +16,14 @@ import java.util.random.RandomGenerator;
 public class Moghera extends Jefe{
     
     protected EstadoMoghera estadoActual;
+    protected boolean bajando;
 
     public Moghera(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
         hitbox = new int[]{ConstantesVista.TAMANIO_TILES*2, ConstantesVista.TAMANIO_TILES*4};
         estadoActual = new EstadoMogheraApareciendo(this);
         estadoInterrumpido = false;
+        bajando = false;
     }
     
     public void accionar() {
@@ -140,6 +142,14 @@ public class Moghera extends Jefe{
 
     public boolean getPuedeGolpear() {
         return puedeGolpear;
+    }
+
+    public void setBajando(boolean bajando){
+        this.bajando = bajando;
+    }
+
+    public boolean getBajando(){
+        return bajando;
     }
 
 }
