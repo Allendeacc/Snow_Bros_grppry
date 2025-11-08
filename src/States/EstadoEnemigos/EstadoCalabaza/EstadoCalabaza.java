@@ -1,9 +1,25 @@
 package States.EstadoEnemigos.EstadoCalabaza;
 
+import Entidades.BolaDeNieve.BolaDeNieve;
+import Entidades.Bro.Bro;
 import Entidades.Enemigos.Calabaza;
+import Entidades.Enemigos.EnemigoCongelable;
+import Entidades.Enemigos.EnemigoNoCongelable;
+import Entidades.Obstaculos.Escalera;
+import Entidades.Obstaculos.Pared;
+import Entidades.Obstaculos.ParedDestructible;
+import Entidades.Obstaculos.SueloResbaladizo;
+import Entidades.Obstaculos.Trampa;
+import Entidades.Plataformas.PlataformaEstatica;
+import Entidades.Plataformas.PlataformaMovil;
+import Entidades.Plataformas.PlataformaQuebradiza;
+import Entidades.PowerUps.PowerUp;
+import Entidades.Proyectiles.Proyectil;
 import States.EstadoEntidad;
+import States.EstadoBolaDeNieve.EstadoBolaDeNieveMuriendo;
+import Visitor.EstadoMovibleColisionante;
 
-public abstract class EstadoCalabaza implements EstadoEntidad{
+public abstract class EstadoCalabaza implements EstadoEntidad, EstadoMovibleColisionante{
     protected Calabaza calabaza;
     protected int contadorAcciones;
 
@@ -14,4 +30,158 @@ public abstract class EstadoCalabaza implements EstadoEntidad{
 
     public abstract void accionar();
     public abstract void actualizarEstado();
+
+    @Override
+    public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){
+        if(!bolaDeNieve.getEstadoInterrumpido()){
+            calabaza.setEstadoInterrumpido(true);
+            bolaDeNieve.setEstado(new EstadoBolaDeNieveMuriendo(bolaDeNieve));
+            calabaza.setEstado(new EstadoCalabazaAturdido(calabaza));  
+        }     
+    }
+
+    @Override
+    public void visitBro(Bro bro){
+        if(calabaza.getPuedeGolpear()){
+            bro.restarVida();
+        }
+    }
+
+    @Override
+    public void visitEnemigoCongelable(EnemigoCongelable enemigo){}
+
+    @Override
+    public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo){}
+    
+    @Override
+    public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica){
+        int yPlataforma = plataformaEstatica.getPosition().getSecond();
+        
+        // Si viene cayendo y su base cruza la plataforma
+        if (calabaza.getVelocidad().getSecond() < 0 && calabaza.getPosition().getSecond() > yPlataforma+plataformaEstatica.getHitBox()[1]*2/3) {
+            calabaza.getPosition().setSecond(yPlataforma + plataformaEstatica.getHitBox()[1]/2 + calabaza.getHitBox()[1]/2);
+            calabaza.getVelocidad().setSecond(0);
+            calabaza.setTocandoPiso(true);
+        }
+        else if (calabaza.getVelocidad().getSecond() < 0 && calabaza.getPosition().getSecond() <= yPlataforma+plataformaEstatica.getHitBox()[1]*2/3 && calabaza.getPosition().getSecond() >yPlataforma+plataformaEstatica.getHitBox()[1]*1/6){
+            switch (calabaza.getDireccion()) {
+                case 'l' -> {calabaza.setDireccion('r');}
+                case 'r' -> {calabaza.setDireccion('l');}
+            }
+        }  
+    }
+
+    @Override
+    public void visitPlataformaMovil(PlataformaMovil plataformaMovil){
+        int yPlataforma = plataformaMovil.getPosition().getSecond();
+
+        // Si viene cayendo y su base cruza la plataforma
+        if (calabaza.getVelocidad().getSecond() < 0 && calabaza.getPosition().getSecond() > yPlataforma+plataformaMovil.getHitBox()[1]/2) {
+            calabaza.getPosition().setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2 + calabaza.getHitBox()[1]/2);
+            calabaza.getPosition().setSecond(calabaza.getPosition().getSecond() + plataformaMovil.getVelocidad().getSecond());
+            calabaza.getVelocidad().setSecond(0);
+            calabaza.setTocandoPiso(true);
+        }
+        calabaza.getPosition().setFirst(calabaza.getPosition().getFirst() + plataformaMovil.getVelocidad().getFirst());
+        
+        if (calabaza.getVelocidad().getSecond() < 0 && calabaza.getPosition().getSecond() <= yPlataforma+plataformaMovil.getHitBox()[1]*2/3 && calabaza.getPosition().getSecond() >yPlataforma+plataformaMovil.getHitBox()[1]*1/6){
+            switch (calabaza.getDireccion()) {
+                case 'l' -> {calabaza.setDireccion('r');}
+                case 'r' -> {calabaza.setDireccion('l');}
+            }
+        }
+        if( calabaza.getVelocidad().getSecond()==0 && calabaza.getPosition().getSecond()> yPlataforma){
+            calabaza.getPosition().setFirst(plataformaMovil.getPosition().getFirst());
+            calabaza.getPosition().setSecond(plataformaMovil.getPosition().getSecond()+ plataformaMovil.getHitBox()[1]/2);
+        }
+    }
+
+    @Override
+    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza){
+        int yPlataforma = plataformaQuebradiza.getPosition().getSecond();
+        
+        // Si viene cayendo y su base cruza la plataforma
+        if (calabaza.getVelocidad().getSecond() < 0 && calabaza.getPosition().getSecond() > yPlataforma+plataformaQuebradiza.getHitBox()[1]*2/3) {
+            calabaza.getPosition().setSecond(yPlataforma + plataformaQuebradiza.getHitBox()[1]/2 + calabaza.getHitBox()[1]/2);
+            calabaza.getVelocidad().setSecond(0);
+            calabaza.setTocandoPiso(true);
+        }
+    }
+
+    @Override
+    public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo){
+        int yPlataforma = sueloResbaladizo.getPosition().getSecond();
+        
+        // Si viene cayendo y su base cruza la plataforma
+        if (calabaza.getVelocidad().getSecond() < 0 && calabaza.getPosition().getSecond() > yPlataforma+sueloResbaladizo.getHitBox()[1]*2/3) {
+            calabaza.getPosition().setSecond(yPlataforma + sueloResbaladizo.getHitBox()[1]/2 + calabaza.getHitBox()[1]/2);
+            calabaza.getVelocidad().setSecond(0);
+            calabaza.setTocandoPiso(true);
+        }
+    }
+
+    @Override
+    public void visitParedDestructible(ParedDestructible paredDestructible){
+        int xPared = paredDestructible.getPosition().getFirst();
+        int yPared = paredDestructible.getPosition().getSecond();
+
+        if (xPared-paredDestructible.getHitBox()[0]/2>calabaza.getPosition().getFirst()+calabaza.getHitBox()[0]/3) {
+            calabaza.getPosition().setFirst(xPared - paredDestructible.getHitBox()[0]/2 - calabaza.getHitBox()[0]/2 - calabaza.getVelocidad().getFirst());
+            calabaza.setDireccion('l');
+        } else if (xPared+paredDestructible.getHitBox()[0]/2<calabaza.getPosition().getFirst()-calabaza.getHitBox()[0]/3) {
+            calabaza.getPosition().setFirst(xPared + paredDestructible.getHitBox()[0]/2 + calabaza.getHitBox()[0]/2 + calabaza.getVelocidad().getFirst());
+            calabaza.setDireccion('r');
+        } else if (yPared-paredDestructible.getHitBox()[1]/2>calabaza.getPosition().getSecond()+calabaza.getHitBox()[1]/3){
+            calabaza.getPosition().setSecond(yPared - paredDestructible.getHitBox()[1]/2 - calabaza.getHitBox()[1]/2);
+            calabaza.getVelocidad().setSecond(0);
+
+        } else {
+            calabaza.getPosition().setSecond(yPared + paredDestructible.getHitBox()[1]/2 + calabaza.getHitBox()[1]/2);
+            calabaza.getVelocidad().setSecond(0);
+            calabaza.setTocandoPiso(true);
+        }
+    }
+
+    @Override
+    public void visitPared(Pared pared){
+        int xPared = pared.getPosition().getFirst();
+        int yPared = pared.getPosition().getSecond();
+
+        if (xPared-pared.getHitBox()[0]/2>calabaza.getPosition().getFirst()+calabaza.getHitBox()[0]/3) {
+            calabaza.getPosition().setFirst(xPared - pared.getHitBox()[0]/2 - calabaza.getVelocidad().getFirst() - calabaza.getHitBox()[0]/2);
+            calabaza.setDireccion('l');
+        } else if (xPared+pared.getHitBox()[0]/2<calabaza.getPosition().getFirst()-calabaza.getHitBox()[0]/3) {
+            calabaza.getPosition().setFirst(xPared + pared.getHitBox()[0]/2 + calabaza.getVelocidad().getFirst() + calabaza.getHitBox()[0]/2);
+            calabaza.setDireccion('r');
+        } else if (yPared-pared.getHitBox()[1]/2>calabaza.getPosition().getSecond()+calabaza.getHitBox()[1]/3){
+            calabaza.getPosition().setSecond(yPared - pared.getHitBox()[1]/2 - calabaza.getHitBox()[1]/2);
+            calabaza.getVelocidad().setSecond(0);
+
+        } else {
+            calabaza.getPosition().setSecond(yPared + pared.getHitBox()[1]/2 + calabaza.getHitBox()[1]/2);
+            calabaza.getVelocidad().setSecond(0);
+            calabaza.setTocandoPiso(true);
+        }
+    }
+
+    @Override
+    public void visitPowerUp(PowerUp powerUp){}
+
+    @Override
+    public void visitTrampa(Trampa trampa){
+        int yTrampa = trampa.getPosition().getSecond();
+        
+        // Si viene cayendo y su base cruza la plataforma
+        if (calabaza.getVelocidad().getSecond() < 0 && calabaza.getPosition().getSecond() > yTrampa+trampa.getHitBox()[1]*2/3) {
+            calabaza.getPosition().setSecond(yTrampa + trampa.getHitBox()[1]/2 + calabaza.getHitBox()[1]/2);
+            calabaza.getVelocidad().setSecond(0);
+            calabaza.setTocandoPiso(true);
+        }
+    }
+
+    @Override
+    public void visitEscalera(Escalera escalera){}
+
+    @Override
+    public void visitProyectil(Proyectil proyectil){}
 }
