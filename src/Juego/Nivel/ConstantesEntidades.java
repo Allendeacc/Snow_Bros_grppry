@@ -22,7 +22,9 @@ public class ConstantesEntidades {
     public static final char fruta = '4';
     public static final char vidaExtra = '5';
     public static final char plataformaQuebradiza = 'q';
-    public static final char plataformaEstatica = 'z';
+    public static final char plataformaEstaticaMed = 'z';
+    public static final char plataformaEstaticaDer = 'x';
+    public static final char plataformaEstaticaIzq = 'w';
     public static final char plataformaMovilHorizontalmente = 'h';
     public static final char plataformaMovilVerticalmente='v';
     public static final char bolaDeFuego = 'g';

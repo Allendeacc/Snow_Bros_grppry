@@ -129,17 +129,17 @@ public class PanelPantallaNivel extends PanelVista {
 		int pisoActual = Integer.parseInt(labelNroPiso.getText().split(" ")[1]);
 		pisoActual += 1;
         labelNroPiso.setText("Piso "+ pisoActual);
-		if(pisoActual >= 5 && pisoActual <9){
+		if(pisoActual >= 6 && pisoActual <10){
 			conjuntoPisos = 2;
 		}
-		else if (pisoActual == 9){
+		else if (pisoActual == 10){
 			conjuntoPisos = 3;
 		}
         agregarImagenFondo(conjuntoPisos);
     }
 
 	public void reiniciarPiso(){
-		labelNroPiso.setText("Piso 0");
+		labelNroPiso.setText("Piso 1");
 	}
 	
 	//A chequear los parametros de delimitadores
@@ -172,7 +172,7 @@ public class PanelPantallaNivel extends PanelVista {
 	}
 
 	protected void agregarLabelPiso(){
-		labelNroPiso = new JLabel("Piso 0");
+		labelNroPiso = new JLabel("Piso 1");
 		labelNroPiso.setBounds(ConstantesVista.PANEL_ANCHO/2-ConstantesVista.TAMANIO_TILES, 0, ConstantesVista.TAMANIO_TILES*2, ConstantesVista.TAMANIO_TILES*2);
 		labelNroPiso.setForeground(Color.WHITE);
 

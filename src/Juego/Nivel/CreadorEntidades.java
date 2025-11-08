@@ -193,8 +193,22 @@ public class CreadorEntidades {
                 nivel.agregarEntidadPisable(plataformaQuebradiza, siguienteID);
             }
 
-            case ConstantesEntidades.plataformaEstatica -> {
-                PlataformaEstatica plataformaEstatica = new PlataformaEstatica(x,y,skinFactory.crearSkinPlataformaEstatica(),nivel);
+            case ConstantesEntidades.plataformaEstaticaMed -> {
+                PlataformaEstatica plataformaEstatica = new PlataformaEstatica(x,y,skinFactory.crearSkinPlataformaEstatica(),nivel,'m');
+                entidadCreada = plataformaEstatica;
+                nivel.agregarEntidad(entidadCreada, siguienteID); 
+                nivel.agregarEntidadPisable(plataformaEstatica, siguienteID);
+            }
+
+            case ConstantesEntidades.plataformaEstaticaIzq -> {
+                PlataformaEstatica plataformaEstatica = new PlataformaEstatica(x,y,skinFactory.crearSkinPlataformaEstatica(),nivel,'l');
+                entidadCreada = plataformaEstatica;
+                nivel.agregarEntidad(entidadCreada, siguienteID); 
+                nivel.agregarEntidadPisable(plataformaEstatica, siguienteID);
+            }
+
+            case ConstantesEntidades.plataformaEstaticaDer-> {
+                PlataformaEstatica plataformaEstatica = new PlataformaEstatica(x,y,skinFactory.crearSkinPlataformaEstatica(),nivel,'r');
                 entidadCreada = plataformaEstatica;
                 nivel.agregarEntidad(entidadCreada, siguienteID); 
                 nivel.agregarEntidadPisable(plataformaEstatica, siguienteID);

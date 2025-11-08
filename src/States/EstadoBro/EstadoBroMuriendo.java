@@ -5,7 +5,7 @@ import Grafica.ConstantesVista;
 
 public class EstadoBroMuriendo extends EstadoBro{
 
-    private static final int duracionEnFramesDeLaAnimacion = ConstantesVista.FPS*1; // ver bien que multiplicador poner para la correcta duracion de la animacion
+    private static final int duracionEnFramesDeLaAnimacion = ConstantesVista.FPS/2; // ver bien que multiplicador poner para la correcta duracion de la animacion
     
     private int contadorDeFramesTranscurridos;
 
@@ -19,7 +19,7 @@ public class EstadoBroMuriendo extends EstadoBro{
     }
 
     public void accionar() {
-        bro.getSkin().setTexturas("dying_"+(bro.getDireccion()=='r'? "right" : "left")+".gif");
+        bro.getSkin().setTexturas("dying.gif");
         //TODO: chequear si funciona 
         contadorDeFramesTranscurridos++;
         if(contadorDeFramesTranscurridos==1){
