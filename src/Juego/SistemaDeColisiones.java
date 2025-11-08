@@ -84,32 +84,66 @@ public class SistemaDeColisiones {
         int anchoEntidad = entidad.getHitBox()[0];
         int altoEntidad = entidad.getHitBox()[1];
 
-        //synchronized(nivel.getEntidadesPisables()){
-            Iterator<Entidad> entidadesPisables = nivel.getEntidadesPisables().values().iterator();
 
-            while (!hayPlataformaArriba && entidadesPisables.hasNext()){
-                Entidad entidadPisable = entidadesPisables.next();
-    
-                int xEntidadPisable = entidadPisable.getPosition().getFirst();
-                int yEntidadPisable = entidadPisable.getPosition().getSecond();
-    
-                int anchoEntidadPisable = entidadPisable.getHitBox()[0];
-                int altoEntidadPisable = entidadPisable.getHitBox()[1];
-    
-                boolean compartenX = 
-                    (xEntidad + anchoEntidad / 2 >= xEntidadPisable - anchoEntidadPisable / 2) &&
-                    (xEntidad - anchoEntidad / 2 <= xEntidadPisable + anchoEntidadPisable / 2);
+        Iterator<Entidad> entidadesPisables = nivel.getEntidadesPisables().values().iterator();
 
-                boolean estanADistanciaSaltable =
-                    (yEntidad < yEntidadPisable) && (yEntidadPisable + altoEntidadPisable/2 <= yEntidad - altoEntidad/2 + ConstantesVista.TAMANIO_TILES*2);
+        while (!hayPlataformaArriba && entidadesPisables.hasNext()){
+            Entidad entidadPisable = entidadesPisables.next();
 
-                if  (compartenX && estanADistanciaSaltable){
-                    hayPlataformaArriba = true;
-                } 
-            }
-        //}
+            int xEntidadPisable = entidadPisable.getPosition().getFirst();
+            int yEntidadPisable = entidadPisable.getPosition().getSecond();
+
+            int anchoEntidadPisable = entidadPisable.getHitBox()[0];
+            int altoEntidadPisable = entidadPisable.getHitBox()[1];
+
+            boolean compartenX = 
+                (xEntidad + anchoEntidad / 2 >= xEntidadPisable - anchoEntidadPisable / 2) &&
+                (xEntidad - anchoEntidad / 2 <= xEntidadPisable + anchoEntidadPisable / 2);
+
+            boolean estanADistanciaSaltable =
+                (yEntidad < yEntidadPisable) && (yEntidadPisable + altoEntidadPisable/2 <= yEntidad - altoEntidad/2 + ConstantesVista.TAMANIO_TILES*2);
+
+            if  (compartenX && estanADistanciaSaltable){
+                hayPlataformaArriba = true;
+            } 
+        }
 
         return hayPlataformaArriba;
+    }
+
+    public boolean puedeBajar(Entidad entidad){
+        boolean hayPlataformaAbajo = false;
+        
+        int xEntidad = entidad.getPosition().getFirst();
+        int yEntidad = entidad.getPosition().getSecond();
+
+        int anchoEntidad = entidad.getHitBox()[0];
+        int altoEntidad = entidad.getHitBox()[1];
+
+        Iterator<Entidad> entidadesPisables = nivel.getEntidadesPisables().values().iterator();
+
+        while (!hayPlataformaAbajo && entidadesPisables.hasNext()){
+            Entidad entidadPisable = entidadesPisables.next();
+
+            int xEntidadPisable = entidadPisable.getPosition().getFirst();
+            int yEntidadPisable = entidadPisable.getPosition().getSecond();
+
+            int anchoEntidadPisable = entidadPisable.getHitBox()[0];
+            int altoEntidadPisable = entidadPisable.getHitBox()[1];
+
+            boolean compartenX = 
+                (xEntidad + anchoEntidad / 2 >= xEntidadPisable - anchoEntidadPisable / 2) &&
+                (xEntidad - anchoEntidad / 2 <= xEntidadPisable + anchoEntidadPisable / 2);
+
+            boolean estaPorDebajo =
+                (yEntidadPisable < yEntidad - altoEntidad/2 -  altoEntidadPisable/2);
+
+            if  (compartenX && estaPorDebajo){
+                hayPlataformaAbajo = true;
+            } 
+        }
+
+        return hayPlataformaAbajo;
     }
 
 

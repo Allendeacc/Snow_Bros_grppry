@@ -11,6 +11,7 @@ public class EfectoVelocidad extends Efecto{
     public EfectoVelocidad(Bro bro){
         sujetoAfectado = bro;
         tiempoDeDuracionEnIntervalosDeActualizacion = ConstantesVista.FPS * ConstantesJuego.TIEMPO_ESTANDAR_POCION;
+        ID = '1';
     }
 
     public void eliminarEfecto() {

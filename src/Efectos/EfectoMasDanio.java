@@ -11,6 +11,7 @@ public class EfectoMasDanio extends Efecto {
     public EfectoMasDanio(Bro bro){
         sujetoAfectado = bro;
         tiempoDeDuracionEnIntervalosDeActualizacion = ConstantesVista.FPS * ConstantesJuego.TIEMPO_ESTANDAR_POCION;
+        ID = '2';
     }
 
     public void eliminarEfecto() {

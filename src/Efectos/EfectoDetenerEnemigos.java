@@ -1,6 +1,7 @@
 package Efectos;
 
 import Grafica.ConstantesVista;
+import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
 
 public class EfectoDetenerEnemigos extends Efecto{
@@ -9,7 +10,8 @@ public class EfectoDetenerEnemigos extends Efecto{
 
     public EfectoDetenerEnemigos(Nivel nivel){
         this.nivel = nivel;
-        tiempoDeDuracionEnIntervalosDeActualizacion = ConstantesVista.FPS * 3;
+        tiempoDeDuracionEnIntervalosDeActualizacion = ConstantesVista.FPS * ConstantesJuego.TIEMPO_ESTANDAR_POCION;
+        ID = '3';
     }
 
     public void eliminarEfecto() {
@@ -20,7 +22,4 @@ public class EfectoDetenerEnemigos extends Efecto{
         nivel.detenerHiloEnemigos();
     }
 
-    public EfectoDetenerEnemigos getEfectoDetenerEnemigos(){
-        return this;
-    }
 }

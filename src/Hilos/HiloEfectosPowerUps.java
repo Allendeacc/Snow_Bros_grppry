@@ -8,7 +8,6 @@ import Juego.Nivel.Nivel;
 import Observers.ObserverEfectos;
 
 import java.util.Collection;
-import java.util.Map.Entry;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 
@@ -99,17 +98,12 @@ public class HiloEfectosPowerUps extends Hilo{
     }
 
     public void eliminarEfecto(Efecto efecto){
-        Character aBorrar = null;
-        for (Character key : efectos.keySet()) {
-            if (efectos.get(key)==efecto){
-                aBorrar = key;
-                break;
-            }
+        Efecto borrado = efectos.remove(efecto.getID());
+
+        if (borrado != null) {
+            actualizarHintVisual(borrado.getID());
         }
-        if (aBorrar != null) {
-            efectos.remove(aBorrar);
-            actualizarHintVisual(aBorrar);
-        }
+
         efecto.eliminarEfecto();
     }
 
@@ -119,9 +113,9 @@ public class HiloEfectosPowerUps extends Hilo{
     }
 
     public void purgarEfectos(){
-        for (Entry<Character, Efecto> entrada : efectos.entrySet()) {
-            entrada.getValue().eliminarEfecto();
-            actualizarHintVisual(entrada.getKey());
+        for (Efecto efecto : efectos.values()) {
+            efecto.eliminarEfecto();
+            actualizarHintVisual(efecto.getID());
         }
         efectos.clear();
     }

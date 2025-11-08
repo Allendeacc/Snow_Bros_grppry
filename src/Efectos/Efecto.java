@@ -8,6 +8,8 @@ public abstract class Efecto {
     protected HiloEfectosPowerUps hiloEfectosPowerUps;
     protected long tiempoDeDuracionEnIntervalosDeActualizacion;
     protected ObserverEfectos observerEfecto;
+
+    protected char ID;
     
     public void decrementarTiempo(){
         tiempoDeDuracionEnIntervalosDeActualizacion--;
@@ -25,5 +27,9 @@ public abstract class Efecto {
 
     public void setObserverEfecto(ObserverEfectos observerEfecto){
         this.observerEfecto = observerEfecto;
+    }
+
+    public char getID(){
+        return ID;
     }
 }

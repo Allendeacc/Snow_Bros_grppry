@@ -275,8 +275,13 @@ public class Nivel {
 
     private void restaurarSistemasPiso(){
 
-        if (hiloMoviblesColisionantes.isAlive()) hiloMoviblesColisionantes.reanudar();
-        if (hiloEfectosYPowerUps.isAlive()) hiloEfectosYPowerUps.reanudar();
+        if (hiloMoviblesColisionantes.isAlive()) {
+            hiloMoviblesColisionantes.reanudar();
+        }
+        if (hiloEfectosYPowerUps.isAlive()) {
+            purgarEfectos();
+            hiloEfectosYPowerUps.reanudar();
+        }
 
         for (Entidad entidad : entidadesActivas.values()) {
             entidad.getObserver().eliminarse();
@@ -361,6 +366,10 @@ public class Nivel {
 
     public boolean puedeSaltar(Entidad entidad){
         return sisColisiones.puedeSaltar(entidad);
+    }
+
+    public boolean puedeBajar(Entidad entidad){
+        return sisColisiones.puedeBajar(entidad);
     }
     
     public ObserverEfectos getObserverEfectoAzul(){
