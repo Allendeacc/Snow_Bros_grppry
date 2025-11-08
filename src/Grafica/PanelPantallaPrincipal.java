@@ -11,9 +11,11 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 
+import Hilos.Hilo;
+
 public class PanelPantallaPrincipal extends PanelVista {
     
-    private static final int DELAY_BOTONES = 2000; // delay con el que aparecen los botones para concordar con la animacion del fondo
+    private static final long DELAY_BOTONES = ConstantesVista.FPS*2; // delay con el que aparecen los botones para concordar con la animacion del fondo
     
     private JLabel fondo;
     private JButton botonElegirNivel;
@@ -34,24 +36,31 @@ public class PanelPantallaPrincipal extends PanelVista {
         agregarBotonPuntajes();
         agregarBotonCambiarDominio();
 
-        new javax.swing.Timer(DELAY_BOTONES, e -> {
-            for (JButton button : listaBotones) {
-                button.setVisible(true);
-                button.revalidate(); button.repaint();
-            }
-        }).start();
-
-        // retrasa la aparicion de los botones para permitir la correcta visualizacion de la animacion inicial
-        // new Timer(DELAY_BOTONES, new ActionListener() {
-        //     public void actionPerformed(ActionEvent e){
-        //         agregarBotonElegirNivel();
-        //         agregarBotonPuntajes();
-        //         agregarBotonCambiarDominio();
-        //     }
-        // }).start();
-
         agregarImagenFondo();
-    
+        
+        // retrasa la aparicion de los botones para permitir la correcta visualizacion de la animacion inicial
+        new Hilo() {
+            private int framesTranscurridos = 0;
+            public void run(){
+                double intervaloAccion = 1000000000/ConstantesVista.FPS;
+                double proximoIntervaloAccion = System.nanoTime() + intervaloAccion;
+                while(framesTranscurridos!=DELAY_BOTONES){ 
+                    framesTranscurridos++;     
+                    try {
+                        long tiempoRestante = obtenerTiempoRestante(proximoIntervaloAccion);
+                        if(tiempoRestante>0){
+                            sleep(tiempoRestante);
+                        }
+                        proximoIntervaloAccion += intervaloAccion;
+                    } catch (InterruptedException ex) {
+                    }
+                }
+                for (JButton boton : listaBotones) {
+                    boton.setVisible(true);
+                }
+            }
+        }.start();
+ 
     }
 
     protected void agregarImagenFondo(){

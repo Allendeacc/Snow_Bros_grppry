@@ -13,11 +13,12 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JTextField;
-import javax.swing.Timer;
+
+import Hilos.Hilo;
 
 public class PanelPantallaGameOver extends PanelVista {
 
-    private static final int DELAY_BOTONES_Y_CAMPO_NOMBRE = 1500; // delay con el que aparecen los botones y el campo de nombre para concordar con la animacion del fondo
+    private static final int DELAY_BOTONES_Y_CAMPO_NOMBRE = ConstantesVista.FPS*2; // delay con el que aparecen los botones y el campo de nombre para concordar con la animacion del fondo
 
     private JLabel fondo;
     private JButton botonReintentar;
@@ -187,8 +188,23 @@ public class PanelPantallaGameOver extends PanelVista {
         botonReintentar.setVisible(false);
         campoNombre.setVisible(false);
 
-        Timer delayBotones = new Timer(DELAY_BOTONES_Y_CAMPO_NOMBRE, new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
+
+        new Hilo() {
+            private int framesTranscurridos = 0;
+            public void run(){
+                double intervaloAccion = 1000000000/ConstantesVista.FPS;
+                double proximoIntervaloAccion = System.nanoTime() + intervaloAccion;
+                while(framesTranscurridos!=DELAY_BOTONES_Y_CAMPO_NOMBRE){ 
+                    framesTranscurridos++;     
+                    try {
+                        long tiempoRestante = obtenerTiempoRestante(proximoIntervaloAccion);
+                        if(tiempoRestante>0){
+                            sleep(tiempoRestante);
+                        }
+                        proximoIntervaloAccion += intervaloAccion;
+                    } catch (InterruptedException ex) {
+                    }
+                }
                 if (gano) {
                     botonInicio.setBounds((ConstantesVista.PANEL_ANCHO / 2) - 100 ,ConstantesVista.PANEL_ALTO - 90, 200 , 50);
                     botonReintentar.setVisible(false);
@@ -200,11 +216,9 @@ public class PanelPantallaGameOver extends PanelVista {
                     remove(fondo);
                 }
                 botonInicio.setVisible(true);
-                campoNombre.setVisible(true);       
+                campoNombre.setVisible(true);  
             }
-        });
-        delayBotones.setRepeats(false);
-        delayBotones.start();
+        }.start();
         
         // TODO: Solucionar el problema de que el fondo no se actualiza correctamente al volver a cargar una pantalla de game over
         agregarImagenFondo(gano);
