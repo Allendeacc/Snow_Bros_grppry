@@ -13,6 +13,7 @@ public class EstadoBroMuriendo extends EstadoBro{
         super(bro);
         contadorDeFramesTranscurridos = 0;
         bro.getNivel().purgarNoMatables();
+        bro.getNivel().purgarEfectos();
         bro.resetearFramesDeInvulnerabilidad();
         bro.getJugadorActual().restarVida();
     }
