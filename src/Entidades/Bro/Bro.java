@@ -131,136 +131,74 @@ public class Bro extends Entidad implements MovibleColisionante {
         this.direccion = direccion;
     }
 
+    @Override
     public void visitPowerUp(PowerUp powerUp){
-        powerUp.aplicarEfecto();
+        estadoActual.visitPowerUp(powerUp);
     }
-
+    
+    @Override
     public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo){
-        enemigo.visitBro(this);
+        estadoActual.visitBro(this);
     }
-
+    
+    @Override
     public void visitEnemigoCongelable(EnemigoCongelable enemigo){
-        enemigo.visitBro(this);
+        estadoActual.visitBro(this);
     }
-
-    public void visitBolaDeNieve(BolaDeNieve boladenieve){}
-
-    public void visitBro(Bro bro){}
-
+    
+    @Override
+    public void visitBolaDeNieve(BolaDeNieve boladenieve){
+        estadoActual.visitBolaDeNieve(boladenieve);
+    }
+    
+    @Override
+    public void visitBro(Bro bro){
+        estadoActual.visitBro(bro);
+    }
+    
+    @Override
     public void visitTrampa(Trampa trampa){
-        restarVida();
+        estadoActual.visitTrampa(trampa);
     }
-
+    
+    @Override
     public void visitParedDestructible(ParedDestructible paredDestructible){
-    
-       int xPared = paredDestructible.getPosition().getFirst();
-        int yPared = paredDestructible.getPosition().getSecond();
-    
-       if (xPared-paredDestructible.getHitBox()[0]/2>xyposition.getFirst()+hitbox[0]/3) {
-            xyposition.setFirst(xPared - paredDestructible.getHitBox()[0]/2 - hitbox[0]/2 - velocidadActual.getFirst());
-            direccion = 'l';
-        } else if (xPared+paredDestructible.getHitBox()[0]/2<xyposition.getFirst()-hitbox[0]/3) {
-            xyposition.setFirst(xPared + paredDestructible.getHitBox()[0]/2 + hitbox[0]/2 + velocidadActual.getFirst());
-            direccion = 'r';
-        } else if (yPared-paredDestructible.getHitBox()[1]/2>xyposition.getSecond()+hitbox[1]/3){
-            xyposition.setSecond(yPared - paredDestructible.getHitBox()[1]/2 - hitbox[1]/2);
-            velocidadActual.setSecond(0);
-
-        } else if (yPared+paredDestructible.getHitBox()[1]/2<xyposition.getSecond()-hitbox[1]/3){
-            xyposition.setSecond(yPared + paredDestructible.getHitBox()[1]/2 + hitbox[1]/2);
-            velocidadActual.setSecond(0);
-            tocandoPiso = true;
-        }
+        estadoActual.visitParedDestructible(paredDestructible);
     }
-
+    
+    @Override
     public void visitEscalera(Escalera escalera){
-        if(teclasPresionadas.contains(ConstantesTeclado.ARRIBA) || teclasPresionadas.contains(ConstantesTeclado.ABAJO)){
-            estadoActual = new EstadoBroEscalando(this);
-            tocandoEscalera = true;
-        }
+        estadoActual.visitEscalera(escalera);
     }
-
-    public void visitPared(Pared pared) {
-        int xPared = pared.getPosition().getFirst();
-        int yPared = pared.getPosition().getSecond();
     
-       if (xPared-pared.getHitBox()[0]/2>xyposition.getFirst()+hitbox[0]/3) {
-            xyposition.setFirst(xPared - pared.getHitBox()[0]/2 - velocidadActual.getFirst() - hitbox[0]/2);
-            direccion = 'l';
-        } else if (xPared+pared.getHitBox()[0]/2<xyposition.getFirst()-hitbox[0]/3) {
-            xyposition.setFirst(xPared + pared.getHitBox()[0]/2 + velocidadActual.getFirst() + hitbox[0]/2);
-            direccion = 'r';
-        } else if (yPared-pared.getHitBox()[1]/2>xyposition.getSecond()+hitbox[1]/3){
-            xyposition.setSecond(yPared - pared.getHitBox()[1]/2 - hitbox[1]/2);
-            velocidadActual.setSecond(0);
-
-        } else if (yPared+pared.getHitBox()[1]/2<xyposition.getSecond()-hitbox[1]/3){
-            xyposition.setSecond(yPared + pared.getHitBox()[1]/2 + hitbox[1]/2);
-            velocidadActual.setSecond(0);
-            tocandoPiso = true;
-        }
-        
+    @Override
+    public void visitPared(Pared pared) {
+        estadoActual.visitPared(pared);
     }
-
+    
+    @Override
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {
-        int yPlataforma = plataformaMovil.getPosition().getSecond();
-
-        // Si viene cayendo y su base cruza la plataforma
-        if (velocidadActual.getSecond() < 0 && xyposition.getSecond() > yPlataforma+plataformaMovil.getHitBox()[1]/2) {
-            xyposition.setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2 + hitbox[1]/2);
-            xyposition.setSecond(xyposition.getSecond() + plataformaMovil.getVelocidad().getSecond());
-            velocidadActual.setSecond(0);
-            tocandoPiso = true;
-        }
-        xyposition.setFirst(xyposition.getFirst() + plataformaMovil.getVelocidad().getFirst());
+        estadoActual.visitPlataformaMovil(plataformaMovil);
     }
-
+    
+    @Override
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {
-        int yPlataforma = plataformaEstatica.getPosition().getSecond();
-        
-        // Si viene cayendo y su base cruza la plataforma
-        if (velocidadActual.getSecond() < 0 && xyposition.getSecond() > yPlataforma+plataformaEstatica.getHitBox()[1]/2) {
-            xyposition.setSecond(yPlataforma + plataformaEstatica.getHitBox()[1]/2 + hitbox[1]/2);
-            velocidadActual.setSecond(0);
-            tocandoPiso = true;
-        }
-        
-        
+        estadoActual.visitPlataformaEstatica(plataformaEstatica);
     }
-
+    
+    @Override
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {
-        int yPlataforma = plataformaQuebradiza.getPosition().getSecond();
-        
-        // Si viene cayendo y su base cruza la plataforma
-        if (velocidadActual.getSecond() < 0 && xyposition.getSecond() > yPlataforma+plataformaQuebradiza.getHitBox()[1]/2) {
-            
-            xyposition.setSecond(yPlataforma + plataformaQuebradiza.getHitBox()[1]/2 + hitbox[1]/2);
-            velocidadActual.setSecond(0);
-            tocandoPiso = true;
-
-            // TODO: hacer que se elimine con retraso
-            plataformaQuebradiza.eliminarse();
-        }
+        estadoActual.visitPlataformaQuebradiza(plataformaQuebradiza);
     }
-
+    
+    @Override
     public void visitProyectil(Proyectil proyectil) {
-        proyectil.visitBro(this);
+        estadoActual.visitProyectil(proyectil);
     }
-
+    
+    @Override
     public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {
-        int yPlataforma = sueloResbaladizo.getPosition().getSecond();
-        
-        // Si viene cayendo y su base cruza la plataforma
-         if (velocidadActual.getSecond() < 0 && xyposition.getSecond() > yPlataforma+sueloResbaladizo.getHitBox()[1]/2) {
-            
-            xyposition.setSecond(yPlataforma + sueloResbaladizo.getHitBox()[1]/2 + hitbox[1]/2);
-            velocidadActual.setSecond(0);
-            tocandoPiso = true;
-
-            if(velocidadActual.getFirst() >= 2){
-                velocidadActual.setFirst(1);
-            }
-        }
+        estadoActual.visitSueloResbaladizo(sueloResbaladizo);
     }
 
     public void alterarDanio(int danio){
@@ -357,5 +295,9 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     public Jugador getJugadorActual(){
         return jugador;
+    }
+
+    public void setTocandoEscalera(boolean tocandoEscalera){
+        this.tocandoEscalera = tocandoEscalera;
     }
 }

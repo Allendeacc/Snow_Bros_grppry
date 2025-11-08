@@ -1,9 +1,27 @@
 package States.EstadoEnemigos.EstadoRanaDeFuego;
 
+import Entidades.BolaDeNieve.BolaDeNieve;
+import Entidades.Bro.Bro;
+import Entidades.Enemigos.EnemigoCongelable;
+import Entidades.Enemigos.EnemigoNoCongelable;
 import Entidades.Enemigos.RanaDeFuego;
+import Entidades.Obstaculos.Escalera;
+import Entidades.Obstaculos.Pared;
+import Entidades.Obstaculos.ParedDestructible;
+import Entidades.Obstaculos.SueloResbaladizo;
+import Entidades.Obstaculos.Trampa;
+import Entidades.Plataformas.PlataformaEstatica;
+import Entidades.Plataformas.PlataformaMovil;
+import Entidades.Plataformas.PlataformaQuebradiza;
+import Entidades.PowerUps.PowerUp;
+import Entidades.Proyectiles.Proyectil;
+import Grafica.ConstantesVista;
+import Juego.ConstantesJuego;
 import States.EstadoEntidad;
+import States.EstadoBolaDeNieve.EstadoBolaDeNieveMuriendo;
+import Visitor.EstadoMovibleColisionante;
 
-public abstract class EstadoRanaDeFuego implements EstadoEntidad{
+public abstract class EstadoRanaDeFuego implements EstadoEntidad, EstadoMovibleColisionante{
     protected RanaDeFuego ranaDeFuego;
     protected int contadorAcciones;
 
@@ -14,4 +32,205 @@ public abstract class EstadoRanaDeFuego implements EstadoEntidad{
 
     public abstract void accionar();
     public abstract void actualizarEstado();
+
+    @Override
+    public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){
+        if (ranaDeFuego.getPuedeGolpear() && ranaDeFuego.getNivelDeCongelamiento()!=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && !bolaDeNieve.getEstadoInterrumpido()){
+            bolaDeNieve.setEstado(new EstadoBolaDeNieveMuriendo(bolaDeNieve));
+            if (ranaDeFuego.getNivelDeCongelamiento()<=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX) {      
+                if(ranaDeFuego.getNivelDeCongelamiento()==0){
+                    ranaDeFuego.setEstado(new EstadoRanaDeFuegoSemiCongelada(ranaDeFuego));
+                    ranaDeFuego.setEstadoInterrumpido(true);
+                }
+                int nuevoNivel = ranaDeFuego.getNivelDeCongelamiento() + bolaDeNieve.getDanio();
+                ranaDeFuego.setNivelDeCongelamiento(
+                    nuevoNivel < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX 
+                        ? nuevoNivel 
+                        : ConstantesJuego.NIVEL_CONGELAMIENTO_MAX
+                );
+                if (ranaDeFuego.getNivelDeCongelamiento() == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+                    ranaDeFuego.setEstado(new EstadoRanaDeFuegoCongelado(ranaDeFuego));
+                    ranaDeFuego.setEstadoInterrumpido(true);
+                }
+            }
+            ranaDeFuego.getObserver().actualizar();
+        }
+    }
+
+    @Override
+    public void visitBro(Bro bro){
+        int yBro = bro.getPosition().getSecond();
+        // Si el enemigo visita al bro, es porque esta congelado
+        if(ranaDeFuego.getNivelDeCongelamiento()>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && ranaDeFuego.getPuedeGolpear() && yBro >= ranaDeFuego.getPosition().getSecond() && ranaDeFuego.getVelocidad().getFirst()==0){
+            ranaDeFuego.setDireccion(bro.getDireccion());
+            ranaDeFuego.setVelocidad(ConstantesJuego.VELOCIDAD_BOLA_NIEVE_X, 0);
+        }
+        else if(ranaDeFuego.getNivelDeCongelamiento()<=0 && ranaDeFuego.getPuedeGolpear()){
+            bro.restarVida();
+        }
+    }
+
+    @Override
+    public void visitEnemigoCongelable(EnemigoCongelable enemigo){
+        if(enemigo.getNivelDeCongelamiento()>= ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && enemigo.getVelocidad().getFirst() != 0){
+            ranaDeFuego.setEstado(new EstadoRanaDeFuegoMuriendo(ranaDeFuego));
+        }
+    }
+
+    @Override
+    public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo){}
+    
+    @Override
+    public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica){
+        int yPlataforma = plataformaEstatica.getPosition().getSecond();
+        
+        // Si viene cayendo y su base cruza la plataforma
+        if (ranaDeFuego.getVelocidad().getSecond() < 0 && ranaDeFuego.getPosition().getSecond() > yPlataforma+plataformaEstatica.getHitBox()[1]*2/3) {
+            ranaDeFuego.getPosition().setSecond(yPlataforma + plataformaEstatica.getHitBox()[1]/2 + ranaDeFuego.getHitBox()[1]/2);
+            ranaDeFuego.getVelocidad().setSecond(0);
+            ranaDeFuego.setTocandoPiso(true);
+        }
+        else if (ranaDeFuego.getVelocidad().getSecond() < 0 && ranaDeFuego.getPosition().getSecond() <= yPlataforma+plataformaEstatica.getHitBox()[1]*2/3 && ranaDeFuego.getPosition().getSecond() >yPlataforma+plataformaEstatica.getHitBox()[1]*1/6){
+            switch (ranaDeFuego.getDireccion()) {
+                case 'l' -> {ranaDeFuego.setDireccion('r');}
+                case 'r' -> {ranaDeFuego.setDireccion('l');}
+            }
+        }
+    }
+
+    @Override
+    public void visitPlataformaMovil(PlataformaMovil plataformaMovil){
+        int yPlataforma = plataformaMovil.getPosition().getSecond();
+
+        // Si viene cayendo y su base cruza la plataforma
+        if (ranaDeFuego.getVelocidad().getSecond() < 0 && ranaDeFuego.getPosition().getSecond() > yPlataforma+plataformaMovil.getHitBox()[1]/2) {
+            ranaDeFuego.getPosition().setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2 + ranaDeFuego.getHitBox()[1]/2);
+            ranaDeFuego.getPosition().setSecond(ranaDeFuego.getPosition().getSecond() + plataformaMovil.getVelocidad().getSecond());
+            ranaDeFuego.getVelocidad().setSecond(0);
+            ranaDeFuego.setTocandoPiso(true);
+        }
+        ranaDeFuego.getPosition().setFirst(ranaDeFuego.getPosition().getFirst() + plataformaMovil.getVelocidad().getFirst());
+        
+        if (ranaDeFuego.getVelocidad().getSecond() < 0 && ranaDeFuego.getPosition().getSecond() <= yPlataforma+plataformaMovil.getHitBox()[1]*2/3 && ranaDeFuego.getPosition().getSecond() >yPlataforma+plataformaMovil.getHitBox()[1]*1/6){
+            switch (ranaDeFuego.getDireccion()) {
+                case 'l' -> {ranaDeFuego.setDireccion('r');}
+                case 'r' -> {ranaDeFuego.setDireccion('l');}
+            }
+        }
+    }
+
+    @Override
+    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza){
+        int yPlataforma = plataformaQuebradiza.getPosition().getSecond();
+        
+        // Si viene cayendo y su base cruza la plataforma
+        if (ranaDeFuego.getVelocidad().getSecond() < 0 && ranaDeFuego.getPosition().getSecond() > yPlataforma+plataformaQuebradiza.getHitBox()[1]*2/3) {
+            ranaDeFuego.getPosition().setSecond(yPlataforma + plataformaQuebradiza.getHitBox()[1]/2 + ranaDeFuego.getHitBox()[1]/2);
+            ranaDeFuego.getVelocidad().setSecond(0);
+            ranaDeFuego.setTocandoPiso(true);
+        }
+    }
+
+    @Override
+    public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo){
+        int yPlataforma = sueloResbaladizo.getPosition().getSecond();
+        
+        // Si viene cayendo y su base cruza la plataforma
+        if (ranaDeFuego.getVelocidad().getSecond() < 0 && ranaDeFuego.getPosition().getSecond() > yPlataforma+sueloResbaladizo.getHitBox()[1]*2/3) {
+            ranaDeFuego.getPosition().setSecond(yPlataforma + sueloResbaladizo.getHitBox()[1]/2 + ranaDeFuego.getHitBox()[1]/2);
+            ranaDeFuego.getVelocidad().setSecond(0);
+            ranaDeFuego.setTocandoPiso(true);
+
+            if(ranaDeFuego.getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+                ranaDeFuego.getVelocidad().setFirst( 1);
+            }
+        }
+    }
+
+    @Override
+    public void visitParedDestructible(ParedDestructible paredDestructible){
+        int xPared = paredDestructible.getPosition().getFirst();
+        int yPared = paredDestructible.getPosition().getSecond();
+
+        if (xPared-paredDestructible.getHitBox()[0]/2>ranaDeFuego.getPosition().getFirst()+ranaDeFuego.getHitBox()[0]/3) {
+            ranaDeFuego.getPosition().setFirst(xPared - paredDestructible.getHitBox()[0]/2 - ranaDeFuego.getHitBox()[0]/2 - ranaDeFuego.getVelocidad().getFirst());
+            ranaDeFuego.setDireccion('l');
+        } else if (xPared+paredDestructible.getHitBox()[0]/2<ranaDeFuego.getPosition().getFirst()-ranaDeFuego.getHitBox()[0]/3) {
+            ranaDeFuego.getPosition().setFirst(xPared + paredDestructible.getHitBox()[0]/2 + ranaDeFuego.getHitBox()[0]/2 + ranaDeFuego.getVelocidad().getFirst());
+            ranaDeFuego.setDireccion('r');
+        } else if (yPared-paredDestructible.getHitBox()[1]/2>ranaDeFuego.getPosition().getSecond()+ranaDeFuego.getHitBox()[1]/3){
+            ranaDeFuego.getPosition().setSecond(yPared - paredDestructible.getHitBox()[1]/2 - ranaDeFuego.getHitBox()[1]/2);
+            ranaDeFuego.getVelocidad().setSecond(0);
+
+        } else if (yPared+paredDestructible.getHitBox()[1]/2<ranaDeFuego.getPosition().getSecond()-ranaDeFuego.getHitBox()[1]/3){
+            ranaDeFuego.getPosition().setSecond(yPared + paredDestructible.getHitBox()[1]/2 + ranaDeFuego.getHitBox()[1]/2);
+            ranaDeFuego.getVelocidad().setSecond(0);
+            ranaDeFuego.setTocandoPiso(true);
+        }
+        
+        if(ranaDeFuego.getNivelDeCongelamiento() == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+            paredDestructible.eliminarse();
+        }
+    }
+
+    @Override
+    public void visitPared(Pared pared){
+        int xPared = pared.getPosition().getFirst();
+        int yPared = pared.getPosition().getSecond();
+
+        if (xPared-pared.getHitBox()[0]/2>ranaDeFuego.getPosition().getFirst()+ranaDeFuego.getHitBox()[0]/3) {
+            ranaDeFuego.getPosition().setFirst(xPared - pared.getHitBox()[0]/2 - ranaDeFuego.getVelocidad().getFirst() - ranaDeFuego.getHitBox()[0]/2);
+            ranaDeFuego.setDireccion('l');
+        } else if (xPared+pared.getHitBox()[0]/2<ranaDeFuego.getPosition().getFirst()-ranaDeFuego.getHitBox()[0]/3) {
+            ranaDeFuego.getPosition().setFirst(xPared + pared.getHitBox()[0]/2 + ranaDeFuego.getVelocidad().getFirst() + ranaDeFuego.getHitBox()[0]/2);
+            ranaDeFuego.setDireccion('r');
+        } else if (yPared-pared.getHitBox()[1]/2>ranaDeFuego.getPosition().getSecond()+ranaDeFuego.getHitBox()[1]/3){
+            ranaDeFuego.getPosition().setSecond(yPared - pared.getHitBox()[1]/2 - ranaDeFuego.getHitBox()[1]/2);
+            ranaDeFuego.getVelocidad().setSecond(0);
+
+        } else if (yPared+pared.getHitBox()[1]/2<ranaDeFuego.getPosition().getSecond()-ranaDeFuego.getHitBox()[1]/3){
+            ranaDeFuego.getPosition().setSecond(yPared + pared.getHitBox()[1]/2 + ranaDeFuego.getHitBox()[1]/2);
+            ranaDeFuego.getVelocidad().setSecond(0);
+            ranaDeFuego.setTocandoPiso(true);
+        }
+
+        if(ranaDeFuego.getNivelDeCongelamiento() == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && (ranaDeFuego.getPosition().getSecond()<=ConstantesVista.TAMANIO_TILES*3)){
+            ranaDeFuego.setEstado(new EstadoRanaDeFuegoMuriendo(ranaDeFuego));
+        }
+    }
+
+    @Override
+    public void visitPowerUp(PowerUp powerUp){}
+
+    @Override
+    public void visitTrampa(Trampa trampa){
+        if(ranaDeFuego.getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && ranaDeFuego.getPosition().getSecond() >= trampa.getPosition().getSecond() + trampa.getHitBox()[1]/2){
+            ranaDeFuego.setEstado(new EstadoRanaDeFuegoMuriendo(ranaDeFuego));
+        }
+        else if(ranaDeFuego.getPosition().getSecond() < trampa.getPosition().getSecond() + trampa.getHitBox()[1]/2){
+            if(ranaDeFuego.getDireccion() == 'r'){
+                ranaDeFuego.setDireccion('l');
+            }
+            else {
+                ranaDeFuego.setDireccion('r');
+            }
+        }
+        else if(ranaDeFuego.getNivelDeCongelamiento() >= ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+            ranaDeFuego.setEstado(new EstadoRanaDeFuegoMuriendo(ranaDeFuego));
+        }
+    }
+
+    @Override
+    public void visitEscalera(Escalera escalera){
+        if((ranaDeFuego.getTocandoPiso() || ranaDeFuego.getTocandoEscalera()) && ranaDeFuego.getNivelDeCongelamiento() == 0){
+            int numeroAleatorio = (int) (Math.random() * 2) + 1;
+            if(numeroAleatorio == 1){
+                ranaDeFuego.setTocandoEscalera(true);
+                ranaDeFuego.setEstado(new EstadoRanaDeFuegoEscalando(ranaDeFuego));
+            }
+        }
+    }
+
+    @Override
+    public void visitProyectil(Proyectil proyectil){}
 }

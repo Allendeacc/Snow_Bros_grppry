@@ -48,25 +48,21 @@ public class Fantasma extends EnemigoNoCongelable{
     public void elegirDireccion(){
         int numeroRandom = RandomGenerator.getDefault().nextInt(4); 
             switch(numeroRandom) {
-                case 0: {
+                case 0 ->  {
                     setDireccion('r');
                     aplicoMovimientoEnY= 'u';
-                    break;
                 }
-                case 1: {
+                case 1 ->  {
                     setDireccion('l'); 
                     aplicoMovimientoEnY= 'u';
-                    break;
                 }
-                case 2: {
+                case 2 ->  {
                     setDireccion('r'); 
                     aplicoMovimientoEnY= 'd';
-                    break;
                 }
-                case 3: {   
+                case 3 ->  {   
                     setDireccion('l'); 
                     aplicoMovimientoEnY= 'd';
-                    break;
                 }
             }
     }
@@ -75,40 +71,82 @@ public class Fantasma extends EnemigoNoCongelable{
         colisionante.visitEnemigoNoCongelable(this);
     }
 
-    public void visitBro(Bro bro){
-        if(puedeGolpear){
-            bro.restarVida();
-        }
+    @Override
+    public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){
+        estadoActual.visitBolaDeNieve(bolaDeNieve);
     }
 
-    public void visitPowerUp(PowerUp powerUp) {}
+    @Override
+    public void visitBro(Bro bro){
+        estadoActual.visitBro(bro);
+    }
 
-    public void visitEnemigoCongelable(EnemigoCongelable enemigo) {}
+    @Override
+    public void visitEnemigoCongelable(EnemigoCongelable enemigo){
+        estadoActual.visitEnemigoCongelable(enemigo);
+    }
 
-    public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo) {}
+    @Override
+    public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo){
+        estadoActual.visitEnemigoNoCongelable(enemigo);
+    }
+    
+    @Override
+    public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica){
+        estadoActual.visitPlataformaEstatica(plataformaEstatica);
+    }
 
-    public void visitBolaDeNieve(BolaDeNieve bolaDeNieve) {}
+    @Override
+    public void visitPlataformaMovil(PlataformaMovil plataformaMovil){
+        estadoActual.visitPlataformaMovil(plataformaMovil);
+    }
 
-    public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {}
- 
-    public void visitParedDestructible(ParedDestructible paredDestructible) {}
+    @Override
+    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza){
+        estadoActual.visitPlataformaQuebradiza(plataformaQuebradiza);
+    }
 
-    public void visitTrampa(Trampa trampa) {}
+    @Override
+    public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo){
+        estadoActual.visitSueloResbaladizo(sueloResbaladizo);
+    }
 
-    public void visitEscalera(Escalera escalera) {}
+    @Override
+    public void visitParedDestructible(ParedDestructible paredDestructible){
+        estadoActual.visitParedDestructible(paredDestructible);
+    }
 
-    public void visitPared(Pared pared){}
+    @Override
+    public void visitPared(Pared pared){
+        estadoActual.visitPared(pared);
+    }
 
-    public void visitPlataformaMovil(PlataformaMovil plataformaMovil) {}
+    @Override
+    public void visitPowerUp(PowerUp powerUp){
+        estadoActual.visitPowerUp(powerUp);
+    }
 
-    public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica) {}
+    @Override
+    public void visitTrampa(Trampa trampa){
+        estadoActual.visitTrampa(trampa);
+    }
 
-    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza) {}
+    @Override
+    public void visitEscalera(Escalera escalera){
+        estadoActual.visitEscalera(escalera);
+    }
 
-    public void visitProyectil(Proyectil proyectil) {}
+    @Override
+    public void visitProyectil(Proyectil proyectil){
+        estadoActual.visitProyectil(proyectil);
+    }
 
     public void aplicarGravedad() {}
 
     public void resetarVelocidad() {}
+
+    public boolean getPuedeGolpear() {
+        return puedeGolpear;
+    }
     
 }
