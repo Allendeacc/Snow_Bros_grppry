@@ -97,7 +97,7 @@ public class HiloEfectosPowerUps extends Hilo{
 
     }
 
-    public void eliminarEfecto(Efecto efecto){
+    public synchronized void eliminarEfecto(Efecto efecto){
         Efecto borrado = efectos.remove(efecto.getID());
 
         if (borrado != null) {

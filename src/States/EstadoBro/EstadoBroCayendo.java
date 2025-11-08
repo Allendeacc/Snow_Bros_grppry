@@ -12,7 +12,9 @@ public class EstadoBroCayendo extends EstadoBro{
     }
 
     public void accionar() {
-        bro.getSkin().setTexturas("falling_"+(bro.getDireccion()=='r'? "right" : "left")+".png");
+        if (bro.getInvulnerable()){
+            bro.getSkin().setTexturas("falling_"+(bro.getDireccion()=='r'? "right" : "left")+"_invulnerable.gif");
+        } else bro.getSkin().setTexturas("falling_"+(bro.getDireccion()=='r'? "right" : "left")+".png");
         
 
         bro.aplicarGravedad();

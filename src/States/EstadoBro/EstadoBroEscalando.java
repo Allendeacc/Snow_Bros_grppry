@@ -11,7 +11,9 @@ public class EstadoBroEscalando extends EstadoBro{
     }
 
     public void accionar() {
-        bro.getSkin().setTexturas("falling_"+(bro.getDireccion()=='r'? "right" : "left")+".png");
+        if (bro.getInvulnerable()){
+            bro.getSkin().setTexturas("falling_"+(bro.getDireccion()=='r'? "right" : "left")+"_invulnerable.gif");
+        } bro.getSkin().setTexturas("falling_"+(bro.getDireccion()=='r'? "right" : "left")+".png");
 
         bro.setVelocidad(bro.getVelocidad().getFirst(), 0);
         if (bro.getTeclasPresionadas().contains(ConstantesTeclado.IZQUIERDA)) bro.moverAIzquierda();

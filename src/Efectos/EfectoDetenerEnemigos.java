@@ -10,7 +10,7 @@ public class EfectoDetenerEnemigos extends Efecto{
 
     public EfectoDetenerEnemigos(Nivel nivel){
         this.nivel = nivel;
-        tiempoDeDuracionEnIntervalosDeActualizacion = ConstantesVista.FPS * ConstantesJuego.TIEMPO_ESTANDAR_POCION;
+        tiempoDeDuracionEnIntervalosDeActualizacion = ConstantesVista.FPS * 3;
         ID = '3';
     }
 

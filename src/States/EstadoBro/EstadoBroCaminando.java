@@ -13,7 +13,9 @@ public class EstadoBroCaminando extends EstadoBro{
     }
 
     public void accionar() {
-        bro.getSkin().setTexturas("walking_"+(bro.getDireccion()=='r'? "right" : "left")+".gif");
+        if (bro.getInvulnerable()){
+            bro.getSkin().setTexturas("walking_"+(bro.getDireccion()=='r'? "right" : "left")+"_invulnerable.gif");
+        } else bro.getSkin().setTexturas("walking_"+(bro.getDireccion()=='r'? "right" : "left")+".gif");
         bro.getObserver().actualizar();
 
         bro.aplicarGravedad();
