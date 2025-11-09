@@ -164,51 +164,70 @@ public abstract class EstadoDemonio implements EstadoEntidad, EstadoMovibleColis
 
     @Override
     public void visitParedDestructible(ParedDestructible paredDestructible){
+        // Posiciones centrales
+        int xdemonio = demonio.getPosition().getFirst();
+        int ydemonio = demonio.getPosition().getSecond();
         int xPared = paredDestructible.getPosition().getFirst();
         int yPared = paredDestructible.getPosition().getSecond();
+        
+        // Dimensiones (mitades para cálculos desde el centro)
+        int anchodemonioMitad = demonio.getHitBox()[0] / 2;
+        int altodemonioMitad = demonio.getHitBox()[1] / 2;
+        int anchoParedMitad = paredDestructible.getHitBox()[0] / 2;
+        int altoParedMitad = paredDestructible.getHitBox()[1] / 2;
 
-        if (xPared-paredDestructible.getHitBox()[0]/2>demonio.getPosition().getFirst()+demonio.getHitBox()[0]/3) {
-            demonio.getPosition().setFirst(xPared - paredDestructible.getHitBox()[0]/2 - demonio.getHitBox()[0]/2 - demonio.getVelocidad().getFirst());
-            demonio.setDireccion('l');
-        } else if (xPared+paredDestructible.getHitBox()[0]/2<demonio.getPosition().getFirst()-demonio.getHitBox()[0]/3) {
-            demonio.getPosition().setFirst(xPared + paredDestructible.getHitBox()[0]/2 + demonio.getHitBox()[0]/2 + demonio.getVelocidad().getFirst());
-            demonio.setDireccion('r');
-        } else if (yPared-paredDestructible.getHitBox()[1]/2>demonio.getPosition().getSecond()+demonio.getHitBox()[1]/3){
-            demonio.getPosition().setSecond(yPared - paredDestructible.getHitBox()[1]/2 - demonio.getHitBox()[1]/2);
+        if (xdemonio <= xPared - anchoParedMitad ){ //Esta a izquierda de la pared
+            if (ydemonio <= yPared + altoParedMitad){
+                demonio.getPosition().setFirst(xPared - anchoParedMitad - anchodemonioMitad - demonio.getVelocidad().getFirst());
+                demonio.setDireccion('l');
+            }
+        } else if (xPared + anchoParedMitad <= xdemonio){ //Esta a derecha de la pared
+            if (ydemonio <= yPared + altoParedMitad){
+                demonio.getPosition().setFirst(xPared + anchoParedMitad + anchodemonioMitad + demonio.getVelocidad().getFirst());
+                demonio.setDireccion('r');
+            }
+        } else if (ydemonio + altodemonioMitad <= yPared){ //Esta por debajo de la pared
+            demonio.getPosition().setSecond(yPared-altoParedMitad-altodemonioMitad);
             demonio.getVelocidad().setSecond(0);
-
-        } else if (yPared+paredDestructible.getHitBox()[1]/2<demonio.getPosition().getSecond()-demonio.getHitBox()[1]/3){
-            demonio.getPosition().setSecond(yPared + paredDestructible.getHitBox()[1]/2 + demonio.getHitBox()[1]/2);
+        } else if (ydemonio - altodemonioMitad >= yPared ){ //Esta por arriba
+            demonio.getPosition().setSecond(yPared+altoParedMitad+altodemonioMitad);
             demonio.getVelocidad().setSecond(0);
             demonio.setTocandoPiso(true);
-        }
-        
-        if(demonio.getNivelDeCongelamiento() == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
-            paredDestructible.eliminarse();
         }
     }
 
     @Override
     public void visitPared(Pared pared){
+        // Posiciones centrales
+        int xdemonio = demonio.getPosition().getFirst();
+        int ydemonio = demonio.getPosition().getSecond();
         int xPared = pared.getPosition().getFirst();
         int yPared = pared.getPosition().getSecond();
+        
+        // Dimensiones (mitades para cálculos desde el centro)
+        int anchodemonioMitad = demonio.getHitBox()[0] / 2;
+        int altodemonioMitad = demonio.getHitBox()[1] / 2;
+        int anchoParedMitad = pared.getHitBox()[0] / 2;
+        int altoParedMitad = pared.getHitBox()[1] / 2;
 
-        if (xPared-pared.getHitBox()[0]/2>demonio.getPosition().getFirst()+demonio.getHitBox()[0]/3) {
-            demonio.getPosition().setFirst(xPared - pared.getHitBox()[0]/2 - demonio.getVelocidad().getFirst() - demonio.getHitBox()[0]/2);
-            demonio.setDireccion('l');
-        } else if (xPared+pared.getHitBox()[0]/2<demonio.getPosition().getFirst()-demonio.getHitBox()[0]/3) {
-            demonio.getPosition().setFirst(xPared + pared.getHitBox()[0]/2 + demonio.getVelocidad().getFirst() + demonio.getHitBox()[0]/2);
-            demonio.setDireccion('r');
-        } else if (yPared-pared.getHitBox()[1]/2>demonio.getPosition().getSecond()+demonio.getHitBox()[1]/3){
-            demonio.getPosition().setSecond(yPared - pared.getHitBox()[1]/2 - demonio.getHitBox()[1]/2);
+        if (xdemonio <= xPared - anchoParedMitad ){ //Esta a izquierda de la pared
+            if (ydemonio <= yPared + altoParedMitad){
+                demonio.getPosition().setFirst(xPared - anchoParedMitad - anchodemonioMitad - demonio.getVelocidad().getFirst());
+                demonio.setDireccion('l');
+            }
+        } else if (xPared + anchoParedMitad <= xdemonio){ //Esta a derecha de la pared
+            if (ydemonio <= yPared + altoParedMitad){
+                demonio.getPosition().setFirst(xPared + anchoParedMitad + anchodemonioMitad + demonio.getVelocidad().getFirst());
+                demonio.setDireccion('r');
+            }
+        } else if (ydemonio + altodemonioMitad <= yPared){ //Esta por debajo de la pared
+            demonio.getPosition().setSecond(yPared-altoParedMitad-altodemonioMitad);
             demonio.getVelocidad().setSecond(0);
-
-        } else if (yPared+pared.getHitBox()[1]/2<demonio.getPosition().getSecond()-demonio.getHitBox()[1]/3){
-            demonio.getPosition().setSecond(yPared + pared.getHitBox()[1]/2 + demonio.getHitBox()[1]/2);
+        } else if (ydemonio - altodemonioMitad >= yPared ){ //Esta por arriba
+            demonio.getPosition().setSecond(yPared+altoParedMitad+altodemonioMitad);
             demonio.getVelocidad().setSecond(0);
             demonio.setTocandoPiso(true);
         }
-
         if(demonio.getNivelDeCongelamiento() == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && (demonio.getPosition().getSecond()<=ConstantesVista.TAMANIO_TILES*3)){
             demonio.setEstado(new EstadoDemonioMuriendo(demonio));
         }

@@ -164,51 +164,70 @@ public abstract class EstadoTrollAmarillo implements EstadoEntidad, EstadoMovibl
 
     @Override
     public void visitParedDestructible(ParedDestructible paredDestructible){
+            // Posiciones centrales
+        int xtrollAmarillo = trollAmarillo.getPosition().getFirst();
+        int ytrollAmarillo = trollAmarillo.getPosition().getSecond();
         int xPared = paredDestructible.getPosition().getFirst();
         int yPared = paredDestructible.getPosition().getSecond();
+        
+        // Dimensiones (mitades para cálculos desde el centro)
+        int anchotrollAmarilloMitad = trollAmarillo.getHitBox()[0] / 2;
+        int altotrollAmarilloMitad = trollAmarillo.getHitBox()[1] / 2;
+        int anchoParedMitad = paredDestructible.getHitBox()[0] / 2;
+        int altoParedMitad = paredDestructible.getHitBox()[1] / 2;
 
-        if (xPared-paredDestructible.getHitBox()[0]/2>trollAmarillo.getPosition().getFirst()+trollAmarillo.getHitBox()[0]/3) {
-            trollAmarillo.getPosition().setFirst(xPared - paredDestructible.getHitBox()[0]/2 - trollAmarillo.getHitBox()[0]/2 - trollAmarillo.getVelocidad().getFirst());
-            trollAmarillo.setDireccion('l');
-        } else if (xPared+paredDestructible.getHitBox()[0]/2<trollAmarillo.getPosition().getFirst()-trollAmarillo.getHitBox()[0]/3) {
-            trollAmarillo.getPosition().setFirst(xPared + paredDestructible.getHitBox()[0]/2 + trollAmarillo.getHitBox()[0]/2 + trollAmarillo.getVelocidad().getFirst());
-            trollAmarillo.setDireccion('r');
-        } else if (yPared-paredDestructible.getHitBox()[1]/2>trollAmarillo.getPosition().getSecond()+trollAmarillo.getHitBox()[1]/3){
-            trollAmarillo.getPosition().setSecond(yPared - paredDestructible.getHitBox()[1]/2 - trollAmarillo.getHitBox()[1]/2);
+        if (xtrollAmarillo <= xPared - anchoParedMitad ){ //Esta a izquierda de la pared
+            if (ytrollAmarillo <= yPared + altoParedMitad){
+                trollAmarillo.getPosition().setFirst(xPared - anchoParedMitad - anchotrollAmarilloMitad - trollAmarillo.getVelocidad().getFirst());
+                trollAmarillo.setDireccion('l');
+            }
+        } else if (xPared + anchoParedMitad <= xtrollAmarillo){ //Esta a derecha de la pared
+            if (ytrollAmarillo <= yPared + altoParedMitad){
+                trollAmarillo.getPosition().setFirst(xPared + anchoParedMitad + anchotrollAmarilloMitad + trollAmarillo.getVelocidad().getFirst());
+                trollAmarillo.setDireccion('r');
+            }
+        } else if (ytrollAmarillo + altotrollAmarilloMitad <= yPared){ //Esta por debajo de la pared
+            trollAmarillo.getPosition().setSecond(yPared-altoParedMitad-altotrollAmarilloMitad);
             trollAmarillo.getVelocidad().setSecond(0);
-
-        } else if (yPared+paredDestructible.getHitBox()[1]/2<trollAmarillo.getPosition().getSecond()-trollAmarillo.getHitBox()[1]/3){
-            trollAmarillo.getPosition().setSecond(yPared + paredDestructible.getHitBox()[1]/2 + trollAmarillo.getHitBox()[1]/2);
+        } else if (ytrollAmarillo - altotrollAmarilloMitad >= yPared ){ //Esta por arriba
+            trollAmarillo.getPosition().setSecond(yPared+altoParedMitad+altotrollAmarilloMitad);
             trollAmarillo.getVelocidad().setSecond(0);
             trollAmarillo.setTocandoPiso(true);
-        }
-        
-        if(trollAmarillo.getNivelDeCongelamiento() == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
-            paredDestructible.eliminarse();
         }
     }
 
     @Override
     public void visitPared(Pared pared){
+        // Posiciones centrales
+        int xtrollAmarillo = trollAmarillo.getPosition().getFirst();
+        int ytrollAmarillo = trollAmarillo.getPosition().getSecond();
         int xPared = pared.getPosition().getFirst();
         int yPared = pared.getPosition().getSecond();
+        
+        // Dimensiones (mitades para cálculos desde el centro)
+        int anchotrollAmarilloMitad = trollAmarillo.getHitBox()[0] / 2;
+        int altotrollAmarilloMitad = trollAmarillo.getHitBox()[1] / 2;
+        int anchoParedMitad = pared.getHitBox()[0] / 2;
+        int altoParedMitad = pared.getHitBox()[1] / 2;
 
-        if (xPared-pared.getHitBox()[0]/2>trollAmarillo.getPosition().getFirst()+trollAmarillo.getHitBox()[0]/3) {
-            trollAmarillo.getPosition().setFirst(xPared - pared.getHitBox()[0]/2 - trollAmarillo.getVelocidad().getFirst() - trollAmarillo.getHitBox()[0]/2);
-            trollAmarillo.setDireccion('l');
-        } else if (xPared+pared.getHitBox()[0]/2<trollAmarillo.getPosition().getFirst()-trollAmarillo.getHitBox()[0]/3) {
-            trollAmarillo.getPosition().setFirst(xPared + pared.getHitBox()[0]/2 + trollAmarillo.getVelocidad().getFirst() + trollAmarillo.getHitBox()[0]/2);
-            trollAmarillo.setDireccion('r');
-        } else if (yPared-pared.getHitBox()[1]/2>trollAmarillo.getPosition().getSecond()+trollAmarillo.getHitBox()[1]/3){
-            trollAmarillo.getPosition().setSecond(yPared - pared.getHitBox()[1]/2 - trollAmarillo.getHitBox()[1]/2);
+        if (xtrollAmarillo <= xPared - anchoParedMitad ){ //Esta a izquierda de la pared
+            if (ytrollAmarillo <= yPared + altoParedMitad){
+                trollAmarillo.getPosition().setFirst(xPared - anchoParedMitad - anchotrollAmarilloMitad - trollAmarillo.getVelocidad().getFirst());
+                trollAmarillo.setDireccion('l');
+            }
+        } else if (xPared + anchoParedMitad <= xtrollAmarillo){ //Esta a derecha de la pared
+            if (ytrollAmarillo <= yPared + altoParedMitad){
+                trollAmarillo.getPosition().setFirst(xPared + anchoParedMitad + anchotrollAmarilloMitad + trollAmarillo.getVelocidad().getFirst());
+                trollAmarillo.setDireccion('r');
+            }
+        } else if (ytrollAmarillo + altotrollAmarilloMitad <= yPared){ //Esta por debajo de la pared
+            trollAmarillo.getPosition().setSecond(yPared-altoParedMitad-altotrollAmarilloMitad);
             trollAmarillo.getVelocidad().setSecond(0);
-
-        } else if (yPared+pared.getHitBox()[1]/2<trollAmarillo.getPosition().getSecond()-trollAmarillo.getHitBox()[1]/3){
-            trollAmarillo.getPosition().setSecond(yPared + pared.getHitBox()[1]/2 + trollAmarillo.getHitBox()[1]/2);
+        } else if (ytrollAmarillo - altotrollAmarilloMitad >= yPared ){ //Esta por arriba
+            trollAmarillo.getPosition().setSecond(yPared+altoParedMitad+altotrollAmarilloMitad);
             trollAmarillo.getVelocidad().setSecond(0);
             trollAmarillo.setTocandoPiso(true);
         }
-
         if(trollAmarillo.getNivelDeCongelamiento() == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && (trollAmarillo.getPosition().getSecond()<=ConstantesVista.TAMANIO_TILES*3)){
             trollAmarillo.setEstado(new EstadoTrollAmarilloMuriendo(trollAmarillo));
         }

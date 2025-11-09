@@ -121,21 +121,33 @@ public abstract class EstadoCalabaza implements EstadoEntidad, EstadoMovibleColi
 
     @Override
     public void visitParedDestructible(ParedDestructible paredDestructible){
+         // Posiciones centrales
+        int xcalabaza = calabaza.getPosition().getFirst();
+        int ycalabaza = calabaza.getPosition().getSecond();
         int xPared = paredDestructible.getPosition().getFirst();
         int yPared = paredDestructible.getPosition().getSecond();
+        
+        // Dimensiones (mitades para cálculos desde el centro)
+        int anchocalabazaMitad = calabaza.getHitBox()[0] / 2;
+        int altocalabazaMitad = calabaza.getHitBox()[1] / 2;
+        int anchoParedMitad = paredDestructible.getHitBox()[0] / 2;
+        int altoParedMitad = paredDestructible.getHitBox()[1] / 2;
 
-        if (xPared-paredDestructible.getHitBox()[0]/2>calabaza.getPosition().getFirst()+calabaza.getHitBox()[0]/3) {
-            calabaza.getPosition().setFirst(xPared - paredDestructible.getHitBox()[0]/2 - calabaza.getHitBox()[0]/2 - calabaza.getVelocidad().getFirst());
-            calabaza.setDireccion('l');
-        } else if (xPared+paredDestructible.getHitBox()[0]/2<calabaza.getPosition().getFirst()-calabaza.getHitBox()[0]/3) {
-            calabaza.getPosition().setFirst(xPared + paredDestructible.getHitBox()[0]/2 + calabaza.getHitBox()[0]/2 + calabaza.getVelocidad().getFirst());
-            calabaza.setDireccion('r');
-        } else if (yPared-paredDestructible.getHitBox()[1]/2>calabaza.getPosition().getSecond()+calabaza.getHitBox()[1]/3){
-            calabaza.getPosition().setSecond(yPared - paredDestructible.getHitBox()[1]/2 - calabaza.getHitBox()[1]/2);
+        if (xcalabaza <= xPared - anchoParedMitad ){ //Esta a izquierda de la pared
+            if (ycalabaza <= yPared + altoParedMitad){
+                calabaza.getPosition().setFirst(xPared - anchoParedMitad - anchocalabazaMitad - calabaza.getVelocidad().getFirst());
+                calabaza.setDireccion('l');
+            }
+        } else if (xPared + anchoParedMitad <= xcalabaza){ //Esta a derecha de la pared
+            if (ycalabaza <= yPared + altoParedMitad){
+                calabaza.getPosition().setFirst(xPared + anchoParedMitad + anchocalabazaMitad + calabaza.getVelocidad().getFirst());
+                calabaza.setDireccion('r');
+            }
+        } else if (ycalabaza + altocalabazaMitad <= yPared){ //Esta por debajo de la pared
+            calabaza.getPosition().setSecond(yPared-altoParedMitad-altocalabazaMitad);
             calabaza.getVelocidad().setSecond(0);
-
-        } else {
-            calabaza.getPosition().setSecond(yPared + paredDestructible.getHitBox()[1]/2 + calabaza.getHitBox()[1]/2);
+        } else if (ycalabaza - altocalabazaMitad >= yPared ){ //Esta por arriba
+            calabaza.getPosition().setSecond(yPared+altoParedMitad+altocalabazaMitad);
             calabaza.getVelocidad().setSecond(0);
             calabaza.setTocandoPiso(true);
         }
@@ -143,21 +155,33 @@ public abstract class EstadoCalabaza implements EstadoEntidad, EstadoMovibleColi
 
     @Override
     public void visitPared(Pared pared){
+         // Posiciones centrales
+        int xcalabaza = calabaza.getPosition().getFirst();
+        int ycalabaza = calabaza.getPosition().getSecond();
         int xPared = pared.getPosition().getFirst();
         int yPared = pared.getPosition().getSecond();
+        
+        // Dimensiones (mitades para cálculos desde el centro)
+        int anchocalabazaMitad = calabaza.getHitBox()[0] / 2;
+        int altocalabazaMitad = calabaza.getHitBox()[1] / 2;
+        int anchoParedMitad = pared.getHitBox()[0] / 2;
+        int altoParedMitad = pared.getHitBox()[1] / 2;
 
-        if (xPared-pared.getHitBox()[0]/2>calabaza.getPosition().getFirst()+calabaza.getHitBox()[0]/3) {
-            calabaza.getPosition().setFirst(xPared - pared.getHitBox()[0]/2 - calabaza.getVelocidad().getFirst() - calabaza.getHitBox()[0]/2);
-            calabaza.setDireccion('l');
-        } else if (xPared+pared.getHitBox()[0]/2<calabaza.getPosition().getFirst()-calabaza.getHitBox()[0]/3) {
-            calabaza.getPosition().setFirst(xPared + pared.getHitBox()[0]/2 + calabaza.getVelocidad().getFirst() + calabaza.getHitBox()[0]/2);
-            calabaza.setDireccion('r');
-        } else if (yPared-pared.getHitBox()[1]/2>calabaza.getPosition().getSecond()+calabaza.getHitBox()[1]/3){
-            calabaza.getPosition().setSecond(yPared - pared.getHitBox()[1]/2 - calabaza.getHitBox()[1]/2);
+        if (xcalabaza <= xPared - anchoParedMitad ){ //Esta a izquierda de la pared
+            if (ycalabaza <= yPared + altoParedMitad){
+                calabaza.getPosition().setFirst(xPared - anchoParedMitad - anchocalabazaMitad - calabaza.getVelocidad().getFirst());
+                calabaza.setDireccion('l');
+            }
+        } else if (xPared + anchoParedMitad <= xcalabaza){ //Esta a derecha de la pared
+            if (ycalabaza <= yPared + altoParedMitad){
+                calabaza.getPosition().setFirst(xPared + anchoParedMitad + anchocalabazaMitad + calabaza.getVelocidad().getFirst());
+                calabaza.setDireccion('r');
+            }
+        } else if (ycalabaza + altocalabazaMitad <= yPared){ //Esta por debajo de la pared
+            calabaza.getPosition().setSecond(yPared-altoParedMitad-altocalabazaMitad);
             calabaza.getVelocidad().setSecond(0);
-
-        } else {
-            calabaza.getPosition().setSecond(yPared + pared.getHitBox()[1]/2 + calabaza.getHitBox()[1]/2);
+        } else if (ycalabaza - altocalabazaMitad >= yPared ){ //Esta por arriba
+            calabaza.getPosition().setSecond(yPared+altoParedMitad+altocalabazaMitad);
             calabaza.getVelocidad().setSecond(0);
             calabaza.setTocandoPiso(true);
         }

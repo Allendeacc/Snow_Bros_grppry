@@ -103,49 +103,67 @@ public abstract class EstadoBro implements EstadoEntidad, EstadoMovibleColisiona
         }
     }
 
-    @Override
     public void visitParedDestructible(ParedDestructible paredDestructible){
+            // Posiciones centrales
+        int xBro = bro.getPosition().getFirst();
+        int yBro = bro.getPosition().getSecond();
         int xPared = paredDestructible.getPosition().getFirst();
         int yPared = paredDestructible.getPosition().getSecond();
-    
-        if (xPared-paredDestructible.getHitBox()[0]/2>bro.getPosition().getFirst()+bro.getHitBox()[0]/3) {
-            bro.getPosition().setFirst(xPared - paredDestructible.getHitBox()[0]/2 - bro.getHitBox()[0]/2 - bro.getVelocidad().getFirst());
-            bro.setDireccion('l');
+        
+        // Dimensiones (mitades para cálculos desde el centro)
+        int anchoBroMitad = bro.getHitBox()[0] / 2;
+        int altoBroMitad = bro.getHitBox()[1] / 2;
+        int anchoParedMitad = paredDestructible.getHitBox()[0] / 2;
+        int altoParedMitad = paredDestructible.getHitBox()[1] / 2;
 
-        } else if (xPared+paredDestructible.getHitBox()[0]/2<bro.getPosition().getFirst()-bro.getHitBox()[0]/3) {
-            bro.getPosition().setFirst(xPared + paredDestructible.getHitBox()[0]/2 + bro.getHitBox()[0]/2 + bro.getVelocidad().getFirst());
-            bro.setDireccion('r');
-
-        } else if (yPared-paredDestructible.getHitBox()[1]/2>bro.getPosition().getSecond()+bro.getHitBox()[1]/3){
-            bro.getPosition().setSecond(yPared - paredDestructible.getHitBox()[1]/2 - bro.getHitBox()[1]/2);
+        if (xBro <= xPared - anchoParedMitad ){ //Esta a izquierda de la pared
+            if (yBro <= yPared + altoParedMitad){
+                bro.getPosition().setFirst(xPared - anchoParedMitad - anchoBroMitad - bro.getVelocidad().getFirst());
+                bro.setDireccion('l');
+            }
+        } else if (xPared + anchoParedMitad <= xBro){ //Esta a derecha de la pared
+            if (yBro <= yPared + altoParedMitad){
+                bro.getPosition().setFirst(xPared + anchoParedMitad + anchoBroMitad + bro.getVelocidad().getFirst());
+                bro.setDireccion('r');
+            }
+        } else if (yBro + altoBroMitad <= yPared){ //Esta por debajo de la pared
+            bro.getPosition().setSecond(yPared-altoParedMitad-altoBroMitad);
             bro.getVelocidad().setSecond(0);
-
-        } else if (yPared+paredDestructible.getHitBox()[1]/2<bro.getPosition().getSecond()-bro.getHitBox()[1]/3){
-            bro.getPosition().setSecond(yPared + paredDestructible.getHitBox()[1]/2 + bro.getHitBox()[1]/2);
+        } else if (yBro - altoBroMitad >= yPared ){ //Esta por arriba
+            bro.getPosition().setSecond(yPared+altoParedMitad+altoBroMitad);
             bro.getVelocidad().setSecond(0);
             bro.setTocandoPiso(true);
         }
     }
 
-    @Override
-    public void visitPared(Pared pared){
+    public void visitPared(Pared pared) {
+        // Posiciones centrales
+        int xBro = bro.getPosition().getFirst();
+        int yBro = bro.getPosition().getSecond();
         int xPared = pared.getPosition().getFirst();
         int yPared = pared.getPosition().getSecond();
-    
-        if (xPared-pared.getHitBox()[0]/2>bro.getPosition().getFirst()+bro.getHitBox()[0]/3) {
-            bro.getPosition().setFirst(xPared - pared.getHitBox()[0]/2 - bro.getHitBox()[0]/2 - bro.getVelocidad().getFirst());
-            bro.setDireccion('l');
+        
+        // Dimensiones (mitades para cálculos desde el centro)
+        int anchoBroMitad = bro.getHitBox()[0] / 2;
+        int altoBroMitad = bro.getHitBox()[1] / 2;
+        int anchoParedMitad = pared.getHitBox()[0] / 2;
+        int altoParedMitad = pared.getHitBox()[1] / 2;
 
-        } else if (xPared+pared.getHitBox()[0]/2<bro.getPosition().getFirst()-bro.getHitBox()[0]/3) {
-            bro.getPosition().setFirst(xPared + pared.getHitBox()[0]/2 + bro.getHitBox()[0]/2 + bro.getVelocidad().getFirst());
-            bro.setDireccion('r');
-
-        } else if (yPared-pared.getHitBox()[1]/2>bro.getPosition().getSecond()+bro.getHitBox()[1]/3){
-            bro.getPosition().setSecond(yPared - pared.getHitBox()[1]/2 - bro.getHitBox()[1]/2);
+        if (xBro <= xPared - anchoParedMitad ){ //Esta a izquierda de la pared
+            if (yBro <= yPared + altoParedMitad){
+                bro.getPosition().setFirst(xPared - anchoParedMitad - anchoBroMitad - bro.getVelocidad().getFirst());
+                bro.setDireccion('l');
+            }
+        } else if (xPared + anchoParedMitad <= xBro){ //Esta a derecha de la pared
+            if (yBro <= yPared + altoParedMitad){
+                bro.getPosition().setFirst(xPared + anchoParedMitad + anchoBroMitad + bro.getVelocidad().getFirst());
+                bro.setDireccion('r');
+            }
+        } else if (yBro + altoBroMitad <= yPared){ //Esta por debajo de la pared
+            bro.getPosition().setSecond(yPared-altoParedMitad-altoBroMitad);
             bro.getVelocidad().setSecond(0);
-
-        } else if (yPared+pared.getHitBox()[1]/2<bro.getPosition().getSecond()-bro.getHitBox()[1]/3){
-            bro.getPosition().setSecond(yPared + pared.getHitBox()[1]/2 + bro.getHitBox()[1]/2);
+        } else if (yBro - altoBroMitad >= yPared ){ //Esta por arriba
+            bro.getPosition().setSecond(yPared+altoParedMitad+altoBroMitad);
             bro.getVelocidad().setSecond(0);
             bro.setTocandoPiso(true);
         }
