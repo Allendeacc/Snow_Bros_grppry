@@ -138,12 +138,12 @@ public class Bro extends Entidad implements MovibleColisionante {
     
     @Override
     public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo){
-        estadoActual.visitBro(this);
+        enemigo.visitBro(this);
     }
     
     @Override
     public void visitEnemigoCongelable(EnemigoCongelable enemigo){
-        estadoActual.visitBro(this);
+        enemigo.visitBro(this);
     }
     
     @Override
