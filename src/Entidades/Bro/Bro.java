@@ -31,6 +31,8 @@ public class Bro extends Entidad implements MovibleColisionante {
     private static final int VELOCIDAD_BASE_Y = 0;
 
     private boolean tocandoEscalera;
+    private boolean colisionandoEnemigo;
+    private boolean listoParaPatear;
     private int framesDeInvunerabilidadRestantes;
     protected int danio;
     protected Pair<Integer,Integer> velocidadActual;
@@ -51,6 +53,8 @@ public class Bro extends Entidad implements MovibleColisionante {
         checkpoint = xyposition.clonePair();
         estadoActual = new EstadoBroApareciendo(this);
         tocandoEscalera = false;
+        colisionandoEnemigo = false;
+        listoParaPatear = false;
     }
 
     public void setJugadorActual(Jugador jugadorActual){
@@ -99,6 +103,27 @@ public class Bro extends Entidad implements MovibleColisionante {
             tocandoPiso = false;
             estadoActual = new EstadoBroSaltando(this);
         }
+    }
+
+    public void patear(){
+        estadoActual = new EstadoBroPateando(this);
+        observer.actualizar();
+    }
+
+    public void setListoParaPatear(boolean condicion){
+        listoParaPatear = condicion;
+    }
+
+    public boolean estaListoParaPatear(){
+        return listoParaPatear;
+    }
+
+    public void setColisionandoEnemigo(boolean condicion){
+        colisionandoEnemigo = condicion;
+    }
+
+    public boolean getColisionandoEnemigo(){
+        return colisionandoEnemigo;
     }
 
     public void invocar(){

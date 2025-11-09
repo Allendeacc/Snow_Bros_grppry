@@ -19,6 +19,7 @@ import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
 import States.EstadoEntidad;
 import States.EstadoBolaDeNieve.EstadoBolaDeNieveMuriendo;
+import States.EstadoBro.EstadoBroEmpujando;
 import Visitor.EstadoMovibleColisionante;
 
 public abstract class EstadoRanaDeFuego implements EstadoEntidad, EstadoMovibleColisionante{
@@ -63,10 +64,21 @@ public abstract class EstadoRanaDeFuego implements EstadoEntidad, EstadoMovibleC
         // Si el enemigo visita al bro, es porque esta congelado
         if(ranaDeFuego.getNivelDeCongelamiento()>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && ranaDeFuego.getPuedeGolpear() && yBro >= ranaDeFuego.getPosition().getSecond() && ranaDeFuego.getVelocidad().getFirst()==0){
             ranaDeFuego.setDireccion(bro.getDireccion());
-            ranaDeFuego.setVelocidad(ConstantesJuego.VELOCIDAD_BOLA_NIEVE_X, 0);
+            if(bro.estaListoParaPatear()){
+                ranaDeFuego.setVelocidad(ConstantesJuego.VELOCIDAD_BOLA_NIEVE_X, 0);
+            }
+            else {
+                if(bro.getDireccion() == 'l'){ranaDeFuego.getPosition().setFirst(bro.getPosition().getFirst() - bro.getHitBox()[0]);}
+                else{ranaDeFuego.getPosition().setFirst(bro.getPosition().getFirst() + bro.getHitBox()[0]);}
+                bro.setEstado(new EstadoBroEmpujando(bro));
+                bro.setColisionandoEnemigo(true);
+            }
         }
         else if(ranaDeFuego.getNivelDeCongelamiento()<=0 && ranaDeFuego.getPuedeGolpear()){
             bro.restarVida();
+        }
+        else if(ranaDeFuego.getNivelDeCongelamiento()>0 && ranaDeFuego.getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && ranaDeFuego.getPuedeGolpear() && yBro >= ranaDeFuego.getPosition().getSecond() && ranaDeFuego.getVelocidad().getFirst()==0){
+            bro.setColisionandoEnemigo(false);
         }
     }
 

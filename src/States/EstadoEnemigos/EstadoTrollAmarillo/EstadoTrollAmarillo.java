@@ -19,6 +19,7 @@ import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
 import States.EstadoEntidad;
 import States.EstadoBolaDeNieve.EstadoBolaDeNieveMuriendo;
+import States.EstadoBro.EstadoBroEmpujando;
 import Visitor.EstadoMovibleColisionante;
 
 public abstract class EstadoTrollAmarillo implements EstadoEntidad, EstadoMovibleColisionante{
@@ -62,10 +63,21 @@ public abstract class EstadoTrollAmarillo implements EstadoEntidad, EstadoMovibl
         // Si el enemigo visita al bro, es porque esta congelado
         if(trollAmarillo.getNivelDeCongelamiento()>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && trollAmarillo.getPuedeGolpear() && yBro >= trollAmarillo.getPosition().getSecond() && trollAmarillo.getVelocidad().getFirst()==0){
             trollAmarillo.setDireccion(bro.getDireccion());
-            trollAmarillo.setVelocidad(ConstantesJuego.VELOCIDAD_BOLA_NIEVE_X, 0);
+            if(bro.estaListoParaPatear()){
+                trollAmarillo.setVelocidad(ConstantesJuego.VELOCIDAD_BOLA_NIEVE_X, 0);
+            }
+            else {
+                if(bro.getDireccion() == 'l'){trollAmarillo.getPosition().setFirst(bro.getPosition().getFirst() - bro.getHitBox()[0]);}
+                else{trollAmarillo.getPosition().setFirst(bro.getPosition().getFirst() + bro.getHitBox()[0]);}
+                bro.setEstado(new EstadoBroEmpujando(bro));
+                bro.setColisionandoEnemigo(true);
+            }
         }
         else if(trollAmarillo.getNivelDeCongelamiento()<=0 && trollAmarillo.getPuedeGolpear()){
             bro.restarVida();
+        }
+        else if(trollAmarillo.getNivelDeCongelamiento()>0 && trollAmarillo.getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && trollAmarillo.getPuedeGolpear() && yBro >= trollAmarillo.getPosition().getSecond() && trollAmarillo.getVelocidad().getFirst()==0){
+            bro.setColisionandoEnemigo(false);
         }
     }
 

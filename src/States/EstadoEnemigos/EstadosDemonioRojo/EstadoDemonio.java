@@ -19,6 +19,7 @@ import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
 import States.EstadoEntidad;
 import States.EstadoBolaDeNieve.EstadoBolaDeNieveMuriendo;
+import States.EstadoBro.EstadoBroEmpujando;
 import Visitor.EstadoMovibleColisionante;
 
 public abstract class EstadoDemonio implements EstadoEntidad, EstadoMovibleColisionante{
@@ -63,10 +64,21 @@ public abstract class EstadoDemonio implements EstadoEntidad, EstadoMovibleColis
         // Si el enemigo visita al bro, es porque esta congelado
         if(demonio.getNivelDeCongelamiento()>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && demonio.getPuedeGolpear() && yBro >= demonio.getPosition().getSecond() && demonio.getVelocidad().getFirst()==0){
             demonio.setDireccion(bro.getDireccion());
-            demonio.setVelocidad(ConstantesJuego.VELOCIDAD_BOLA_NIEVE_X, 0);
+            if(bro.estaListoParaPatear()){
+                demonio.setVelocidad(ConstantesJuego.VELOCIDAD_BOLA_NIEVE_X, 0);
+            }
+            else {
+                if(bro.getDireccion() == 'l'){demonio.getPosition().setFirst(bro.getPosition().getFirst() - bro.getHitBox()[0]);}
+                else{demonio.getPosition().setFirst(bro.getPosition().getFirst() + bro.getHitBox()[0]);}
+                bro.setEstado(new EstadoBroEmpujando(bro));
+                bro.setColisionandoEnemigo(true);
+            }
         }
         else if(demonio.getNivelDeCongelamiento()<=0 && demonio.getPuedeGolpear()){
             bro.restarVida();
+        }
+        else if(demonio.getNivelDeCongelamiento()>0 && demonio.getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && demonio.getPuedeGolpear() && yBro >= demonio.getPosition().getSecond() && demonio.getVelocidad().getFirst()==0){
+            bro.setColisionandoEnemigo(false);
         }
     }
 

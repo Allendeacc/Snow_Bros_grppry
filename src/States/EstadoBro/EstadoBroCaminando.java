@@ -46,6 +46,10 @@ public class EstadoBroCaminando extends EstadoBro{
         if(bro.getVelocidad().getFirst() == 1){
             bro.resetarVelocidad();
         }
+
+        if(bro.getColisionandoEnemigo()){
+            bro.setEstado(new EstadoBroEmpujando(bro));
+        }
     }
 
     public void onEnter() {

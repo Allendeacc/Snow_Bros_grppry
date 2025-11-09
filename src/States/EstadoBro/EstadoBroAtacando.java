@@ -10,7 +10,7 @@ public class EstadoBroAtacando extends EstadoBro {
     private boolean primero;
     private int contadorAcciones;
 
-    private static final int DURACION_ANIMACION_EN_SEGUNDOS = 1*ConstantesVista.FPS/3;
+    private static final int DURACION_ANIMACION_EN_SEGUNDOS = 1*ConstantesVista.FPS/6;
 
     public EstadoBroAtacando(Bro bro) {
         super(bro);
