@@ -21,27 +21,31 @@ public class EstadoBroApareciendo extends EstadoBro{
     }
 
     public void accionar() {
-        bro.getSkin().setTexturas("spawning_"+(bro.getDireccion()=='r'? "right" : "left")+".gif");
 
         contadorDeFramesTranscurridos++;
+
+        onEnter();
+
+        onExit();
+
+    }
+
+    public void onEnter() {
+        bro.getSkin().setTexturas("spawning_"+(bro.getDireccion()=='r'? "right" : "left")+".gif");
+
         if(contadorDeFramesTranscurridos==1){
             bro.getNivel().cargarSonido("apareciendo", "src/Assets/audio/audioEstadosBro/broApareciendo.wav");
             bro.getNivel().reproducirSonido("apareciendo", false);
             
         }
-
-        if (contadorDeFramesTranscurridos==duracionEnFramesDeLaAnimacion){
-            bro.setEstado(new EstadoBroEstatico(bro));
-            bro.getVelocidad().setSecond(0);
-        }
-        bro.getObserver().actualizar();
-    }
-
-    public void onEnter() {
         
     }
 
     public void onExit() {
+        if (contadorDeFramesTranscurridos==duracionEnFramesDeLaAnimacion){
+            bro.setEstado(new EstadoBroEstatico(bro));
+            bro.getVelocidad().setSecond(0);
+        }
         
     }
 

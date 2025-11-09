@@ -25,7 +25,7 @@ public class EstadoBroEstatico extends EstadoBro{
         if (bro.getTeclasPresionadas().contains(ConstantesTeclado.DERECHA)) {
             bro.moverADerecha();
         }
-        if (bro.getTeclasUnicas().contains(ConstantesTeclado.ATAQUE)) bro.invocar();
+        if (bro.getTeclasUnicas().contains(ConstantesTeclado.ATAQUE)) bro.setEstado(new EstadoBroAtacando(bro));
         if (bro.getTeclasUnicas().contains(ConstantesTeclado.ARRIBA)) bro.saltar();
 
         if (bro.getFramesDeInvulnerabilidadRestantes()==ConstantesJuego.SEGUNDOS_DE_INVULNERABILIDAD_BRO){

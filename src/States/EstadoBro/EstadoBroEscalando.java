@@ -20,7 +20,7 @@ public class EstadoBroEscalando extends EstadoBro{
         if (bro.getTeclasPresionadas().contains(ConstantesTeclado.DERECHA)) bro.moverADerecha();
         if (bro.getTeclasPresionadas().contains(ConstantesTeclado.ARRIBA)) subirEscalera();
         else if (bro.getTeclasPresionadas().contains(ConstantesTeclado.ABAJO)) bajarEscalera();
-        if (bro.getTeclasUnicas().contains(ConstantesTeclado.ATAQUE)) bro.invocar();
+        if (bro.getTeclasUnicas().contains(ConstantesTeclado.ATAQUE)) bro.setEstado(new EstadoBroAtacando(bro));
 
         bro.aplicarGravedad();
         //lo muevo despues de plantear la "intencion" de moverse

@@ -33,7 +33,7 @@ public class EstadoBroSaltando extends EstadoBro{
             bro.moverADerecha();
         }
         if (bro.getTeclasUnicas().contains(ConstantesTeclado.ATAQUE)) {
-            bro.invocar();
+            bro.setEstado(new EstadoBroAtacando(bro));
         }
 
         if(primero){

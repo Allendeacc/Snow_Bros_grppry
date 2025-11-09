@@ -57,6 +57,47 @@ public class Bro extends Entidad implements MovibleColisionante {
         listoParaPatear = false;
     }
 
+    public void accionar(){ 
+        tocandoPiso=false;
+        aplicarGravedad();
+        if (getInvulnerable()) disminuirFramesDeInvulnerabilidadRestantes();
+        estadoActual.accionar();
+        observer.actualizar();
+        teclasUnicas.clear();
+        
+    }
+
+    public void moverAIzquierda(){//mover
+        xyposition.setFirst(xyposition.getFirst() - velocidadActual.getFirst());
+
+        if(tocandoPiso){
+            setEstado(new EstadoBroCaminando(this));
+        }
+        direccion = ConstantesTeclado.IZQUIERDA;
+    }
+
+    public void moverADerecha(){//mover
+        xyposition.setFirst(xyposition.getFirst() + velocidadActual.getFirst());
+
+        if(tocandoPiso){
+            setEstado(new EstadoBroCaminando(this));
+        }
+        direccion = ConstantesTeclado.DERECHA;
+    }
+
+    public void saltar(){//mover
+        if(tocandoPiso){
+            velocidadActual.setSecond(ConstantesJuego.ALTURA_SALTO);
+            tocandoPiso = false;
+            estadoActual = new EstadoBroSaltando(this);
+        }
+    }
+
+    public void patear(){//mover
+        estadoActual = new EstadoBroPateando(this);
+        observer.actualizar();
+    }
+    
     public void setJugadorActual(Jugador jugadorActual){
         jugador = jugadorActual;
     }
@@ -73,43 +114,6 @@ public class Bro extends Entidad implements MovibleColisionante {
         
     }
 
-    public void accionar(){ 
-        if (getInvulnerable()) disminuirFramesDeInvulnerabilidadRestantes();
-        estadoActual.accionar();
-        tocandoPiso=false;
-    }
-
-    public void moverAIzquierda(){
-        xyposition.setFirst(xyposition.getFirst() - velocidadActual.getFirst());
-
-        if(tocandoPiso){
-            setEstado(new EstadoBroCaminando(this));
-        }
-        direccion = ConstantesTeclado.IZQUIERDA;
-    }
-
-    public void moverADerecha(){
-        xyposition.setFirst(xyposition.getFirst() + velocidadActual.getFirst());
-
-        if(tocandoPiso){
-            setEstado(new EstadoBroCaminando(this));
-        }
-        direccion = ConstantesTeclado.DERECHA;
-    }
-
-    public void saltar(){
-        if(tocandoPiso){
-            velocidadActual.setSecond(ConstantesJuego.ALTURA_SALTO);
-            tocandoPiso = false;
-            estadoActual = new EstadoBroSaltando(this);
-        }
-    }
-
-    public void patear(){
-        estadoActual = new EstadoBroPateando(this);
-        observer.actualizar();
-    }
-
     public void setListoParaPatear(boolean condicion){
         listoParaPatear = condicion;
     }
@@ -124,19 +128,6 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     public boolean getColisionandoEnemigo(){
         return colisionandoEnemigo;
-    }
-
-    public void invocar(){
-        setEstado(new EstadoBroAtacando(this));
-        observer.actualizar();
-        switch (direccion){
-            case 'r' -> {
-                nivel.getCreadorDeEntidad().createEntity('s', xyposition.getFirst()-hitbox[0]/2,xyposition.getSecond()+ConstantesVista.TAMANIO_TILES/2,direccion);
-            }
-            case 'l' -> {
-                nivel.getCreadorDeEntidad().createEntity('s', xyposition.getFirst()-hitbox[0]/2,xyposition.getSecond()+ConstantesVista.TAMANIO_TILES/2,direccion);
-            }
-        }
     }
 
     public Pair<Integer,Integer> getVelocidad(){
@@ -284,15 +275,25 @@ public class Bro extends Entidad implements MovibleColisionante {
         teclasUnicas.remove(c);
     }
 
-    public Set<Character> getTeclasPresionadas(){return teclasPresionadas;}
+    public Set<Character> getTeclasPresionadas(){
+        return teclasPresionadas;
+    }
 
-    public Set<Character> getTeclasUnicas(){return teclasUnicas;}
+    public Set<Character> getTeclasUnicas(){
+        return teclasUnicas;
+    }
 
-    public boolean getTocandoPiso(){return tocandoPiso;}
+    public boolean getTocandoPiso(){
+        return tocandoPiso;
+    }
 
-    public boolean getInvulnerable() {return framesDeInvunerabilidadRestantes != 0; }
+    public boolean getInvulnerable() {
+        return framesDeInvunerabilidadRestantes != 0; 
+    }
 
-    public Pair<Integer,Integer> getCheckpoint(){return checkpoint;}
+    public Pair<Integer,Integer> getCheckpoint(){
+        return checkpoint;
+    }
 
     public boolean getTocandoEscalera() {
         return tocandoEscalera;
