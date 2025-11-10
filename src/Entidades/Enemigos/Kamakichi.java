@@ -14,9 +14,7 @@ import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
 import Entidades.Skin;
 import Grafica.ConstantesVista;
-import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
-import States.EstadoBolaDeNieve.EstadoBolaDeNieveMuriendo;
 import States.EstadoEnemigos.EstadoKamakichi.*;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
@@ -117,9 +115,9 @@ public class Kamakichi extends Jefe {
     public void resetarVelocidad() {}
 
     public void elegirDireccion(){
-        int numeroAleatorio = RandomGenerator.getDefault().nextInt(2); 
+        int numeroAleatorio = RandomGenerator.getDefault().nextInt(3); 
         switch(numeroAleatorio) {
-            case 0: {aplicoMovimientoEnY = 'u'; break;}
+            case 0,3: {aplicoMovimientoEnY = 'u'; break;}
             case 1: {aplicoMovimientoEnY = 'd'; break;}
         }
     }

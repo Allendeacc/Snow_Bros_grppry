@@ -10,7 +10,6 @@ import Entidades.Obstaculos.*;
 import Entidades.Plataformas.*;
 import Entidades.PowerUps.PowerUp;
 import Grafica.ConstantesVista;
-import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
 import States.EstadoProyectil.EstadoBomba.*;
 import Visitor.MovibleColisionante;
@@ -18,11 +17,15 @@ import Visitor.MovibleColisionante;
 public class Bomba extends Proyectil{
     protected EstadoBomba estadoActual;
     protected int actualizacionesDelMovimiento;
+    protected int alturaMaxima;
+    protected boolean subiendo;
 
     public Bomba(int x, int y, Skin skin, Nivel nivel,char direccion){
         super(x,y,skin,nivel,direccion);
-        setVelocidad(8, 1);
+        setVelocidad(2, 3);
 
+        alturaMaxima = y + ConstantesVista.TAMANIO_TILES*2;
+        subiendo = true;
         estadoActual = new EstadoBombaDesplazandose(this);
     }
 
@@ -35,34 +38,27 @@ public class Bomba extends Proyectil{
         nivel.chequearColisiones(this);
         int nuevaX = 0;
         int nuevaY;
-        if (direccion == 'u'){
-            nuevaY= xyposition.getSecond() + velocidadActual.getSecond();
+        if (xyposition.getSecond()>=alturaMaxima){
+            subiendo = false;
+            velocidadActual.setSecond(1);
+            velocidadActual.setFirst(4);
         }
-        else {
-            nuevaY=xyposition.getSecond() - velocidadActual.getSecond();
+        if (subiendo){
+            nuevaY = xyposition.getSecond() + velocidadActual.getSecond();
+        } else {
+            nuevaY = xyposition.getSecond() - velocidadActual.getSecond();
         }
-        int numeroRandom = RandomGenerator.getDefault().nextInt(2); 
-        switch(numeroRandom) {
-            case 0 ->  {nuevaX = xyposition.getFirst() + velocidadActual.getFirst(); }
-            case 1 ->  {nuevaX = xyposition.getFirst() - velocidadActual.getFirst(); }
-        }
-        
+        nuevaX = xyposition.getFirst() + (direccion=='r'?velocidadActual.getFirst():-velocidadActual.getFirst()); 
+                
         xyposition.setFirst(nuevaX);
         xyposition.setSecond(nuevaY);
+
         observer.actualizar();
 
         aplicarGravedad();
     }
 
     public void aplicarGravedad() {
-        actualizacionesDelMovimiento++;
-        if(actualizacionesDelMovimiento>2*ConstantesVista.FPS && actualizacionesDelMovimiento % 2 == 0){
-            velocidadActual.setSecond(velocidadActual.getSecond()-ConstantesJuego.GRAVEDAD);
-            xyposition.setSecond(xyposition.getSecond()+velocidadActual.getSecond());
-        }
-        if (actualizacionesDelMovimiento % 20 == 0 && velocidadActual.getFirst() > 0){
-            velocidadActual.setFirst(velocidadActual.getFirst() - 1);
-        }
         nivel.chequearColisiones(this); 
         observer.actualizar();
     }
