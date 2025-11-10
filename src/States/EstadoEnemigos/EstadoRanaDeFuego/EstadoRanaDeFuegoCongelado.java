@@ -1,6 +1,7 @@
 package States.EstadoEnemigos.EstadoRanaDeFuego;
 
 import Entidades.Enemigos.RanaDeFuego;
+import Entidades.Obstaculos.Pared;
 import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
 
@@ -43,6 +44,65 @@ public class EstadoRanaDeFuegoCongelado extends EstadoRanaDeFuego{
         }
 
         direccionPrevia = ranaDeFuego.getDireccion();
+    }
+
+    public void visitPared(Pared pared){
+        if(ranaDeFuego.getVelocidad().getFirst() >= ConstantesJuego.VELOCIDAD_BOLA_NIEVE_X){
+            // Posiciones centrales
+            int xranaDeFuego = ranaDeFuego.getPosition().getFirst();
+            int yranaDeFuego = ranaDeFuego.getPosition().getSecond();
+            int xPared = pared.getPosition().getFirst();
+            int yPared = pared.getPosition().getSecond();
+            
+            // Dimensiones (mitades para cálculos desde el centro)
+            int anchoranaDeFuegoMitad = ranaDeFuego.getHitBox()[0] / 2;
+            int altoranaDeFuegoMitad = ranaDeFuego.getHitBox()[1] / 2;
+            int anchoParedMitad = pared.getHitBox()[0] / 2;
+            int altoParedMitad = pared.getHitBox()[1] / 2;
+
+            if (xranaDeFuego <= xPared - anchoParedMitad ){ //Esta a izquierda de la pared
+                ranaDeFuego.getPosition().setFirst(xPared - anchoParedMitad - anchoranaDeFuegoMitad - ranaDeFuego.getVelocidad().getFirst());
+                ranaDeFuego.setDireccion('l');
+            } else if (xPared + anchoParedMitad <= xranaDeFuego){ //Esta a derecha de la pared
+                ranaDeFuego.getPosition().setFirst(xPared + anchoParedMitad + anchoranaDeFuegoMitad + ranaDeFuego.getVelocidad().getFirst());
+                ranaDeFuego.setDireccion('r');
+            } else if (yranaDeFuego + altoranaDeFuegoMitad <= yPared){ //Esta por debajo de la pared
+                ranaDeFuego.getPosition().setSecond(yPared-altoParedMitad-altoranaDeFuegoMitad);
+                ranaDeFuego.getVelocidad().setSecond(0);
+            } else if (yranaDeFuego - altoranaDeFuegoMitad >= yPared ){ //Esta por arriba
+                ranaDeFuego.getPosition().setSecond(yPared+altoParedMitad+altoranaDeFuegoMitad);
+                ranaDeFuego.getVelocidad().setSecond(0);
+                ranaDeFuego.setTocandoPiso(true);
+            }
+            if(ranaDeFuego.getNivelDeCongelamiento() == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && (ranaDeFuego.getPosition().getSecond()<=ConstantesVista.TAMANIO_TILES*3)){
+                ranaDeFuego.setEstado(new EstadoRanaDeFuegoMuriendo(ranaDeFuego));
+            }
+        }
+        else if (ranaDeFuego.getVelocidad().getFirst() == 0){
+            int xranaDeFuego = ranaDeFuego.getPosition().getFirst();
+            int xPared = pared.getPosition().getFirst();
+
+            int anchoranaDeFuegoMitad = ranaDeFuego.getHitBox()[0] / 2;
+            int anchoParedMitad = pared.getHitBox()[0] / 2;
+
+            if (xranaDeFuego + anchoranaDeFuegoMitad > xPared - anchoParedMitad ||
+                xranaDeFuego - anchoranaDeFuegoMitad < xPared + anchoParedMitad) {
+
+                if (xranaDeFuego < xPared) {
+                    ranaDeFuego.getPosition().setFirst(xPared - anchoParedMitad - anchoranaDeFuegoMitad);
+                } else {
+                    ranaDeFuego.getPosition().setFirst(xPared + anchoParedMitad + anchoranaDeFuegoMitad);
+                }
+
+                ranaDeFuego.setVelocidad(0, 0);
+                ranaDeFuego.setTocandoPiso(true);
+                ranaDeFuego.getObserver().actualizar();
+
+                ranaDeFuego.setEstadoInterrumpido(false);
+
+                ranaDeFuego.setEstado(new EstadoRanaDeFuegoCongelado(ranaDeFuego));
+            }
+        }
     }
     
     public void actualizarEstado() {

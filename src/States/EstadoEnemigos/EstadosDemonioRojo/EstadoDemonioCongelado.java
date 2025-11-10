@@ -1,6 +1,7 @@
 package States.EstadoEnemigos.EstadosDemonioRojo;
 
 import Entidades.Enemigos.DemonioRojo;
+import Entidades.Obstaculos.Pared;
 import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
 
@@ -34,15 +35,73 @@ public class EstadoDemonioCongelado extends EstadoDemonio{
             demonio.resetarVelocidad();
             actualizarEstado();
         }
-        else if (demonio.getVelocidad().getFirst() == ConstantesJuego.VELOCIDAD_BOLA_NIEVE_X){
+        else if(demonio.getVelocidad().getFirst() == ConstantesJuego.VELOCIDAD_BOLA_NIEVE_X) {
             // Aplico logica de movimiento si es que tiene velocidad seteada
             switch(demonio.getDireccion()){
                 case 'l' -> {demonio.getPosition().setFirst(demonio.getPosition().getFirst() - demonio.getVelocidad().getFirst());}
                 case 'r' -> {demonio.getPosition().setFirst(demonio.getPosition().getFirst() + demonio.getVelocidad().getFirst());}
             }
         }
-
         direccionPrevia = demonio.getDireccion();
+    }
+
+    public void visitPared(Pared pared){
+        if(demonio.getVelocidad().getFirst() >= ConstantesJuego.VELOCIDAD_BOLA_NIEVE_X){
+            // Posiciones centrales
+            int xdemonio = demonio.getPosition().getFirst();
+            int ydemonio = demonio.getPosition().getSecond();
+            int xPared = pared.getPosition().getFirst();
+            int yPared = pared.getPosition().getSecond();
+            
+            // Dimensiones (mitades para cálculos desde el centro)
+            int anchodemonioMitad = demonio.getHitBox()[0] / 2;
+            int altodemonioMitad = demonio.getHitBox()[1] / 2;
+            int anchoParedMitad = pared.getHitBox()[0] / 2;
+            int altoParedMitad = pared.getHitBox()[1] / 2;
+
+            if (xdemonio <= xPared - anchoParedMitad ){ //Esta a izquierda de la pared
+                demonio.getPosition().setFirst(xPared - anchoParedMitad - anchodemonioMitad - demonio.getVelocidad().getFirst());
+                demonio.setDireccion('l');
+            } else if (xPared + anchoParedMitad <= xdemonio){ //Esta a derecha de la pared
+                demonio.getPosition().setFirst(xPared + anchoParedMitad + anchodemonioMitad + demonio.getVelocidad().getFirst());
+                demonio.setDireccion('r');
+            } else if (ydemonio + altodemonioMitad <= yPared){ //Esta por debajo de la pared
+                demonio.getPosition().setSecond(yPared-altoParedMitad-altodemonioMitad);
+                demonio.getVelocidad().setSecond(0);
+            } else if (ydemonio - altodemonioMitad >= yPared ){ //Esta por arriba
+                demonio.getPosition().setSecond(yPared+altoParedMitad+altodemonioMitad);
+                demonio.getVelocidad().setSecond(0);
+                demonio.setTocandoPiso(true);
+            }
+            if(demonio.getNivelDeCongelamiento() == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && (demonio.getPosition().getSecond()<=ConstantesVista.TAMANIO_TILES*3)){
+                demonio.setEstado(new EstadoDemonioMuriendo(demonio));
+            }
+        }
+        else if (demonio.getVelocidad().getFirst() == 0){
+            int xDemonio = demonio.getPosition().getFirst();
+            int xPared = pared.getPosition().getFirst();
+
+            int anchoDemonioMitad = demonio.getHitBox()[0] / 2;
+            int anchoParedMitad = pared.getHitBox()[0] / 2;
+
+            if (xDemonio + anchoDemonioMitad > xPared - anchoParedMitad ||
+                xDemonio - anchoDemonioMitad < xPared + anchoParedMitad) {
+
+                if (xDemonio < xPared) {
+                    demonio.getPosition().setFirst(xPared - anchoParedMitad - anchoDemonioMitad);
+                } else {
+                    demonio.getPosition().setFirst(xPared + anchoParedMitad + anchoDemonioMitad);
+                }
+
+                demonio.setVelocidad(0, 0);
+                demonio.setTocandoPiso(true);
+                demonio.getObserver().actualizar();
+
+                demonio.setEstadoInterrumpido(false);
+
+                demonio.setEstado(new EstadoDemonioCongelado(demonio));
+            }
+        }
     }
     
     public void actualizarEstado() {
