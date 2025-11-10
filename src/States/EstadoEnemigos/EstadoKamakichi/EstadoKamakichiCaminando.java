@@ -12,7 +12,7 @@ public class EstadoKamakichiCaminando extends EstadoKamakichi{
     }
     
     public void accionar() {
-        kamakichi.getSkin().setTexturas("static.png");
+        kamakichi.getSkin().setTexturas("static.gif");
         contadorAcciones++;
         if(contadorAcciones==1){
             kamakichi.elegirDireccion();

@@ -13,7 +13,7 @@ public class EstadoKamakichiApareciendo extends EstadoKamakichi{
     }
 
     public void accionar() {
-        kamakichi.getSkin().setTexturas("spawning.png");
+        kamakichi.getSkin().setTexturas("spawning.gif");
         
         contadorAcciones++;
         if(contadorAcciones==1){

@@ -14,7 +14,7 @@ public class EstadoKamakichiEstatico extends EstadoKamakichi{
     }
 
     public void accionar() {
-        kamakichi.getSkin().setTexturas("static.png");
+        kamakichi.getSkin().setTexturas("static.gif");
         contadorAcciones++;
         if (contadorAcciones>=INTERVALO_CAMBIO_ESTADO || kamakichi.getEstadoInterrumpido()){
             actualizarEstado();
