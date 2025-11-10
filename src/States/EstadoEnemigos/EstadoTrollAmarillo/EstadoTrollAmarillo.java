@@ -17,9 +17,9 @@ import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
 import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
-import States.EstadoEntidad;
 import States.EstadoBolaDeNieve.EstadoBolaDeNieveMuriendo;
 import States.EstadoBro.EstadoBroEmpujando;
+import States.EstadoEntidad;
 import Visitor.EstadoMovibleColisionante;
 
 public abstract class EstadoTrollAmarillo implements EstadoEntidad, EstadoMovibleColisionante{
@@ -219,9 +219,6 @@ public abstract class EstadoTrollAmarillo implements EstadoEntidad, EstadoMovibl
             trollAmarillo.getPosition().setSecond(yPared+altoParedMitad+altotrollAmarilloMitad);
             trollAmarillo.getVelocidad().setSecond(0);
             trollAmarillo.setTocandoPiso(true);
-        }
-        if(trollAmarillo.getNivelDeCongelamiento() == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && (trollAmarillo.getPosition().getSecond()<=ConstantesVista.TAMANIO_TILES*3)){
-            trollAmarillo.setEstado(new EstadoTrollAmarilloMuriendo(trollAmarillo));
         }
     }
 

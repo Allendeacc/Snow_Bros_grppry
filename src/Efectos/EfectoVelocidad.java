@@ -13,11 +13,13 @@ public class EfectoVelocidad extends Efecto{
         tiempoDeDuracionEnIntervalosDeActualizacion = ConstantesVista.FPS * ConstantesJuego.TIEMPO_ESTANDAR_POCION;
         ID = '1';
     }
-
+    
+    @Override
     public void eliminarEfecto() {
         sujetoAfectado.resetarVelocidad();
     }
-
+    
+    @Override
     public void aplicarEfecto() {
         sujetoAfectado.alterarVelocidad(4,0);
     }

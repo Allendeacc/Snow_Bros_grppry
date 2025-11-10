@@ -52,11 +52,13 @@ public abstract class EstadoMoghera implements EstadoEntidad, EstadoMovibleColis
 
     @Override
     public void visitEnemigoCongelable(EnemigoCongelable enemigo){
-        if(moghera.getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
-            moghera.setNivelDeCongelamiento(moghera.getNivelDeCongelamiento() + 5);
-        }
-        else{
-            moghera.setEstado(new EstadoMogheraMuriendo(moghera));
+        if (enemigo.getNivelDeCongelamiento() == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+            if(moghera.getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+                moghera.setNivelDeCongelamiento(moghera.getNivelDeCongelamiento() + 5);
+            }
+            else{
+                moghera.setEstado(new EstadoMogheraMuriendo(moghera));
+            }
         }
     }
 

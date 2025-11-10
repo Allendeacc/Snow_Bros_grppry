@@ -13,7 +13,7 @@ public class EstadoDemonioMuriendo extends EstadoDemonio{
     public void accionar() {
         contadorAcciones++;
 
-        demonio.getSkin().setTexturas("demonio_dying.png");
+        demonio.getSkin().setTexturas("dying.gif");
         if (contadorAcciones>=ConstantesVista.FPS){
             demonio.eliminarse();
             demonio.getNivel().agregarPuntaje(300);

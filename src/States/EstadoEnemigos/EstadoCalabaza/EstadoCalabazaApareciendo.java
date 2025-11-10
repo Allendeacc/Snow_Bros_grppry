@@ -17,7 +17,7 @@ public class EstadoCalabazaApareciendo extends EstadoCalabaza{
         
         contadorAcciones++;
         if(contadorAcciones==1){
-            calabaza.getNivel().cargarSonido("calaabzaApareciendo", "src/Assets/audio/audioEstadosCalabaza/calabazaApareciendo.wav");
+            calabaza.getNivel().cargarSonido("calabazaApareciendo", "src/Assets/audio/audioEstadosCalabaza/calabazaApareciendo.wav");
             calabaza.getNivel().reproducirSonido("calabazaApareciendo", false);
         }
         if(contadorAcciones >= INTERVALO_CAMBIO_ESTADO){

@@ -13,11 +13,13 @@ public class EfectoMasDanio extends Efecto {
         tiempoDeDuracionEnIntervalosDeActualizacion = ConstantesVista.FPS * ConstantesJuego.TIEMPO_ESTANDAR_POCION;
         ID = '2';
     }
-
+    
+    @Override
     public void eliminarEfecto() {
         sujetoAfectado.resetearDanio();
     }
-
+    
+    @Override
     public void aplicarEfecto() {
         sujetoAfectado.alterarDanio(3);
     }

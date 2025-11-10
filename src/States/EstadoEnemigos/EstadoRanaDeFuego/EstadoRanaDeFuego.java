@@ -17,9 +17,9 @@ import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
 import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
-import States.EstadoEntidad;
 import States.EstadoBolaDeNieve.EstadoBolaDeNieveMuriendo;
 import States.EstadoBro.EstadoBroEmpujando;
+import States.EstadoEntidad;
 import Visitor.EstadoMovibleColisionante;
 
 public abstract class EstadoRanaDeFuego implements EstadoEntidad, EstadoMovibleColisionante{
@@ -190,6 +190,9 @@ public abstract class EstadoRanaDeFuego implements EstadoEntidad, EstadoMovibleC
             ranaDeFuego.getVelocidad().setSecond(0);
             ranaDeFuego.setTocandoPiso(true);
         }
+
+        ranaDeFuego.getNivel().cargarSonido("enemigochocando", "src/Assets/audio/audioEfectos/enemigochocando.wav");
+        ranaDeFuego.getNivel().reproducirSonido("enemigochocando", false);
     }
 
     @Override
@@ -219,10 +222,6 @@ public abstract class EstadoRanaDeFuego implements EstadoEntidad, EstadoMovibleC
             ranaDeFuego.getPosition().setSecond(yPared+altoParedMitad+altoranaDeFuegoMitad);
             ranaDeFuego.getVelocidad().setSecond(0);
             ranaDeFuego.setTocandoPiso(true);
-        }
-
-        if(ranaDeFuego.getNivelDeCongelamiento() == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && (ranaDeFuego.getPosition().getSecond()<=ConstantesVista.TAMANIO_TILES*3)){
-            ranaDeFuego.setEstado(new EstadoRanaDeFuegoMuriendo(ranaDeFuego));
         }
     }
 

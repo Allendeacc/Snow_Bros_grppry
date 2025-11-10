@@ -17,9 +17,9 @@ import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
 import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
-import States.EstadoEntidad;
 import States.EstadoBolaDeNieve.EstadoBolaDeNieveMuriendo;
 import States.EstadoBro.EstadoBroEmpujando;
+import States.EstadoEntidad;
 import Visitor.EstadoMovibleColisionante;
 
 public abstract class EstadoDemonio implements EstadoEntidad, EstadoMovibleColisionante{
@@ -219,9 +219,6 @@ public abstract class EstadoDemonio implements EstadoEntidad, EstadoMovibleColis
             demonio.getPosition().setSecond(yPared+altoParedMitad+altodemonioMitad);
             demonio.getVelocidad().setSecond(0);
             demonio.setTocandoPiso(true);
-        }
-        if(demonio.getNivelDeCongelamiento() == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && (demonio.getPosition().getSecond()<=ConstantesVista.TAMANIO_TILES*3)){
-            demonio.setEstado(new EstadoDemonioMuriendo(demonio));
         }
     }
 
