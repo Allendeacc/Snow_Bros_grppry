@@ -9,14 +9,25 @@ public class EstadoBroCaminando extends EstadoBro{
 
     public EstadoBroCaminando(Bro bro) {
         super(bro);
+        onEnter();
     }
 
     public void accionar() {
-        onEnter();
+        refrescarImagen();
+        moverse();
+        actualizarEstado();
+    }
 
-        elegirTipoDeMovimiento();
-
-        //situaciones que llevana a cambio de estado        
+    public void refrescarImagen() {
+        if (bro.getInvulnerable()){
+            bro.getSkin().setTexturas("walking_"+(bro.getDireccion()=='r'? "right" : "left")+"_invulnerable.gif");
+        } 
+        else{
+            bro.getSkin().setTexturas("walking_"+(bro.getDireccion()=='r'? "right" : "left")+".gif");
+        }
+    }
+    
+    public void actualizarEstado(){
         if(bro.getVelocidad().getSecond() < 0){
             bro.setEstado(new EstadoBroCayendo(bro));
         }
@@ -41,17 +52,6 @@ public class EstadoBroCaminando extends EstadoBro{
             bro.setEstado(new EstadoBroEstatico(bro));
         }
     }
-
-    public void onEnter() {
-        if (bro.getInvulnerable()){
-            bro.getSkin().setTexturas("walking_"+(bro.getDireccion()=='r'? "right" : "left")+"_invulnerable.gif");
-        } 
-        else{
-            bro.getSkin().setTexturas("walking_"+(bro.getDireccion()=='r'? "right" : "left")+".gif");
-        }
-    }
-
-    public void onExit(){}
 
     @Override
     public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo){
@@ -79,7 +79,7 @@ public class EstadoBroCaminando extends EstadoBro{
         bro.setDireccion(ConstantesTeclado.DERECHA);
     }
 
-    public void elegirTipoDeMovimiento(){
+    public void moverse(){
         if (bro.getTeclasPresionadas().contains(ConstantesTeclado.IZQUIERDA)){
             moverAIzquierda();
         } 

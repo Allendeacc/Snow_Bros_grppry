@@ -13,22 +13,12 @@ public class EstadoBroAtacando extends EstadoBro {
     public EstadoBroAtacando(Bro bro) {
         super(bro);
         contadorAcciones = 0;
+        onEnter();
     }
 
     public void accionar() {
         contadorAcciones++;
-
-        onEnter();
-
-        if(bro.getVelocidad().getSecond() < 0){
-            bro.setEstado(new EstadoBroCayendo(bro));
-        }
-
-        if (bro.getFramesDeInvulnerabilidadRestantes()==ConstantesJuego.SEGUNDOS_DE_INVULNERABILIDAD_BRO){
-            bro.setEstado(new EstadoBroApareciendo(bro));
-        }
-
-        onExit();
+        actualizarEstado();
     }
 
     public void invocar(){
@@ -49,15 +39,13 @@ public class EstadoBroAtacando extends EstadoBro {
         else {
             bro.getSkin().setTexturas("attacking_"+(bro.getDireccion()=='r'? "right" : "left")+".gif");
         }
+        bro.getNivel().cargarSonido("atacando", "src/Assets/audio/audioEstadosBro/broAtacando.wav");
+        bro.getNivel().reproducirSonido("atacando", false);
+        invocar();
 
-        if(contadorAcciones==1){
-            bro.getNivel().cargarSonido("atacando", "src/Assets/audio/audioEstadosBro/broAtacando.wav");
-            bro.getNivel().reproducirSonido("atacando", false);
-            invocar();
-        }
     }
 
-    public void onExit() {
+    public void actualizarEstado() {
         if (contadorAcciones>=DURACION_ANIMACION_EN_SEGUNDOS){
             if (bro.getTeclasPresionadas().isEmpty()&&bro.getTocandoPiso()){
                 bro.setEstado(new EstadoBroEstatico(bro));
@@ -67,5 +55,14 @@ public class EstadoBroAtacando extends EstadoBro {
                 bro.setEstado(new EstadoBroCaminando(bro));
             }
         }
+
+        if(bro.getVelocidad().getSecond() < 0){
+            bro.setEstado(new EstadoBroCayendo(bro));
+        }
+
+        if (bro.getFramesDeInvulnerabilidadRestantes()==ConstantesJuego.SEGUNDOS_DE_INVULNERABILIDAD_BRO){
+            bro.setEstado(new EstadoBroApareciendo(bro));
+        }
+
     }
 }

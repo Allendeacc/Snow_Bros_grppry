@@ -9,44 +9,37 @@ import Grafica.ConstantesVista;
 
 public class EstadoBroApareciendo extends EstadoBro{
 
-    private static final int duracionEnFramesDeLaAnimacion = ConstantesVista.FPS*1;
+    private static final int DURACION_EN_FRAMES_DE_LA_ANIMACION = ConstantesVista.FPS*1;
     
     private int contadorDeFramesTranscurridos;
 
     public EstadoBroApareciendo(Bro bro) {
         super(bro);
         contadorDeFramesTranscurridos = 0;
+        onEnter();
+    }
+
+    public void accionar() {
+        contadorDeFramesTranscurridos++;
+        actualizarEstado();
+    }
+
+    public void onEnter() {
+        // Texturaas
+        bro.getSkin().setTexturas("spawning_"+(bro.getDireccion()=='r'? "right" : "left")+".gif");
+        // Sonido
+        bro.getNivel().cargarSonido("apareciendo", "src/Assets/audio/audioEstadosBro/broApareciendo.wav");
+        bro.getNivel().reproducirSonido("apareciendo", false);
+        // Accion del estado
         bro.resetearFramesDeInvulnerabilidad();
         bro.volverAlCheckpoint();
     }
 
-    public void accionar() {
-
-        contadorDeFramesTranscurridos++;
-
-        onEnter();
-
-        onExit();
-
-    }
-
-    public void onEnter() {
-        bro.getSkin().setTexturas("spawning_"+(bro.getDireccion()=='r'? "right" : "left")+".gif");
-
-        if(contadorDeFramesTranscurridos==1){
-            bro.getNivel().cargarSonido("apareciendo", "src/Assets/audio/audioEstadosBro/broApareciendo.wav");
-            bro.getNivel().reproducirSonido("apareciendo", false);
-            
-        }
-        
-    }
-
-    public void onExit() {
-        if (contadorDeFramesTranscurridos==duracionEnFramesDeLaAnimacion){
+    public void actualizarEstado(){
+        if (contadorDeFramesTranscurridos==DURACION_EN_FRAMES_DE_LA_ANIMACION){
             bro.setEstado(new EstadoBroEstatico(bro));
             bro.getVelocidad().setSecond(0);
         }
-        
     }
 
     @Override

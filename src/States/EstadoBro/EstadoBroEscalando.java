@@ -8,10 +8,11 @@ public class EstadoBroEscalando extends EstadoBro{
 
     public EstadoBroEscalando(Bro bro) {
         super(bro);
+        onEnter();
     }
 
     public void accionar() {
-        bro.setVelocidad(bro.getVelocidad().getFirst(), 0);
+        //bro.setVelocidad(bro.getVelocidad().getFirst(), 0);
 
         moverseALosLados();
         //movimiento en y
@@ -19,28 +20,11 @@ public class EstadoBroEscalando extends EstadoBro{
 
         if(bro.getTeclasPresionadas().contains(ConstantesTeclado.ARRIBA)){ 
             subirEscalera();
-        }
-        if(bro.getTeclasPresionadas().contains(ConstantesTeclado.ABAJO)){ 
+        } else if(bro.getTeclasPresionadas().contains(ConstantesTeclado.ABAJO)){ 
             bajarEscalera();
         }
 
-        //situacines que llevan a cambio de estado
-        if(bro.getTeclasUnicas().contains(ConstantesTeclado.ATAQUE)){ 
-            bro.setEstado(new EstadoBroAtacando(bro));
-        }//todo porq no ataca?
-
-        if (bro.getTocandoPiso()){ 
-            bro.setEstado(new EstadoBroEstatico(bro)); 
-        }
-
-        if(!bro.getTocandoEscalera()){
-            bro.getVelocidad().setSecond(0);
-            bro.setEstado(new EstadoBroEstatico(bro));
-        }//todo esto esta bien?
-
-        if (bro.getFramesDeInvulnerabilidadRestantes()==ConstantesJuego.SEGUNDOS_DE_INVULNERABILIDAD_BRO){
-            bro.setEstado(new EstadoBroApareciendo(bro));
-        }
+        actualizarEstado();
     }
 
     private void subirEscalera(){
@@ -50,6 +34,25 @@ public class EstadoBroEscalando extends EstadoBro{
     private void bajarEscalera(){
         if(!bro.getTocandoPiso()){
             bro.getVelocidad().setSecond(-2);
+        }
+    }
+
+    public void actualizarEstado(){
+        if(bro.getTeclasUnicas().contains(ConstantesTeclado.ATAQUE)){ 
+            bro.setEstado(new EstadoBroAtacando(bro));
+        }
+
+        if (bro.getTocandoPiso()){ 
+            bro.setEstado(new EstadoBroEstatico(bro)); 
+        }
+
+        if(!bro.getTocandoEscalera()){
+            bro.getVelocidad().setSecond(0);
+            bro.setEstado(new EstadoBroCayendo(bro));
+        }//todo esto esta bien?
+
+        if (bro.getFramesDeInvulnerabilidadRestantes()==ConstantesJuego.SEGUNDOS_DE_INVULNERABILIDAD_BRO){
+            bro.setEstado(new EstadoBroApareciendo(bro));
         }
     }
 

@@ -27,11 +27,13 @@ public abstract class EstadoBro implements EstadoEntidad, EstadoMovibleColisiona
 
     public abstract void accionar();
 
-    // llamado cuando se entra a este estado (opcional) 
-    public abstract void onEnter();
+    public abstract void actualizarEstado();
+
+    // llamado cuando se entra a este estado (opcional)
+    public void onEnter(){}
 
     // llamado cuando se sale de este estado (opcional) 
-    public abstract void onExit();
+    public void onExit(){}
 
     @Override
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){}

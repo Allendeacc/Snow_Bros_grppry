@@ -3,7 +3,6 @@ package States.EstadoBro;
 import Entidades.Bro.Bro;
 import Grafica.ConstantesTeclado;
 import Grafica.ConstantesVista;
-import Juego.ConstantesJuego;
 
 public class EstadoBroPateando extends EstadoBro{
 
@@ -14,24 +13,12 @@ public class EstadoBroPateando extends EstadoBro{
         super(bro);
         contadorAcciones = 0;
         bro.setListoParaPatear(true);
+        onEnter();
     }
 
-    @Override
     public void accionar() {
         contadorAcciones++;
-
-        onEnter();
-
-        onExit();
-        
-        //situaciones que llevan a cambio de estado
-        if(bro.getVelocidad().getSecond() < 0){
-            bro.setEstado(new EstadoBroCayendo(bro));
-        }
-
-        if (bro.getFramesDeInvulnerabilidadRestantes()==ConstantesJuego.SEGUNDOS_DE_INVULNERABILIDAD_BRO){
-            bro.setEstado(new EstadoBroApareciendo(bro));
-        }
+        actualizarEstado();        
     }
 
     public void onEnter() {
@@ -41,10 +28,9 @@ public class EstadoBroPateando extends EstadoBro{
         else {
             bro.getSkin().setTexturas("kicking_"+(bro.getDireccion()=='r'? "right" : "left")+".png");
         }
-
     }
 
-    public void onExit() {
+    public void actualizarEstado() {
         if (contadorAcciones>=DURACION_ANIMACION_EN_SEGUNDOS){
             if (bro.getTeclasPresionadas().isEmpty()&&bro.getTocandoPiso() && !bro.estaListoParaPatear()){ 
                 bro.setEstado(new EstadoBroEstatico(bro));

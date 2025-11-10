@@ -8,12 +8,23 @@ public class EstadoBroEstatico extends EstadoBro{
 
     public EstadoBroEstatico(Bro bro){
         super(bro);
+        onEnter();
     }
 
     public void accionar(){
-        onEnter();
-        
-        //situaciones que llevan a cambio de estado
+        actualizarEstado();
+    }
+    
+    public void onEnter() {
+        if (bro.getInvulnerable()){
+            bro.getSkin().setTexturas("static_"+(bro.getDireccion()=='r'? "right" : "left")+"_invulnerable.gif");
+        }
+        else {
+            bro.getSkin().setTexturas("static_"+(bro.getDireccion()=='r'? "right" : "left")+".png");
+        }
+    }
+
+    public void actualizarEstado(){
         if (bro.getTeclasPresionadas().contains(ConstantesTeclado.IZQUIERDA)|| bro.getTeclasPresionadas().contains(ConstantesTeclado.DERECHA)){
             bro.setEstado(new EstadoBroCaminando(bro));
         }
@@ -33,21 +44,5 @@ public class EstadoBroEstatico extends EstadoBro{
         if (bro.getVelocidad().getSecond() < 0){
             bro.setEstado(new EstadoBroCayendo(bro));
         }
-    }
-    
-    public void onEnter() {
-        if (bro.getInvulnerable()){
-            bro.getSkin().setTexturas("static_"+(bro.getDireccion()=='r'? "right" : "left")+"_invulnerable.gif");
-        }
-        else {
-            bro.getSkin().setTexturas("static_"+(bro.getDireccion()=='r'? "right" : "left")+".png");
-        }
-
-      
-
-    }
-
-    public void onExit() {
-
     }
 }

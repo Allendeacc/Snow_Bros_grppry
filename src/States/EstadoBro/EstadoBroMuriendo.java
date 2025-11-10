@@ -12,33 +12,31 @@ public class EstadoBroMuriendo extends EstadoBro{
     public EstadoBroMuriendo(Bro bro) {
         super(bro);
         contadorDeFramesTranscurridos = 0;
+        onEnter();
+    }
+
+    public void accionar() {
+        contadorDeFramesTranscurridos++;
+        actualizarEstado();
+    }
+
+    public void onEnter() {
+        // Imagen
+        bro.getSkin().setTexturas("dying.gif");
+        // Sonido
+        bro.getNivel().cargarSonido("muriendo", "src/Assets/audio/audioEstadosBro/broMuriendo.wav");
+        bro.getNivel().reproducirSonido("muriendo", false);
+        // Acciones del estado
         bro.getNivel().purgarNoMatables();
         bro.getNivel().purgarEfectos();
         bro.resetearFramesDeInvulnerabilidad();
         bro.getJugadorActual().restarVida();
     }
 
-    public void accionar() {
-        contadorDeFramesTranscurridos++;
-        onEnter();
 
-        //TODO: chequear si funciona 
-        if(contadorDeFramesTranscurridos==1){
-            bro.getNivel().cargarSonido("muriendo", "src/Assets/audio/audioEstadosBro/broMuriendo.wav");
-            bro.getNivel().reproducirSonido("muriendo", false);
-        }
-
+    public void actualizarEstado() {
         if (contadorDeFramesTranscurridos==duracionEnFramesDeLaAnimacion){
             bro.setEstado(new EstadoBroApareciendo(bro));
-        }
-    }
-
-    public void onEnter() {
-         bro.getSkin().setTexturas("dying.gif");
-    }
-
-
-    public void onExit() {
-        
+        }  
     }
 }

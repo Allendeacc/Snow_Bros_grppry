@@ -11,30 +11,12 @@ public class EstadoBroCayendo extends EstadoBro{
     }
 
     public void accionar() {
-        onEnter();
-        
+        refrescarImagen();
         moverse();
-        
-        //situaciones que llevana a cambio de estado 
-
-        if (bro.getTeclasUnicas().contains(ConstantesTeclado.ATAQUE)) {
-            bro.setEstado(new EstadoBroAtacando(bro));
-        }
-
-        if (bro.getTocandoPiso()){
-            bro.setEstado(new EstadoBroEstatico(bro)); 
-        }
-
-        if (bro.getTocandoEscalera()){
-            bro.setEstado(new EstadoBroEscalando(bro));
-        }
-
-        if (bro.getFramesDeInvulnerabilidadRestantes()==ConstantesJuego.SEGUNDOS_DE_INVULNERABILIDAD_BRO){
-            bro.setEstado(new EstadoBroApareciendo(bro));
-        }
+        actualizarEstado();
     }
 
-    public void onEnter() {
+    public void refrescarImagen() {
         if (bro.getInvulnerable()){
             bro.getSkin().setTexturas("falling_"+(bro.getDireccion()=='r'? "right" : "left")+"_invulnerable.gif");
         } 
@@ -50,6 +32,7 @@ public class EstadoBroCayendo extends EstadoBro{
         else if(bro.getTeclasPresionadas().contains(ConstantesTeclado.IZQUIERDA)){
             moverAIzquierda();
         }
+        bro.getPosition().setSecond(bro.getPosition().getSecond()+bro.getVelocidad().getSecond());
     }
 
     public void moverAIzquierda(){
@@ -62,7 +45,21 @@ public class EstadoBroCayendo extends EstadoBro{
         bro.setDireccion(ConstantesTeclado.DERECHA);
     }
 
-    public void onExit() {
-        
+    public void actualizarEstado(){
+        if (bro.getTeclasUnicas().contains(ConstantesTeclado.ATAQUE)) {
+            bro.setEstado(new EstadoBroAtacando(bro));
+        }
+
+        if (bro.getTocandoPiso()){
+            bro.setEstado(new EstadoBroEstatico(bro)); 
+        }
+
+        if (bro.getTocandoEscalera()){
+            bro.setEstado(new EstadoBroEscalando(bro));
+        }
+
+        if (bro.getFramesDeInvulnerabilidadRestantes()==ConstantesJuego.SEGUNDOS_DE_INVULNERABILIDAD_BRO){
+            bro.setEstado(new EstadoBroApareciendo(bro));
+        }
     }
 }

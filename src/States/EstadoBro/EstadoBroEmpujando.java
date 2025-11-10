@@ -8,19 +8,26 @@ public class EstadoBroEmpujando extends EstadoBro{
 
     public EstadoBroEmpujando(Bro bro){
         super(bro);
+        onEnter();
     }
 
     @Override
     public void accionar() {
-        onEnter();
-
         empujar();
+        actualizarEstado();
+    }
 
-        //situaciones que llevana a cambio de estado 
-        if (bro.getTeclasUnicas().contains(ConstantesTeclado.ATAQUE)){
-            bro.setEstado(new EstadoBroPateando(bro));
+    public void onEnter() {
+        if (bro.getInvulnerable()){
+            bro.getSkin().setTexturas("pushing_"+(bro.getDireccion()=='r'? "right" : "left")+"_invulnerable.gif");//FALTA
+        } 
+        else{
+            bro.getSkin().setTexturas("pushing_"+(bro.getDireccion()=='r'? "right" : "left")+".gif");
         }
 
+    }
+
+    public void actualizarEstado(){
         if (bro.getTeclasUnicas().contains(ConstantesTeclado.ARRIBA)){
             bro.setEstado(new EstadoBroSaltando(bro));
         }
@@ -33,21 +40,13 @@ public class EstadoBroEmpujando extends EstadoBro{
             bro.setEstado(new EstadoBroCayendo(bro));
         }
 
+        if (bro.getTeclasUnicas().contains(ConstantesTeclado.ATAQUE)){
+            bro.setEstado(new EstadoBroPateando(bro));
+        }
+
         if (bro.getFramesDeInvulnerabilidadRestantes()==ConstantesJuego.SEGUNDOS_DE_INVULNERABILIDAD_BRO && !bro.getColisionandoEnemigo()){
             bro.setEstado(new EstadoBroApareciendo(bro));
         }
-
-    }
-
-    @Override
-    public void onEnter() {
-        if (bro.getInvulnerable()){
-            bro.getSkin().setTexturas("pushing_"+(bro.getDireccion()=='r'? "right" : "left")+"_invulnerable.gif");//FALTA
-        } 
-        else{
-            bro.getSkin().setTexturas("pushing_"+(bro.getDireccion()=='r'? "right" : "left")+".gif");
-        }
-
     }
 
     public void empujar(){
@@ -67,10 +66,5 @@ public class EstadoBroEmpujando extends EstadoBro{
     public void moverADerecha(){
         bro.getPosition().setFirst(bro.getPosition().getFirst() + bro.getVelocidad().getFirst());
         bro.setDireccion(ConstantesTeclado.DERECHA);
-    }
-
-    @Override
-    public void onExit() {
-
     }
 }
