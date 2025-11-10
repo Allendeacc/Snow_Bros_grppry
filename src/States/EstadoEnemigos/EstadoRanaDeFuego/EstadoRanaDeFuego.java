@@ -190,9 +190,6 @@ public abstract class EstadoRanaDeFuego implements EstadoEntidad, EstadoMovibleC
             ranaDeFuego.getVelocidad().setSecond(0);
             ranaDeFuego.setTocandoPiso(true);
         }
-
-        ranaDeFuego.getNivel().cargarSonido("enemigochocando", "src/Assets/audio/audioEfectos/enemigochocando.wav");
-        ranaDeFuego.getNivel().reproducirSonido("enemigochocando", false);
     }
 
     @Override

@@ -151,6 +151,9 @@ public class Nivel {
     public void siguientePiso(){
         pisoActual++;
         if (quedanPisos()){
+            cargarSonido("pasarpiso", "src/Assets/audio/audioEfectos/pasarpiso.wav");
+            reproducirSonido("pasarpiso", false);
+
             bro.eliminarse();
             
             destruirHilosCambioDePiso(); 
