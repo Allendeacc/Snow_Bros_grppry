@@ -15,8 +15,8 @@ import Entidades.Plataformas.PlataformaMovil;
 import Entidades.Plataformas.PlataformaQuebradiza;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
-import States.EstadoEntidad;
 import States.EstadoBolaDeNieve.EstadoBolaDeNieveMuriendo;
+import States.EstadoEntidad;
 import Visitor.EstadoMovibleColisionante;
 
 public abstract class EstadoCalabaza implements EstadoEntidad, EstadoMovibleColisionante{
