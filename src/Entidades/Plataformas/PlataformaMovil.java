@@ -27,7 +27,18 @@ public class PlataformaMovil extends Plataforma implements MovibleColisionante {
     public PlataformaMovil(int x, int y, Skin skin, Nivel nivel, char tipoDeMovimiento){
         super(x,y,skin,nivel);
         velocidad = new Pair<>(1,1);
-        skin.setTexturas("static.png");
+        String nombreTextura;
+        String grupoDePisos;
+        switch (nivel.getNroPisoActual()) {
+            case 3,4 -> {grupoDePisos = "2";}
+            case 5,6 -> {grupoDePisos = "3";}
+            case 7,8 -> {grupoDePisos = "4";}
+            case 9 -> {grupoDePisos = "5";}
+            case 10 -> {grupoDePisos = "6";}
+            default -> {grupoDePisos = "1";}
+        }
+        nombreTextura = "plataformaMovil_"+grupoDePisos+".png";
+        skin.setTexturas(nombreTextura);
         posicionDeInicioEnX=x;
         posicionDeInicioEnY=y;
         this.tipoDeMovimiento=tipoDeMovimiento;
