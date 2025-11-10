@@ -52,11 +52,13 @@ public abstract class EstadoKamakichi implements EstadoEntidad, EstadoMovibleCol
 
     @Override
     public void visitEnemigoCongelable(EnemigoCongelable enemigo){
-        if(kamakichi.getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
-            kamakichi.setNivelDeCongelamiento(kamakichi.getNivelDeCongelamiento() + 5);
-        }
-        else{
-            kamakichi.setEstado(new EstadoKamakichiMuriendo(kamakichi));
+        if (enemigo.getNivelDeCongelamiento()==ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+            if(kamakichi.getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
+                kamakichi.setNivelDeCongelamiento(kamakichi.getNivelDeCongelamiento() + 5);
+            }
+            else{
+                kamakichi.setEstado(new EstadoKamakichiMuriendo(kamakichi));
+            }
         }
     }
 

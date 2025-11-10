@@ -37,7 +37,7 @@ public class EstadoKamakichiCaminando extends EstadoKamakichi{
         }
     }
 
-    private void moverAbajo(){
+    private void moverArriba(){
         if(kamakichi.getPosition().getSecond() + kamakichi.getHitBox()[1]/2 < ConstantesVista.PANEL_ALTO){
             kamakichi.getNivel().chequearColisiones(kamakichi);
             kamakichi.getPosition().setSecond(kamakichi.getPosition().getSecond() + kamakichi.getVelocidad().getSecond());
@@ -46,7 +46,7 @@ public class EstadoKamakichiCaminando extends EstadoKamakichi{
         }
     }
 
-    private void moverArriba(){
+    private void moverAbajo(){
         if(kamakichi.getPosition().getSecond() - kamakichi.getHitBox()[1]/2 > 0){
             kamakichi.getNivel().chequearColisiones(kamakichi);
             kamakichi.getPosition().setSecond(kamakichi.getPosition().getSecond() - kamakichi.getVelocidad().getSecond());

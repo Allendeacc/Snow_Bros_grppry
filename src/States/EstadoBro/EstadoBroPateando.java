@@ -28,6 +28,8 @@ public class EstadoBroPateando extends EstadoBro{
         else {
             bro.getSkin().setTexturas("kicking_"+(bro.getDireccion()=='r'? "right" : "left")+".png");
         }
+        bro.getNivel().cargarSonido("broPateando", "src/Assets/audio/audioEstadosBro/broPateando.wav");
+        bro.getNivel().reproducirSonido("broPateando", false);
     }
 
     public void actualizarEstado() {

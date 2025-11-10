@@ -18,16 +18,11 @@ public class EstadoKamakichiAtacando extends EstadoKamakichi{
             kamakichi.getNivel().cargarSonido("kamakichiAtacando", "src/Assets/audio/audioEstadosKamakichi/kamakichiAtacando.wav");
             kamakichi.getNivel().reproducirSonido("kamakichiAtacando", false);
         
-            switch (kamakichi.getIntencionVertical()){
-                case 'd' -> {
-                    kamakichi.getNivel().getCreadorDeEntidad().createEntity('j', kamakichi.getPosition().getFirst()-ConstantesVista.TAMANIO_TILES/2,kamakichi.getPosition().getSecond()+ConstantesVista.TAMANIO_TILES/2,'l');
-                    kamakichi.getNivel().getCreadorDeEntidad().createEntity('j', kamakichi.getPosition().getFirst()+ConstantesVista.TAMANIO_TILES/2,kamakichi.getPosition().getSecond()+ConstantesVista.TAMANIO_TILES/2,'r');
-                }
-                case 'u' -> {
-                    kamakichi.getNivel().getCreadorDeEntidad().createEntity('j', kamakichi.getPosition().getFirst()-ConstantesVista.TAMANIO_TILES/2,kamakichi.getPosition().getSecond()+ConstantesVista.TAMANIO_TILES/2,'l');
-                    kamakichi.getNivel().getCreadorDeEntidad().createEntity('j', kamakichi.getPosition().getFirst()+ConstantesVista.TAMANIO_TILES/2,kamakichi.getPosition().getSecond()+ConstantesVista.TAMANIO_TILES/2,'r');
-                }
-            }
+            kamakichi.getNivel().getCreadorDeEntidad().createEntity('j', kamakichi.getPosition().getFirst()-kamakichi.getHitBox()[0]/2,kamakichi.getPosition().getSecond(),'l');
+            kamakichi.getNivel().getCreadorDeEntidad().createEntity('j', kamakichi.getPosition().getFirst()-kamakichi.getHitBox()[0]/4,kamakichi.getPosition().getSecond()+kamakichi.getHitBox()[1]/2,'l');
+            kamakichi.getNivel().getCreadorDeEntidad().createEntity('j', kamakichi.getPosition().getFirst()+kamakichi.getHitBox()[0]/2,kamakichi.getPosition().getSecond(),'r');
+            kamakichi.getNivel().getCreadorDeEntidad().createEntity('j', kamakichi.getPosition().getFirst()+kamakichi.getHitBox()[0]/4-ConstantesVista.TAMANIO_TILES/2,kamakichi.getPosition().getSecond()+kamakichi.getHitBox()[1]/2,'r');
+
         }
         else{
             if(contadorAcciones >= INTERVALO_CAMBIO_ESTADO){

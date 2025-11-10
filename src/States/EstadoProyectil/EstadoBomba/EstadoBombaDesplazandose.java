@@ -5,11 +5,11 @@ import Grafica.ConstantesVista;
 
 public class EstadoBombaDesplazandose extends EstadoBomba{
     private int contadorAcciones;
-    private static final int INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS; 
+    private static final int INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS*5; 
     
     public EstadoBombaDesplazandose(Bomba bomba){
         super(bomba);
-        bomba.getSkin().setTexturas("static_"+(bomba.getDireccion()=='r'?"right":"left")+".png");
+        bomba.getSkin().setTexturas("static.png");
         contadorAcciones=0;
     }
 
