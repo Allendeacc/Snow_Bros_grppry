@@ -87,27 +87,27 @@ public class Alternative1SkinFactory implements SkinFactory{
     // PowerUps
 
     public Skin crearSkinPocionAzul() {
-        Skin res = new Skin(raiz, "pocionAzul/");
+        Skin res = new Skin(raiz, "pocionAzul_furia/");
         return res;
     }
 
     public Skin crearSkinPocionRoja() {
-        Skin res = new Skin(raiz, "pocionRoja/");
+        Skin res = new Skin(raiz, "pocionRoja_veneno/");
         return res;
     }
 
     public Skin crearSkinPocionVerde() {
-        Skin res = new Skin(raiz, "pocionVerde/");
+        Skin res = new Skin(raiz, "pocionVerde_congelar/");
         return res;
     }
 
     public Skin crearSkinFruta() {
-        Skin res = new Skin(raiz, "fruta/");
+        Skin res = new Skin(raiz, "fruta_moneda/");
         return res;
     }
 
     public Skin crearSkinVidaExtra() {
-        Skin res = new Skin(raiz, "vidaExtra/");
+        Skin res = new Skin(raiz, "vidaExtra_corazon/");
         return res;
     }
 
