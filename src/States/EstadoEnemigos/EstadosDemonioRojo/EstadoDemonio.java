@@ -125,6 +125,11 @@ public abstract class EstadoDemonio implements EstadoEntidad, EstadoMovibleColis
             demonio.setTocandoPiso(true);
         }
         demonio.getPosition().setFirst(demonio.getPosition().getFirst() + plataformaMovil.getVelocidad().getFirst());
+
+        // Si esta por debajo y la plataforma lo aplasta
+        if (demonio.getPosition().getSecond() <= (yPlataforma + plataformaMovil.getHitBox()[1]/2)){
+            demonio.getPosition().setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2);
+        }
         
         if (demonio.getVelocidad().getSecond() < 0 && demonio.getPosition().getSecond() <= yPlataforma+plataformaMovil.getHitBox()[1]*2/3 && demonio.getPosition().getSecond() >yPlataforma+plataformaMovil.getHitBox()[1]*1/6){
             switch (demonio.getDireccion()) {

@@ -86,6 +86,11 @@ public abstract class EstadoCalabaza implements EstadoEntidad, EstadoMovibleColi
             calabaza.setTocandoPiso(true);
         }
         calabaza.getPosition().setFirst(calabaza.getPosition().getFirst() + plataformaMovil.getVelocidad().getFirst());
+
+        // Si esta por debajo y la plataforma lo aplasta
+        if (calabaza.getPosition().getSecond() <= (yPlataforma + plataformaMovil.getHitBox()[1]/2)){
+            calabaza.getPosition().setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2);
+        }
         
         if (calabaza.getVelocidad().getSecond() < 0 && calabaza.getPosition().getSecond() <= yPlataforma+plataformaMovil.getHitBox()[1]*2/3 && calabaza.getPosition().getSecond() >yPlataforma+plataformaMovil.getHitBox()[1]*1/6){
             switch (calabaza.getDireccion()) {

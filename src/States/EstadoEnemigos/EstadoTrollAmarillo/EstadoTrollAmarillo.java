@@ -124,8 +124,13 @@ public abstract class EstadoTrollAmarillo implements EstadoEntidad, EstadoMovibl
             trollAmarillo.setTocandoPiso(true);
         }
         trollAmarillo.getPosition().setFirst(trollAmarillo.getPosition().getFirst() + plataformaMovil.getVelocidad().getFirst());
-        
-        // TODO: que carajos hace esto? osea porque
+
+        // Si el troll amarillo esta por debajo y la plataforma lo aplasta
+        if (trollAmarillo.getPosition().getSecond() <= (yPlataforma + plataformaMovil.getHitBox()[1]/2) && !trollAmarillo.getNivel().puedeBajar(trollAmarillo)){
+            trollAmarillo.getPosition().setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2);
+        }
+
+        // ESTO LO TENEMOS QUE MOVER AL ESTADOCONGELADO DEL BICHO, ES PARA QUE SI ESTA CONGELADO REBOTE CON Y PARTES DE LA HITBOX DE UNA PLATAFORMINI
         if (trollAmarillo.getVelocidad().getSecond() < 0 && trollAmarillo.getPosition().getSecond() <= yPlataforma+plataformaMovil.getHitBox()[1]*2/3 && trollAmarillo.getPosition().getSecond() >yPlataforma+plataformaMovil.getHitBox()[1]*1/6){
             switch (trollAmarillo.getDireccion()) {
                 case 'l' -> {trollAmarillo.setDireccion('r');}
@@ -164,7 +169,7 @@ public abstract class EstadoTrollAmarillo implements EstadoEntidad, EstadoMovibl
 
     @Override
     public void visitParedDestructible(ParedDestructible paredDestructible){
-            // Posiciones centrales
+        // Posiciones centrales
         int xtrollAmarillo = trollAmarillo.getPosition().getFirst();
         int ytrollAmarillo = trollAmarillo.getPosition().getSecond();
         int xPared = paredDestructible.getPosition().getFirst();

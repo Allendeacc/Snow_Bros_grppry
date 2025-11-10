@@ -126,6 +126,11 @@ public abstract class EstadoRanaDeFuego implements EstadoEntidad, EstadoMovibleC
         }
         ranaDeFuego.getPosition().setFirst(ranaDeFuego.getPosition().getFirst() + plataformaMovil.getVelocidad().getFirst());
 
+        // Si esta por debajo y la plataforma lo aplasta
+        if (ranaDeFuego.getPosition().getSecond() <= (yPlataforma + plataformaMovil.getHitBox()[1]/2)){
+            ranaDeFuego.getPosition().setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2);
+        }
+
         if (ranaDeFuego.getVelocidad().getSecond() < 0 && ranaDeFuego.getPosition().getSecond() <= yPlataforma+plataformaMovil.getHitBox()[1]*2/3 && ranaDeFuego.getPosition().getSecond() >yPlataforma+plataformaMovil.getHitBox()[1]*1/6){
             switch (ranaDeFuego.getDireccion()) {
                 case 'l' -> {ranaDeFuego.setDireccion('r');}
@@ -190,9 +195,6 @@ public abstract class EstadoRanaDeFuego implements EstadoEntidad, EstadoMovibleC
             ranaDeFuego.getVelocidad().setSecond(0);
             ranaDeFuego.setTocandoPiso(true);
         }
-
-        ranaDeFuego.getNivel().cargarSonido("enemigochocando", "src/Assets/audio/audioEfectos/enemigochocando.wav");
-        ranaDeFuego.getNivel().reproducirSonido("enemigochocando", false);
     }
 
     @Override
