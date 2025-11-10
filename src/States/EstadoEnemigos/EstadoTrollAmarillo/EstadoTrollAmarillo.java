@@ -220,9 +220,6 @@ public abstract class EstadoTrollAmarillo implements EstadoEntidad, EstadoMovibl
             trollAmarillo.getVelocidad().setSecond(0);
             trollAmarillo.setTocandoPiso(true);
         }
-        if(trollAmarillo.getNivelDeCongelamiento() == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && (trollAmarillo.getPosition().getSecond()<=ConstantesVista.TAMANIO_TILES*3)){
-            trollAmarillo.setEstado(new EstadoTrollAmarilloMuriendo(trollAmarillo));
-        }
     }
 
     @Override

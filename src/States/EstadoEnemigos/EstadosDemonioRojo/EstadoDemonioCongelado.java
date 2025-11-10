@@ -1,6 +1,7 @@
 package States.EstadoEnemigos.EstadosDemonioRojo;
 
 import Entidades.Enemigos.DemonioRojo;
+import Entidades.Obstaculos.Pared;
 import Entidades.Obstaculos.ParedDestructible;
 import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
@@ -82,6 +83,46 @@ public class EstadoDemonioCongelado extends EstadoDemonio{
             demonio.getVelocidad().setSecond(0);
             demonio.setTocandoPiso(true);
         }
+
         paredDestructible.eliminarse();
+        demonio.getNivel().cargarSonido("enemigochocando", "src/Assets/audio/audioEfectos/enemigochocando.wav");
+        demonio.getNivel().reproducirSonido("enemigochocando", false);
+    }
+
+    @Override
+    public void visitPared(Pared pared){
+        // Posiciones centrales
+        int xdemonio = demonio.getPosition().getFirst();
+        int ydemonio = demonio.getPosition().getSecond();
+        int xPared = pared.getPosition().getFirst();
+        int yPared = pared.getPosition().getSecond();
+        
+        // Dimensiones (mitades para cálculos desde el centro)
+        int anchodemonioMitad = demonio.getHitBox()[0] / 2;
+        int altodemonioMitad = demonio.getHitBox()[1] / 2;
+        int anchoParedMitad = pared.getHitBox()[0] / 2;
+        int altoParedMitad = pared.getHitBox()[1] / 2;
+
+        if (xdemonio <= xPared - anchoParedMitad ){ //Esta a izquierda de la pared
+            demonio.getPosition().setFirst(xPared - anchoParedMitad - anchodemonioMitad - demonio.getVelocidad().getFirst());
+            demonio.setDireccion('l');
+        } else if (xPared + anchoParedMitad <= xdemonio){ //Esta a derecha de la pared
+            demonio.getPosition().setFirst(xPared + anchoParedMitad + anchodemonioMitad + demonio.getVelocidad().getFirst());
+            demonio.setDireccion('r');
+        } else if (ydemonio + altodemonioMitad <= yPared){ //Esta por debajo de la pared
+            demonio.getPosition().setSecond(yPared-altoParedMitad-altodemonioMitad);
+            demonio.getVelocidad().setSecond(0);
+        } else if (ydemonio - altodemonioMitad >= yPared ){ //Esta por arriba
+            demonio.getPosition().setSecond(yPared+altoParedMitad+altodemonioMitad);
+            demonio.getVelocidad().setSecond(0);
+            demonio.setTocandoPiso(true);
+        }
+
+        demonio.getNivel().cargarSonido("enemigochocando", "src/Assets/audio/audioEfectos/enemigochocando.wav");
+        demonio.getNivel().reproducirSonido("enemigochocando", false);
+        
+        if(demonio.getPosition().getSecond()<=ConstantesVista.TAMANIO_TILES*3){
+            demonio.setEstado(new EstadoDemonioMuriendo(demonio));
+        }
     }
 }

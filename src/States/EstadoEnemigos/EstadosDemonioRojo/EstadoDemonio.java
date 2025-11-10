@@ -220,9 +220,6 @@ public abstract class EstadoDemonio implements EstadoEntidad, EstadoMovibleColis
             demonio.getVelocidad().setSecond(0);
             demonio.setTocandoPiso(true);
         }
-        if(demonio.getNivelDeCongelamiento() == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && (demonio.getPosition().getSecond()<=ConstantesVista.TAMANIO_TILES*3)){
-            demonio.setEstado(new EstadoDemonioMuriendo(demonio));
-        }
     }
 
     @Override
