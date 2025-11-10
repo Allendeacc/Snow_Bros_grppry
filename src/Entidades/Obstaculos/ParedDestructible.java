@@ -1,5 +1,6 @@
 package Entidades.Obstaculos;
 import Entidades.Skin;
+import Grafica.ConstantesVista;
 import Juego.Nivel.Nivel;
 import Visitor.MovibleColisionante;
 
@@ -9,6 +10,7 @@ public class ParedDestructible extends Obstaculo {
     public ParedDestructible(int x, int y, Skin skin, Nivel nivel, char direccion){
         super(x, y, skin, nivel, direccion);
         vida=2; 
+        hitbox = new int[]{ConstantesVista.TAMANIO_TILES+5,ConstantesVista.TAMANIO_TILES};
         String nombreTextura;
         String grupoDePisos;
         switch (nivel.getNroPisoActual()) {

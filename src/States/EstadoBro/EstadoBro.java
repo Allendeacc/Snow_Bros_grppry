@@ -120,15 +120,11 @@ public abstract class EstadoBro implements EstadoEntidad, EstadoMovibleColisiona
         int altoParedMitad = paredDestructible.getHitBox()[1] / 2;
 
         if (xBro <= xPared - anchoParedMitad ){ //Esta a izquierda de la pared
-            if (yBro <= yPared + altoParedMitad){
-                bro.getPosition().setFirst(xPared - anchoParedMitad - anchoBroMitad - bro.getVelocidad().getFirst());
-                bro.setDireccion('l');
-            }
+            bro.getPosition().setFirst(xPared - anchoParedMitad - anchoBroMitad - bro.getVelocidad().getFirst());
+            bro.setDireccion('l');
         } else if (xPared + anchoParedMitad <= xBro){ //Esta a derecha de la pared
-            if (yBro <= yPared + altoParedMitad){
-                bro.getPosition().setFirst(xPared + anchoParedMitad + anchoBroMitad + bro.getVelocidad().getFirst());
-                bro.setDireccion('r');
-            }
+            bro.getPosition().setFirst(xPared + anchoParedMitad + anchoBroMitad + bro.getVelocidad().getFirst());
+            bro.setDireccion('r');
         } else if (yBro + altoBroMitad <= yPared){ //Esta por debajo de la pared
             bro.getPosition().setSecond(yPared-altoParedMitad-altoBroMitad);
             bro.getVelocidad().setSecond(0);
@@ -153,15 +149,11 @@ public abstract class EstadoBro implements EstadoEntidad, EstadoMovibleColisiona
         int altoParedMitad = pared.getHitBox()[1] / 2;
 
         if (xBro <= xPared - anchoParedMitad ){ //Esta a izquierda de la pared
-            if (yBro <= yPared + altoParedMitad){
-                bro.getPosition().setFirst(xPared - anchoParedMitad - anchoBroMitad - bro.getVelocidad().getFirst());
-                bro.setDireccion('l');
-            }
+            bro.getPosition().setFirst(xPared - anchoParedMitad - anchoBroMitad - bro.getVelocidad().getFirst());
+            bro.setDireccion('l');
         } else if (xPared + anchoParedMitad <= xBro){ //Esta a derecha de la pared
-            if (yBro <= yPared + altoParedMitad){
-                bro.getPosition().setFirst(xPared + anchoParedMitad + anchoBroMitad + bro.getVelocidad().getFirst());
-                bro.setDireccion('r');
-            }
+            bro.getPosition().setFirst(xPared + anchoParedMitad + anchoBroMitad + bro.getVelocidad().getFirst());
+            bro.setDireccion('r');
         } else if (yBro + altoBroMitad <= yPared){ //Esta por debajo de la pared
             bro.getPosition().setSecond(yPared-altoParedMitad-altoBroMitad);
             bro.getVelocidad().setSecond(0);

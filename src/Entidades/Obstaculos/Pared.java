@@ -1,5 +1,6 @@
 package Entidades.Obstaculos;
 import Entidades.Skin;
+import Grafica.ConstantesVista;
 import Juego.Nivel.Nivel;
 import Visitor.MovibleColisionante;
 
@@ -8,6 +9,7 @@ public class Pared extends Obstaculo {
         super(x, y, skin, nivel, direccion);
         String nombreTextura;
         String grupoDePisos;
+        hitbox = new int[]{ConstantesVista.TAMANIO_TILES+5,ConstantesVista.TAMANIO_TILES};
         switch (nivel.getNroPisoActual()) {
             case 3,4 -> {grupoDePisos = "2";}
             case 5,6 -> {grupoDePisos = "3";}

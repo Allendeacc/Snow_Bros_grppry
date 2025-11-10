@@ -177,15 +177,11 @@ public abstract class EstadoDemonio implements EstadoEntidad, EstadoMovibleColis
         int altoParedMitad = paredDestructible.getHitBox()[1] / 2;
 
         if (xdemonio <= xPared - anchoParedMitad ){ //Esta a izquierda de la pared
-            if (ydemonio <= yPared + altoParedMitad){
-                demonio.getPosition().setFirst(xPared - anchoParedMitad - anchodemonioMitad - demonio.getVelocidad().getFirst());
-                demonio.setDireccion('l');
-            }
+            demonio.getPosition().setFirst(xPared - anchoParedMitad - anchodemonioMitad - demonio.getVelocidad().getFirst());
+            demonio.setDireccion('l');
         } else if (xPared + anchoParedMitad <= xdemonio){ //Esta a derecha de la pared
-            if (ydemonio <= yPared + altoParedMitad){
-                demonio.getPosition().setFirst(xPared + anchoParedMitad + anchodemonioMitad + demonio.getVelocidad().getFirst());
-                demonio.setDireccion('r');
-            }
+            demonio.getPosition().setFirst(xPared + anchoParedMitad + anchodemonioMitad + demonio.getVelocidad().getFirst());
+            demonio.setDireccion('r');
         } else if (ydemonio + altodemonioMitad <= yPared){ //Esta por debajo de la pared
             demonio.getPosition().setSecond(yPared-altoParedMitad-altodemonioMitad);
             demonio.getVelocidad().setSecond(0);
@@ -211,15 +207,11 @@ public abstract class EstadoDemonio implements EstadoEntidad, EstadoMovibleColis
         int altoParedMitad = pared.getHitBox()[1] / 2;
 
         if (xdemonio <= xPared - anchoParedMitad ){ //Esta a izquierda de la pared
-            if (ydemonio <= yPared + altoParedMitad){
-                demonio.getPosition().setFirst(xPared - anchoParedMitad - anchodemonioMitad - demonio.getVelocidad().getFirst());
-                demonio.setDireccion('l');
-            }
+            demonio.getPosition().setFirst(xPared - anchoParedMitad - anchodemonioMitad - demonio.getVelocidad().getFirst());
+            demonio.setDireccion('l');
         } else if (xPared + anchoParedMitad <= xdemonio){ //Esta a derecha de la pared
-            if (ydemonio <= yPared + altoParedMitad){
-                demonio.getPosition().setFirst(xPared + anchoParedMitad + anchodemonioMitad + demonio.getVelocidad().getFirst());
-                demonio.setDireccion('r');
-            }
+            demonio.getPosition().setFirst(xPared + anchoParedMitad + anchodemonioMitad + demonio.getVelocidad().getFirst());
+            demonio.setDireccion('r');
         } else if (ydemonio + altodemonioMitad <= yPared){ //Esta por debajo de la pared
             demonio.getPosition().setSecond(yPared-altoParedMitad-altodemonioMitad);
             demonio.getVelocidad().setSecond(0);
