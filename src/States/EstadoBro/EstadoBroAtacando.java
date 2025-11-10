@@ -8,7 +8,7 @@ import Juego.ConstantesJuego;
 public class EstadoBroAtacando extends EstadoBro {
     private int contadorAcciones;
 
-    private static final int DURACION_ANIMACION_EN_SEGUNDOS = 1*ConstantesVista.FPS/6;
+    private static final int DURACION_ANIMACION_EN_SEGUNDOS = 1*ConstantesVista.FPS/10;
 
     public EstadoBroAtacando(Bro bro) {
         super(bro);
