@@ -121,10 +121,8 @@ public abstract class EstadoBro implements EstadoEntidad, EstadoMovibleColisiona
 
         if (xBro <= xPared - anchoParedMitad ){ //Esta a izquierda de la pared
             bro.getPosition().setFirst(xPared - anchoParedMitad - anchoBroMitad - bro.getVelocidad().getFirst());
-            bro.setDireccion('l');
         } else if (xPared + anchoParedMitad <= xBro){ //Esta a derecha de la pared
             bro.getPosition().setFirst(xPared + anchoParedMitad + anchoBroMitad + bro.getVelocidad().getFirst());
-            bro.setDireccion('r');
         } else if (yBro + altoBroMitad <= yPared){ //Esta por debajo de la pared
             bro.getPosition().setSecond(yPared-altoParedMitad-altoBroMitad);
             bro.getVelocidad().setSecond(0);
@@ -150,10 +148,8 @@ public abstract class EstadoBro implements EstadoEntidad, EstadoMovibleColisiona
 
         if (xBro <= xPared - anchoParedMitad ){ //Esta a izquierda de la pared
             bro.getPosition().setFirst(xPared - anchoParedMitad - anchoBroMitad - bro.getVelocidad().getFirst());
-            bro.setDireccion('l');
         } else if (xPared + anchoParedMitad <= xBro){ //Esta a derecha de la pared
             bro.getPosition().setFirst(xPared + anchoParedMitad + anchoBroMitad + bro.getVelocidad().getFirst());
-            bro.setDireccion('r');
         } else if (yBro + altoBroMitad <= yPared){ //Esta por debajo de la pared
             bro.getPosition().setSecond(yPared-altoParedMitad-altoBroMitad);
             bro.getVelocidad().setSecond(0);
