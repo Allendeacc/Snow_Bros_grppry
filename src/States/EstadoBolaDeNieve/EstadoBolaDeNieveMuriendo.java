@@ -17,7 +17,7 @@ public class EstadoBolaDeNieveMuriendo extends EstadoBolaDeNieve{
         contadorAcciones++;
 
         bolaDeNieve.getSkin().setTexturas("snowball_dying.gif");
-        if (contadorAcciones>=ConstantesVista.FPS/4){
+        if (contadorAcciones>=ConstantesVista.FPS/6){
             bolaDeNieve.eliminarse();
         }
     }
