@@ -1,7 +1,6 @@
 package Efectos;
 
 import Grafica.ConstantesVista;
-import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
 
 public class EfectoDetenerEnemigos extends Efecto{
@@ -14,10 +13,12 @@ public class EfectoDetenerEnemigos extends Efecto{
         ID = '3';
     }
 
+    @Override
     public void eliminarEfecto() {
         nivel.reanudarHiloEnemigos();
     }
-
+    
+    @Override
     public void aplicarEfecto() {
         nivel.detenerHiloEnemigos();
     }
