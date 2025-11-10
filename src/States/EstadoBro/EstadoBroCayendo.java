@@ -3,7 +3,6 @@ package States.EstadoBro;
 import Entidades.Bro.Bro;
 import Grafica.ConstantesTeclado;
 import Juego.ConstantesJuego;
-import Utilities.Pair;
 
 public class EstadoBroCayendo extends EstadoBro{
 
@@ -12,35 +11,55 @@ public class EstadoBroCayendo extends EstadoBro{
     }
 
     public void accionar() {
-        if (bro.getInvulnerable()){
-            bro.getSkin().setTexturas("falling_"+(bro.getDireccion()=='r'? "right" : "left")+"_invulnerable.gif");
-        } else bro.getSkin().setTexturas("falling_"+(bro.getDireccion()=='r'? "right" : "left")+".png");
+        onEnter();
         
+        moverse();
+        
+        //situaciones que llevana a cambio de estado 
 
-        bro.aplicarGravedad();
+        if (bro.getTeclasUnicas().contains(ConstantesTeclado.ATAQUE)) {
+            bro.setEstado(new EstadoBroAtacando(bro));
+        }
 
-        if (bro.getTeclasPresionadas().contains(ConstantesTeclado.IZQUIERDA)) bro.moverAIzquierda();
-        if (bro.getTeclasPresionadas().contains(ConstantesTeclado.DERECHA)) bro.moverADerecha();
-        if (bro.getTeclasUnicas().contains(ConstantesTeclado.ATAQUE)) bro.setEstado(new EstadoBroAtacando(bro));
-        if (bro.getTocandoPiso()) bro.setEstado(new EstadoBroEstatico(bro)); // Esta linea le corta las alas ;(
+        if (bro.getTocandoPiso()){
+            bro.setEstado(new EstadoBroEstatico(bro)); 
+        }
 
-        Pair<Integer,Integer> nuevaPosicion = bro.getPosition();
-        nuevaPosicion.setSecond(nuevaPosicion.getSecond()+bro.getVelocidad().getSecond());
-        bro.setPosition(nuevaPosicion);
-        bro.getObserver().actualizar();
-
-        // bro.setTocandoPiso(false);
-        bro.getTeclasUnicas().clear();
         if (bro.getTocandoEscalera()){
             bro.setEstado(new EstadoBroEscalando(bro));
         }
+
         if (bro.getFramesDeInvulnerabilidadRestantes()==ConstantesJuego.SEGUNDOS_DE_INVULNERABILIDAD_BRO){
             bro.setEstado(new EstadoBroApareciendo(bro));
         }
     }
 
     public void onEnter() {
-        
+        if (bro.getInvulnerable()){
+            bro.getSkin().setTexturas("falling_"+(bro.getDireccion()=='r'? "right" : "left")+"_invulnerable.gif");
+        } 
+        else{
+            bro.getSkin().setTexturas("falling_"+(bro.getDireccion()=='r'? "right" : "left")+".png");
+        } 
+    }
+
+    public void moverse(){
+        if(bro.getTeclasPresionadas().contains(ConstantesTeclado.DERECHA)) {
+            moverADerecha();
+        }
+        else if(bro.getTeclasPresionadas().contains(ConstantesTeclado.IZQUIERDA)){
+            moverAIzquierda();
+        }
+    }
+
+    public void moverAIzquierda(){
+        bro.getPosition().setFirst(bro.getPosition().getFirst() - bro.getVelocidad().getFirst());
+        bro.setDireccion(ConstantesTeclado.IZQUIERDA);
+    }
+
+    public void moverADerecha(){
+        bro.getPosition().setFirst(bro.getPosition().getFirst() + bro.getVelocidad().getFirst());
+        bro.setDireccion(ConstantesTeclado.DERECHA);
     }
 
     public void onExit() {

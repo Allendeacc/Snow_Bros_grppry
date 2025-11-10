@@ -59,43 +59,22 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     public void accionar(){ 
         tocandoPiso=false;
+        colisionandoEnemigo=false;
+        tocandoEscalera=false;
+        listoParaPatear=false;
+        nivel.chequearColisiones(this);
         aplicarGravedad();
-        if (getInvulnerable()) disminuirFramesDeInvulnerabilidadRestantes();
+        if (getInvulnerable()){
+            disminuirFramesDeInvulnerabilidadRestantes();
+        }
         estadoActual.accionar();
         observer.actualizar();
         teclasUnicas.clear();
         
-    }
-
-    public void moverAIzquierda(){//mover
-        xyposition.setFirst(xyposition.getFirst() - velocidadActual.getFirst());
-
-        if(tocandoPiso){
-            setEstado(new EstadoBroCaminando(this));
+        if(velocidadActual.getFirst() == 1){
+            resetarVelocidad();
         }
-        direccion = ConstantesTeclado.IZQUIERDA;
-    }
-
-    public void moverADerecha(){//mover
-        xyposition.setFirst(xyposition.getFirst() + velocidadActual.getFirst());
-
-        if(tocandoPiso){
-            setEstado(new EstadoBroCaminando(this));
-        }
-        direccion = ConstantesTeclado.DERECHA;
-    }
-
-    public void saltar(){//mover
-        if(tocandoPiso){
-            velocidadActual.setSecond(ConstantesJuego.ALTURA_SALTO);
-            tocandoPiso = false;
-            estadoActual = new EstadoBroSaltando(this);
-        }
-    }
-
-    public void patear(){//mover
-        estadoActual = new EstadoBroPateando(this);
-        observer.actualizar();
+        
     }
     
     public void setJugadorActual(Jugador jugadorActual){

@@ -19,12 +19,6 @@ public class EstadoBroAtacando extends EstadoBro {
         contadorAcciones++;
 
         onEnter();
-        //esto es onexit?
-        if (contadorAcciones>=DURACION_ANIMACION_EN_SEGUNDOS){
-            if (bro.getTeclasPresionadas().isEmpty()&&bro.getTocandoPiso()) bro.setEstado(new EstadoBroEstatico(bro));
-            if (bro.getTeclasPresionadas().contains(ConstantesTeclado.DERECHA) || 
-                bro.getTeclasPresionadas().contains(ConstantesTeclado.IZQUIERDA)) bro.setEstado(new EstadoBroCaminando(bro));
-        }
 
         if(bro.getVelocidad().getSecond() < 0){
             bro.setEstado(new EstadoBroCayendo(bro));
@@ -33,6 +27,8 @@ public class EstadoBroAtacando extends EstadoBro {
         if (bro.getFramesDeInvulnerabilidadRestantes()==ConstantesJuego.SEGUNDOS_DE_INVULNERABILIDAD_BRO){
             bro.setEstado(new EstadoBroApareciendo(bro));
         }
+
+        onExit();
     }
 
     public void invocar(){
@@ -50,7 +46,9 @@ public class EstadoBroAtacando extends EstadoBro {
         if (bro.getInvulnerable()){
             bro.getSkin().setTexturas("attacking_"+(bro.getDireccion()=='r'? "right" : "left")+"_invulnerable.gif");
         }
-        else bro.getSkin().setTexturas("attacking_"+(bro.getDireccion()=='r'? "right" : "left")+".gif");
+        else {
+            bro.getSkin().setTexturas("attacking_"+(bro.getDireccion()=='r'? "right" : "left")+".gif");
+        }
 
         if(contadorAcciones==1){
             bro.getNivel().cargarSonido("atacando", "src/Assets/audio/audioEstadosBro/broAtacando.wav");
@@ -60,6 +58,14 @@ public class EstadoBroAtacando extends EstadoBro {
     }
 
     public void onExit() {
-        // TODO: temas animacion y sonido
+        if (contadorAcciones>=DURACION_ANIMACION_EN_SEGUNDOS){
+            if (bro.getTeclasPresionadas().isEmpty()&&bro.getTocandoPiso()){
+                bro.setEstado(new EstadoBroEstatico(bro));
+            }
+
+            if (bro.getTeclasPresionadas().contains(ConstantesTeclado.DERECHA) || bro.getTeclasPresionadas().contains(ConstantesTeclado.IZQUIERDA)) {
+                bro.setEstado(new EstadoBroCaminando(bro));
+            }
+        }
     }
 }

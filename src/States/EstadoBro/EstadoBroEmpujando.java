@@ -3,7 +3,6 @@ package States.EstadoBro;
 import Entidades.Bro.Bro;
 import Grafica.ConstantesTeclado;
 import Juego.ConstantesJuego;
-import Utilities.Pair;
 
 public class EstadoBroEmpujando extends EstadoBro{
 
@@ -13,46 +12,61 @@ public class EstadoBroEmpujando extends EstadoBro{
 
     @Override
     public void accionar() {
-        if (bro.getInvulnerable()){
-            bro.getSkin().setTexturas("pushing_"+(bro.getDireccion()=='r'? "right" : "left")+"_invulnerable.gif");//FALTA
-        } else bro.getSkin().setTexturas("pushing_"+(bro.getDireccion()=='r'? "right" : "left")+".gif");
-        bro.getObserver().actualizar();
+        onEnter();
 
-        bro.aplicarGravedad();
+        empujar();
 
-        if (bro.getTeclasPresionadas().contains(ConstantesTeclado.IZQUIERDA)) bro.moverAIzquierda();
-        if (bro.getTeclasPresionadas().contains(ConstantesTeclado.DERECHA)) bro.moverADerecha();
-        if (bro.getTeclasUnicas().contains(ConstantesTeclado.ATAQUE)) bro.patear();
-        if (bro.getTeclasUnicas().contains(ConstantesTeclado.ARRIBA)) bro.saltar();
+        //situaciones que llevana a cambio de estado 
+        if (bro.getTeclasUnicas().contains(ConstantesTeclado.ATAQUE)){
+            bro.setEstado(new EstadoBroPateando(bro));
+        }
+
+        if (bro.getTeclasUnicas().contains(ConstantesTeclado.ARRIBA)){
+            bro.setEstado(new EstadoBroSaltando(bro));
+        }
+
         if (bro.getTocandoPiso() && !bro.getColisionandoEnemigo()) {
             bro.setEstado(new EstadoBroEstatico(bro));
         }
-
-        Pair<Integer,Integer> nuevaPosicion = bro.getPosition();
-        nuevaPosicion.setSecond(nuevaPosicion.getSecond()+bro.getVelocidad().getSecond());
-        bro.setPosition(nuevaPosicion);
-        bro.getObserver().actualizar();
         
         if(bro.getVelocidad().getSecond() < 0 && !bro.getColisionandoEnemigo()){
             bro.setEstado(new EstadoBroCayendo(bro));
         }
 
-        //bro.setTocandoPiso(false);
-        bro.getTeclasUnicas().clear();
         if (bro.getFramesDeInvulnerabilidadRestantes()==ConstantesJuego.SEGUNDOS_DE_INVULNERABILIDAD_BRO && !bro.getColisionandoEnemigo()){
             bro.setEstado(new EstadoBroApareciendo(bro));
         }
 
-        if(bro.getVelocidad().getFirst() == 1){
-            bro.resetarVelocidad();
-        }
-
-        bro.setColisionandoEnemigo(false);
     }
 
     @Override
     public void onEnter() {
+        if (bro.getInvulnerable()){
+            bro.getSkin().setTexturas("pushing_"+(bro.getDireccion()=='r'? "right" : "left")+"_invulnerable.gif");//FALTA
+        } 
+        else{
+            bro.getSkin().setTexturas("pushing_"+(bro.getDireccion()=='r'? "right" : "left")+".gif");
+        }
 
+    }
+
+    public void empujar(){
+        if(bro.getTeclasPresionadas().contains(ConstantesTeclado.DERECHA)) {
+            moverADerecha();
+        }
+        else if(bro.getTeclasPresionadas().contains(ConstantesTeclado.IZQUIERDA)){
+            moverAIzquierda();
+        }
+    }
+
+    public void moverAIzquierda(){
+        bro.getPosition().setFirst(bro.getPosition().getFirst() - bro.getVelocidad().getFirst());
+        bro.setDireccion(ConstantesTeclado.IZQUIERDA);
+    }
+
+    public void moverADerecha(){
+        bro.getPosition().setFirst(bro.getPosition().getFirst() + bro.getVelocidad().getFirst());
+        bro.setDireccion(ConstantesTeclado.DERECHA);
     }
 
     @Override

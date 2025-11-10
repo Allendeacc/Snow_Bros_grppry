@@ -35,6 +35,7 @@ public abstract class EstadoBro implements EstadoEntidad, EstadoMovibleColisiona
 
     @Override
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){}
+    
     @Override
     public void visitBro(Bro bro){}
 

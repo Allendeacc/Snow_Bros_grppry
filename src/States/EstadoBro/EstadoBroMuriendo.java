@@ -19,22 +19,22 @@ public class EstadoBroMuriendo extends EstadoBro{
     }
 
     public void accionar() {
-        bro.getSkin().setTexturas("dying.gif");
-        //TODO: chequear si funciona 
         contadorDeFramesTranscurridos++;
+        onEnter();
+
+        //TODO: chequear si funciona 
         if(contadorDeFramesTranscurridos==1){
             bro.getNivel().cargarSonido("muriendo", "src/Assets/audio/audioEstadosBro/broMuriendo.wav");
             bro.getNivel().reproducirSonido("muriendo", false);
         }
-        //bro.getNivel().eliminarSonido("muriendo");
+
         if (contadorDeFramesTranscurridos==duracionEnFramesDeLaAnimacion){
             bro.setEstado(new EstadoBroApareciendo(bro));
         }
-        bro.getObserver().actualizar();
     }
 
     public void onEnter() {
-
+         bro.getSkin().setTexturas("dying.gif");
     }
 
 
