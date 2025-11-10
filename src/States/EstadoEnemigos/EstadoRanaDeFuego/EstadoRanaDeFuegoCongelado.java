@@ -1,6 +1,7 @@
 package States.EstadoEnemigos.EstadoRanaDeFuego;
 
 import Entidades.Enemigos.RanaDeFuego;
+import Entidades.Obstaculos.ParedDestructible;
 import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
 
@@ -17,7 +18,8 @@ public class EstadoRanaDeFuegoCongelado extends EstadoRanaDeFuego{
         ranaDeFuego.getNivel().agregarPuntaje(150);
         ranaDeFuego.setVelocidad(0, 0);
     }
-
+    
+    @Override
     public void accionar() {
         if(contadorRebotes>ConstantesJuego.REBOTES_MAXIMOS_BOLA_ENEMIGO){
             ranaDeFuego.setEstado(new EstadoRanaDeFuegoMuriendo(ranaDeFuego));
@@ -45,9 +47,41 @@ public class EstadoRanaDeFuegoCongelado extends EstadoRanaDeFuego{
         direccionPrevia = ranaDeFuego.getDireccion();
     }
     
+    @Override
     public void actualizarEstado() {
         if(ranaDeFuego.getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
             ranaDeFuego.setEstado(new EstadoRanaDeFuegoSemiCongelada(ranaDeFuego));
         }
+    }
+
+    @Override
+    public void visitParedDestructible(ParedDestructible paredDestructible){
+        // Posiciones centrales
+        int xranaDeFuego = ranaDeFuego.getPosition().getFirst();
+        int yranaDeFuego = ranaDeFuego.getPosition().getSecond();
+        int xPared = paredDestructible.getPosition().getFirst();
+        int yPared = paredDestructible.getPosition().getSecond();
+        
+        // Dimensiones (mitades para cálculos desde el centro)
+        int anchoranaDeFuegoMitad = ranaDeFuego.getHitBox()[0] / 2;
+        int altoranaDeFuegoMitad = ranaDeFuego.getHitBox()[1] / 2;
+        int anchoParedMitad = paredDestructible.getHitBox()[0] / 2;
+        int altoParedMitad = paredDestructible.getHitBox()[1] / 2;
+
+        if (xranaDeFuego <= xPared - anchoParedMitad ){ //Esta a izquierda de la pared
+            ranaDeFuego.getPosition().setFirst(xPared - anchoParedMitad - anchoranaDeFuegoMitad - ranaDeFuego.getVelocidad().getFirst());
+            ranaDeFuego.setDireccion('l');
+        } else if (xPared + anchoParedMitad <= xranaDeFuego){ //Esta a derecha de la pared
+            ranaDeFuego.getPosition().setFirst(xPared + anchoParedMitad + anchoranaDeFuegoMitad + ranaDeFuego.getVelocidad().getFirst());
+            ranaDeFuego.setDireccion('r');
+        } else if (yranaDeFuego + altoranaDeFuegoMitad <= yPared){ //Esta por debajo de la pared
+            ranaDeFuego.getPosition().setSecond(yPared-altoParedMitad-altoranaDeFuegoMitad);
+            ranaDeFuego.getVelocidad().setSecond(0);
+        } else if (yranaDeFuego - altoranaDeFuegoMitad >= yPared ){ //Esta por arriba
+            ranaDeFuego.getPosition().setSecond(yPared+altoParedMitad+altoranaDeFuegoMitad);
+            ranaDeFuego.getVelocidad().setSecond(0);
+            ranaDeFuego.setTocandoPiso(true);
+        }
+        paredDestructible.eliminarse();
     }
 }

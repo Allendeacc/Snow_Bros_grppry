@@ -17,9 +17,9 @@ import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
 import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
-import States.EstadoEntidad;
 import States.EstadoBolaDeNieve.EstadoBolaDeNieveMuriendo;
 import States.EstadoBro.EstadoBroEmpujando;
+import States.EstadoEntidad;
 import Visitor.EstadoMovibleColisionante;
 
 public abstract class EstadoRanaDeFuego implements EstadoEntidad, EstadoMovibleColisionante{
