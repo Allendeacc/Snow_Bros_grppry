@@ -79,7 +79,7 @@ public class Alternative1SkinFactory implements SkinFactory{
     }
 
     public Skin crearSkinBomba() {
-        Skin res = new Skin(raiz, "bomba/");
+        Skin res = new Skin(raiz, "bomba_espirituDeFuego/");
         return res;
     }
 
@@ -120,7 +120,7 @@ public class Alternative1SkinFactory implements SkinFactory{
     }
 
     public Skin crearSkinPlataformaMovible() {
-        Skin res = new Skin(raiz, "plataformaMovible/");
+        Skin res = new Skin(raiz, "plataformaMovil/");
         return res;
     }
 
