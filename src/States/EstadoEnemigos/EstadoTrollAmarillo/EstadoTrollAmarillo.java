@@ -10,11 +10,9 @@ import Entidades.Proyectiles.Proyectil;
 import Juego.ConstantesJuego;
 import States.EstadoBolaDeNieve.EstadoBolaDeNieveMuriendo;
 import States.EstadoBro.EstadoBroEmpujando;
-import States.EstadoEntidad;
-import States.EstadoQueAccionaYActualiza;
-import Visitor.EstadoMovibleColisionante;
+import States.EstadoEnemigos.EstadoEnemigo;
 
-public abstract class EstadoTrollAmarillo implements EstadoEntidad, EstadoMovibleColisionante, EstadoQueAccionaYActualiza{
+public abstract class EstadoTrollAmarillo extends EstadoEnemigo{
     protected int contadorAcciones;
     protected TrollAmarillo trollAmarillo;
 

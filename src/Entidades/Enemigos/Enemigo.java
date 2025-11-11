@@ -60,4 +60,8 @@ public abstract class Enemigo extends Entidad implements MovibleColisionante{
     }
 
     public abstract void dormirse();
+
+    public void despertarse(){
+        estadoActual.actualizarEstado();
+    }
 }

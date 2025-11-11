@@ -10,11 +10,9 @@ import Entidades.Proyectiles.Proyectil;
 import Juego.ConstantesJuego;
 import States.EstadoBolaDeNieve.EstadoBolaDeNieveMuriendo;
 import States.EstadoBro.EstadoBroEmpujando;
-import States.EstadoEntidad;
-import States.EstadoQueAccionaYActualiza;
-import Visitor.EstadoMovibleColisionante;
+import States.EstadoEnemigos.EstadoEnemigo;
 
-public abstract class EstadoRanaDeFuego implements EstadoEntidad, EstadoMovibleColisionante, EstadoQueAccionaYActualiza{
+public abstract class EstadoRanaDeFuego extends EstadoEnemigo{
     protected RanaDeFuego ranaDeFuego;
     protected int contadorAcciones;
 

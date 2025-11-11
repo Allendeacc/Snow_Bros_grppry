@@ -7,11 +7,9 @@ import Entidades.Obstaculos.*;
 import Entidades.Plataformas.*;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
-import States.EstadoEntidad;
-import States.EstadoQueAccionaYActualiza;
-import Visitor.EstadoMovibleColisionante;
+import States.EstadoEnemigos.EstadoEnemigo;
 
-public abstract class EstadoFantasma implements EstadoEntidad, EstadoMovibleColisionante, EstadoQueAccionaYActualiza{
+public abstract class EstadoFantasma extends EstadoEnemigo{
     protected Fantasma fantasma;
     protected int contadorAcciones;
 

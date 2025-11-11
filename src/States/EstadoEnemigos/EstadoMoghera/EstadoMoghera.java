@@ -8,12 +8,10 @@ import Entidades.Plataformas.*;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
 import Juego.ConstantesJuego;
-import States.EstadoEntidad;
-import States.EstadoQueAccionaYActualiza;
 import States.EstadoBolaDeNieve.EstadoBolaDeNieveMuriendo;
-import Visitor.EstadoMovibleColisionante;
+import States.EstadoEnemigos.EstadoEnemigo;
 
-public abstract class EstadoMoghera implements EstadoEntidad, EstadoMovibleColisionante, EstadoQueAccionaYActualiza{
+public abstract class EstadoMoghera extends EstadoEnemigo{
 
     protected int contadorAcciones;
     protected Moghera moghera;

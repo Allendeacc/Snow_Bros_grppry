@@ -8,11 +8,9 @@ import Entidades.Plataformas.*;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
 import States.EstadoBolaDeNieve.EstadoBolaDeNieveMuriendo;
-import States.EstadoEntidad;
-import States.EstadoQueAccionaYActualiza;
-import Visitor.EstadoMovibleColisionante;
+import States.EstadoEnemigos.EstadoEnemigo;
 
-public abstract class EstadoCalabaza implements EstadoEntidad, EstadoMovibleColisionante, EstadoQueAccionaYActualiza{
+public abstract class EstadoCalabaza extends EstadoEnemigo{
     protected Calabaza calabaza;
     protected int contadorAcciones;
 

@@ -10,11 +10,9 @@ import Entidades.Proyectiles.Proyectil;
 import Juego.ConstantesJuego;
 import States.EstadoBolaDeNieve.EstadoBolaDeNieveMuriendo;
 import States.EstadoBro.EstadoBroEmpujando;
-import States.EstadoEntidad;
-import States.EstadoQueAccionaYActualiza;
-import Visitor.EstadoMovibleColisionante;
+import States.EstadoEnemigos.EstadoEnemigo;
 
-public abstract class EstadoDemonio implements EstadoEntidad, EstadoMovibleColisionante, EstadoQueAccionaYActualiza{
+public abstract class EstadoDemonio extends EstadoEnemigo{
     protected DemonioRojo demonio;
     protected int contadorAcciones;
 
