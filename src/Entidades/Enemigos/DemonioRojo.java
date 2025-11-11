@@ -134,6 +134,7 @@ public class DemonioRojo extends EnemigoCongelable {
         if(nivelDeCongelamiento == 0){
             estadoInterrumpido=false;
             setEstado(new EstadoDemonioEstatico(this));
+            resetarVelocidad();
         } else{
             setEstado(new EstadoDemonioSemiCongelado(this));
         }
