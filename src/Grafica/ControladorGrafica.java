@@ -21,14 +21,6 @@ public interface ControladorGrafica {
 
     public void mostrarPantallaGameOver(boolean gano);
 
-    public ObserverEntidad registrarEntidad(Entidad entidad);
-
-    public Observer registrarJugador(Jugador jugador);
-
-    public ObserverTiempo registrarReloj(Nivel nivel);
-
-    public ObserverTiempo registrarRelojInvertido(Nivel nivel);
-
     public void limpiarPantallaNivel();
 
     public void reproducirSonido(String nombreSonido, boolean enBucle);
@@ -44,4 +36,12 @@ public interface ControladorGrafica {
     public ObserverEfectos getObserverEfectoVerde();
 
     public ObserverEfectos getObserverEfectoRojo();
+
+    public ObserverEntidad registrarEntidad(Entidad entidad);
+
+    public Observer registrarJugador(Jugador jugador);
+
+    public ObserverTiempo registrarReloj(Nivel nivel);
+
+    public ObserverTiempo registrarRelojInvertido(Nivel nivel);
 }

@@ -4,10 +4,7 @@ import Entidades.Entidad;
 import Juego.ControladorJuego;
 import Juego.Jugador;
 import Juego.Nivel.Nivel;
-import Observers.Observer;
-import Observers.ObserverEfectos;
-import Observers.ObserverEntidad;
-import Observers.ObserverTiempo;
+import Observers.*;
 import Sonido.ReproductorDeSonido;
 
 import java.awt.Color;
@@ -20,7 +17,7 @@ import java.io.File;
 import java.io.IOException;
 import javax.swing.JFrame;
 
-public class Grafica implements ControladorVistas, ControladorGrafica{
+public final class Grafica implements ControladorVistas, ControladorGrafica{
     
     private JFrame ventana;
     private PanelPantallaPuntaje panelPuntaje;
@@ -35,19 +32,12 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
     private ControladorJuego juego;
 
     public Grafica(){
-        panelPuntaje = new PanelPantallaPuntaje(this);
-        panelPrincipal = new PanelPantallaPrincipal(this);
-        panelNivel = new PanelPantallaNivel(this);
-        panelPantallaGameOver = new PanelPantallaGameOver(this);
-        panelElegirNivelYModoJuego = new PanelPantallaElegirNivelYModoJuego(this);
-        panelActual = panelPrincipal;
-        reproductorDeSonido= new ReproductorDeSonido();
+        setearPaneles();
+        reproductorDeSonido = new ReproductorDeSonido();
         
         configurarVentana();
         registrarOyenteVentana();
         accionarPantallaPrincipal();
-
-        nivelActual = 1;
 
         GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
         try {
@@ -58,6 +48,15 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
             e.printStackTrace();
         }
 
+    }
+
+    private void setearPaneles(){
+        panelPuntaje = new PanelPantallaPuntaje(this);
+        panelPrincipal = new PanelPantallaPrincipal(this);
+        panelNivel = new PanelPantallaNivel(this);
+        panelPantallaGameOver = new PanelPantallaGameOver(this);
+        panelElegirNivelYModoJuego = new PanelPantallaElegirNivelYModoJuego(this);
+        panelActual = panelPrincipal;
     }
     
     protected void configurarVentana(){
@@ -75,6 +74,7 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
     protected void registrarOyenteVentana(){
         ventana.addKeyListener(new KeyAdapter(){
             public void keyPressed(KeyEvent e){
+
                 if (panelActual == panelNivel){
                     if (e.getKeyCode() == KeyEvent.VK_A || e.getKeyCode() == KeyEvent.VK_LEFT){
                         juego.addTecla(ConstantesTeclado.IZQUIERDA);
@@ -91,35 +91,41 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
                     if (e.getKeyCode() == KeyEvent.VK_SPACE){
                         juego.addTecla(ConstantesTeclado.ATAQUE);
                     }
-                    if (e.getKeyCode() == KeyEvent.VK_R){
+                    if (e.getKeyCode() == KeyEvent.VK_R){ //debug
                         limpiarPantallaNivel();
                         juego.reiniciarDebug();
                         reintentarNivel();
                         accionarInicioJuego();
                     }
-                    if (e.getKeyCode() == KeyEvent.VK_P){
+                    if (e.getKeyCode() == KeyEvent.VK_P){ //debug
                         juego.siguientePisoDebug();
                     }
-                    if (e.getKeyCode() == KeyEvent.VK_ESCAPE){
+                    if (e.getKeyCode() == KeyEvent.VK_ESCAPE){ //debug
+                        reproductorDeSonido.eliminarTodos();
                         limpiarPantallaNivel();
                         juego.reiniciarDebug();
                         mostrarPantallaPrincipal();
                     }
                 }
+
+                // teclas de debugeo independientes del panel
                 if (e.getKeyCode() == KeyEvent.VK_M){
-                    if (reproductorDeSonido.getVolumenActual()==0) reproductorDeSonido.desmutearSonidos();
-                    else reproductorDeSonido.mutearSonidos();
+                    if (reproductorDeSonido.getVolumenActual() == 0){
+                        reproductorDeSonido.desmutearSonidos();
+                    } else{
+                        reproductorDeSonido.mutearSonidos();
+                    }
                 }
                 if (e.getKeyCode() == KeyEvent.VK_PLUS){
-                        reproductorDeSonido.aumentarVolumen();
+                    reproductorDeSonido.aumentarVolumen();
                 }
                 if (e.getKeyCode() == KeyEvent.VK_MINUS){
-                        reproductorDeSonido.bajarVolumen();
+                    reproductorDeSonido.bajarVolumen();
                 }
             }
 
             public void keyReleased(KeyEvent e){
-                if(panelActual==panelNivel){
+                if(panelActual == panelNivel){
                     if(e.getKeyCode()==KeyEvent.VK_A|| e.getKeyCode() == KeyEvent.VK_LEFT){
                         juego.removeTecla(ConstantesTeclado.IZQUIERDA);
                     }
@@ -181,7 +187,6 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
     }
 
     public void mostrarPantallaElegirNivelYModoJuego(){
-
         panelActual = panelElegirNivelYModoJuego;
         ventana.setContentPane(panelElegirNivelYModoJuego);
         
@@ -191,6 +196,7 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
     public void mostrarPantallaPrincipal(){
         reproductorDeSonido.cargarSonido("principal","src/Assets/audio/trackInicio.wav");
         reproductorDeSonido.reproducir("principal", true);
+
         panelActual = panelPrincipal;
         ventana.setContentPane(panelPrincipal);
         refrescar();
@@ -216,6 +222,7 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
 
     public void mostrarPantallaGameOver(boolean gano){
         reproductorDeSonido.eliminarTodos();
+
         if(!gano){
             reproductorDeSonido.cargarSonido("gameOver","src/Assets/audio/trackGameOver.wav");
             reproductorDeSonido.reproducir("gameOver", false);
@@ -225,8 +232,6 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
             reproductorDeSonido.reproducir("win", false);
         }
         
-        
-
         panelActual = panelPantallaGameOver;
         panelPantallaGameOver.displayCondition(gano);
         ventana.setContentPane(panelPantallaGameOver);
@@ -237,12 +242,14 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
     public ObserverEntidad registrarEntidad(Entidad entidad){
         ObserverEntidad observerEntidad = panelNivel.incorporarEntidad(entidad);
         refrescar();
+
         return observerEntidad;
     }
 
     public Observer registrarJugador(Jugador jugador){
         Observer observerJugador = panelNivel.incorporarJugador(jugador);
         refrescar();
+
         return observerJugador;
     }
 
@@ -250,6 +257,7 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
         ObserverTiempo observerTiempo = panelNivel.incorporarReloj();
         observerTiempo.setNivel(nivel);
         refrescar();
+
         return observerTiempo;
     }
 
@@ -257,6 +265,7 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
         ObserverTiempo observerTiempo = panelNivel.incorporarRelojInvertido();
         observerTiempo.setNivel(nivel);
         refrescar();
+
         return observerTiempo;
     }
 
@@ -266,8 +275,6 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
     }
 
     public void limpiarPantallaNivel(){
-        // TODO: por alguna razon esto no funciona bien
-        // y los elementos viejos siguen apareciendo  (a veces)
         panelNivel.removeAll();
         panelNivel = new PanelPantallaNivel(this);
     }
