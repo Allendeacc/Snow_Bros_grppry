@@ -23,7 +23,7 @@ public abstract class EstadoFantasma extends EstadoEnemigo{
 
     @Override
     public void visitBro(Bro bro){
-        if(fantasma.getPuedeGolpear()){
+        if(fantasma.isPuedeGolpear()){
             bro.restarVida();
         }
     }
