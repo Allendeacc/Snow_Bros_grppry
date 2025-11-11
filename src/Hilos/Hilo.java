@@ -1,11 +1,10 @@
 package Hilos;
 
 public abstract class Hilo extends Thread{
-    protected boolean durmiendo;
-    protected boolean destruir;
+    protected boolean durmiendo, destruir;
 
     public Hilo(){
-        destruir=false;
+        destruir = false;
     }
 
     @Override
@@ -16,7 +15,7 @@ public abstract class Hilo extends Thread{
         if (durmiendo) {
             durmiendo = false; 
             synchronized (this) {
-                notify(); //despertar hilo en caso de estar durmiendo
+                notify();
             }
         }
     }
@@ -24,6 +23,7 @@ public abstract class Hilo extends Thread{
     protected long obtenerTiempoRestante(double proximoIntervaloAccion){
         double tiempoRestante = proximoIntervaloAccion - System.nanoTime();
         tiempoRestante/=1000000;
+        
         return (long) Math.max(tiempoRestante,0);
     }
 

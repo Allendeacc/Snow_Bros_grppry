@@ -16,9 +16,7 @@ public class HiloEfectosPowerUps extends Hilo{
     private EfectoDetenerEnemigos efectoDetenerEnemigos;
     private EfectoMasDanio efectoMasDanio;
     private EfectoVelocidad efectoVelocidad;
-    private ObserverEfectos observerEfectoVerde;
-    private ObserverEfectos observerEfectoAzul;
-    private ObserverEfectos observerEfectoRojo;
+    private ObserverEfectos observerEfectoVerde, observerEfectoAzul, observerEfectoRojo;
 
     public HiloEfectosPowerUps(Nivel nivel){
         super();
@@ -150,9 +148,9 @@ public class HiloEfectosPowerUps extends Hilo{
     }
 
     private void decrementarTiempoEfectos(){
-        if(efectoDetenerEnemigos!=null) efectoDetenerEnemigos.decrementarTiempo();
-        if(efectoMasDanio!=null) efectoMasDanio.decrementarTiempo();
-        if(efectoVelocidad!=null) efectoVelocidad.decrementarTiempo();
+        if(efectoDetenerEnemigos != null) efectoDetenerEnemigos.decrementarTiempo();
+        if(efectoMasDanio != null) efectoMasDanio.decrementarTiempo();
+        if(efectoVelocidad != null) efectoVelocidad.decrementarTiempo();
     }
 
     private void despertarElHilo(){

@@ -12,19 +12,18 @@ import Entidades.Enemigos.Enemigo;
 public class HiloMoviblesColisionantes extends Hilo{
     
     private Nivel nivel;
-    private boolean enemigosDurmiendo;
 
     public HiloMoviblesColisionantes(Nivel nivel){
         super();
         this.nivel = nivel;
         durmiendo = false;
-        enemigosDurmiendo = false;
     }
 
     @Override
     public void run(){
         double intervaloAccion = 1000000000/ConstantesVista.FPS;
         double proximoIntervaloAccion = System.nanoTime() + intervaloAccion;
+
         while(!destruir){
             if (!durmiendo){
                 Collection<MovibleColisionante> movibles;
@@ -36,6 +35,7 @@ public class HiloMoviblesColisionantes extends Hilo{
                     movibleColisionante.accionar();
                 }
             }
+            
             try {
                 long tiempoRestante = obtenerTiempoRestante(proximoIntervaloAccion);
                 if(tiempoRestante>0){

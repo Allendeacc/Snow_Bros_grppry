@@ -17,7 +17,7 @@ public class HiloTiempo extends Hilo{
 
     @Override
     public void run() {
-        inicio = System.nanoTime();  // marcar inicio
+        inicio = System.nanoTime();
         double intervaloAccion = 1_000_000_000.0 / ConstantesVista.FPS;
         double proximoIntervaloAccion = System.nanoTime() + intervaloAccion;
 
@@ -26,7 +26,8 @@ public class HiloTiempo extends Hilo{
         while (!destruir) {
             segundos = (System.nanoTime() - inicio) / 1_000_000_000.0;
             int segundoEntero = (int) segundos;
-            if(observerTiempo!=null && segundoEntero != ultimoSegundoNotificado){
+            
+            if(observerTiempo != null && segundoEntero != ultimoSegundoNotificado){
                 observerTiempo.actualizar();
                 ultimoSegundoNotificado = segundoEntero;
                 nivel.restarCuentaRegresivaEvento();
