@@ -2,7 +2,6 @@ package Entidades.PowerUps;
 
 import Efectos.EfectoVelocidad;
 import Entidades.Skin;
-import Juego.Nivel.ConstantesEntidades;
 import Juego.Nivel.Nivel;
 import Visitor.MovibleColisionante;
 
@@ -15,15 +14,17 @@ public class PocionAzul extends PowerUp{
     
     @Override
     public void aplicarEfecto() {
-        nivel.agregarEfecto(new EfectoVelocidad(nivel.getBro()), ConstantesEntidades.pocionAzul);
+        nivel.agregarEfectoVelocidad(new EfectoVelocidad(nivel.getBro()));
         nivel.agregarPuntaje(puntajeObtenido);
         nivel.eliminarPowerUp(this);
     }
-
+    
+    @Override
     public void accept(MovibleColisionante colisionante) {
         colisionante.visitPowerUp(this);
     }
     
+    @Override
     public void hintVisual(){
         skin.setTexturas("pocion_azul_despawneando.gif");
     }

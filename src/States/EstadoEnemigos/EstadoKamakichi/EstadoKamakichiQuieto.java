@@ -1,28 +1,22 @@
 package States.EstadoEnemigos.EstadoKamakichi;
 
+import Entidades.Bro.Bro;
 import Entidades.Enemigos.Kamakichi;
-import Grafica.ConstantesVista;
 
 public class EstadoKamakichiQuieto extends EstadoKamakichi{
-    private static final int INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS*3;
     public EstadoKamakichiQuieto(Kamakichi kamakichi){
         super(kamakichi);
-        contadorAcciones=0;
+        kamakichi.getSkin().setTexturas("static_"+(kamakichi.getDireccion() == 'r'? "right" : "left")+".png");
     }
 
-    public void accionar() {
-        contadorAcciones++;
-        if(contadorAcciones==1){
-            kamakichi.getSkin().setTexturas("static_"+(kamakichi.getDireccion() == 'r'? "right" : "left")+".png");
-        }
+    @Override
+    public void accionar() {}
 
-        actualizarEstado();
-       
-    }
-
+    @Override
     public void actualizarEstado() {
-        if(contadorAcciones==INTERVALO_CAMBIO_ESTADO){
-            kamakichi.setEstado(new EstadoKamakichiEstatico(kamakichi));
-        }
+        kamakichi.setEstado(new EstadoKamakichiEstatico(kamakichi));
     }
+
+    @Override
+    public void visitBro(Bro bro) {}
 }

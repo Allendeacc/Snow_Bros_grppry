@@ -1,28 +1,21 @@
 package States.EstadoEnemigos.EstadoTrollAmarillo;
 
+import Entidades.Bro.Bro;
 import Entidades.Enemigos.TrollAmarillo;
-import Grafica.ConstantesVista;
 
 public class EstadoTrollAmarilloQuieto extends EstadoTrollAmarillo{
-    private static final int INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS*3;
     public EstadoTrollAmarilloQuieto(TrollAmarillo trollAmarillo){
         super(trollAmarillo);
-        contadorAcciones=0;
+        trollAmarillo.getSkin().setTexturas("static_"+(trollAmarillo.getDireccion() == 'r'? "right" : "left")+".png");
     }
 
-    public void accionar() {
-        contadorAcciones++;
-        if(contadorAcciones==1){
-            trollAmarillo.getSkin().setTexturas("static_"+(trollAmarillo.getDireccion() == 'r'? "right" : "left")+".png");
-        }
-
-        actualizarEstado();
-       
-    }
+    @Override
+    public void accionar() {}
 
     public void actualizarEstado() {
-        if(contadorAcciones==INTERVALO_CAMBIO_ESTADO){
-            trollAmarillo.setEstado(new EstadoTrollAmarilloEstatico(trollAmarillo));
-        }
+        trollAmarillo.setEstado(new EstadoTrollAmarilloEstatico(trollAmarillo));
     }
+
+    @Override
+    public void visitBro(Bro bro) {}
 }

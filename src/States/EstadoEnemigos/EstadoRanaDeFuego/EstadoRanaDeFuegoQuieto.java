@@ -1,28 +1,22 @@
 package States.EstadoEnemigos.EstadoRanaDeFuego;
 
+import Entidades.Bro.Bro;
 import Entidades.Enemigos.RanaDeFuego;
-import Grafica.ConstantesVista;
 
 public class EstadoRanaDeFuegoQuieto extends EstadoRanaDeFuego{
-    private static final int INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS*3;
     public EstadoRanaDeFuegoQuieto(RanaDeFuego ranaDeFuego){
         super(ranaDeFuego);
-        contadorAcciones=0;
+        ranaDeFuego.getSkin().setTexturas("static_"+(ranaDeFuego.getDireccion() == 'r'? "right" : "left")+".png");
     }
 
-    public void accionar() {
-        contadorAcciones++;
-        if(contadorAcciones==1){
-            ranaDeFuego.getSkin().setTexturas("static_"+(ranaDeFuego.getDireccion() == 'r'? "right" : "left")+".png");
-        }
+    @Override
+    public void accionar() {}
 
-        actualizarEstado();
-       
-    }
-
+    @Override
     public void actualizarEstado() {
-        if(contadorAcciones==INTERVALO_CAMBIO_ESTADO){
-            ranaDeFuego.setEstado(new EstadoRanaDeFuegoEstatico(ranaDeFuego));
-        }
+        ranaDeFuego.setEstado(new EstadoRanaDeFuegoEstatico(ranaDeFuego));
     }
+
+    @Override
+    public void visitBro(Bro bro) {}
 }
