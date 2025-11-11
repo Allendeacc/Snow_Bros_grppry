@@ -2,26 +2,19 @@ package States.EstadoEnemigos.EstadosDemonioRojo;
 
 import Entidades.BolaDeNieve.BolaDeNieve;
 import Entidades.Bro.Bro;
-import Entidades.Enemigos.DemonioRojo;
-import Entidades.Enemigos.EnemigoCongelable;
-import Entidades.Enemigos.EnemigoNoCongelable;
-import Entidades.Obstaculos.Escalera;
-import Entidades.Obstaculos.Pared;
-import Entidades.Obstaculos.ParedDestructible;
-import Entidades.Obstaculos.SueloResbaladizo;
-import Entidades.Obstaculos.Trampa;
-import Entidades.Plataformas.PlataformaEstatica;
-import Entidades.Plataformas.PlataformaMovil;
-import Entidades.Plataformas.PlataformaQuebradiza;
+import Entidades.Enemigos.*;
+import Entidades.Obstaculos.*;
+import Entidades.Plataformas.*;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
 import Juego.ConstantesJuego;
 import States.EstadoBolaDeNieve.EstadoBolaDeNieveMuriendo;
 import States.EstadoBro.EstadoBroEmpujando;
 import States.EstadoEntidad;
+import States.EstadoQueAccionaYActualiza;
 import Visitor.EstadoMovibleColisionante;
 
-public abstract class EstadoDemonio implements EstadoEntidad, EstadoMovibleColisionante{
+public abstract class EstadoDemonio implements EstadoEntidad, EstadoMovibleColisionante, EstadoQueAccionaYActualiza{
     protected DemonioRojo demonio;
     protected int contadorAcciones;
 
@@ -29,9 +22,6 @@ public abstract class EstadoDemonio implements EstadoEntidad, EstadoMovibleColis
         contadorAcciones = 0;
         this.demonio = demonio;
     }
-
-    public abstract void accionar();
-    public abstract void actualizarEstado();
 
     @Override
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){

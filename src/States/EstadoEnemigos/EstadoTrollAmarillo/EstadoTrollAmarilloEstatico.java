@@ -12,16 +12,18 @@ public class EstadoTrollAmarilloEstatico extends EstadoTrollAmarillo{
     public EstadoTrollAmarilloEstatico(TrollAmarillo trollAmarillo){
         super(trollAmarillo);
     }
-
+    
+    @Override
     public void accionar() {
         trollAmarillo.getSkin().setTexturas("static_"+(trollAmarillo.getDireccion() == 'r' ? "right" : "left")+".png");
         contadorAcciones++;
         if (contadorAcciones >= INTERVALO_CAMBIO_ESTADO) {
-            cambiarEstado();
+            actualizarEstado();
         }
     }
 
-    private void cambiarEstado() {
+    @Override
+    public void actualizarEstado() {
         if(!trollAmarillo.getEstadoInterrumpido()){
             int r = RandomGenerator.getDefault().nextInt(4);
             if (trollAmarillo.getNivel().puedeSaltar(trollAmarillo) && trollAmarillo.getNivel().puedeBajar(trollAmarillo)){

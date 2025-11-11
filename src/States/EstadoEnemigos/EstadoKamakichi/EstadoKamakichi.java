@@ -2,25 +2,18 @@ package States.EstadoEnemigos.EstadoKamakichi;
 
 import Entidades.BolaDeNieve.BolaDeNieve;
 import Entidades.Bro.Bro;
-import Entidades.Enemigos.EnemigoCongelable;
-import Entidades.Enemigos.EnemigoNoCongelable;
-import Entidades.Enemigos.Kamakichi;
-import Entidades.Obstaculos.Escalera;
-import Entidades.Obstaculos.Pared;
-import Entidades.Obstaculos.ParedDestructible;
-import Entidades.Obstaculos.SueloResbaladizo;
-import Entidades.Obstaculos.Trampa;
-import Entidades.Plataformas.PlataformaEstatica;
-import Entidades.Plataformas.PlataformaMovil;
-import Entidades.Plataformas.PlataformaQuebradiza;
+import Entidades.Enemigos.*;
+import Entidades.Obstaculos.*;
+import Entidades.Plataformas.*;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
 import Juego.ConstantesJuego;
 import States.EstadoEntidad;
+import States.EstadoQueAccionaYActualiza;
 import States.EstadoBolaDeNieve.EstadoBolaDeNieveMuriendo;
 import Visitor.EstadoMovibleColisionante;
 
-public abstract class EstadoKamakichi implements EstadoEntidad, EstadoMovibleColisionante{
+public abstract class EstadoKamakichi implements EstadoEntidad, EstadoMovibleColisionante, EstadoQueAccionaYActualiza{
 
     protected int contadorAcciones;
     protected Kamakichi kamakichi;
@@ -29,10 +22,6 @@ public abstract class EstadoKamakichi implements EstadoEntidad, EstadoMovibleCol
         this.kamakichi = kamakichi;
         contadorAcciones = 0;
     }
-
-    public abstract void accionar();
-    
-    public abstract void actualizarEstado();
 
     @Override
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){

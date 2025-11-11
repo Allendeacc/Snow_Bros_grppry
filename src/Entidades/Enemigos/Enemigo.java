@@ -58,4 +58,6 @@ public abstract class Enemigo extends Entidad implements MovibleColisionante{
     public void setPuedeGolpear(boolean puedeGolpear){
         this.puedeGolpear = puedeGolpear;
     }
+
+    public abstract void dormirse();
 }

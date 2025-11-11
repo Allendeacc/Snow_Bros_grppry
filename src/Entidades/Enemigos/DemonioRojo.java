@@ -158,4 +158,9 @@ public class DemonioRojo extends EnemigoCongelable {
     public void setTocandoEscalera(boolean tocandoEscalera){
         this.tocandoEscalera = tocandoEscalera;
     }
+
+    @Override
+    public void dormirse(){
+        estadoActual = new EstadoDemonioQuieto(this);
+    }
 }

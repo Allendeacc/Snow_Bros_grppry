@@ -32,4 +32,7 @@ public class EstadoTrollAmarilloMuriendo extends EstadoTrollAmarillo {
     public void visitBro(Bro bro){}
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){}
+
+    @Override
+    public void actualizarEstado() {}
 }

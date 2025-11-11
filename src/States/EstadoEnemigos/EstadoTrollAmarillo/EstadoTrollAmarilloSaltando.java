@@ -38,4 +38,7 @@ public class EstadoTrollAmarilloSaltando extends EstadoTrollAmarillo {
         trollAmarillo.getPosition().setSecond(trollAmarillo.getPosition().getSecond()+trollAmarillo.getVelocidad().getSecond());
         //trollAmarillo.setTocandoPiso(false);
     }
+
+    @Override
+    public void actualizarEstado(){}
 }

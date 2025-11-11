@@ -2,26 +2,19 @@ package States.EstadoEnemigos.EstadoTrollAmarillo;
 
 import Entidades.BolaDeNieve.BolaDeNieve;
 import Entidades.Bro.Bro;
-import Entidades.Enemigos.EnemigoCongelable;
-import Entidades.Enemigos.EnemigoNoCongelable;
-import Entidades.Enemigos.TrollAmarillo;
-import Entidades.Obstaculos.Escalera;
-import Entidades.Obstaculos.Pared;
-import Entidades.Obstaculos.ParedDestructible;
-import Entidades.Obstaculos.SueloResbaladizo;
-import Entidades.Obstaculos.Trampa;
-import Entidades.Plataformas.PlataformaEstatica;
-import Entidades.Plataformas.PlataformaMovil;
-import Entidades.Plataformas.PlataformaQuebradiza;
+import Entidades.Enemigos.*;
+import Entidades.Obstaculos.*;
+import Entidades.Plataformas.*;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
 import Juego.ConstantesJuego;
 import States.EstadoBolaDeNieve.EstadoBolaDeNieveMuriendo;
 import States.EstadoBro.EstadoBroEmpujando;
 import States.EstadoEntidad;
+import States.EstadoQueAccionaYActualiza;
 import Visitor.EstadoMovibleColisionante;
 
-public abstract class EstadoTrollAmarillo implements EstadoEntidad, EstadoMovibleColisionante{
+public abstract class EstadoTrollAmarillo implements EstadoEntidad, EstadoMovibleColisionante, EstadoQueAccionaYActualiza{
     protected int contadorAcciones;
     protected TrollAmarillo trollAmarillo;
 
@@ -29,8 +22,6 @@ public abstract class EstadoTrollAmarillo implements EstadoEntidad, EstadoMovibl
         this.trollAmarillo = trollAmarillo;
         contadorAcciones = 0;
     }
-
-    public abstract void accionar();
 
     @Override
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){

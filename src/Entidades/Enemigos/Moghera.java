@@ -152,4 +152,9 @@ public class Moghera extends Jefe{
         return bajando;
     }
 
+    @Override
+    public void dormirse(){
+        estadoActual = new EstadoMogheraQuieto(this);
+    }
+
 }

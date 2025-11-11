@@ -168,4 +168,9 @@ public class Kamakichi extends Jefe {
     public void setEstadoInterrumpido(boolean estadoInterrumpido) {
         this.estadoInterrumpido = estadoInterrumpido;
     }
+
+    @Override
+    public void dormirse(){
+        estadoActual = new EstadoKamakichiQuieto(this);
+    }
 }

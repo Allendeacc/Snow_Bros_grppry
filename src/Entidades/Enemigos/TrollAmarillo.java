@@ -150,4 +150,9 @@ public class TrollAmarillo extends EnemigoCongelable{
     public boolean getBajando(){
         return bajando;
     }
+
+    @Override
+    public void dormirse(){
+        estadoActual = new EstadoTrollAmarilloQuieto(this);
+    }
 }

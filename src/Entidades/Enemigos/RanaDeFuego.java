@@ -157,4 +157,9 @@ public class RanaDeFuego extends EnemigoCongelable{
     public void setTocandoEscalera(boolean tocandoEscalera){
         this.tocandoEscalera = tocandoEscalera;
     }
+
+    @Override
+    public void dormirse(){
+        estadoActual = new EstadoRanaDeFuegoQuieto(this);
+    }
 }

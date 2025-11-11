@@ -17,6 +17,7 @@ import java.util.random.RandomGenerator;
 
 import Entidades.Skin;
 import Juego.Nivel.Nivel;
+import States.EstadoEnemigos.EstadoCalabaza.EstadoCalabazaQuieto;
 import States.EstadoEnemigos.EstadoFantasma.*;
 import Visitor.MovibleColisionante;
 
@@ -147,6 +148,11 @@ public class Fantasma extends EnemigoNoCongelable{
 
     public boolean getPuedeGolpear() {
         return puedeGolpear;
+    }
+
+    @Override
+    public void dormirse(){
+        estadoActual = new EstadoFantasmaQuieto(this);
     }
     
 }

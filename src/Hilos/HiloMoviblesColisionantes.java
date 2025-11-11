@@ -7,6 +7,8 @@ import Visitor.MovibleColisionante;
 import java.util.ArrayList;
 import java.util.Collection;
 
+import Entidades.Enemigos.Enemigo;
+
 public class HiloMoviblesColisionantes extends Hilo{
     
     private Nivel nivel;
@@ -33,8 +35,7 @@ public class HiloMoviblesColisionantes extends Hilo{
                 for (MovibleColisionante movibleColisionante : movibles){
                     if(!nivel.getEnemigos().containsKey(movibleColisionante.getID())){
                         movibleColisionante.accionar();
-                        //movibleColisionante.aplicarGravedad();
-                    } else if (!enemigosDurmiendo){
+                    } else{
                         movibleColisionante.accionar();
                     }
                 }
@@ -51,7 +52,9 @@ public class HiloMoviblesColisionantes extends Hilo{
     }
 
     public synchronized void dormirEnemigos(){
-        enemigosDurmiendo = true;
+        for (Enemigo enemigo : nivel.getEnemigos().values()){
+            enemigo.dormirse();
+        }
     }
 
     public synchronized void despertarEnemigos(){

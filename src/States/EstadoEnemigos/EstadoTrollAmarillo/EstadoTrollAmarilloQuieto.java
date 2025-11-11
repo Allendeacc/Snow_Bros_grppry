@@ -12,6 +12,7 @@ public class EstadoTrollAmarilloQuieto extends EstadoTrollAmarillo{
     @Override
     public void accionar() {}
 
+    @Override
     public void actualizarEstado() {
         trollAmarillo.setEstado(new EstadoTrollAmarilloEstatico(trollAmarillo));
     }

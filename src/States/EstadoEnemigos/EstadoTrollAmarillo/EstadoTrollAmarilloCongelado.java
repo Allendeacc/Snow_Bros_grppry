@@ -24,7 +24,6 @@ public class EstadoTrollAmarilloCongelado extends EstadoTrollAmarillo {
         trollAmarillo.setVelocidad(0, 0);
     }
     
-    @Override
     public void accionar() {
         if(contadorRebotes>ConstantesJuego.REBOTES_MAXIMOS_BOLA_ENEMIGO){
             trollAmarillo.setEstado(new EstadoTrollAmarilloMuriendo(trollAmarillo));
