@@ -27,26 +27,17 @@ public class PlataformaMovil extends Plataforma implements MovibleColisionante {
     public PlataformaMovil(int x, int y, Skin skin, Nivel nivel, char tipoDeMovimiento){
         super(x,y,skin,nivel);
         velocidad = new Pair<>(1,1);
-        String nombreTextura;
-        String grupoDePisos;
-        switch (nivel.getNroPisoActual()) {
-            case 3,4 -> {grupoDePisos = "2";}
-            case 5,6 -> {grupoDePisos = "3";}
-            case 7,8 -> {grupoDePisos = "4";}
-            case 9 -> {grupoDePisos = "5";}
-            case 10 -> {grupoDePisos = "6";}
-            default -> {grupoDePisos = "1";}
-        }
-        nombreTextura = "plataformaMovil_"+grupoDePisos+".png";
-        skin.setTexturas(nombreTextura);
-        posicionDeInicioEnX=x;
-        posicionDeInicioEnY=y;
-        this.tipoDeMovimiento=tipoDeMovimiento;
-        if(tipoDeMovimiento=='h'){
+        
+        skin.setTexturas("plataformaMovil_"+getGrupoPisos()+".png");
+        
+        posicionDeInicioEnX = x;
+        posicionDeInicioEnY = y;
+        this.tipoDeMovimiento = tipoDeMovimiento;
+
+        if(tipoDeMovimiento == 'h'){
             direccion='r';
             velocidad.setSecond(0);
-        }
-        else{
+        }else{
             direccion='u';
             velocidad.setFirst(0);
         }
@@ -58,46 +49,42 @@ public class PlataformaMovil extends Plataforma implements MovibleColisionante {
     }
     
     public void moverse(){
-        if(tipoDeMovimiento=='v'){
+        if(tipoDeMovimiento == 'v'){
             if(xyposition.getSecond() == posicionDeInicioEnY+(2*ConstantesVista.TAMANIO_TILES)){
-                direccion='d';
+                direccion = 'd';
                 velocidad.setSecond(-1);
             }
-            else if(xyposition.getSecond()==posicionDeInicioEnY){
-                direccion='u';
+            else if(xyposition.getSecond() == posicionDeInicioEnY){
+                direccion = 'u';
                 velocidad.setSecond(1);
             }
         }
         else{
             if(xyposition.getFirst() == posicionDeInicioEnX+(2*ConstantesVista.TAMANIO_TILES)){
-                direccion='l';
+                direccion = 'l';
                 velocidad.setFirst(-1);
             }
-            else if(xyposition.getFirst()==posicionDeInicioEnX){
-                direccion='r';
+            else if(xyposition.getFirst() == posicionDeInicioEnX){
+                direccion = 'r';
                 velocidad.setFirst(1);
             }
         }
 
         switch (direccion) {
-            case 'd':{
-                xyposition.setSecond(xyposition.getSecond()+ velocidad.getSecond());
-                break;
+            case 'd' -> {
+                xyposition.setSecond(xyposition.getSecond() + velocidad.getSecond());
             }
         
-            case 'u':{
-                xyposition.setSecond(xyposition.getSecond()+velocidad.getSecond());
-                break;
+            case 'u' -> {
+                xyposition.setSecond(xyposition.getSecond() + velocidad.getSecond());
             }
 
-            case 'l':{
-                xyposition.setFirst(xyposition.getFirst()+ velocidad.getFirst());
-                break;
+            case 'l' -> {
+                xyposition.setFirst(xyposition.getFirst() + velocidad.getFirst());
             }
 
-            case 'r':{
-                xyposition.setFirst(xyposition.getFirst()+ velocidad.getFirst());
-                break;
+            case 'r' -> {
+                xyposition.setFirst(xyposition.getFirst() + velocidad.getFirst());
             }
         }
     }
