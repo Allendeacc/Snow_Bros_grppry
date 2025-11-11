@@ -100,12 +100,6 @@ public abstract class EstadoTrollAmarillo implements EstadoEntidad, EstadoMovibl
             trollAmarillo.getVelocidad().setSecond(0);
             trollAmarillo.setTocandoPiso(true);
         }
-        else if (trollAmarillo.getVelocidad().getSecond() < 0 && trollAmarillo.getPosition().getSecond() <= yPlataforma+plataformaEstatica.getHitBox()[1]*2/3 && trollAmarillo.getPosition().getSecond() >yPlataforma+plataformaEstatica.getHitBox()[1]*1/6){
-            switch (trollAmarillo.getDireccion()) {
-                case 'l' -> {trollAmarillo.setDireccion('r');}
-                case 'r' -> {trollAmarillo.setDireccion('l');}
-            }
-        }
     }
 
     @Override
@@ -128,14 +122,6 @@ public abstract class EstadoTrollAmarillo implements EstadoEntidad, EstadoMovibl
         if (trollAmarillo.getPosition().getSecond() <= (yPlataforma + plataformaMovil.getHitBox()[1]/2) && !trollAmarillo.getNivel().puedeBajar(trollAmarillo)){
             trollAmarillo.getPosition().setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2);
         }
-
-        // ESTO LO TENEMOS QUE MOVER AL ESTADOCONGELADO DEL BICHO, ES PARA QUE SI ESTA CONGELADO REBOTE CON Y PARTES DE LA HITBOX DE UNA PLATAFORMINI
-        // if (trollAmarillo.getVelocidad().getSecond() < 0 && trollAmarillo.getPosition().getSecond() <= yPlataforma+plataformaMovil.getHitBox()[1]*2/3 && trollAmarillo.getPosition().getSecond() >yPlataforma+plataformaMovil.getHitBox()[1]*1/6){
-        //     switch (trollAmarillo.getDireccion()) {
-        //         case 'l' -> {trollAmarillo.setDireccion('r');}
-        //         case 'r' -> {trollAmarillo.setDireccion('l');}
-        //     }
-        // }
     }
 
     @Override

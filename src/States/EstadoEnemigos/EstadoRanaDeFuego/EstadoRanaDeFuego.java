@@ -101,12 +101,6 @@ public abstract class EstadoRanaDeFuego implements EstadoEntidad, EstadoMovibleC
             ranaDeFuego.getVelocidad().setSecond(0);
             ranaDeFuego.setTocandoPiso(true);
         }
-        else if (ranaDeFuego.getVelocidad().getSecond() < 0 && ranaDeFuego.getPosition().getSecond() <= yPlataforma+plataformaEstatica.getHitBox()[1]*2/3 && ranaDeFuego.getPosition().getSecond() >yPlataforma+plataformaEstatica.getHitBox()[1]*1/6){
-            switch (ranaDeFuego.getDireccion()) {
-                case 'l' -> {ranaDeFuego.setDireccion('r');}
-                case 'r' -> {ranaDeFuego.setDireccion('l');}
-            }
-        }
     }
 
     @Override
@@ -129,13 +123,6 @@ public abstract class EstadoRanaDeFuego implements EstadoEntidad, EstadoMovibleC
         if (ranaDeFuego.getPosition().getSecond() <= (yPlataforma + plataformaMovil.getHitBox()[1]/2)){
             ranaDeFuego.getPosition().setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2 + ranaDeFuego.getHitBox()[1]/2);
         }
-
-        // if (ranaDeFuego.getVelocidad().getSecond() < 0 && ranaDeFuego.getPosition().getSecond() <= yPlataforma+plataformaMovil.getHitBox()[1]*2/3 && ranaDeFuego.getPosition().getSecond() >yPlataforma+plataformaMovil.getHitBox()[1]*1/6){
-        //     switch (ranaDeFuego.getDireccion()) {
-        //         case 'l' -> {ranaDeFuego.setDireccion('r');}
-        //         case 'r' -> {ranaDeFuego.setDireccion('l');}
-        //     }
-        // }
     }
 
     @Override

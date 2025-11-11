@@ -4,6 +4,8 @@ import Entidades.Bro.Bro;
 import Entidades.Enemigos.TrollAmarillo;
 import Entidades.Obstaculos.Pared;
 import Entidades.Obstaculos.ParedDestructible;
+import Entidades.Plataformas.PlataformaEstatica;
+import Entidades.Plataformas.PlataformaMovil;
 import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
 import States.EstadoBro.EstadoBroEmpujando;
@@ -11,13 +13,11 @@ public class EstadoTrollAmarilloCongelado extends EstadoTrollAmarillo {
 
     private static final int INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS*3;
     private int contadorRebotes;
-    private char direccionPrevia;
     private Bro broski;
 
     public EstadoTrollAmarilloCongelado(TrollAmarillo trollAmarillo){
         super(trollAmarillo);
         contadorRebotes = 0;
-        direccionPrevia = trollAmarillo.getDireccion();
         trollAmarillo.getNivel().agregarPuntaje(300);
         trollAmarillo.setVelocidad(0, 0);
     }
@@ -26,8 +26,6 @@ public class EstadoTrollAmarilloCongelado extends EstadoTrollAmarillo {
     public void accionar() {
         if(contadorRebotes>ConstantesJuego.REBOTES_MAXIMOS_BOLA_ENEMIGO){
             trollAmarillo.setEstado(new EstadoTrollAmarilloMuriendo(trollAmarillo));
-        } else if(direccionPrevia != trollAmarillo.getDireccion()){
-            contadorRebotes++;
         }
         if (trollAmarillo.getVelocidad().getFirst()==0) trollAmarillo.getSkin().setTexturas("congelado3.png");
         else trollAmarillo.getSkin().setTexturas("rolling_"+(trollAmarillo.getDireccion()=='r'?"right":"left")+".gif");
@@ -45,8 +43,6 @@ public class EstadoTrollAmarilloCongelado extends EstadoTrollAmarillo {
                 case 'r' -> {trollAmarillo.getPosition().setFirst(trollAmarillo.getPosition().getFirst() + trollAmarillo.getVelocidad().getFirst());}
             }
         }
-
-        direccionPrevia = trollAmarillo.getDireccion();
     }
 
     public void visitPared(Pared pared){
@@ -176,6 +172,7 @@ public class EstadoTrollAmarilloCongelado extends EstadoTrollAmarillo {
                     trollAmarillo.getPosition().setFirst(xPared + anchoParedMitad + anchotrollAmarilloMitad + broski.getHitBox()[0]);
                     broski.setDireccion('r');
                 }
+                contadorRebotes++;
 
                 trollAmarillo.setTocandoPiso(true);
                 trollAmarillo.getObserver().actualizar();
@@ -212,4 +209,53 @@ public class EstadoTrollAmarilloCongelado extends EstadoTrollAmarillo {
     }
 
     public void visitEscalera(){}
+    public void visitPlataformaMovil(PlataformaMovil plataformaMovil){
+        int xPlataform = plataformaMovil.getPosition().getFirst();
+        int yPlataforma = plataformaMovil.getPosition().getSecond();
+
+        // Si viene cayendo y su base cruza la plataforma
+        if (trollAmarillo.getVelocidad().getSecond() < 0 && trollAmarillo.getPosition().getSecond() > yPlataforma || ((trollAmarillo.getPosition().getFirst() > xPlataform - plataformaMovil.getHitBox()[0]/2) 
+            && (trollAmarillo.getPosition().getFirst() < xPlataform + plataformaMovil.getHitBox()[0]/2) && (trollAmarillo.getPosition().getSecond()+trollAmarillo.getHitBox()[1]/2> yPlataforma+plataformaMovil.getHitBox()[1]*3/4))){
+
+            trollAmarillo.getPosition().setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2 + trollAmarillo.getHitBox()[1]/2);
+            trollAmarillo.getPosition().setSecond(trollAmarillo.getPosition().getSecond() + plataformaMovil.getVelocidad().getSecond());
+            trollAmarillo.getVelocidad().setSecond(0);
+            trollAmarillo.setTocandoPiso(true);
+        
+            trollAmarillo.getPosition().setFirst(trollAmarillo.getPosition().getFirst() + plataformaMovil.getVelocidad().getFirst());
+
+            // Si esta por debajo y la plataforma lo aplasta
+            if (trollAmarillo.getPosition().getSecond() <= (yPlataforma)){
+                trollAmarillo.getPosition().setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2 + trollAmarillo.getHitBox()[1]/2);
+            }
+        }
+        else if (trollAmarillo.getVelocidad().getSecond() < 0 && trollAmarillo.getPosition().getSecond() <= yPlataforma+plataformaMovil.getHitBox()[1]*2/3 && trollAmarillo.getPosition().getSecond() >yPlataforma+plataformaMovil.getHitBox()[1]*1/6){
+            switch (trollAmarillo.getDireccion()) {
+                case 'l' -> {trollAmarillo.setDireccion('r');}
+                case 'r' -> {trollAmarillo.setDireccion('l');}
+            }
+            trollAmarillo.getNivel().cargarSonido("enemigochocando", "src/Assets/audio/audioEfectos/enemigochocando.wav");
+            trollAmarillo.getNivel().reproducirSonido("enemigochocando", false);
+        }
+    }
+
+    public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica){
+        int yPlataforma = plataformaEstatica.getPosition().getSecond();
+        int ytrollAmarillo = trollAmarillo.getPosition().getSecond();
+        
+        // Si viene cayendo y su base cruza la plataforma
+        if (trollAmarillo.getVelocidad().getSecond() < 0 && trollAmarillo.getPosition().getSecond() > yPlataforma+plataformaEstatica.getHitBox()[1]*2/3) {
+            trollAmarillo.getPosition().setSecond(yPlataforma + plataformaEstatica.getHitBox()[1]/2 + trollAmarillo.getHitBox()[1]/2);
+            trollAmarillo.getVelocidad().setSecond(0);
+            trollAmarillo.setTocandoPiso(true);
+        }
+        else if (trollAmarillo.getVelocidad().getSecond() < 0 && ytrollAmarillo + trollAmarillo.getHitBox()[1] <= yPlataforma + plataformaEstatica.getHitBox()[1]*2/3 && ytrollAmarillo + trollAmarillo.getHitBox()[1] > plataformaEstatica.getHitBox()[1]*1/4){
+            switch (trollAmarillo.getDireccion()) {
+                case 'l' -> {trollAmarillo.setDireccion('r');}
+                case 'r' -> {trollAmarillo.setDireccion('l');}
+            }
+            trollAmarillo.getNivel().cargarSonido("enemigochocando", "src/Assets/audio/audioEfectos/enemigochocando.wav");
+            trollAmarillo.getNivel().reproducirSonido("enemigochocando", false);
+        }
+    }
 }
