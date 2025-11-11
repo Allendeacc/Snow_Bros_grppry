@@ -10,7 +10,6 @@ import Entidades.Skin;
 import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
-import States.EstadoBolaDeNieve.EstadoBolaDeNieveMuriendo;
 import States.EstadoEnemigos.EstadoCalabaza.*;
 import java.util.random.RandomGenerator;
 public class Calabaza extends EnemigoNoCongelable{

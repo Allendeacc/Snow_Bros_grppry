@@ -10,7 +10,6 @@ import Entidades.Skin;
 import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
-import States.EstadoBolaDeNieve.EstadoBolaDeNieveMuriendo;
 import States.EstadoEnemigos.EstadoRanaDeFuego.*;
 import Visitor.MovibleColisionante;
 import java.util.random.RandomGenerator;

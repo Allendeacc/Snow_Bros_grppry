@@ -2,7 +2,6 @@ package States.EstadoEnemigos.EstadosDemonioRojo;
 
 import Entidades.Bro.Bro;
 import Entidades.Enemigos.DemonioRojo;
-import Entidades.Obstaculos.Escalera;
 import Entidades.Obstaculos.Pared;
 import Entidades.Obstaculos.ParedDestructible;
 import Entidades.Plataformas.PlataformaEstatica;
