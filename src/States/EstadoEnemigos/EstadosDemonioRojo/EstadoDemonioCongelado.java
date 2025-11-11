@@ -224,6 +224,7 @@ public class EstadoDemonioCongelado extends EstadoDemonio{
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil){
         int xPlataform = plataformaMovil.getPosition().getFirst();
         int yPlataforma = plataformaMovil.getPosition().getSecond();
+        int ydemonio = demonio.getPosition().getSecond();
 
         // Si viene cayendo y su base cruza la plataforma
         if (demonio.getVelocidad().getSecond() < 0 && demonio.getPosition().getSecond() > yPlataforma || ((demonio.getPosition().getFirst() > xPlataform - plataformaMovil.getHitBox()[0]/2) 
@@ -241,7 +242,7 @@ public class EstadoDemonioCongelado extends EstadoDemonio{
                 demonio.getPosition().setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2 + demonio.getHitBox()[1]/2);
             }
         }
-        else if (demonio.getVelocidad().getSecond() < 0 && demonio.getPosition().getSecond() <= yPlataforma+plataformaMovil.getHitBox()[1]*2/3 && demonio.getPosition().getSecond() >yPlataforma+plataformaMovil.getHitBox()[1]*1/6){
+        else if (demonio.getVelocidad().getSecond() < 0 && ydemonio + demonio.getHitBox()[1]/2 <= yPlataforma+plataformaMovil.getHitBox()[1]*2/3 && ydemonio > yPlataforma + plataformaMovil.getHitBox()[1]*1/6){
             switch (demonio.getDireccion()) {
                 case 'l' -> {demonio.setDireccion('r');}
                 case 'r' -> {demonio.setDireccion('l');}
@@ -262,7 +263,7 @@ public class EstadoDemonioCongelado extends EstadoDemonio{
             demonio.getVelocidad().setSecond(0);
             demonio.setTocandoPiso(true);
         }
-        else if (demonio.getVelocidad().getSecond() < 0 && ydemonio + demonio.getHitBox()[1] <= yPlataforma + plataformaEstatica.getHitBox()[1]*2/3 && ydemonio + demonio.getHitBox()[1] > plataformaEstatica.getHitBox()[1]*1/4){
+        else if (demonio.getVelocidad().getSecond() < 0 && ydemonio + demonio.getHitBox()[1]/2 <= yPlataforma + plataformaEstatica.getHitBox()[1]*2/3 && ydemonio + demonio.getHitBox()[1]/2 > plataformaEstatica.getHitBox()[1]*1/4){
             switch (demonio.getDireccion()) {
                 case 'l' -> {demonio.setDireccion('r');}
                 case 'r' -> {demonio.setDireccion('l');}
