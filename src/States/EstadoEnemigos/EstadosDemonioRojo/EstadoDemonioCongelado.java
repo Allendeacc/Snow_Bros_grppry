@@ -83,12 +83,16 @@ public class EstadoDemonioCongelado extends EstadoDemonio{
             if(demonio.getNivelDeCongelamiento() == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && (demonio.getPosition().getSecond()<=ConstantesVista.TAMANIO_TILES*3)){
                 demonio.setEstado(new EstadoDemonioMuriendo(demonio));
             }
-            demonio.getNivel().cargarSonido("enemigochocando", "src/Assets/audio/audioEfectos/enemigochocando.wav");
-            demonio.getNivel().reproducirSonido("enemigochocando", false);
-            
+
             if(demonio.getPosition().getSecond()<=ConstantesVista.TAMANIO_TILES*3){
                 demonio.setEstado(new EstadoDemonioMuriendo(demonio));
+                demonio.getNivel().cargarSonido("enemigochocandomuerte", "src/Assets/audio/audioEfectos/enemigochocandomuerte.wav");
+                demonio.getNivel().reproducirSonido("enemigochocandomuerte", false);
+            } else{
+                demonio.getNivel().cargarSonido("enemigochocando", "src/Assets/audio/audioEfectos/enemigochocando.wav");
+                demonio.getNivel().reproducirSonido("enemigochocando", false);
             }
+            
         } else if (demonio.getVelocidad().getFirst() == 0){
 
             if ((xdemonio> xPared - anchoParedMitad ||
@@ -153,12 +157,16 @@ public class EstadoDemonioCongelado extends EstadoDemonio{
             if(demonio.getNivelDeCongelamiento() == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && (demonio.getPosition().getSecond()<=ConstantesVista.TAMANIO_TILES*3)){
                 demonio.setEstado(new EstadoDemonioMuriendo(demonio));
             }
-            demonio.getNivel().cargarSonido("enemigochocando", "src/Assets/audio/audioEfectos/enemigochocando.wav");
-            demonio.getNivel().reproducirSonido("enemigochocando", false);
-            
+
             if(demonio.getPosition().getSecond()<=ConstantesVista.TAMANIO_TILES*3){
                 demonio.setEstado(new EstadoDemonioMuriendo(demonio));
+                demonio.getNivel().cargarSonido("enemigochocandomuerte", "src/Assets/audio/audioEfectos/enemigochocandomuerte.wav");
+                demonio.getNivel().reproducirSonido("enemigochocandomuerte", false);
+            } else{
+                demonio.getNivel().cargarSonido("enemigochocando", "src/Assets/audio/audioEfectos/enemigochocando.wav");
+                demonio.getNivel().reproducirSonido("enemigochocando", false);
             }
+
         } else if (demonio.getVelocidad().getFirst() == 0){
 
             if ((xdemonio> xPared - anchoParedMitad ||
@@ -181,6 +189,8 @@ public class EstadoDemonioCongelado extends EstadoDemonio{
                 demonio.setEstado(new EstadoDemonioCongelado(demonio));
             }
         }
+
+        paredDestructible.eliminarse();
     }
 
     public void visitBro(Bro bro){

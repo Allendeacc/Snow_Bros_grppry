@@ -82,35 +82,37 @@ public class EstadoTrollAmarilloCongelado extends EstadoTrollAmarillo {
                 trollAmarillo.setEstado(new EstadoTrollAmarilloMuriendo(trollAmarillo));
             }
 
-            trollAmarillo.getNivel().cargarSonido("enemigochocando", "src/Assets/audio/audioEfectos/enemigochocando.wav");
-            trollAmarillo.getNivel().reproducirSonido("enemigochocando", false);
-
             if(trollAmarillo.getPosition().getSecond()<=ConstantesVista.TAMANIO_TILES*3){
                 trollAmarillo.setEstado(new EstadoTrollAmarilloMuriendo(trollAmarillo));
+                trollAmarillo.getNivel().cargarSonido("enemigochocandomuerte", "src/Assets/audio/audioEfectos/enemigochocandomuerte.wav");
+                trollAmarillo.getNivel().reproducirSonido("enemigochocandomuerte", false);
+            } else{
+                trollAmarillo.getNivel().cargarSonido("enemigochocando", "src/Assets/audio/audioEfectos/enemigochocando.wav");
+                trollAmarillo.getNivel().reproducirSonido("enemigochocando", false);
+            }
+
+        }else if (trollAmarillo.getVelocidad().getFirst() == 0){
+
+            if ((xtrollAmarillo> xPared - anchoParedMitad ||
+                xtrollAmarillo< xPared + anchoParedMitad) && broski!=null) {
+            
+                if (xtrollAmarillo < xPared) {
+                    trollAmarillo.getPosition().setFirst(xPared - anchoParedMitad - anchotrollAmarilloMitad - broski.getHitBox()[0]);
+                    broski.setDireccion('l');
+
+                } else {
+                    trollAmarillo.getPosition().setFirst(xPared + anchoParedMitad + anchotrollAmarilloMitad + broski.getHitBox()[0]);
+                    broski.setDireccion('r');
+                }
+
+                trollAmarillo.setTocandoPiso(true);
+                trollAmarillo.getObserver().actualizar();
+
+                trollAmarillo.setEstadoInterrumpido(false);
+
+                trollAmarillo.setEstado(new EstadoTrollAmarilloCongelado(trollAmarillo));
             }
         }
-            else if (trollAmarillo.getVelocidad().getFirst() == 0){
-
-                if ((xtrollAmarillo> xPared - anchoParedMitad ||
-                    xtrollAmarillo< xPared + anchoParedMitad) && broski!=null) {
-                
-                    if (xtrollAmarillo < xPared) {
-                        trollAmarillo.getPosition().setFirst(xPared - anchoParedMitad - anchotrollAmarilloMitad - broski.getHitBox()[0]);
-                        broski.setDireccion('l');
-
-                    } else {
-                        trollAmarillo.getPosition().setFirst(xPared + anchoParedMitad + anchotrollAmarilloMitad + broski.getHitBox()[0]);
-                        broski.setDireccion('r');
-                    }
-
-                    trollAmarillo.setTocandoPiso(true);
-                    trollAmarillo.getObserver().actualizar();
-
-                    trollAmarillo.setEstadoInterrumpido(false);
-
-                    trollAmarillo.setEstado(new EstadoTrollAmarilloCongelado(trollAmarillo));
-                }
-            }
     }
     
     public void actualizarEstado() {
@@ -153,35 +155,36 @@ public class EstadoTrollAmarilloCongelado extends EstadoTrollAmarillo {
                 trollAmarillo.setEstado(new EstadoTrollAmarilloMuriendo(trollAmarillo));
             }
 
-            trollAmarillo.getNivel().cargarSonido("enemigochocando", "src/Assets/audio/audioEfectos/enemigochocando.wav");
-            trollAmarillo.getNivel().reproducirSonido("enemigochocando", false);
-
             if(trollAmarillo.getPosition().getSecond()<=ConstantesVista.TAMANIO_TILES*3){
                 trollAmarillo.setEstado(new EstadoTrollAmarilloMuriendo(trollAmarillo));
+                trollAmarillo.getNivel().cargarSonido("enemigochocandomuerte", "src/Assets/audio/audioEfectos/enemigochocandomuerte.wav");
+                trollAmarillo.getNivel().reproducirSonido("enemigochocandomuerte", false);
+            } else{
+                trollAmarillo.getNivel().cargarSonido("enemigochocando", "src/Assets/audio/audioEfectos/enemigochocando.wav");
+                trollAmarillo.getNivel().reproducirSonido("enemigochocando", false);
+            }
+        }else if (trollAmarillo.getVelocidad().getFirst() == 0){
+
+            if ((xtrollAmarillo> xPared - anchoParedMitad ||
+                xtrollAmarillo< xPared + anchoParedMitad) && broski!=null) {
+            
+                if (xtrollAmarillo < xPared) {
+                    trollAmarillo.getPosition().setFirst(xPared - anchoParedMitad - anchotrollAmarilloMitad - broski.getHitBox()[0]);
+                    broski.setDireccion('l');
+
+                } else {
+                    trollAmarillo.getPosition().setFirst(xPared + anchoParedMitad + anchotrollAmarilloMitad + broski.getHitBox()[0]);
+                    broski.setDireccion('r');
+                }
+
+                trollAmarillo.setTocandoPiso(true);
+                trollAmarillo.getObserver().actualizar();
+
+                trollAmarillo.setEstadoInterrumpido(false);
+
+                trollAmarillo.setEstado(new EstadoTrollAmarilloCongelado(trollAmarillo));
             }
         }
-            else if (trollAmarillo.getVelocidad().getFirst() == 0){
-
-                if ((xtrollAmarillo> xPared - anchoParedMitad ||
-                    xtrollAmarillo< xPared + anchoParedMitad) && broski!=null) {
-                
-                    if (xtrollAmarillo < xPared) {
-                        trollAmarillo.getPosition().setFirst(xPared - anchoParedMitad - anchotrollAmarilloMitad - broski.getHitBox()[0]);
-                        broski.setDireccion('l');
-
-                    } else {
-                        trollAmarillo.getPosition().setFirst(xPared + anchoParedMitad + anchotrollAmarilloMitad + broski.getHitBox()[0]);
-                        broski.setDireccion('r');
-                    }
-
-                    trollAmarillo.setTocandoPiso(true);
-                    trollAmarillo.getObserver().actualizar();
-
-                    trollAmarillo.setEstadoInterrumpido(false);
-
-                    trollAmarillo.setEstado(new EstadoTrollAmarilloCongelado(trollAmarillo));
-                }
-            }
     }
 
     public void visitBro(Bro bro){

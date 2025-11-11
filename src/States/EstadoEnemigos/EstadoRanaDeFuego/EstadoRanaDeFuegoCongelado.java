@@ -83,34 +83,38 @@ public class EstadoRanaDeFuegoCongelado extends EstadoRanaDeFuego{
             if(ranaDeFuego.getNivelDeCongelamiento() == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && (ranaDeFuego.getPosition().getSecond()<=ConstantesVista.TAMANIO_TILES*3)){
                 ranaDeFuego.setEstado(new EstadoRanaDeFuegoMuriendo(ranaDeFuego));
             }
-            ranaDeFuego.getNivel().cargarSonido("enemigochocando", "src/Assets/audio/audioEfectos/enemigochocando.wav");
-            ranaDeFuego.getNivel().reproducirSonido("enemigochocando", false);
 
             if(ranaDeFuego.getPosition().getSecond()<=ConstantesVista.TAMANIO_TILES*3){
                 ranaDeFuego.setEstado(new EstadoRanaDeFuegoMuriendo(ranaDeFuego));
+                ranaDeFuego.getNivel().cargarSonido("enemigochocandomuerte", "src/Assets/audio/audioEfectos/enemigochocandomuerte.wav");
+                ranaDeFuego.getNivel().reproducirSonido("enemigochocandomuerte", false);
+            } else{
+                ranaDeFuego.getNivel().cargarSonido("enemigochocando", "src/Assets/audio/audioEfectos/enemigochocando.wav");
+                ranaDeFuego.getNivel().reproducirSonido("enemigochocando", false);
             }
+            
         } else if (ranaDeFuego.getVelocidad().getFirst() == 0){
 
-                if ((xranaDeFuego> xPared - anchoParedMitad ||
-                    xranaDeFuego< xPared + anchoParedMitad) && broski!=null) {
-                
-                    if (xranaDeFuego < xPared) {
-                        ranaDeFuego.getPosition().setFirst(xPared - anchoParedMitad - anchoranaDeFuegoMitad - broski.getHitBox()[0]);
-                        broski.setDireccion('l');
+            if ((xranaDeFuego> xPared - anchoParedMitad ||
+                xranaDeFuego< xPared + anchoParedMitad) && broski!=null) {
+            
+                if (xranaDeFuego < xPared) {
+                    ranaDeFuego.getPosition().setFirst(xPared - anchoParedMitad - anchoranaDeFuegoMitad - broski.getHitBox()[0]);
+                    broski.setDireccion('l');
 
-                    } else {
-                        ranaDeFuego.getPosition().setFirst(xPared + anchoParedMitad + anchoranaDeFuegoMitad + broski.getHitBox()[0]);
-                        broski.setDireccion('r');
-                    }
-
-                    ranaDeFuego.setTocandoPiso(true);
-                    ranaDeFuego.getObserver().actualizar();
-
-                    ranaDeFuego.setEstadoInterrumpido(false);
-
-                    ranaDeFuego.setEstado(new EstadoRanaDeFuegoCongelado(ranaDeFuego));
+                } else {
+                    ranaDeFuego.getPosition().setFirst(xPared + anchoParedMitad + anchoranaDeFuegoMitad + broski.getHitBox()[0]);
+                    broski.setDireccion('r');
                 }
+
+                ranaDeFuego.setTocandoPiso(true);
+                ranaDeFuego.getObserver().actualizar();
+
+                ranaDeFuego.setEstadoInterrumpido(false);
+
+                ranaDeFuego.setEstado(new EstadoRanaDeFuegoCongelado(ranaDeFuego));
             }
+        }
     }
     
     @Override
@@ -153,34 +157,40 @@ public class EstadoRanaDeFuegoCongelado extends EstadoRanaDeFuego{
             if(ranaDeFuego.getNivelDeCongelamiento() == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && (ranaDeFuego.getPosition().getSecond()<=ConstantesVista.TAMANIO_TILES*3)){
                 ranaDeFuego.setEstado(new EstadoRanaDeFuegoMuriendo(ranaDeFuego));
             }
-            ranaDeFuego.getNivel().cargarSonido("enemigochocando", "src/Assets/audio/audioEfectos/enemigochocando.wav");
-            ranaDeFuego.getNivel().reproducirSonido("enemigochocando", false);
-
+            
             if(ranaDeFuego.getPosition().getSecond()<=ConstantesVista.TAMANIO_TILES*3){
                 ranaDeFuego.setEstado(new EstadoRanaDeFuegoMuriendo(ranaDeFuego));
+                ranaDeFuego.getNivel().cargarSonido("enemigochocandomuerte", "src/Assets/audio/audioEfectos/enemigochocandomuerte.wav");
+                ranaDeFuego.getNivel().reproducirSonido("enemigochocandomuerte", false);
+            } else{
+                ranaDeFuego.getNivel().cargarSonido("enemigochocando", "src/Assets/audio/audioEfectos/enemigochocando.wav");
+                ranaDeFuego.getNivel().reproducirSonido("enemigochocando", false);
             }
+
         } else if (ranaDeFuego.getVelocidad().getFirst() == 0){
 
-                if ((xranaDeFuego> xPared - anchoParedMitad ||
-                    xranaDeFuego< xPared + anchoParedMitad) && broski!=null) {
-                
-                    if (xranaDeFuego < xPared) {
-                        ranaDeFuego.getPosition().setFirst(xPared - anchoParedMitad - anchoranaDeFuegoMitad - broski.getHitBox()[0]);
-                        broski.setDireccion('l');
+            if ((xranaDeFuego> xPared - anchoParedMitad ||
+                xranaDeFuego< xPared + anchoParedMitad) && broski!=null) {
+            
+                if (xranaDeFuego < xPared) {
+                    ranaDeFuego.getPosition().setFirst(xPared - anchoParedMitad - anchoranaDeFuegoMitad - broski.getHitBox()[0]);
+                    broski.setDireccion('l');
 
-                    } else {
-                        ranaDeFuego.getPosition().setFirst(xPared + anchoParedMitad + anchoranaDeFuegoMitad + broski.getHitBox()[0]);
-                        broski.setDireccion('r');
-                    }
-
-                    ranaDeFuego.setTocandoPiso(true);
-                    ranaDeFuego.getObserver().actualizar();
-
-                    ranaDeFuego.setEstadoInterrumpido(false);
-
-                    ranaDeFuego.setEstado(new EstadoRanaDeFuegoCongelado(ranaDeFuego));
+                } else {
+                    ranaDeFuego.getPosition().setFirst(xPared + anchoParedMitad + anchoranaDeFuegoMitad + broski.getHitBox()[0]);
+                    broski.setDireccion('r');
                 }
+
+                ranaDeFuego.setTocandoPiso(true);
+                ranaDeFuego.getObserver().actualizar();
+
+                ranaDeFuego.setEstadoInterrumpido(false);
+
+                ranaDeFuego.setEstado(new EstadoRanaDeFuegoCongelado(ranaDeFuego));
             }
+        }
+
+        paredDestructible.eliminarse();
     }
 
     public void visitBro(Bro bro){
