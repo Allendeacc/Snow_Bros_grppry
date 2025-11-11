@@ -25,13 +25,6 @@ public class RanaDeFuego extends EnemigoCongelable{
         tocandoEscalera = false;
         hitbox = new int[]{ConstantesVista.TAMANIO_TILES*2/3, ConstantesVista.TAMANIO_TILES-2};
     }
-    
-    public void accionar() {
-        tocandoPiso = false;
-        aplicarGravedad();
-        estadoActual.accionar();
-        observer.actualizar();
-    }
 
     public void aplicarGravedad() {
         if(!tocandoPiso && !tocandoEscalera && velocidadActual.getSecond()>ConstantesJuego.VELOCIDAD_MAXIMA_CAIDA){

@@ -8,6 +8,4 @@ public abstract class Jefe extends EnemigoCongelable{
     public Jefe(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
     }
-
-    public abstract void accionar();
 }

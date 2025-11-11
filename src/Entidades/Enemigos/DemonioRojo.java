@@ -26,18 +26,11 @@ public class DemonioRojo extends EnemigoCongelable {
         hitbox = new int[]{6*ConstantesVista.TAMANIO_TILES/8,ConstantesVista.TAMANIO_TILES-2};
     }
 
-    public void accionar() {
-        tocandoPiso = false;
-        aplicarGravedad();
-        estadoActual.accionar();
-        observer.actualizar();
-    }
-
     public void elegirDireccion(){
         int numeroRandom = RandomGenerator.getDefault().nextInt(2); 
         switch(numeroRandom) {
-            case 0: setDireccion('r'); break;
-            case 1: setDireccion('l'); break;
+            case 0 -> setDireccion('r');
+            case 1 -> setDireccion('l');
         }
      }
 

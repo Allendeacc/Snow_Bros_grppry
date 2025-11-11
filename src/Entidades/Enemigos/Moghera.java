@@ -25,13 +25,6 @@ public class Moghera extends Jefe{
         estadoInterrumpido = false;
         bajando = false;
     }
-    
-    public void accionar() {
-        tocandoPiso = false;
-        aplicarGravedad();
-        estadoActual.accionar();
-        observer.actualizar();
-    }
 
     public void aplicarGravedad() {
         if(!tocandoPiso){

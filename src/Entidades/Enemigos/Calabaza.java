@@ -22,14 +22,6 @@ public class Calabaza extends EnemigoNoCongelable{
     }
 
     @Override
-    public void accionar() {
-        tocandoPiso = false;
-        aplicarGravedad();
-        estadoActual.accionar();
-        observer.actualizar();
-    }
-
-    @Override
     public void aplicarGravedad() {
         if(!tocandoPiso){
             velocidadActual.setSecond(velocidadActual.getSecond() - ConstantesJuego.GRAVEDAD);

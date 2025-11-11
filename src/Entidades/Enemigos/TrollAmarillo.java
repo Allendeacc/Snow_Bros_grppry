@@ -38,13 +38,6 @@ public class TrollAmarillo extends EnemigoCongelable{
         this.estadoActual = estado;
     }
 
-    public void accionar() {
-        tocandoPiso = false;
-        aplicarGravedad();
-        estadoActual.accionar();
-        observer.actualizar();
-    }
-
     public void elegirDireccion(){
         int numeroRandom = RandomGenerator.getDefault().nextInt(2); 
         switch(numeroRandom) {

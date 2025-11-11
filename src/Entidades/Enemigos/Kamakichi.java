@@ -37,6 +37,7 @@ public class Kamakichi extends Jefe {
         colisionante.visitEnemigoCongelable(this);
     }
 
+    @Override
     public void accionar() {
         estadoActual.accionar();
         observer.actualizar();
