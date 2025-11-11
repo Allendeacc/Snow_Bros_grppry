@@ -1,6 +1,7 @@
 package States.EstadoEnemigos.EstadoRanaDeFuego;
 
 import Entidades.Enemigos.RanaDeFuego;
+import Entidades.Obstaculos.Escalera;
 
 public class EstadoRanaDeFuegoCayendo extends EstadoRanaDeFuego{
 
@@ -24,4 +25,7 @@ public class EstadoRanaDeFuegoCayendo extends EstadoRanaDeFuego{
             ranaDeFuego.setEstado(new EstadoRanaDeFuegoSemiCongelada(ranaDeFuego));
         }
     }
+    
+    @Override
+    public void visitEscalera(Escalera escalera) {}
 }

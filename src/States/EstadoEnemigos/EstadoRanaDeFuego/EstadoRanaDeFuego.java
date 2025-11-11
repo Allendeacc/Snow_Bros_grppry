@@ -249,12 +249,10 @@ public abstract class EstadoRanaDeFuego implements EstadoEntidad, EstadoMovibleC
 
     @Override
     public void visitEscalera(Escalera escalera){
-        if((ranaDeFuego.getTocandoPiso() || ranaDeFuego.getTocandoEscalera()) && ranaDeFuego.getNivelDeCongelamiento() == 0){
-            int numeroAleatorio = (int) (Math.random() * 2) + 1;
-            if(numeroAleatorio == 1){
-                ranaDeFuego.setTocandoEscalera(true);
-                ranaDeFuego.setEstado(new EstadoRanaDeFuegoEscalando(ranaDeFuego));
-            }
+        int numeroAleatorio = 1;//(int) (Math.random() * 2) + 1;
+        if(numeroAleatorio == 1 && (ranaDeFuego.getPosition().getFirst()+ ranaDeFuego.getHitBox()[0]/2 <= escalera.getPosition().getFirst()-escalera.getHitBox()[0]/2 || ranaDeFuego.getPosition().getFirst()- ranaDeFuego.getHitBox()[0]/2 >= escalera.getPosition().getFirst()+escalera.getHitBox()[0]/2)){
+            ranaDeFuego.setTocandoEscalera(true);
+            ranaDeFuego.setEstado(new EstadoRanaDeFuegoEscalando(ranaDeFuego));
         }
     }
 
