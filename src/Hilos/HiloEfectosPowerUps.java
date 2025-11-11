@@ -11,8 +11,8 @@ import java.util.Collection;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 public class HiloEfectosPowerUps extends Hilo{
-    private Collection<PowerUp> powerUps;
-    private Nivel nivel;
+    private final Collection<PowerUp> powerUps;
+    private final Nivel nivel;
     private EfectoDetenerEnemigos efectoDetenerEnemigos;
     private EfectoMasDanio efectoMasDanio;
     private EfectoVelocidad efectoVelocidad;
@@ -100,16 +100,19 @@ public class HiloEfectosPowerUps extends Hilo{
     }
 
     public synchronized void eliminarEfectoMasDanio(){
+        efectoMasDanio.eliminarEfecto();
         efectoMasDanio = null;
         observerEfectoRojo.actualizar();
     }
 
     public synchronized void eliminarEfectoVelocidad(){
+        efectoVelocidad.eliminarEfecto();
         efectoVelocidad = null;
         observerEfectoAzul.actualizar();
     }
 
     public synchronized void eliminarEfectoDetenerEnemigos(){
+        efectoDetenerEnemigos.eliminarEfecto();
         efectoDetenerEnemigos = null;
         observerEfectoVerde.actualizar();
     }
