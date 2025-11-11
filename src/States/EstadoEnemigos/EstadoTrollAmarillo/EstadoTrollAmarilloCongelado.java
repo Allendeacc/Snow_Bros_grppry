@@ -1,7 +1,10 @@
 package States.EstadoEnemigos.EstadoTrollAmarillo;
 
+import Entidades.BolaDeNieve.BolaDeNieve;
 import Entidades.Bro.Bro;
+import Entidades.Enemigos.EnemigoCongelable;
 import Entidades.Enemigos.TrollAmarillo;
+import Entidades.Obstaculos.Escalera;
 import Entidades.Obstaculos.Pared;
 import Entidades.Obstaculos.ParedDestructible;
 import Entidades.Plataformas.PlataformaEstatica;
@@ -208,7 +211,8 @@ public class EstadoTrollAmarilloCongelado extends EstadoTrollAmarillo {
         }
     }
 
-    public void visitEscalera(){}
+    public void visitEscalera(Escalera escalera){}
+    
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil){
         int xPlataform = plataformaMovil.getPosition().getFirst();
         int yPlataforma = plataformaMovil.getPosition().getSecond();
@@ -258,4 +262,5 @@ public class EstadoTrollAmarilloCongelado extends EstadoTrollAmarillo {
             trollAmarillo.getNivel().reproducirSonido("enemigochocando", false);
         }
     }
+
 }

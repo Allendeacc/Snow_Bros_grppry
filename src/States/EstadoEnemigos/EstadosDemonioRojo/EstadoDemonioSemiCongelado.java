@@ -1,5 +1,6 @@
 package States.EstadoEnemigos.EstadosDemonioRojo;
 
+import Entidades.Bro.Bro;
 import Entidades.Enemigos.DemonioRojo;
 import Entidades.Obstaculos.Escalera;
 import Grafica.ConstantesVista;
@@ -31,9 +32,8 @@ public class EstadoDemonioSemiCongelado extends EstadoDemonio{
         }
     }
 
-    public void visitEscalera(){}
+    public void visitEscalera(Escalera escalera){}
 
-    public void visitEnemigoCongelable(){}
+    public void visitBro(Bro bro){}
 
-    public void visitBro(){}
 }

@@ -1,6 +1,10 @@
 package States.EstadoEnemigos.EstadoTrollAmarillo;
 
+import Entidades.BolaDeNieve.BolaDeNieve;
+import Entidades.Bro.Bro;
+import Entidades.Enemigos.EnemigoCongelable;
 import Entidades.Enemigos.TrollAmarillo;
+import Entidades.Obstaculos.Escalera;
 import Grafica.ConstantesVista;
 
 public class EstadoTrollAmarilloMuriendo extends EstadoTrollAmarillo {
@@ -21,11 +25,11 @@ public class EstadoTrollAmarilloMuriendo extends EstadoTrollAmarillo {
         }
     }
 
-    public void visitEscalera(){}
+    public void visitEscalera(Escalera escalera){}
 
-    public void visitEnemigoCongelable(){}
+    public void visitEnemigoCongelable(EnemigoCongelable enemigoCongelable){}
 
-    public void visitBro(){}
+    public void visitBro(Bro bro){}
 
-    public void visitBolaDeNieve(){}
+    public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){}
 }

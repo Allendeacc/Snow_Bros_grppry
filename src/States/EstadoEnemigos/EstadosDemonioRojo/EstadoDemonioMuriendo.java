@@ -1,6 +1,10 @@
 package States.EstadoEnemigos.EstadosDemonioRojo;
 
+import Entidades.BolaDeNieve.BolaDeNieve;
+import Entidades.Bro.Bro;
 import Entidades.Enemigos.DemonioRojo;
+import Entidades.Enemigos.EnemigoCongelable;
+import Entidades.Obstaculos.Escalera;
 import Grafica.ConstantesVista;
 public class EstadoDemonioMuriendo extends EstadoDemonio{
 
@@ -22,11 +26,11 @@ public class EstadoDemonioMuriendo extends EstadoDemonio{
 
     public void actualizarEstado() {}
 
-    public void visitEscalera(){}
+    public void visitEscalera(Escalera escalera){}
 
-    public void visitEnemigoCongelable(){}
+    public void visitEnemigoCongelable(EnemigoCongelable enemigoCongelable){}
 
-    public void visitBro(){}
+    public void visitBro(Bro bro){}
 
-    public void visitBolaDeNieve(){}
+    public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){}
 }
