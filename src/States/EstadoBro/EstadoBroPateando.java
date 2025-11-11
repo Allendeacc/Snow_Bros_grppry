@@ -3,6 +3,7 @@ package States.EstadoBro;
 import Entidades.Bro.Bro;
 import Grafica.ConstantesTeclado;
 import Grafica.ConstantesVista;
+import Juego.ConstantesJuego;
 
 public class EstadoBroPateando extends EstadoBro{
 
@@ -40,6 +41,10 @@ public class EstadoBroPateando extends EstadoBro{
             if (bro.getTeclasPresionadas().contains(ConstantesTeclado.DERECHA) || bro.getTeclasPresionadas().contains(ConstantesTeclado.IZQUIERDA) && !bro.estaListoParaPatear()){ 
                 bro.setEstado(new EstadoBroCaminando(bro));
             }
+        }
+        
+        if (bro.getFramesDeInvulnerabilidadRestantes()==ConstantesJuego.SEGUNDOS_DE_INVULNERABILIDAD_BRO){
+            bro.setEstado(new EstadoBroApareciendo(bro));
         }
     }
     
