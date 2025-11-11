@@ -6,7 +6,7 @@ import Juego.ConstantesJuego;
 
 public class EfectoVelocidad extends Efecto{
 
-    private Bro sujetoAfectado;
+    private final Bro sujetoAfectado;
 
     public EfectoVelocidad(Bro bro){
         sujetoAfectado = bro;

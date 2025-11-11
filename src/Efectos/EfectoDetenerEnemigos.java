@@ -5,7 +5,7 @@ import Juego.Nivel.Nivel;
 
 public class EfectoDetenerEnemigos extends Efecto{
 
-    private Nivel nivel;
+    private final Nivel nivel;
 
     public EfectoDetenerEnemigos(Nivel nivel){
         this.nivel = nivel;

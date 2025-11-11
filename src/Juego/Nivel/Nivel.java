@@ -1,6 +1,8 @@
 package Juego.Nivel;
 
-import Efectos.Efecto;
+import Efectos.EfectoDetenerEnemigos;
+import Efectos.EfectoMasDanio;
+import Efectos.EfectoVelocidad;
 import Entidades.Bro.Bro;
 import Entidades.Enemigos.Enemigo;
 import Entidades.Entidad;
@@ -12,8 +14,8 @@ import Hilos.HiloTiempo;
 import Juego.ConstantesJuego;
 import Juego.Jugador;
 import Juego.ModosDeJuego.ModoDeJuego;
-import Observers.ObserverEfectos;
 import Juego.SistemaDeColisiones;
+import Observers.ObserverEfectos;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
 import java.util.ArrayList;
@@ -134,8 +136,16 @@ public class Nivel {
         }
     }
 
-    public void agregarEfecto(Efecto efecto, Character identificadorEfecto){
-        hiloEfectosYPowerUps.agregarEfecto(efecto, identificadorEfecto);
+    public void agregarEfectoDetenerEnemigos(EfectoDetenerEnemigos efectoDetenerEnemigos){
+        hiloEfectosYPowerUps.agregarEfectoDetenerEnemigos(efectoDetenerEnemigos);
+    }
+
+    public void agregarEfectoVelocidad(EfectoVelocidad efectoVelocidad){
+        hiloEfectosYPowerUps.agregarEfectoVelocidad(efectoVelocidad);
+    }
+
+    public void agregarEfectoMasDanio(EfectoMasDanio efectoMasDanio){
+        hiloEfectosYPowerUps.agregarEfectoMasDanio(efectoMasDanio);
     }
 
     public void agregarPuntaje(int puntaje){
