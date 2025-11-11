@@ -201,7 +201,7 @@ public class EstadoDemonioCongelado extends EstadoDemonio{
         broski = bro;
         int yBro = bro.getPosition().getSecond();
         // Si el enemigo visita al bro, es porque esta congelado
-        if(demonio.getNivelDeCongelamiento()>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && demonio.getPuedeGolpear() && yBro >= demonio.getPosition().getSecond() && demonio.getVelocidad().getFirst()==0){
+        if(demonio.getNivelDeCongelamiento()>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && demonio.isPuedeGolpear() && yBro >= demonio.getPosition().getSecond() && demonio.getVelocidad().getFirst()==0){
             demonio.setDireccion(bro.getDireccion());
             if(bro.isListoParaPatear()){
                 demonio.setVelocidad(ConstantesJuego.VELOCIDAD_BOLA_NIEVE_X, 0);
@@ -214,7 +214,7 @@ public class EstadoDemonioCongelado extends EstadoDemonio{
             }
         }
 
-        else if(demonio.getNivelDeCongelamiento()>0 && demonio.getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && demonio.getPuedeGolpear() && yBro >= demonio.getPosition().getSecond() && demonio.getVelocidad().getFirst()==0){
+        else if(demonio.getNivelDeCongelamiento()>0 && demonio.getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && demonio.isPuedeGolpear() && yBro >= demonio.getPosition().getSecond() && demonio.getVelocidad().getFirst()==0){
             bro.setColisionandoEnemigo(false);
         }
     }

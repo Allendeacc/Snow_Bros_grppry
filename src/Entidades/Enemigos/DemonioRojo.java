@@ -38,6 +38,7 @@ public class DemonioRojo extends EnemigoCongelable {
         if(!tocandoPiso && !tocandoEscalera && velocidadActual.getSecond()>ConstantesJuego.VELOCIDAD_MAXIMA_CAIDA){
             velocidadActual.setSecond(velocidadActual.getSecond() - ConstantesJuego.GRAVEDAD);
         }
+
         tocandoEscalera = false;
         nivel.chequearColisiones(this);
         xyposition.setSecond(xyposition.getSecond() + velocidadActual.getSecond());
@@ -123,10 +124,12 @@ public class DemonioRojo extends EnemigoCongelable {
 
     public void descongelarse(){
         nivelDeCongelamiento --;
+
         if(nivelDeCongelamiento == 0){
-            estadoInterrumpido=false;
+            estadoInterrumpido = false;
             setEstado(new EstadoDemonioEstatico(this));
             resetarVelocidad();
+
         } else{
             setEstado(new EstadoDemonioSemiCongelado(this));
         }
@@ -136,7 +139,7 @@ public class DemonioRojo extends EnemigoCongelable {
         this.estadoActual = estadoActual;
     }
 
-    public boolean getPuedeGolpear() {
+    public boolean isPuedeGolpear(){
         return puedeGolpear;
     }
 
@@ -144,7 +147,7 @@ public class DemonioRojo extends EnemigoCongelable {
         this.estadoInterrumpido = estadoInterrumpido;
     }
 
-    public boolean getTocandoEscalera() {
+    public boolean isTocandoEscalera() {
         return tocandoEscalera;
     }
 
