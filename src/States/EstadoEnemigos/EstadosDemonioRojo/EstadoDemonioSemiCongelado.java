@@ -1,6 +1,7 @@
 package States.EstadoEnemigos.EstadosDemonioRojo;
 
 import Entidades.Enemigos.DemonioRojo;
+import Entidades.Obstaculos.Escalera;
 import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
 
@@ -28,5 +29,9 @@ public class EstadoDemonioSemiCongelado extends EstadoDemonio{
             demonio.setEstado(new EstadoDemonioEstatico(demonio));
             demonio.resetarVelocidad();
         }
+    }
+
+    @Override
+    public void visitEscalera(Escalera escalera) {
     }
 }

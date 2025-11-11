@@ -1,37 +1,41 @@
 package States.EstadoEnemigos.EstadosDemonioRojo;
 
 import Entidades.Enemigos.DemonioRojo;
-import Grafica.ConstantesVista;
+import Entidades.Obstaculos.Escalera;
 
 public class EstadoDemonioEscalando extends EstadoDemonio{
-
-    private static final int INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS;
 
     public EstadoDemonioEscalando(DemonioRojo demonio){
         super(demonio);
     }
 
     public void accionar(){
-        contadorAcciones++;
-        if(contadorAcciones >=1 && contadorAcciones < INTERVALO_CAMBIO_ESTADO && demonio.getTocandoPiso() && !demonio.getEstadoInterrumpido()){
+        if(demonio.getTocandoEscalera() && !demonio.getEstadoInterrumpido()){
             subirEscalera();
         }
         else {
             actualizarEstado();
         }
     }
-    
+
     private void subirEscalera(){
         demonio.getVelocidad().setSecond(2);
+        demonio.getPosition().setSecond(demonio.getPosition().getSecond()+ demonio.getVelocidad().getSecond());
+
     }
 
-    public String getClaveState() {
-        return "climbing";
-    }
 
-    public void actualizarEstado() {
-        if(demonio.getTocandoPiso() && contadorAcciones >= INTERVALO_CAMBIO_ESTADO){
+    public void actualizarEstado(){
+        if(demonio.getTocandoPiso()){
+            demonio.setTocandoEscalera(false);
             demonio.setEstado(new EstadoDemonioEstatico(demonio));
         }
     }
+
+    @Override
+    public void visitEscalera(Escalera escalera) {
+        demonio.setTocandoEscalera(true);
+
+    }
+
 }

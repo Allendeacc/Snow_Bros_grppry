@@ -249,12 +249,10 @@ public abstract class EstadoDemonio implements EstadoEntidad, EstadoMovibleColis
 
     @Override
     public void visitEscalera(Escalera escalera){
-        if((demonio.getTocandoPiso() || demonio.getTocandoEscalera()) && demonio.getNivelDeCongelamiento() == 0){
-            int numeroAleatorio = (int) (Math.random() * 2) + 1;
-            if(numeroAleatorio == 1){
-                demonio.setTocandoEscalera(true);
-                demonio.setEstado(new EstadoDemonioEscalando(demonio));
-            }
+        int numeroAleatorio = (int) (Math.random() * 2) + 1;
+        if(numeroAleatorio == 1 && (demonio.getPosition().getFirst()+ demonio.getHitBox()[0]/2 <= escalera.getPosition().getFirst()-escalera.getHitBox()[0]/2 || demonio.getPosition().getFirst()- demonio.getHitBox()[0]/2 >= escalera.getPosition().getFirst()+escalera.getHitBox()[0]/2)){
+            demonio.setTocandoEscalera(true);
+            demonio.setEstado(new EstadoDemonioEscalando(demonio));
         }
     }
 

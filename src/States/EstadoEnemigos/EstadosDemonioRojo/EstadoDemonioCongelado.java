@@ -2,6 +2,7 @@ package States.EstadoEnemigos.EstadosDemonioRojo;
 
 import Entidades.Bro.Bro;
 import Entidades.Enemigos.DemonioRojo;
+import Entidades.Obstaculos.Escalera;
 import Entidades.Obstaculos.Pared;
 import Entidades.Obstaculos.ParedDestructible;
 import Grafica.ConstantesVista;
@@ -203,4 +204,9 @@ public class EstadoDemonioCongelado extends EstadoDemonio{
             bro.setColisionandoEnemigo(false);
         }
     }
+
+    @Override
+    public void visitEscalera(Escalera escalera) {
+    }
+
 }

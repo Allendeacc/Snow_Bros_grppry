@@ -1,6 +1,7 @@
 package States.EstadoEnemigos.EstadosDemonioRojo;
 
 import Entidades.Enemigos.DemonioRojo;
+import Entidades.Obstaculos.Escalera;
 
 public class EstadoDemonioCayendo extends EstadoDemonio {
 
@@ -24,4 +25,7 @@ public class EstadoDemonioCayendo extends EstadoDemonio {
             demonio.setEstado(new EstadoDemonioSemiCongelado(demonio));
         }
     }
+
+    @Override
+    public void visitEscalera(Escalera escalera) {}
 }
