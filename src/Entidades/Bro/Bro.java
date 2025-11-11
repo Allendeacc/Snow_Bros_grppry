@@ -11,7 +11,6 @@ import Entidades.Plataformas.PlataformaQuebradiza;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
 import Entidades.Skin;
-import Grafica.ConstantesTeclado;
 import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
 import Juego.Jugador;

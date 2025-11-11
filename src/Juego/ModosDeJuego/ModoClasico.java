@@ -1,7 +1,5 @@
 package Juego.ModosDeJuego;
 
-import javax.swing.JButton;
-
 import Grafica.ConstantesVista;
 import Hilos.Hilo;
 import Juego.Juego;
