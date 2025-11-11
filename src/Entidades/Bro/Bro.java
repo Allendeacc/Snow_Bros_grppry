@@ -322,4 +322,8 @@ public class Bro extends Entidad implements MovibleColisionante {
     public void setSeResbala(boolean porResbalarse){
         this.porResbalarse = porResbalarse;
     }
+
+    public int getVelocidadBaseX(){
+        return VELOCIDAD_BASE_X;
+    }
 }
