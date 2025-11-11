@@ -1,6 +1,5 @@
 package Hilos;
 
-import Efectos.Efecto;
 import Efectos.EfectoDetenerEnemigos;
 import Efectos.EfectoMasDanio;
 import Efectos.EfectoVelocidad;
@@ -100,22 +99,19 @@ public class HiloEfectosPowerUps extends Hilo{
         despertarElHilo();
     }
 
-    public synchronized void eliminarEfecto(Efecto efecto){
+    public synchronized void eliminarEfectoMasDanio(){
+        efectoMasDanio = null;
+        observerEfectoRojo.actualizar();
+    }
 
-        if(efectoDetenerEnemigos != null && efectoDetenerEnemigos.getID() == efecto.getID()){
-            efectoDetenerEnemigos = null;
-            observerEfectoVerde.actualizar();
+    public synchronized void eliminarEfectoVelocidad(){
+        efectoVelocidad = null;
+        observerEfectoAzul.actualizar();
+    }
 
-        } else if (efectoMasDanio != null && efectoMasDanio.getID() == efecto.getID()){
-            efectoMasDanio = null;
-            observerEfectoRojo.actualizar();
-
-        } else if (efectoVelocidad != null && efectoVelocidad.getID() == efecto.getID()){
-            efectoVelocidad = null;
-            observerEfectoAzul.actualizar();
-        }
-
-        efecto.eliminarEfecto();
+    public synchronized void eliminarEfectoDetenerEnemigos(){
+        efectoDetenerEnemigos = null;
+        observerEfectoVerde.actualizar();
     }
 
     public void eliminarPowerUp(PowerUp powerUp){

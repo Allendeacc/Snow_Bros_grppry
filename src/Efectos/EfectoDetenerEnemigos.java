@@ -10,7 +10,14 @@ public class EfectoDetenerEnemigos extends Efecto{
     public EfectoDetenerEnemigos(Nivel nivel){
         this.nivel = nivel;
         tiempoDeDuracionEnIntervalosDeActualizacion = ConstantesVista.FPS * 3;
-        ID = '3';
+    }
+
+    @Override
+    public void decrementarTiempo(){
+        tiempoDeDuracionEnIntervalosDeActualizacion--;
+        if (tiempoDeDuracionEnIntervalosDeActualizacion <= 0){
+            hiloEfectosPowerUps.eliminarEfectoDetenerEnemigos();
+        }
     }
 
     @Override
@@ -22,5 +29,7 @@ public class EfectoDetenerEnemigos extends Efecto{
     public void aplicarEfecto() {
         nivel.detenerHiloEnemigos();
     }
+
+    
 
 }

@@ -11,7 +11,14 @@ public class EfectoVelocidad extends Efecto{
     public EfectoVelocidad(Bro bro){
         sujetoAfectado = bro;
         tiempoDeDuracionEnIntervalosDeActualizacion = ConstantesVista.FPS * ConstantesJuego.TIEMPO_ESTANDAR_POCION;
-        ID = '1';
+    }
+
+    @Override
+    public void decrementarTiempo(){
+        tiempoDeDuracionEnIntervalosDeActualizacion--;
+        if (tiempoDeDuracionEnIntervalosDeActualizacion <= 0){
+            hiloEfectosPowerUps.eliminarEfectoVelocidad();
+        }
     }
     
     @Override
