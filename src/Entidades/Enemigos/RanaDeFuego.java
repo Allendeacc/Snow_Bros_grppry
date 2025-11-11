@@ -21,16 +21,11 @@ public class RanaDeFuego extends EnemigoCongelable{
 
     public RanaDeFuego(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
+
+        hitbox = new int[]{ConstantesVista.TAMANIO_TILES*2/3, ConstantesVista.TAMANIO_TILES-2};
+
         estadoActual = new EstadoRanaDeFuegoApareciendo(this);
         tocandoEscalera = false;
-        hitbox = new int[]{ConstantesVista.TAMANIO_TILES*2/3, ConstantesVista.TAMANIO_TILES-2};
-    }
-    
-    public void accionar() {
-        tocandoPiso = false;
-        aplicarGravedad();
-        estadoActual.accionar();
-        observer.actualizar();
     }
 
     public void aplicarGravedad() {
@@ -119,16 +114,18 @@ public class RanaDeFuego extends EnemigoCongelable{
     public void elegirDireccion(){
         int numeroRandom = RandomGenerator.getDefault().nextInt(2); 
         switch(numeroRandom) {
-            case 0: setDireccion('r'); break;
-            case 1: setDireccion('l'); break;
+            case 0 -> setDireccion('r');
+            case 1 -> setDireccion('l');
         }
     }
 
     public void descongelarse(){
         nivelDeCongelamiento --;
+        
         if(nivelDeCongelamiento == 0){
             estadoInterrumpido=false;
             setEstado(new EstadoRanaDeFuegoEstatico(this));
+
         } else{
             setEstado(new EstadoRanaDeFuegoSemiCongelada(this));
         }
@@ -142,7 +139,7 @@ public class RanaDeFuego extends EnemigoCongelable{
         setVelocidad(2, 0);
     }
 
-    public boolean getPuedeGolpear() {
+    public boolean isPuedeGolpear() {
         return puedeGolpear;
     }
 
@@ -150,7 +147,7 @@ public class RanaDeFuego extends EnemigoCongelable{
         this.estadoInterrumpido = estadoInterrumpido;
     }
 
-    public boolean getTocandoEscalera() {
+    public boolean isTocandoEscalera() {
         return tocandoEscalera;
     }
 

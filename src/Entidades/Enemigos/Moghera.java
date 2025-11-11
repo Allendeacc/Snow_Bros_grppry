@@ -25,13 +25,6 @@ public class Moghera extends Jefe{
         estadoInterrumpido = false;
         bajando = false;
     }
-    
-    public void accionar() {
-        tocandoPiso = false;
-        aplicarGravedad();
-        estadoActual.accionar();
-        observer.actualizar();
-    }
 
     public void aplicarGravedad() {
         if(!tocandoPiso){
@@ -114,8 +107,8 @@ public class Moghera extends Jefe{
     public void elegirDireccion() {
         int numeroRandom = RandomGenerator.getDefault().nextInt(2); 
         switch(numeroRandom) {
-            case 0: setDireccion('r'); break;
-            case 1: setDireccion('l'); break;
+            case 0 -> setDireccion('r');
+            case 1 -> setDireccion('l');
         }
     }
 
@@ -123,17 +116,9 @@ public class Moghera extends Jefe{
         estadoActual = estadoMoghera;
     }
 
+    @Override
     public void descongelarse() {   
-        //TODO
-    }
-
-    public void eliminarse(){
-        nivel.eliminarEnemigo(this);
-        nivel.eliminarEnemigoMatable(this);
-        nivel.eliminarMovibleColisionante(this);
-        nivel.eliminarEntidad(this);
-        observer.eliminarse();
-        nivel.agregarPuntaje(5000);
+        //TODO?
     }
 
     public void setEstadoInterrumpido(boolean estadoInterrumpido) {
@@ -148,7 +133,7 @@ public class Moghera extends Jefe{
         this.bajando = bajando;
     }
 
-    public boolean getBajando(){
+    public boolean isBajando(){
         return bajando;
     }
 

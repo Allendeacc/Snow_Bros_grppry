@@ -2,14 +2,8 @@ package Entidades.Enemigos;
 
 import Entidades.BolaDeNieve.BolaDeNieve;
 import Entidades.Bro.Bro;
-import Entidades.Obstaculos.Escalera;
-import Entidades.Obstaculos.Pared;
-import Entidades.Obstaculos.ParedDestructible;
-import Entidades.Obstaculos.SueloResbaladizo;
-import Entidades.Obstaculos.Trampa;
-import Entidades.Plataformas.PlataformaEstatica;
-import Entidades.Plataformas.PlataformaMovil;
-import Entidades.Plataformas.PlataformaQuebradiza;
+import Entidades.Obstaculos.*;
+import Entidades.Plataformas.*;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
 import Entidades.Skin;
@@ -38,13 +32,6 @@ public class TrollAmarillo extends EnemigoCongelable{
         this.estadoActual = estado;
     }
 
-    public void accionar() {
-        tocandoPiso = false;
-        aplicarGravedad();
-        estadoActual.accionar();
-        observer.actualizar();
-    }
-
     public void elegirDireccion(){
         int numeroRandom = RandomGenerator.getDefault().nextInt(2); 
         switch(numeroRandom) {
@@ -63,9 +50,11 @@ public class TrollAmarillo extends EnemigoCongelable{
 
     public void descongelarse(){
         nivelDeCongelamiento --;
+
         if(nivelDeCongelamiento == 0){
             estadoInterrumpido=false;
             setEstado(new EstadoTrollAmarilloEstatico(this));
+
         } else{
             setEstado(new EstadoTrollAmarilloSemiCongelado(this));
         }
@@ -75,58 +64,72 @@ public class TrollAmarillo extends EnemigoCongelable{
         colisionante.visitEnemigoCongelable(this);
     }
 
+    @Override
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){
         estadoActual.visitBolaDeNieve(bolaDeNieve);
     }
-
+    
+    @Override
     public void visitBro(Bro bro){
         estadoActual.visitBro(bro);
     }
-
+    
+    @Override
     public void visitEnemigoCongelable(EnemigoCongelable enemigo){
         estadoActual.visitEnemigoCongelable(enemigo);
     }
-
+    
+    @Override
     public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo){
         estadoActual.visitEnemigoNoCongelable(enemigo);
     }
     
+    @Override
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica){
         estadoActual.visitPlataformaEstatica(plataformaEstatica);
     }
-
+    
+    @Override
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil){
         estadoActual.visitPlataformaMovil(plataformaMovil);
     }
-
+    
+    @Override
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza){
         estadoActual.visitPlataformaQuebradiza(plataformaQuebradiza);
     }
-
+    
+    @Override
     public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo){
         estadoActual.visitSueloResbaladizo(sueloResbaladizo);
     }
-
+    
+    @Override
     public void visitParedDestructible(ParedDestructible paredDestructible){
         estadoActual.visitParedDestructible(paredDestructible);
     }
-
+    
+    @Override
     public void visitPared(Pared pared){
         estadoActual.visitPared(pared);
     }
-
+    
+    @Override
     public void visitPowerUp(PowerUp powerUp){
         estadoActual.visitPowerUp(powerUp);
     }
-
+    
+    @Override
     public void visitTrampa(Trampa trampa){
         estadoActual.visitTrampa(trampa);
     }
-
+    
+    @Override
     public void visitEscalera(Escalera escalera){
         estadoActual.visitEscalera(escalera);
     }
-
+    
+    @Override
     public void visitProyectil(Proyectil proyectil){
         estadoActual.visitProyectil(proyectil);
     }
@@ -135,7 +138,7 @@ public class TrollAmarillo extends EnemigoCongelable{
         setVelocidad(2, 0);
     }
 
-    public boolean getPuedeGolpear() {
+    public boolean isPuedeGolpear() {
         return puedeGolpear;
     }
 
@@ -147,7 +150,7 @@ public class TrollAmarillo extends EnemigoCongelable{
         this.bajando = bajando;
     }
 
-    public boolean getBajando(){
+    public boolean isBajando(){
         return bajando;
     }
 

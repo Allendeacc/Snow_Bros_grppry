@@ -2,24 +2,15 @@ package Entidades.Enemigos;
 
 import Entidades.BolaDeNieve.BolaDeNieve;
 import Entidades.Bro.Bro;
-import Entidades.Obstaculos.Escalera;
-import Entidades.Obstaculos.Pared;
-import Entidades.Obstaculos.ParedDestructible;
-import Entidades.Obstaculos.SueloResbaladizo;
-import Entidades.Obstaculos.Trampa;
-import Entidades.Plataformas.PlataformaEstatica;
-import Entidades.Plataformas.PlataformaMovil;
-import Entidades.Plataformas.PlataformaQuebradiza;
+import Entidades.Obstaculos.*;
+import Entidades.Plataformas.*;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
-
-import java.util.random.RandomGenerator;
-
 import Entidades.Skin;
 import Juego.Nivel.Nivel;
-import States.EstadoEnemigos.EstadoCalabaza.EstadoCalabazaQuieto;
 import States.EstadoEnemigos.EstadoFantasma.*;
 import Visitor.MovibleColisionante;
+import java.util.random.RandomGenerator;
 
 public class Fantasma extends EnemigoNoCongelable{
     private char aplicoMovimientoEnY;
@@ -27,23 +18,22 @@ public class Fantasma extends EnemigoNoCongelable{
 
     public Fantasma(int x, int y, Skin skin, Nivel nivel, char direccion) {
         super(x, y, skin, nivel);
-        this.direccion=direccion;
-        estadoActual= new EstadoFantasmaApareciendo(this);
+
+        this.direccion = direccion;
         setVelocidad(velocidadActual.getFirst()+2, 3);
         tocandoPiso= true;
+
+        estadoActual= new EstadoFantasmaApareciendo(this);
     }
 
     public void setEstado(EstadoFantasma estado){
         estadoActual=estado;
     }
 
+    @Override
     public void accionar(){
         estadoActual.accionar();
         observer.actualizar();         
-    }
-
-    public char getMovimientoEnY(){
-        return aplicoMovimientoEnY;
     }
 
     public void elegirDireccion(){
@@ -142,11 +132,11 @@ public class Fantasma extends EnemigoNoCongelable{
         estadoActual.visitProyectil(proyectil);
     }
 
-    public void aplicarGravedad() {}
+    public void aplicarGravedad(){}
 
-    public void resetarVelocidad() {}
+    public void resetarVelocidad(){}
 
-    public boolean getPuedeGolpear() {
+    public boolean isPuedeGolpear(){
         return puedeGolpear;
     }
 
@@ -159,5 +149,8 @@ public class Fantasma extends EnemigoNoCongelable{
     public void despertarse(){
         estadoActual.actualizarEstado();
     }
-    
+
+    public char getMovimientoEnY(){
+        return aplicoMovimientoEnY;
+    }
 }

@@ -22,14 +22,6 @@ public class Calabaza extends EnemigoNoCongelable{
     }
 
     @Override
-    public void accionar() {
-        tocandoPiso = false;
-        aplicarGravedad();
-        estadoActual.accionar();
-        observer.actualizar();
-    }
-
-    @Override
     public void aplicarGravedad() {
         if(!tocandoPiso){
             velocidadActual.setSecond(velocidadActual.getSecond() - ConstantesJuego.GRAVEDAD);
@@ -37,7 +29,6 @@ public class Calabaza extends EnemigoNoCongelable{
         } 
         nivel.chequearColisiones(this);
     }
-
 
     @Override
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){
@@ -122,13 +113,11 @@ public class Calabaza extends EnemigoNoCongelable{
         estadoActual = estadoCalabaza;
     }
 
-    public void descongelarse() {}
-
     public void setEstadoInterrumpido(boolean interrumpido){
         estadoInterrumpido = interrumpido;
     }
 
-    public boolean getPuedeGolpear(){
+    public boolean isPuedeGolpear(){
         return puedeGolpear;
     }
 

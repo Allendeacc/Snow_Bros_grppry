@@ -10,7 +10,7 @@ public class EstadoDemonioEscalando extends EstadoDemonio{
     }
 
     public void accionar(){
-        if(demonio.getTocandoEscalera() && !demonio.getEstadoInterrumpido()){
+        if(demonio.isTocandoEscalera() && !demonio.getEstadoInterrumpido()){
             subirEscalera();
         }
         else {

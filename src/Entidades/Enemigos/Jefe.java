@@ -9,5 +9,13 @@ public abstract class Jefe extends EnemigoCongelable{
         super(x, y, skin, nivel);
     }
 
-    public abstract void accionar();
+    @Override
+    public void eliminarse(){
+        nivel.eliminarEnemigo(this);
+        nivel.eliminarEnemigoMatable(this);
+        nivel.eliminarMovibleColisionante(this);
+        nivel.eliminarEntidad(this);
+        observer.eliminarse();
+        nivel.agregarPuntaje(5000);
+    }
 }
