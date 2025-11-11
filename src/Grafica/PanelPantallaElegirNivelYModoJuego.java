@@ -21,6 +21,7 @@ public class PanelPantallaElegirNivelYModoJuego extends PanelVista{
         super(controladorVista);
         setSize(ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO);
         setLayout(null);
+
         agregarBotonVolverAlInicio();
         agregarBotonesModoJuego();
         agregarBotonesNiveles();
@@ -42,6 +43,7 @@ public class PanelPantallaElegirNivelYModoJuego extends PanelVista{
         ButtonGroup grupoBotonesModoJuego = new ButtonGroup();
         configurarYDecorarBotonesModoJuego();
         registrarOyentesBotonesModoJuego();
+        
         for (JToggleButton boton : botonesModoJuego){
             add(boton);
             grupoBotonesModoJuego.add(boton);

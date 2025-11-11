@@ -32,13 +32,16 @@ public class PanelPantallaPuntaje extends PanelVista{
         super(controladorVista);
         setSize(ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO);
         setLayout(null);
+        
         ranking = new Ranking[3];
         ranking[0] = new Ranking("src/Assets/rankings/clasico.txt");
         ranking[1] = new Ranking("src/Assets/rankings/supervivencia.txt");
         ranking[2] = new Ranking("src/Assets/rankings/contrarreloj.txt");
+
         labelClasico = new JTextArea(); 
         labelSupervivencia = new JTextArea();
         labelContrarreloj = new JTextArea();
+
         cargarRankingActual();
         configurarLabels();
         agregarBotonVolverAlInicio();

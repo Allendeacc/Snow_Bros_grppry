@@ -31,8 +31,6 @@ public class PanelPantallaGameOver extends PanelVista {
         setSize(ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO);
         setLayout(null);
 
-        
-
         agregarBotonInicio();
         agregarBotonReintentar();
         agregarCampoNombre();
@@ -224,9 +222,6 @@ public class PanelPantallaGameOver extends PanelVista {
                 campoNombre.setVisible(true);  
             }
         }.start();
-        
-        // TODO: Solucionar el problema de que el fondo no se actualiza correctamente al volver a cargar una pantalla de game over
         agregarImagenFondo(gano);
-
     }
 }

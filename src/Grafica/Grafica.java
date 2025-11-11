@@ -170,7 +170,6 @@ public final class Grafica implements ControladorVistas, ControladorGrafica{
 
     public void seleccionarNivel(int nivel){
         nivelActual = nivel;
-        panelNivel.setNivelActual(nivel);
         juego.seleccionarNivel(nivel);
     }
 
@@ -271,7 +270,6 @@ public final class Grafica implements ControladorVistas, ControladorGrafica{
 
     public void reintentarNivel(){
         juego.reiniciar();
-        panelNivel.setNivelActual(nivelActual);
     }
 
     public void limpiarPantallaNivel(){

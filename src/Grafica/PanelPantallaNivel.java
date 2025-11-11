@@ -23,7 +23,6 @@ public class PanelPantallaNivel extends PanelVista {
 
 	private static final int TAMANIO_FUENTE = ConstantesVista.TAMANIO_TILES/2;
 
-    private int nivelActual;
     private JLabel infoJugador;
 	private JPanel panelNivel;
 	private JLabel fondoPanelNivel;
@@ -42,6 +41,7 @@ public class PanelPantallaNivel extends PanelVista {
 		setPreferredSize(new Dimension(ConstantesVista.PANEL_ANCHO, ConstantesVista.PANEL_ALTO));
 		setLayout(new BorderLayout());
 		setDoubleBuffered(true);
+
 		agregarPanelNivelConFondoYScroll();
 		agregarPocionesActivas();
 	}
@@ -51,6 +51,7 @@ public class PanelPantallaNivel extends PanelVista {
 		labelReloj = observerTiempo;
 		fondoPanelNivel.add(labelReloj, 0);
 		decorarReloj();
+
 		return observerTiempo;
 	}
 
@@ -59,6 +60,7 @@ public class PanelPantallaNivel extends PanelVista {
 		labelReloj = observerTiempo;
 		fondoPanelNivel.add(labelReloj, 0);
 		decorarReloj();
+
 		return observerTiempo;
 	}
 	
@@ -66,6 +68,7 @@ public class PanelPantallaNivel extends PanelVista {
         ObserverEntidad observerGrafico = new ObserverEntidad(entidad,this);
         fondoPanelNivel.add(observerGrafico, 1);
 		entidad.setObserver(observerGrafico);
+
         return observerGrafico;
     }
 
@@ -75,6 +78,7 @@ public class PanelPantallaNivel extends PanelVista {
 		jugador.setObserverJugador(observerJugador);
         fondoPanelNivel.add(infoJugador, 0);
         decorarInfoJugador();
+
         return observerJugador;
     }
 
@@ -119,10 +123,6 @@ public class PanelPantallaNivel extends PanelVista {
 	public ObserverEfectos getObserverEfectoAzul(){
 		return efectoA;
 	}
-
-    public void setNivelActual(int nivel){
-        nivelActual = nivel;
-    }
 	
     public void siguientePiso(){
 		int conjuntoPisos = 1;

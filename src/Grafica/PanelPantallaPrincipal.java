@@ -35,7 +35,6 @@ public class PanelPantallaPrincipal extends PanelVista {
         agregarBotonElegirNivel();
         agregarBotonPuntajes();
         agregarBotonCambiarDominio();
-
         agregarImagenFondo();
         
         // retrasa la aparicion de los botones para permitir la correcta visualizacion de la animacion inicial
@@ -44,7 +43,7 @@ public class PanelPantallaPrincipal extends PanelVista {
             public void run(){
                 double intervaloAccion = 1000000000/ConstantesVista.FPS;
                 double proximoIntervaloAccion = System.nanoTime() + intervaloAccion;
-                while(framesTranscurridos!=DELAY_BOTONES){ 
+                while(framesTranscurridos != DELAY_BOTONES){ 
                     framesTranscurridos++;     
                     try {
                         long tiempoRestante = obtenerTiempoRestante(proximoIntervaloAccion);
@@ -119,7 +118,7 @@ public class PanelPantallaPrincipal extends PanelVista {
     
     protected void decorarBotonElegirNivel(){
         transparentarBoton(botonElegirNivel); 
-        botonElegirNivel.setBounds((ConstantesVista.PANEL_ANCHO / 3)-15,(5*ConstantesVista.PANEL_ALTO/6)-20 , 305 , 50); // estos parametros me funcionaron a mi, no se si les sirvan a todos
+        botonElegirNivel.setBounds((ConstantesVista.PANEL_ANCHO / 3)-15,(5*ConstantesVista.PANEL_ALTO/6)-20 , 305 , 50);
         botonElegirNivel.setFocusable(false);
 
         ImageIcon iconoImagenElegirNivelNoSeleccionado = 
@@ -141,7 +140,7 @@ public class PanelPantallaPrincipal extends PanelVista {
 
     protected void decorarBotonPuntajes(){
         transparentarBoton(botonPuntajes);
-        botonPuntajes.setBounds((ConstantesVista.PANEL_ANCHO / 3),(7*ConstantesVista.PANEL_ALTO/8)-5, 275 , 45); // estos parametros me funcionaron a mi, no se si les sirvan a todos
+        botonPuntajes.setBounds((ConstantesVista.PANEL_ANCHO / 3),(7*ConstantesVista.PANEL_ALTO/8)-5, 275 , 45);
         botonPuntajes.setFocusable(false);
 
         ImageIcon iconoImagenPuntajesNoSeleccionado = 
