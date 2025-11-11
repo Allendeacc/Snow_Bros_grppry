@@ -33,11 +33,7 @@ public class HiloMoviblesColisionantes extends Hilo{
                 }
                 
                 for (MovibleColisionante movibleColisionante : movibles){
-                    if(!nivel.getEnemigos().containsKey(movibleColisionante.getID())){
-                        movibleColisionante.accionar();
-                    } else{
-                        movibleColisionante.accionar();
-                    }
+                    movibleColisionante.accionar();
                 }
             }
             try {
@@ -58,6 +54,8 @@ public class HiloMoviblesColisionantes extends Hilo{
     }
 
     public synchronized void despertarEnemigos(){
-        enemigosDurmiendo = false;
+        for (Enemigo enemigo : nivel.getEnemigos().values()){
+            enemigo.despertarse();
+        }
     }
 }

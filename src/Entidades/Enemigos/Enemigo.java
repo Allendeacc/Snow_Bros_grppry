@@ -3,6 +3,7 @@ package Entidades.Enemigos;
 import Entidades.Entidad;
 import Entidades.Skin;
 import Juego.Nivel.Nivel;
+import States.EstadoEnemigos.EstadoEnemigo;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
 
@@ -10,7 +11,8 @@ public abstract class Enemigo extends Entidad implements MovibleColisionante{
     protected Pair<Integer,Integer> velocidadActual;
     protected int puntaje;
     protected boolean estadoInterrumpido;
-    protected boolean puedeGolpear; //existe una manera de hacer esto mejor??
+    protected boolean puedeGolpear;
+    protected EstadoEnemigo estadoActual;
 
     public Enemigo(int x, int y, Skin skin, Nivel nivel){
         super(x, y, skin, nivel);
@@ -61,7 +63,5 @@ public abstract class Enemigo extends Entidad implements MovibleColisionante{
 
     public abstract void dormirse();
 
-    public void despertarse(){
-        estadoActual.actualizarEstado();
-    }
+    public abstract void despertarse();
 }

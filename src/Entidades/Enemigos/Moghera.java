@@ -157,4 +157,9 @@ public class Moghera extends Jefe{
         estadoActual = new EstadoMogheraQuieto(this);
     }
 
+    @Override
+    public void despertarse(){
+        estadoActual.actualizarEstado();
+    }
+
 }

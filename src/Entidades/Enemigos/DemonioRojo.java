@@ -163,4 +163,9 @@ public class DemonioRojo extends EnemigoCongelable {
     public void dormirse(){
         estadoActual = new EstadoDemonioQuieto(this);
     }
+    
+    @Override
+    public void despertarse(){
+        estadoActual.actualizarEstado();
+    }
 }

@@ -22,14 +22,11 @@ public class EfectoDetenerEnemigos extends Efecto{
 
     @Override
     public void eliminarEfecto() {
-        nivel.reanudarHiloEnemigos();
+        nivel.despertarEnemigos();
     }
     
     @Override
     public void aplicarEfecto() {
-        nivel.detenerHiloEnemigos();
+        nivel.dormirEnemigos();
     }
-
-    
-
 }

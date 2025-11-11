@@ -258,11 +258,11 @@ public class Nivel {
         bro.setCheckpoint(bro.getPosition().clonePair());
     }
 
-    public void detenerHiloEnemigos(){
+    public void dormirEnemigos(){
         hiloMoviblesColisionantes.dormirEnemigos();
     }
 
-    public void reanudarHiloEnemigos(){
+    public void despertarEnemigos(){
         hiloMoviblesColisionantes.despertarEnemigos();
     }
 

@@ -162,4 +162,9 @@ public class RanaDeFuego extends EnemigoCongelable{
     public void dormirse(){
         estadoActual = new EstadoRanaDeFuegoQuieto(this);
     }
+
+    @Override
+    public void despertarse(){
+        estadoActual.actualizarEstado();
+    }
 }

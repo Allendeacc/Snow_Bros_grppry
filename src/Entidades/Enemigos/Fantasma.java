@@ -154,5 +154,10 @@ public class Fantasma extends EnemigoNoCongelable{
     public void dormirse(){
         estadoActual = new EstadoFantasmaQuieto(this);
     }
+
+    @Override
+    public void despertarse(){
+        estadoActual.actualizarEstado();
+    }
     
 }

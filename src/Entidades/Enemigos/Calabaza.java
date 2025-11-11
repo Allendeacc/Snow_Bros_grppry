@@ -136,4 +136,9 @@ public class Calabaza extends EnemigoNoCongelable{
     public void dormirse(){
         estadoActual = new EstadoCalabazaQuieto(this);
     }
+
+    @Override
+    public void despertarse(){
+        estadoActual.actualizarEstado();
+    }
 }

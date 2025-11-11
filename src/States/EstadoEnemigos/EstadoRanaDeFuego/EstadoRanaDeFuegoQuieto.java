@@ -2,6 +2,7 @@ package States.EstadoEnemigos.EstadoRanaDeFuego;
 
 import Entidades.Bro.Bro;
 import Entidades.Enemigos.RanaDeFuego;
+import Entidades.Obstaculos.Escalera;
 
 public class EstadoRanaDeFuegoQuieto extends EstadoRanaDeFuego{
     public EstadoRanaDeFuegoQuieto(RanaDeFuego ranaDeFuego){
@@ -19,4 +20,7 @@ public class EstadoRanaDeFuegoQuieto extends EstadoRanaDeFuego{
 
     @Override
     public void visitBro(Bro bro) {}
+
+    @Override
+    public void visitEscalera(Escalera escalera) {}
 }

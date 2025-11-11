@@ -173,4 +173,9 @@ public class Kamakichi extends Jefe {
     public void dormirse(){
         estadoActual = new EstadoKamakichiQuieto(this);
     }
+
+    @Override
+    public void despertarse(){
+        estadoActual.actualizarEstado();
+    }
 }
