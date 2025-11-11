@@ -2,6 +2,7 @@ package States.EstadoEnemigos.EstadoRanaDeFuego;
 
 import Entidades.Bro.Bro;
 import Entidades.Enemigos.RanaDeFuego;
+import Entidades.Obstaculos.Escalera;
 import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
 
