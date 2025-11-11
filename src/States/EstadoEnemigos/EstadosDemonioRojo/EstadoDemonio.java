@@ -15,7 +15,6 @@ import Entidades.Plataformas.PlataformaMovil;
 import Entidades.Plataformas.PlataformaQuebradiza;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
-import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
 import States.EstadoBolaDeNieve.EstadoBolaDeNieveMuriendo;
 import States.EstadoBro.EstadoBroEmpujando;
@@ -127,16 +126,16 @@ public abstract class EstadoDemonio implements EstadoEntidad, EstadoMovibleColis
         demonio.getPosition().setFirst(demonio.getPosition().getFirst() + plataformaMovil.getVelocidad().getFirst());
 
         // Si esta por debajo y la plataforma lo aplasta
-        if (demonio.getPosition().getSecond() <= (yPlataforma + plataformaMovil.getHitBox()[1]/2)){
-            demonio.getPosition().setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2);
+        if (demonio.getPosition().getSecond() <= (yPlataforma)){
+            demonio.getPosition().setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2 + demonio.getHitBox()[1]/2);
         }
         
-        if (demonio.getVelocidad().getSecond() < 0 && demonio.getPosition().getSecond() <= yPlataforma+plataformaMovil.getHitBox()[1]*2/3 && demonio.getPosition().getSecond() >yPlataforma+plataformaMovil.getHitBox()[1]*1/6){
-            switch (demonio.getDireccion()) {
-                case 'l' -> {demonio.setDireccion('r');}
-                case 'r' -> {demonio.setDireccion('l');}
-            }
-        }
+        // if (demonio.getVelocidad().getSecond() < 0 && demonio.getPosition().getSecond() <= yPlataforma+plataformaMovil.getHitBox()[1]*2/3 && demonio.getPosition().getSecond() >yPlataforma+plataformaMovil.getHitBox()[1]*1/6){
+        //     switch (demonio.getDireccion()) {
+        //         case 'l' -> {demonio.setDireccion('r');}
+        //         case 'r' -> {demonio.setDireccion('l');}
+        //     }
+        // }
     }
 
     @Override

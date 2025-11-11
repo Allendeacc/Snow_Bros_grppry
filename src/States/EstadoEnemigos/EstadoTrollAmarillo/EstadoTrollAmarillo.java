@@ -15,7 +15,6 @@ import Entidades.Plataformas.PlataformaMovil;
 import Entidades.Plataformas.PlataformaQuebradiza;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
-import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
 import States.EstadoBolaDeNieve.EstadoBolaDeNieveMuriendo;
 import States.EstadoBro.EstadoBroEmpujando;
@@ -131,12 +130,12 @@ public abstract class EstadoTrollAmarillo implements EstadoEntidad, EstadoMovibl
         }
 
         // ESTO LO TENEMOS QUE MOVER AL ESTADOCONGELADO DEL BICHO, ES PARA QUE SI ESTA CONGELADO REBOTE CON Y PARTES DE LA HITBOX DE UNA PLATAFORMINI
-        if (trollAmarillo.getVelocidad().getSecond() < 0 && trollAmarillo.getPosition().getSecond() <= yPlataforma+plataformaMovil.getHitBox()[1]*2/3 && trollAmarillo.getPosition().getSecond() >yPlataforma+plataformaMovil.getHitBox()[1]*1/6){
-            switch (trollAmarillo.getDireccion()) {
-                case 'l' -> {trollAmarillo.setDireccion('r');}
-                case 'r' -> {trollAmarillo.setDireccion('l');}
-            }
-        }
+        // if (trollAmarillo.getVelocidad().getSecond() < 0 && trollAmarillo.getPosition().getSecond() <= yPlataforma+plataformaMovil.getHitBox()[1]*2/3 && trollAmarillo.getPosition().getSecond() >yPlataforma+plataformaMovil.getHitBox()[1]*1/6){
+        //     switch (trollAmarillo.getDireccion()) {
+        //         case 'l' -> {trollAmarillo.setDireccion('r');}
+        //         case 'r' -> {trollAmarillo.setDireccion('l');}
+        //     }
+        // }
     }
 
     @Override

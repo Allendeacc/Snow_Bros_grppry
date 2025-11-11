@@ -15,7 +15,6 @@ import Entidades.Plataformas.PlataformaMovil;
 import Entidades.Plataformas.PlataformaQuebradiza;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
-import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
 import States.EstadoBolaDeNieve.EstadoBolaDeNieveMuriendo;
 import States.EstadoBro.EstadoBroEmpujando;
@@ -128,15 +127,15 @@ public abstract class EstadoRanaDeFuego implements EstadoEntidad, EstadoMovibleC
 
         // Si esta por debajo y la plataforma lo aplasta
         if (ranaDeFuego.getPosition().getSecond() <= (yPlataforma + plataformaMovil.getHitBox()[1]/2)){
-            ranaDeFuego.getPosition().setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2);
+            ranaDeFuego.getPosition().setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2 + ranaDeFuego.getHitBox()[1]/2);
         }
 
-        if (ranaDeFuego.getVelocidad().getSecond() < 0 && ranaDeFuego.getPosition().getSecond() <= yPlataforma+plataformaMovil.getHitBox()[1]*2/3 && ranaDeFuego.getPosition().getSecond() >yPlataforma+plataformaMovil.getHitBox()[1]*1/6){
-            switch (ranaDeFuego.getDireccion()) {
-                case 'l' -> {ranaDeFuego.setDireccion('r');}
-                case 'r' -> {ranaDeFuego.setDireccion('l');}
-            }
-        }
+        // if (ranaDeFuego.getVelocidad().getSecond() < 0 && ranaDeFuego.getPosition().getSecond() <= yPlataforma+plataformaMovil.getHitBox()[1]*2/3 && ranaDeFuego.getPosition().getSecond() >yPlataforma+plataformaMovil.getHitBox()[1]*1/6){
+        //     switch (ranaDeFuego.getDireccion()) {
+        //         case 'l' -> {ranaDeFuego.setDireccion('r');}
+        //         case 'r' -> {ranaDeFuego.setDireccion('l');}
+        //     }
+        // }
     }
 
     @Override
