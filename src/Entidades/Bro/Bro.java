@@ -48,7 +48,7 @@ public class Bro extends Entidad implements MovibleColisionante {
         super(x,y,skin,nivel);
         danio = DANIO_BASE;
         velocidadActual = new Pair<>(VELOCIDAD_BASE_X, VELOCIDAD_BASE_Y);
-        velocidadAntigua = new Pair<>(0,0);
+        velocidadAntigua = new Pair<>(VELOCIDAD_BASE_X,0);
         hitbox = new int[]{ConstantesVista.TAMANIO_TILES*2/3, ConstantesVista.TAMANIO_TILES-2};
         teclasPresionadas = new HashSet<>();
         teclasUnicas = new HashSet<>();
@@ -321,5 +321,9 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     public void setSeResbala(boolean porResbalarse){
         this.porResbalarse = porResbalarse;
+    }
+
+    public int getVelocidadBaseX(){
+        return VELOCIDAD_BASE_X;
     }
 }

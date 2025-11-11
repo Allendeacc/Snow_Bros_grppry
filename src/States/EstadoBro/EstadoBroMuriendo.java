@@ -1,6 +1,8 @@
 package States.EstadoBro;
 
 import Entidades.Bro.Bro;
+import Entidades.Enemigos.EnemigoCongelable;
+import Entidades.Obstaculos.Escalera;
 import Grafica.ConstantesVista;
 
 public class EstadoBroMuriendo extends EstadoBro{
@@ -39,4 +41,8 @@ public class EstadoBroMuriendo extends EstadoBro{
             bro.setEstado(new EstadoBroApareciendo(bro));
         }  
     }
+
+    public void visitEscalera(Escalera escalera){}
+
+    public void visitEnemigoCongelable(EnemigoCongelable enemigo){}
 }
