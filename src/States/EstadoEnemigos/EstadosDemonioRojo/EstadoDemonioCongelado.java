@@ -66,9 +66,11 @@ public class EstadoDemonioCongelado extends EstadoDemonio{
             if (xdemonio <= xPared - anchoParedMitad ){ //Esta a izquierda de la pared
                 demonio.getPosition().setFirst(xPared - anchoParedMitad - anchodemonioMitad - demonio.getVelocidad().getFirst());
                 demonio.setDireccion('l');
+                contadorRebotes++;
             } else if (xPared + anchoParedMitad <= xdemonio){ //Esta a derecha de la pared
                 demonio.getPosition().setFirst(xPared + anchoParedMitad + anchodemonioMitad + demonio.getVelocidad().getFirst());
                 demonio.setDireccion('r');
+                contadorRebotes++;
             } else if (ydemonio + altodemonioMitad <= yPared){ //Esta por debajo de la pared
                 demonio.getPosition().setSecond(yPared-altoParedMitad-altodemonioMitad);
                 demonio.getVelocidad().setSecond(0);
@@ -141,9 +143,11 @@ public class EstadoDemonioCongelado extends EstadoDemonio{
             if (xdemonio <= xPared - anchoParedMitad ){ //Esta a izquierda de la pared
                 demonio.getPosition().setFirst(xPared - anchoParedMitad - anchodemonioMitad - demonio.getVelocidad().getFirst());
                 demonio.setDireccion('l');
+                contadorRebotes++;
             } else if (xPared + anchoParedMitad <= xdemonio){ //Esta a derecha de la pared
                 demonio.getPosition().setFirst(xPared + anchoParedMitad + anchodemonioMitad + demonio.getVelocidad().getFirst());
                 demonio.setDireccion('r');
+                contadorRebotes++;
             } else if (ydemonio + altodemonioMitad <= yPared){ //Esta por debajo de la pared
                 demonio.getPosition().setSecond(yPared-altoParedMitad-altodemonioMitad);
                 demonio.getVelocidad().setSecond(0);
@@ -241,6 +245,7 @@ public class EstadoDemonioCongelado extends EstadoDemonio{
                 case 'l' -> {demonio.setDireccion('r');}
                 case 'r' -> {demonio.setDireccion('l');}
             }
+            contadorRebotes++;
             demonio.getNivel().cargarSonido("enemigochocando", "src/Assets/audio/audioEfectos/enemigochocando.wav");
             demonio.getNivel().reproducirSonido("enemigochocando", false);
         }
@@ -261,6 +266,7 @@ public class EstadoDemonioCongelado extends EstadoDemonio{
                 case 'l' -> {demonio.setDireccion('r');}
                 case 'r' -> {demonio.setDireccion('l');}
             }
+            contadorRebotes++;
             demonio.getNivel().cargarSonido("enemigochocando", "src/Assets/audio/audioEfectos/enemigochocando.wav");
             demonio.getNivel().reproducirSonido("enemigochocando", false);
         }

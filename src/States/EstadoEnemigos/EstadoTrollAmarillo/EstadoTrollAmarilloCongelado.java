@@ -66,9 +66,11 @@ public class EstadoTrollAmarilloCongelado extends EstadoTrollAmarillo {
             if (xtrollAmarillo <= xPared - anchoParedMitad ){ //Esta a izquierda de la pared
                 trollAmarillo.getPosition().setFirst(xPared - anchoParedMitad - anchotrollAmarilloMitad - trollAmarillo.getVelocidad().getFirst());
                 trollAmarillo.setDireccion('l');
+                contadorRebotes++;
             } else if (xPared + anchoParedMitad <= xtrollAmarillo){ //Esta a derecha de la pared
                 trollAmarillo.getPosition().setFirst(xPared + anchoParedMitad + anchotrollAmarilloMitad + trollAmarillo.getVelocidad().getFirst());
                 trollAmarillo.setDireccion('r');
+                contadorRebotes++;
             } else if (ytrollAmarillo + altotrollAmarilloMitad <= yPared){ //Esta por debajo de la pared
                 trollAmarillo.getPosition().setSecond(yPared-altoParedMitad-altotrollAmarilloMitad);
                 trollAmarillo.getVelocidad().setSecond(0);
@@ -139,9 +141,11 @@ public class EstadoTrollAmarilloCongelado extends EstadoTrollAmarillo {
             if (xtrollAmarillo <= xPared - anchoParedMitad ){ //Esta a izquierda de la pared
                 trollAmarillo.getPosition().setFirst(xPared - anchoParedMitad - anchotrollAmarilloMitad - trollAmarillo.getVelocidad().getFirst());
                 trollAmarillo.setDireccion('l');
+                contadorRebotes++;
             } else if (xPared + anchoParedMitad <= xtrollAmarillo){ //Esta a derecha de la pared
                 trollAmarillo.getPosition().setFirst(xPared + anchoParedMitad + anchotrollAmarilloMitad + trollAmarillo.getVelocidad().getFirst());
                 trollAmarillo.setDireccion('r');
+                contadorRebotes++;
             } else if (ytrollAmarillo + altotrollAmarilloMitad <= yPared){ //Esta por debajo de la pared
                 trollAmarillo.getPosition().setSecond(yPared-altoParedMitad-altotrollAmarilloMitad);
                 trollAmarillo.getVelocidad().setSecond(0);
@@ -238,6 +242,7 @@ public class EstadoTrollAmarilloCongelado extends EstadoTrollAmarillo {
                 case 'l' -> {trollAmarillo.setDireccion('r');}
                 case 'r' -> {trollAmarillo.setDireccion('l');}
             }
+            contadorRebotes++;
             trollAmarillo.getNivel().cargarSonido("enemigochocando", "src/Assets/audio/audioEfectos/enemigochocando.wav");
             trollAmarillo.getNivel().reproducirSonido("enemigochocando", false);
         }
@@ -258,6 +263,7 @@ public class EstadoTrollAmarilloCongelado extends EstadoTrollAmarillo {
                 case 'l' -> {trollAmarillo.setDireccion('r');}
                 case 'r' -> {trollAmarillo.setDireccion('l');}
             }
+            contadorRebotes++;
             trollAmarillo.getNivel().cargarSonido("enemigochocando", "src/Assets/audio/audioEfectos/enemigochocando.wav");
             trollAmarillo.getNivel().reproducirSonido("enemigochocando", false);
         }

@@ -66,9 +66,11 @@ public class EstadoRanaDeFuegoCongelado extends EstadoRanaDeFuego{
             if (xranaDeFuego <= xPared - anchoParedMitad ){ //Esta a izquierda de la pared
                 ranaDeFuego.getPosition().setFirst(xPared - anchoParedMitad - anchoranaDeFuegoMitad - ranaDeFuego.getVelocidad().getFirst());
                 ranaDeFuego.setDireccion('l');
+                contadorRebotes++;
             } else if (xPared + anchoParedMitad <= xranaDeFuego){ //Esta a derecha de la pared
                 ranaDeFuego.getPosition().setFirst(xPared + anchoParedMitad + anchoranaDeFuegoMitad + ranaDeFuego.getVelocidad().getFirst());
                 ranaDeFuego.setDireccion('r');
+                contadorRebotes++;
             } else if (yranaDeFuego + altoranaDeFuegoMitad <= yPared){ //Esta por debajo de la pared
                 ranaDeFuego.getPosition().setSecond(yPared-altoParedMitad-altoranaDeFuegoMitad);
                 ranaDeFuego.getVelocidad().setSecond(0);
@@ -141,9 +143,11 @@ public class EstadoRanaDeFuegoCongelado extends EstadoRanaDeFuego{
             if (xranaDeFuego <= xPared - anchoParedMitad ){ //Esta a izquierda de la pared
                 ranaDeFuego.getPosition().setFirst(xPared - anchoParedMitad - anchoranaDeFuegoMitad - ranaDeFuego.getVelocidad().getFirst());
                 ranaDeFuego.setDireccion('l');
+                contadorRebotes++;
             } else if (xPared + anchoParedMitad <= xranaDeFuego){ //Esta a derecha de la pared
                 ranaDeFuego.getPosition().setFirst(xPared + anchoParedMitad + anchoranaDeFuegoMitad + ranaDeFuego.getVelocidad().getFirst());
                 ranaDeFuego.setDireccion('r');
+                contadorRebotes++;
             } else if (yranaDeFuego + altoranaDeFuegoMitad <= yPared){ //Esta por debajo de la pared
                 ranaDeFuego.getPosition().setSecond(yPared-altoParedMitad-altoranaDeFuegoMitad);
                 ranaDeFuego.getVelocidad().setSecond(0);
@@ -243,6 +247,7 @@ public class EstadoRanaDeFuegoCongelado extends EstadoRanaDeFuego{
                 case 'l' -> {ranaDeFuego.setDireccion('r');}
                 case 'r' -> {ranaDeFuego.setDireccion('l');}
             }
+            contadorRebotes++;
             ranaDeFuego.getNivel().cargarSonido("enemigochocando", "src/Assets/audio/audioEfectos/enemigochocando.wav");
             ranaDeFuego.getNivel().reproducirSonido("enemigochocando", false);
         }
@@ -263,6 +268,7 @@ public class EstadoRanaDeFuegoCongelado extends EstadoRanaDeFuego{
                 case 'l' -> {ranaDeFuego.setDireccion('r');}
                 case 'r' -> {ranaDeFuego.setDireccion('l');}
             }
+            contadorRebotes++;
             ranaDeFuego.getNivel().cargarSonido("enemigochocando", "src/Assets/audio/audioEfectos/enemigochocando.wav");
             ranaDeFuego.getNivel().reproducirSonido("enemigochocando", false);
         }
