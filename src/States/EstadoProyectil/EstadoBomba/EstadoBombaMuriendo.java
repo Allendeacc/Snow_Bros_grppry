@@ -21,7 +21,7 @@ public class EstadoBombaMuriendo extends EstadoBomba{
     public void accionar() {
         contadorAcciones++;
 
-        bomba.getSkin().setTexturas("dying.png");
+        bomba.getSkin().setTexturas("dying.gif");
         if (contadorAcciones>=ConstantesVista.FPS*4/5){
             bomba.eliminarse();
         }
