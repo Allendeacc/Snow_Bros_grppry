@@ -5,6 +5,7 @@ import Entidades.Enemigos.DemonioRojo;
 import Entidades.Obstaculos.Escalera;
 import Entidades.Obstaculos.Pared;
 import Entidades.Obstaculos.ParedDestructible;
+import Entidades.Obstaculos.Trampa;
 import Entidades.Plataformas.PlataformaEstatica;
 import Entidades.Plataformas.PlataformaMovil;
 import Grafica.ConstantesVista;
@@ -270,5 +271,9 @@ public class EstadoDemonioCongelado extends EstadoDemonio{
             demonio.getNivel().cargarSonido("enemigochocando", "src/Assets/audio/audioEfectos/enemigochocando.wav");
             demonio.getNivel().reproducirSonido("enemigochocando", false);
         }
+    }
+
+    public void visitTrampa(Trampa trampa){
+        demonio.setEstado(new EstadoDemonioMuriendo(demonio));
     }
 }

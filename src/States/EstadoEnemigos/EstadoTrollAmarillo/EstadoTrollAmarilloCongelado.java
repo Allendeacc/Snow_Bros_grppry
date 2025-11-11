@@ -1,12 +1,11 @@
 package States.EstadoEnemigos.EstadoTrollAmarillo;
 
-import Entidades.BolaDeNieve.BolaDeNieve;
 import Entidades.Bro.Bro;
-import Entidades.Enemigos.EnemigoCongelable;
 import Entidades.Enemigos.TrollAmarillo;
 import Entidades.Obstaculos.Escalera;
 import Entidades.Obstaculos.Pared;
 import Entidades.Obstaculos.ParedDestructible;
+import Entidades.Obstaculos.Trampa;
 import Entidades.Plataformas.PlataformaEstatica;
 import Entidades.Plataformas.PlataformaMovil;
 import Grafica.ConstantesVista;
@@ -269,4 +268,7 @@ public class EstadoTrollAmarilloCongelado extends EstadoTrollAmarillo {
         }
     }
 
+    public void visitTrampa(Trampa trampa){
+        trollAmarillo.setEstado(new EstadoTrollAmarilloMuriendo(trollAmarillo));
+    }
 }

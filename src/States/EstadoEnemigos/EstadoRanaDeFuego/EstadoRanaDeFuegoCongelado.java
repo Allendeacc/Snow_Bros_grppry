@@ -5,6 +5,7 @@ import Entidades.Enemigos.RanaDeFuego;
 import Entidades.Obstaculos.Escalera;
 import Entidades.Obstaculos.Pared;
 import Entidades.Obstaculos.ParedDestructible;
+import Entidades.Obstaculos.Trampa;
 import Entidades.Plataformas.PlataformaEstatica;
 import Entidades.Plataformas.PlataformaMovil;
 import Grafica.ConstantesVista;
@@ -272,5 +273,9 @@ public class EstadoRanaDeFuegoCongelado extends EstadoRanaDeFuego{
             ranaDeFuego.getNivel().cargarSonido("enemigochocando", "src/Assets/audio/audioEfectos/enemigochocando.wav");
             ranaDeFuego.getNivel().reproducirSonido("enemigochocando", false);
         }
+    }
+
+    public void visitTrampa(Trampa trampa){
+        ranaDeFuego.setEstado(new EstadoRanaDeFuegoMuriendo(ranaDeFuego));
     }
 }
