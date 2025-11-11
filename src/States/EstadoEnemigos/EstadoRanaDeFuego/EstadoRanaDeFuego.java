@@ -23,7 +23,7 @@ public abstract class EstadoRanaDeFuego extends EstadoEnemigo{
 
     @Override
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){
-        if (ranaDeFuego.getPuedeGolpear() && ranaDeFuego.getNivelDeCongelamiento()!=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && !bolaDeNieve.getEstadoInterrumpido()){
+        if (ranaDeFuego.getPuedeGolpear() && ranaDeFuego.getNivelDeCongelamiento()!=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && !bolaDeNieve.isEstadoInterrumpido()){
             bolaDeNieve.setEstado(new EstadoBolaDeNieveMuriendo(bolaDeNieve));
             if (ranaDeFuego.getNivelDeCongelamiento()<=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX) {      
                 if(ranaDeFuego.getNivelDeCongelamiento()==0){

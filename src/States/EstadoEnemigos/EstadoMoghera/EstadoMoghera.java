@@ -23,7 +23,7 @@ public abstract class EstadoMoghera extends EstadoEnemigo{
 
     @Override
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){
-        if(!bolaDeNieve.getEstadoInterrumpido()){
+        if(!bolaDeNieve.isEstadoInterrumpido()){
             moghera.setNivelDeCongelamiento(moghera.getNivelDeCongelamiento()+bolaDeNieve.getDanio());
             if (moghera.getNivelDeCongelamiento()>30) moghera.setEstadoInterrumpido(true);
             bolaDeNieve.setEstado(new EstadoBolaDeNieveMuriendo(bolaDeNieve));

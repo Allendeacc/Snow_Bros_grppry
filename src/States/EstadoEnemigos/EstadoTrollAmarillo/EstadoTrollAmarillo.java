@@ -23,7 +23,7 @@ public abstract class EstadoTrollAmarillo extends EstadoEnemigo{
 
     @Override
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){
-        if (trollAmarillo.getPuedeGolpear() && trollAmarillo.getNivelDeCongelamiento()!=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && !bolaDeNieve.getEstadoInterrumpido()){
+        if (trollAmarillo.getPuedeGolpear() && trollAmarillo.getNivelDeCongelamiento()!=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && !bolaDeNieve.isEstadoInterrumpido()){
             bolaDeNieve.setEstado(new EstadoBolaDeNieveMuriendo(bolaDeNieve));
             if (trollAmarillo.getNivelDeCongelamiento()<=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX) {      
                 if(trollAmarillo.getNivelDeCongelamiento()==0){

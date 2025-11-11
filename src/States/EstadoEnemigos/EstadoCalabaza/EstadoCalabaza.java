@@ -21,7 +21,7 @@ public abstract class EstadoCalabaza extends EstadoEnemigo{
 
     @Override
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){
-        if(!bolaDeNieve.getEstadoInterrumpido()){
+        if(!bolaDeNieve.isEstadoInterrumpido()){
             calabaza.setEstadoInterrumpido(true);
             bolaDeNieve.setEstado(new EstadoBolaDeNieveMuriendo(bolaDeNieve));
             calabaza.setEstado(new EstadoCalabazaAturdido(calabaza));  
