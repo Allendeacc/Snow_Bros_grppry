@@ -1,5 +1,7 @@
 package States.EstadoProyectil.EstadoBomba;
 
+import Entidades.Bro.Bro;
+import Entidades.Obstaculos.Pared;
 import Entidades.Proyectiles.Bomba;
 import Grafica.ConstantesVista;
 
@@ -9,7 +11,6 @@ public class EstadoBombaMuriendo extends EstadoBomba{
     public EstadoBombaMuriendo(Bomba bomba) {
         super(bomba);
         contadorAcciones=0;
-        bomba.setEstadoInterrumpido(true);
     }
 
     @Override
@@ -27,5 +28,10 @@ public class EstadoBombaMuriendo extends EstadoBomba{
 
     @Override
     public void onExit() {}
-    
+
+    @Override
+    public void visitBro(Bro bro) {}
+
+    @Override
+    public void visitPared(Pared pared) {}
 }

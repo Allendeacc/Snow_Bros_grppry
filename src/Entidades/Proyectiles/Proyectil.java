@@ -9,14 +9,12 @@ import Visitor.MovibleColisionante;
 
 public abstract class Proyectil extends Entidad implements MovibleColisionante{ 
     protected Pair<Integer,Integer> velocidadActual;
-    protected boolean estadoInterrumpido;
 
     public Proyectil(int x, int y, Skin skin, Nivel nivel, char direccion){
         super(x,y,skin,nivel);
         velocidadActual = new Pair<>(8, 0);
         hitbox = new int[]{ConstantesVista.TAMANIO_TILES/ConstantesVista.ESCALADO_TILES/2,ConstantesVista.TAMANIO_TILES/ConstantesVista.ESCALADO_TILES/2};
         this.direccion = direccion;
-        estadoInterrumpido=false;
     }
 
     public void setVelocidad(int vx, int vy) {
@@ -42,12 +40,4 @@ public abstract class Proyectil extends Entidad implements MovibleColisionante{
     }
     
     public abstract void accionar();
-
-    public boolean getEstadoInterrumpido(){
-        return estadoInterrumpido;
-    }
-
-    public void setEstadoInterrumpido(boolean estadoInterrumpido){
-        this.estadoInterrumpido = estadoInterrumpido;
-    }
 }

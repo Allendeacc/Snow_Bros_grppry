@@ -32,55 +32,74 @@ public class Llamarada extends Proyectil {
         observer.eliminarse();
     }
 
-    public void visitPowerUp(PowerUp powerUp){}
+    @Override
+    public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){
+        estadoActual.visitBolaDeNieve(bolaDeNieve);
+    }
 
-    public void visitEnemigoCongelable(EnemigoCongelable enemigo){}
-    
-    public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo){}
-
-    public void visitBolaDeNieve(BolaDeNieve boladenieve){}
-
+    @Override
     public void visitBro(Bro bro){
-        if(!estadoInterrumpido){
-            bro.restarVida();
-            estadoActual = new EstadoLlamaradaMuriendo(this);
-        }
+        estadoActual.visitBro(bro);
     }
 
-    public void visitTrampa(Trampa trampa) {
-        estadoActual = new EstadoLlamaradaMuriendo(this);
+    @Override
+    public void visitEnemigoCongelable(EnemigoCongelable enemigo){
+        estadoActual.visitEnemigoCongelable(enemigo);
     }
 
-    public void visitParedDestructible(ParedDestructible plataforma){
-        estadoActual = new EstadoLlamaradaMuriendo(this);
+    @Override
+    public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo){
+        estadoActual.visitEnemigoNoCongelable(enemigo);
+    }
+    
+    @Override
+    public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica){
+        estadoActual.visitPlataformaEstatica(plataformaEstatica);
     }
 
-    public void visitEscalera(Escalera escalera){}
+    @Override
+    public void visitPlataformaMovil(PlataformaMovil plataformaMovil){
+        estadoActual.visitPlataformaMovil(plataformaMovil);
+    }
 
+    @Override
+    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza){
+        estadoActual.visitPlataformaQuebradiza(plataformaQuebradiza);
+    }
+
+    @Override
+    public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo){
+        estadoActual.visitSueloResbaladizo(sueloResbaladizo);
+    }
+
+    @Override
+    public void visitParedDestructible(ParedDestructible paredDestructible){
+        estadoActual.visitParedDestructible(paredDestructible);
+    }
+
+    @Override
     public void visitPared(Pared pared){
-        estadoActual = new EstadoLlamaradaMuriendo(this);
+        estadoActual.visitPared(pared);
     }
 
     @Override
-    public void visitPlataformaQuebradiza(PlataformaQuebradiza plataforma) {
-        estadoActual = new EstadoLlamaradaMuriendo(this);
-        nivel.eliminarEntidad(plataforma);
+    public void visitPowerUp(PowerUp powerUp){
+        estadoActual.visitPowerUp(powerUp);
     }
 
     @Override
-    public void visitPlataformaMovil(PlataformaMovil plataforma) {
-        estadoActual = new EstadoLlamaradaMuriendo(this);
+    public void visitTrampa(Trampa trampa){
+        estadoActual.visitTrampa(trampa);
     }
 
     @Override
-    public void visitPlataformaEstatica(PlataformaEstatica plataforma) {
-        estadoActual = new EstadoLlamaradaMuriendo(this);
+    public void visitEscalera(Escalera escalera){
+        estadoActual.visitEscalera(escalera);
     }
 
-    public void visitProyectil(Proyectil proyectil) {}
-
-    public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo) {
-        estadoActual = new EstadoLlamaradaMuriendo(this);
+    @Override
+    public void visitProyectil(Proyectil proyectil){
+        estadoActual.visitProyectil(proyectil);
     }
 
     public void accept(MovibleColisionante colisionante){
