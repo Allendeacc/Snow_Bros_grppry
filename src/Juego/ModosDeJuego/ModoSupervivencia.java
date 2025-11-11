@@ -68,6 +68,9 @@ public class ModoSupervivencia extends ModoDeJuego{
         else if (numeroRandom  == 1 ){
             nivelActual.getCreadorDeEntidad().createEntity('k', ConstantesVista.PANEL_ANCHO/2-ConstantesVista.TAMANIO_TILES*2, ConstantesVista.PANEL_ALTO/2, 'l');
         }
+
+        nivelActual.resetearCuentaRegresivaEvento();
+        nivelActual.setEventoPresente(false);
     }
 
     @Override

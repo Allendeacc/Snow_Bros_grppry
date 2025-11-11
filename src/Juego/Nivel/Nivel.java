@@ -176,7 +176,7 @@ public class Nivel {
 
     private void cargarPiso(int indicePiso){
       
-        cuentaRegresivaEvento = modoDeJuego.getCuentaRegresivaEvento();
+        resetearCuentaRegresivaEvento();
         restaurarSistemasPiso();
         
         if (entidadesActivas.isEmpty())  {
@@ -341,8 +341,12 @@ public class Nivel {
             moviblesColisionantes.remove(id);
         }
 
-        cuentaRegresivaEvento = modoDeJuego.getCuentaRegresivaEvento();
+        resetearCuentaRegresivaEvento();
         eventoPresente = false;
+    }
+
+    public void resetearCuentaRegresivaEvento() {
+        cuentaRegresivaEvento = modoDeJuego.getCuentaRegresivaEvento();
     }
 
     public void restarCuentaRegresivaEvento(){
@@ -351,6 +355,7 @@ public class Nivel {
             modoDeJuego.ejecutarEvento();
             eventoPresente = true;
         }
+        System.out.println(cuentaRegresivaEvento);
     }
 
     public void purgarEfectos(){ hiloEfectosYPowerUps.purgarEfectos(); }
