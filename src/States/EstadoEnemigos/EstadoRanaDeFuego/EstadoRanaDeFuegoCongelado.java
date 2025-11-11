@@ -2,6 +2,7 @@ package States.EstadoEnemigos.EstadoRanaDeFuego;
 
 import Entidades.Bro.Bro;
 import Entidades.Enemigos.RanaDeFuego;
+import Entidades.Obstaculos.Escalera;
 import Entidades.Obstaculos.Pared;
 import Entidades.Obstaculos.ParedDestructible;
 import Grafica.ConstantesVista;
@@ -216,4 +217,7 @@ public class EstadoRanaDeFuegoCongelado extends EstadoRanaDeFuego{
             bro.setColisionandoEnemigo(false);
         }
     }
+
+    @Override
+    public void visitEscalera(Escalera escalera) {}
 }

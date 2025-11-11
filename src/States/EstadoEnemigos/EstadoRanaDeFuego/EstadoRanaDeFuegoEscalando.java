@@ -1,37 +1,39 @@
 package States.EstadoEnemigos.EstadoRanaDeFuego;
 
 import Entidades.Enemigos.RanaDeFuego;
-import Grafica.ConstantesVista;
+import Entidades.Obstaculos.Escalera;
 
 public class EstadoRanaDeFuegoEscalando extends EstadoRanaDeFuego {
     
-    private static final int INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS;
-
     public EstadoRanaDeFuegoEscalando(RanaDeFuego ranaDeFuego){
         super(ranaDeFuego);
     }
 
     public void accionar(){
-        contadorAcciones++;
-        if(contadorAcciones >=1 && contadorAcciones < INTERVALO_CAMBIO_ESTADO && ranaDeFuego.getTocandoPiso() && !ranaDeFuego.getEstadoInterrumpido()){
+        if(ranaDeFuego.getTocandoEscalera() && !ranaDeFuego.getEstadoInterrumpido()){
             subirEscalera();
         }
         else {
             actualizarEstado();
         }
     }
-    
+
     private void subirEscalera(){
         ranaDeFuego.getVelocidad().setSecond(2);
+        ranaDeFuego.getPosition().setSecond(ranaDeFuego.getPosition().getSecond()+ ranaDeFuego.getVelocidad().getSecond());
+
     }
 
-    public String getClaveState() {
-        return "climbing";
-    }
 
-    public void actualizarEstado() {
-        if(ranaDeFuego.getTocandoPiso() && contadorAcciones >= INTERVALO_CAMBIO_ESTADO){
+    public void actualizarEstado(){
+        if(ranaDeFuego.getTocandoPiso()){
+            ranaDeFuego.setTocandoEscalera(false);
             ranaDeFuego.setEstado(new EstadoRanaDeFuegoEstatico(ranaDeFuego));
         }
+    }
+
+    @Override
+    public void visitEscalera(Escalera escalera) {
+        ranaDeFuego.setTocandoEscalera(true);
     }
 }
