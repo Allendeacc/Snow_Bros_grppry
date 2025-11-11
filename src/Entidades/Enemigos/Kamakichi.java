@@ -25,7 +25,6 @@ public class Kamakichi extends Jefe {
         velocidadActual = new Pair<>(0, 2);
         hitbox = new int[] {ConstantesVista.TAMANIO_TILES*6, ConstantesVista.TAMANIO_TILES*3};
         
-        tocandoPiso = true;
         estadoActual = new EstadoKamakichiApareciendo(this);
     }
 

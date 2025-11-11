@@ -221,7 +221,7 @@ public class Bro extends Entidad implements MovibleColisionante {
         return teclasUnicas;
     }
 
-    public boolean getTocandoPiso(){
+    public boolean isTocandoPiso(){
         return tocandoPiso;
     }
 

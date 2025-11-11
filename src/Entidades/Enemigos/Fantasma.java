@@ -20,10 +20,9 @@ public class Fantasma extends EnemigoNoCongelable{
         super(x, y, skin, nivel);
 
         this.direccion = direccion;
-        setVelocidad(velocidadActual.getFirst()+2, 3);
-        tocandoPiso= true;
+        setVelocidad(5, 3);
 
-        estadoActual= new EstadoFantasmaApareciendo(this);
+        estadoActual = new EstadoFantasmaApareciendo(this);
     }
 
     public void setEstado(EstadoFantasma estado){

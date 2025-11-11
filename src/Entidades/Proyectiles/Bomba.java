@@ -1,12 +1,12 @@
 package Entidades.Proyectiles;
 
-import Entidades.Skin;
 import Entidades.BolaDeNieve.BolaDeNieve;
 import Entidades.Bro.Bro;
 import Entidades.Enemigos.*;
 import Entidades.Obstaculos.*;
 import Entidades.Plataformas.*;
 import Entidades.PowerUps.PowerUp;
+import Entidades.Skin;
 import Grafica.ConstantesVista;
 import Juego.Nivel.Nivel;
 import States.EstadoProyectil.EstadoBomba.*;
@@ -14,8 +14,7 @@ import Visitor.MovibleColisionante;
 
 public class Bomba extends Proyectil{
     protected EstadoBomba estadoActual;
-    protected int actualizacionesDelMovimiento;
-    protected int alturaMaxima;
+    protected int actualizacionesDelMovimiento, alturaMaxima;
     protected boolean subiendo;
 
     public Bomba(int x, int y, Skin skin, Nivel nivel,char direccion){
@@ -34,19 +33,22 @@ public class Bomba extends Proyectil{
 
     public void moverse(){
         nivel.chequearColisiones(this);
-        int nuevaX = 0;
+        int nuevaX;
         int nuevaY;
-        if (xyposition.getSecond()>=alturaMaxima){
+
+        if (xyposition.getSecond() >= alturaMaxima){
             subiendo = false;
             velocidadActual.setSecond(1);
             velocidadActual.setFirst(4);
         }
+
         if (subiendo){
             nuevaY = xyposition.getSecond() + velocidadActual.getSecond();
         } else {
             nuevaY = xyposition.getSecond() - velocidadActual.getSecond();
         }
-        nuevaX = xyposition.getFirst() + (direccion=='r'?velocidadActual.getFirst():-velocidadActual.getFirst()); 
+
+        nuevaX = xyposition.getFirst() + (direccion == 'r' ? velocidadActual.getFirst() : -velocidadActual.getFirst()); 
                 
         xyposition.setFirst(nuevaX);
         xyposition.setSecond(nuevaY);

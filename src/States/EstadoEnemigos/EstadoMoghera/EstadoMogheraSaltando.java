@@ -21,7 +21,7 @@ public class EstadoMogheraSaltando extends EstadoMoghera{
                 moghera.getVelocidad().setSecond(ConstantesJuego.ALTURA_SALTO*2);
                 primeraVez = false;
             }
-            if (!moghera.getTocandoPiso() && moghera.getVelocidad().getSecond()>0){
+            if (!moghera.isTocandoPiso() && moghera.getVelocidad().getSecond()>0){
                 moghera.getPosition().setSecond(moghera.getPosition().getSecond()+moghera.getVelocidad().getSecond());
             } else actualizarEstado();
         } else {
@@ -32,7 +32,7 @@ public class EstadoMogheraSaltando extends EstadoMoghera{
     public void actualizarEstado(){
         if (moghera.getEstadoInterrumpido()){
             moghera.setEstado(new EstadoMogheraMuriendo(moghera));
-        } else if (moghera.getTocandoPiso()) {
+        } else if (moghera.isTocandoPiso()) {
             moghera.setEstado(new EstadoMogheraEstatico(moghera));
         } else moghera.setEstado(new EstadoMogheraCayendo(moghera));
     }

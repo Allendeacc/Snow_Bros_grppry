@@ -18,7 +18,7 @@ public class EstadoCalabazaSaltando extends EstadoCalabaza{
                 calabaza.getVelocidad().setSecond(ConstantesJuego.ALTURA_SALTO);
                 primeraVez = false;
             }
-            if (!calabaza.getTocandoPiso() && calabaza.getVelocidad().getSecond()>0){
+            if (!calabaza.isTocandoPiso() && calabaza.getVelocidad().getSecond()>0){
                 calabaza.getPosition().setSecond(calabaza.getPosition().getSecond()+calabaza.getVelocidad().getSecond());
             } else actualizarEstado();
         } else {
@@ -29,7 +29,7 @@ public class EstadoCalabazaSaltando extends EstadoCalabaza{
     public void actualizarEstado(){
         if (calabaza.getEstadoInterrumpido()){
             calabaza.setEstado(new EstadoCalabazaMuriendo(calabaza));
-        } else if (calabaza.getTocandoPiso()) {
+        } else if (calabaza.isTocandoPiso()) {
             calabaza.setEstado(new EstadoCalabazaEstatico(calabaza));
         } else calabaza.setEstado(new EstadoCalabazaCayendo(calabaza));
     }

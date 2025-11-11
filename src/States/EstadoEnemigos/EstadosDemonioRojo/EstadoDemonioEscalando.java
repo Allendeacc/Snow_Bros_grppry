@@ -26,7 +26,7 @@ public class EstadoDemonioEscalando extends EstadoDemonio{
 
 
     public void actualizarEstado(){
-        if(demonio.getTocandoPiso()){
+        if(demonio.isTocandoPiso()){
             demonio.setTocandoEscalera(false);
             demonio.setEstado(new EstadoDemonioEstatico(demonio));
         }

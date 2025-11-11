@@ -16,7 +16,7 @@ public class EstadoCalabazaCaminando extends EstadoCalabaza{
         if(contadorAcciones==1){
             calabaza.elegirDireccion();
         }
-        if (contadorAcciones <= INTERVALO_CAMBIO_ESTADO && calabaza.getTocandoPiso() && !calabaza.getEstadoInterrumpido()){
+        if (contadorAcciones <= INTERVALO_CAMBIO_ESTADO && calabaza.isTocandoPiso() && !calabaza.getEstadoInterrumpido()){
             switch(calabaza.getDireccion()){
                 case 'l' -> {calabaza.getPosition().setFirst(calabaza.getPosition().getFirst() - calabaza.getVelocidad().getFirst());}
                 case 'r' -> {calabaza.getPosition().setFirst(calabaza.getPosition().getFirst() + calabaza.getVelocidad().getFirst());}
@@ -28,13 +28,13 @@ public class EstadoCalabazaCaminando extends EstadoCalabaza{
     }
 
     public void actualizarEstado(){
-        if(!calabaza.getEstadoInterrumpido() && calabaza.getTocandoPiso()){
+        if(!calabaza.getEstadoInterrumpido() && calabaza.isTocandoPiso()){
             calabaza.setEstado(new EstadoCalabazaEstatico(calabaza));
         }
         else if(calabaza.getEstadoInterrumpido()){
             calabaza.setEstado(new EstadoCalabazaAturdido(calabaza));
         }
-        else if(!calabaza.getTocandoPiso()){
+        else if(!calabaza.isTocandoPiso()){
             calabaza.setEstado(new EstadoCalabazaCayendo(calabaza));
         }
     }

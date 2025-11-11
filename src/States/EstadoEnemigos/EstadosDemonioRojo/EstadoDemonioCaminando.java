@@ -17,7 +17,7 @@ public class EstadoDemonioCaminando extends EstadoDemonio {
         if(contadorAcciones==1){
             demonio.elegirDireccion();
         }
-        if (contadorAcciones <= INTERVALO_CAMBIO_ESTADO && demonio.getTocandoPiso() && !demonio.getEstadoInterrumpido()){
+        if (contadorAcciones <= INTERVALO_CAMBIO_ESTADO && demonio.isTocandoPiso() && !demonio.getEstadoInterrumpido()){
             switch(demonio.getDireccion()){
                 case 'l' -> {demonio.getPosition().setFirst(demonio.getPosition().getFirst() - demonio.getVelocidad().getFirst());}
                 case 'r' -> {demonio.getPosition().setFirst(demonio.getPosition().getFirst() + demonio.getVelocidad().getFirst());}
@@ -32,13 +32,13 @@ public class EstadoDemonioCaminando extends EstadoDemonio {
     }
 
     public void actualizarEstado(){
-        if(!demonio.getEstadoInterrumpido() && demonio.getTocandoPiso()){
+        if(!demonio.getEstadoInterrumpido() && demonio.isTocandoPiso()){
             demonio.setEstado(new EstadoDemonioEstatico(demonio));
         }
         else if(demonio.getEstadoInterrumpido()){
             demonio.setEstado(new EstadoDemonioSemiCongelado(demonio));
         }
-        else if(!demonio.getTocandoPiso()){
+        else if(!demonio.isTocandoPiso()){
             demonio.setEstado(new EstadoDemonioCayendo(demonio));
         }
     }

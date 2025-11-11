@@ -26,7 +26,7 @@ public class EstadoRanaDeFuegoEscalando extends EstadoRanaDeFuego {
 
 
     public void actualizarEstado(){
-        if(ranaDeFuego.getTocandoPiso()){
+        if(ranaDeFuego.isTocandoPiso()){
             ranaDeFuego.setTocandoEscalera(false);
             ranaDeFuego.setEstado(new EstadoRanaDeFuegoEstatico(ranaDeFuego));
         }

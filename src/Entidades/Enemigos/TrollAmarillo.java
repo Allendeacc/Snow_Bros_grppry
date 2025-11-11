@@ -28,6 +28,13 @@ public class TrollAmarillo extends EnemigoCongelable{
         bajando = false;
     }
 
+    public void accionar(){
+        tocandoPiso = false;
+        aplicarGravedad();
+        estadoActual.accionar();
+        observer.actualizar();
+    }
+
     public void setEstado(EstadoTrollAmarillo estado){
         this.estadoActual = estado;
     }

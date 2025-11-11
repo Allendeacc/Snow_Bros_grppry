@@ -50,7 +50,7 @@ public class EstadoBroCayendo extends EstadoBro{
             bro.setEstado(new EstadoBroAtacando(bro));
         }
 
-        if (bro.getTocandoPiso()){
+        if (bro.isTocandoPiso()){
             bro.setEstado(new EstadoBroEstatico(bro)); 
         }
 

@@ -32,7 +32,7 @@ public class EstadoBroEscalando extends EstadoBro{
     }
 
     private void bajarEscalera(){
-        if(!bro.getTocandoPiso()){
+        if(!bro.isTocandoPiso()){
             bro.getVelocidad().setSecond(-2);
         }
     }
@@ -42,7 +42,7 @@ public class EstadoBroEscalando extends EstadoBro{
             bro.setEstado(new EstadoBroAtacando(bro));
         }
 
-        if (bro.getTocandoPiso()){ 
+        if (bro.isTocandoPiso()){ 
             bro.setEstado(new EstadoBroEstatico(bro)); 
         }
 

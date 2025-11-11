@@ -11,7 +11,7 @@ public class EstadoDemonioCayendo extends EstadoDemonio {
 
     public void accionar() {
         demonio.getSkin().setTexturas("falling_"+(demonio.getDireccion() == 'r'? "right" : "left")+".png");
-        if (demonio.getTocandoPiso()){
+        if (demonio.isTocandoPiso()){
             actualizarEstado();
         }
     }

@@ -32,7 +32,7 @@ public class EstadoBroEmpujando extends EstadoBro{
             bro.setEstado(new EstadoBroSaltando(bro));
         }
 
-        if (bro.getTocandoPiso() && !bro.isColisionandoEnemigo()) {
+        if (bro.isTocandoPiso() && !bro.isColisionandoEnemigo()) {
             bro.setEstado(new EstadoBroEstatico(bro));
         }
         

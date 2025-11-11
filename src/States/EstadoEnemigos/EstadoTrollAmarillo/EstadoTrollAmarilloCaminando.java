@@ -17,7 +17,7 @@ public class EstadoTrollAmarilloCaminando extends EstadoTrollAmarillo {
         if(contadorAcciones==1){
             trollAmarillo.elegirDireccion();
         }
-        if (contadorAcciones <= INTERVALO_CAMBIO_ESTADO && trollAmarillo.getTocandoPiso() && !trollAmarillo.getEstadoInterrumpido()){
+        if (contadorAcciones <= INTERVALO_CAMBIO_ESTADO && trollAmarillo.isTocandoPiso() && !trollAmarillo.getEstadoInterrumpido()){
             switch(trollAmarillo.getDireccion()){
                 case 'l' -> {trollAmarillo.getPosition().setFirst(trollAmarillo.getPosition().getFirst() - trollAmarillo.getVelocidad().getFirst());}
                 case 'r' -> {trollAmarillo.getPosition().setFirst(trollAmarillo.getPosition().getFirst() + trollAmarillo.getVelocidad().getFirst());}
@@ -32,13 +32,13 @@ public class EstadoTrollAmarilloCaminando extends EstadoTrollAmarillo {
     }
 
     public void actualizarEstado(){
-        if(!trollAmarillo.getEstadoInterrumpido() && trollAmarillo.getTocandoPiso()){
+        if(!trollAmarillo.getEstadoInterrumpido() && trollAmarillo.isTocandoPiso()){
             trollAmarillo.setEstado(new EstadoTrollAmarilloEstatico(trollAmarillo));
         }
         else if(trollAmarillo.getEstadoInterrumpido()){
             trollAmarillo.setEstado(new EstadoTrollAmarilloSemiCongelado(trollAmarillo));
         }
-        else if(!trollAmarillo.getTocandoPiso()){
+        else if(!trollAmarillo.isTocandoPiso()){
             trollAmarillo.setEstado(new EstadoTrollAmarilloCayendo(trollAmarillo));
         }
     }

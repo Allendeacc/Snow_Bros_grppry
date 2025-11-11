@@ -9,7 +9,7 @@ public class EstadoCalabazaCayendo extends EstadoCalabaza{
     
     public void accionar() {
         calabaza.getSkin().setTexturas("falling_"+(calabaza.getDireccion() == 'r' ? "right" : "left")+".png");
-        if (calabaza.getTocandoPiso()){
+        if (calabaza.isTocandoPiso()){
             actualizarEstado();
         }
     }

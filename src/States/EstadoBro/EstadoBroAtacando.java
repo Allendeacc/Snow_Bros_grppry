@@ -47,7 +47,7 @@ public class EstadoBroAtacando extends EstadoBro {
 
     public void actualizarEstado() {
         if (contadorAcciones>=DURACION_ANIMACION_EN_SEGUNDOS){
-            if (bro.getTeclasPresionadas().isEmpty()&&bro.getTocandoPiso()){
+            if (bro.getTeclasPresionadas().isEmpty()&&bro.isTocandoPiso()){
                 bro.setEstado(new EstadoBroEstatico(bro));
             }
 

@@ -16,7 +16,7 @@ public class EstadoTrollAmarilloCayendo extends EstadoTrollAmarillo{
         } else{
             trollAmarillo.setBajando(false);
         }
-        if (trollAmarillo.getTocandoPiso() && !trollAmarillo.isBajando()){
+        if (trollAmarillo.isTocandoPiso() && !trollAmarillo.isBajando()){
             actualizarEstado();
         }
     }

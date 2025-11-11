@@ -33,13 +33,6 @@ public abstract class Enemigo extends Entidad implements MovibleColisionante{
         velocidadActual.setSecond(vy);
     }
 
-    public void accionar(){
-        tocandoPiso = false;
-        aplicarGravedad();
-        estadoActual.accionar();
-        observer.actualizar();
-    }
-
     public abstract void aplicarGravedad();
     
     public abstract void elegirDireccion();

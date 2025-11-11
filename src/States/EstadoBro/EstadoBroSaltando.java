@@ -36,14 +36,14 @@ public class EstadoBroSaltando extends EstadoBro{
     }
     
     public void saltar(){
-        if(bro.getTocandoPiso()){
+        if(bro.isTocandoPiso()){
             bro.getVelocidad().setSecond(ConstantesJuego.ALTURA_SALTO);
             bro.setTocandoPiso(false);
         }
     }
 
     public void actualizarEstado(){
-        if (bro.getTocandoPiso()) {
+        if (bro.isTocandoPiso()) {
             bro.setEstado(new EstadoBroEstatico(bro));
         }
 

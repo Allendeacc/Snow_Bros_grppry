@@ -17,7 +17,7 @@ public class EstadoRanaDeFuegoCaminando extends EstadoRanaDeFuego{
         if(contadorAcciones==1){
             ranaDeFuego.elegirDireccion();
         }
-        if (contadorAcciones <= INTERVALO_CAMBIO_ESTADO && ranaDeFuego.getTocandoPiso() && !ranaDeFuego.getEstadoInterrumpido()){
+        if (contadorAcciones <= INTERVALO_CAMBIO_ESTADO && ranaDeFuego.isTocandoPiso() && !ranaDeFuego.getEstadoInterrumpido()){
             switch(ranaDeFuego.getDireccion()){
                 case 'l' -> {ranaDeFuego.getPosition().setFirst(ranaDeFuego.getPosition().getFirst() - ranaDeFuego.getVelocidad().getFirst());}
                 case 'r' -> {ranaDeFuego.getPosition().setFirst(ranaDeFuego.getPosition().getFirst() + ranaDeFuego.getVelocidad().getFirst());}
@@ -32,13 +32,13 @@ public class EstadoRanaDeFuegoCaminando extends EstadoRanaDeFuego{
     }
 
     public void actualizarEstado(){
-        if(!ranaDeFuego.getEstadoInterrumpido() && ranaDeFuego.getTocandoPiso()){
+        if(!ranaDeFuego.getEstadoInterrumpido() && ranaDeFuego.isTocandoPiso()){
             ranaDeFuego.setEstado(new EstadoRanaDeFuegoEstatico(ranaDeFuego));
         }
         else if(ranaDeFuego.getEstadoInterrumpido()){
             ranaDeFuego.setEstado(new EstadoRanaDeFuegoSemiCongelada(ranaDeFuego));
         }
-        else if(!ranaDeFuego.getTocandoPiso()){
+        else if(!ranaDeFuego.isTocandoPiso()){
             ranaDeFuego.setEstado(new EstadoRanaDeFuegoCayendo(ranaDeFuego));
         }
     }

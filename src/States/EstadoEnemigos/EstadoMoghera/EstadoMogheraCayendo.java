@@ -17,7 +17,7 @@ public class EstadoMogheraCayendo extends EstadoMoghera{
             moghera.setBajando(false);
         }
         
-        if (moghera.getTocandoPiso() || moghera.getEstadoInterrumpido()){
+        if (moghera.isTocandoPiso() || moghera.getEstadoInterrumpido()){
             actualizarEstado();
         }
     }

@@ -49,7 +49,7 @@ public class EstadoBroCaminando extends EstadoBro{
             bro.setEstado(new EstadoBroSaltando(bro));
         }
 
-        if (bro.getTeclasPresionadas().isEmpty() && bro.getTocandoPiso()) {
+        if (bro.getTeclasPresionadas().isEmpty() && bro.isTocandoPiso()) {
             bro.setEstado(new EstadoBroEstatico(bro));
         }
     }

@@ -30,6 +30,13 @@ public class Calabaza extends EnemigoNoCongelable{
         nivel.chequearColisiones(this);
     }
 
+    public void accionar(){
+        tocandoPiso = false;
+        aplicarGravedad();
+        estadoActual.accionar();
+        observer.actualizar();
+    }
+
     @Override
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){
         estadoActual.visitBolaDeNieve(bolaDeNieve);

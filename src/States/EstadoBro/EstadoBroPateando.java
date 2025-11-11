@@ -35,7 +35,7 @@ public class EstadoBroPateando extends EstadoBro{
 
     public void actualizarEstado() {
         if (contadorAcciones>=DURACION_ANIMACION_EN_SEGUNDOS){
-            if (bro.getTeclasPresionadas().isEmpty()&&bro.getTocandoPiso() && !bro.isListoParaPatear()){ 
+            if (bro.getTeclasPresionadas().isEmpty()&&bro.isTocandoPiso() && !bro.isListoParaPatear()){ 
                 bro.setEstado(new EstadoBroEstatico(bro));
             }
             if (bro.getTeclasPresionadas().contains(ConstantesTeclado.DERECHA) || bro.getTeclasPresionadas().contains(ConstantesTeclado.IZQUIERDA) && !bro.isListoParaPatear()){ 
