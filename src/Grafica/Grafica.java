@@ -308,4 +308,8 @@ public class Grafica implements ControladorVistas, ControladorGrafica{
     public ObserverEfectos getObserverEfectoRojo(){
         return panelNivel.getObserverEfectoRojo();
     }
+
+    public void reiniciarJugador(){
+        juego.reiniciarJugador();
+    }
 }

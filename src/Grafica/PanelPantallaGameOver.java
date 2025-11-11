@@ -24,6 +24,7 @@ public class PanelPantallaGameOver extends PanelVista {
     private JButton botonReintentar;
     private JButton botonInicio;
     private JTextField campoNombre;
+    private boolean condicionDeLlamado;
 
     protected PanelPantallaGameOver(ControladorVistas controladorVista) {
         super(controladorVista);
@@ -169,6 +170,7 @@ public class PanelPantallaGameOver extends PanelVista {
                     controladorVista.setNombreJugador(nombreIngresado);
                     controladorVista.actualizarRanking();
                 }
+                if (condicionDeLlamado==false) controladorVista.reiniciarJugador();
 
 				controladorVista.accionarPantallaPrincipal();
 			}
@@ -182,6 +184,9 @@ public class PanelPantallaGameOver extends PanelVista {
     }
 
     public void displayCondition(boolean gano) {
+
+        
+        condicionDeLlamado = gano;
 
         // Resetear visibilidad
         botonInicio.setVisible(false);

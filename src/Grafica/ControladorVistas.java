@@ -20,4 +20,6 @@ public interface ControladorVistas {
     public void setNombreJugador(String nombre);
 
     public void actualizarRanking();
+
+    public void reiniciarJugador();
 }
