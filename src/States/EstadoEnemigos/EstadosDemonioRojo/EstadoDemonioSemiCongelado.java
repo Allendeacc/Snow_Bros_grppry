@@ -31,7 +31,9 @@ public class EstadoDemonioSemiCongelado extends EstadoDemonio{
         }
     }
 
-    @Override
-    public void visitEscalera(Escalera escalera) {
-    }
+    public void visitEscalera(){}
+
+    public void visitEnemigoCongelable(){}
+
+    public void visitBro(){}
 }

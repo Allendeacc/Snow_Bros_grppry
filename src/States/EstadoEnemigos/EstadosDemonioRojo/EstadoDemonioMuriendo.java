@@ -21,4 +21,12 @@ public class EstadoDemonioMuriendo extends EstadoDemonio{
     }
 
     public void actualizarEstado() {}
+
+    public void visitEscalera(){}
+
+    public void visitEnemigoCongelable(){}
+
+    public void visitBro(){}
+
+    public void visitBolaDeNieve(){}
 }

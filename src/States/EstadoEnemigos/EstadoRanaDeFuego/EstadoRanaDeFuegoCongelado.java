@@ -218,6 +218,5 @@ public class EstadoRanaDeFuegoCongelado extends EstadoRanaDeFuego{
         }
     }
 
-    @Override
     public void visitEscalera(Escalera escalera) {}
 }

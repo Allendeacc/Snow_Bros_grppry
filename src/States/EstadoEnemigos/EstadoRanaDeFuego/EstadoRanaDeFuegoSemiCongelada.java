@@ -31,7 +31,9 @@ public class EstadoRanaDeFuegoSemiCongelada extends EstadoRanaDeFuego{
         }
     }  
 
-    
-    @Override
-    public void visitEscalera(Escalera escalera) {}
+    public void visitEscalera(){}
+
+    public void visitEnemigoCongelable(){}
+
+    public void visitBro(){}
 }

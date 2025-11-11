@@ -29,4 +29,10 @@ public class EstadoTrollAmarilloSemiCongelado extends EstadoTrollAmarillo {
             trollAmarillo.resetarVelocidad();
         }
     }
+    
+    public void visitEscalera(){}
+
+    public void visitEnemigoCongelable(){}
+
+    public void visitBro(){}
 }

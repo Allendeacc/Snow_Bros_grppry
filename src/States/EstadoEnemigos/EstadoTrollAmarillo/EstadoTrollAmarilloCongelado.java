@@ -210,4 +210,6 @@ public class EstadoTrollAmarilloCongelado extends EstadoTrollAmarillo {
             bro.setColisionandoEnemigo(false);
         }
     }
+
+    public void visitEscalera(){}
 }

@@ -1,5 +1,9 @@
 package States.EstadoEnemigos.EstadoMoghera;
 
+import Entidades.BolaDeNieve.BolaDeNieve;
+import Entidades.Bro.Bro;
+import Entidades.Enemigos.EnemigoCongelable;
+import Entidades.Enemigos.EnemigoNoCongelable;
 import Entidades.Enemigos.Moghera;
 import Grafica.ConstantesVista;
 
@@ -25,7 +29,13 @@ public class EstadoMogheraMuriendo extends EstadoMoghera{
         }
     }
 
-    public void actualizarEstado(){
-        
-    }
+    public void actualizarEstado(){}
+
+    public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){}
+
+    public void visitBro(Bro bro){}
+
+    public void visitEnemigoCongelable(EnemigoCongelable enemigo){}
+
+    public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo){}
 }

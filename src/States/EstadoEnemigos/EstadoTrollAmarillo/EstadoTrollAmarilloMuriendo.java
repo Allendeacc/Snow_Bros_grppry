@@ -20,4 +20,12 @@ public class EstadoTrollAmarilloMuriendo extends EstadoTrollAmarillo {
             trollAmarillo.getNivel().agregarPuntaje(500);
         }
     }
+
+    public void visitEscalera(){}
+
+    public void visitEnemigoCongelable(){}
+
+    public void visitBro(){}
+
+    public void visitBolaDeNieve(){}
 }

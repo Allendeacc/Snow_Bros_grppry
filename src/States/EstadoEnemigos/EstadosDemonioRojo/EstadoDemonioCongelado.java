@@ -214,9 +214,7 @@ public class EstadoDemonioCongelado extends EstadoDemonio{
             bro.setColisionandoEnemigo(false);
         }
     }
-
-    @Override
-    public void visitEscalera(Escalera escalera) {
-    }
+    
+    public void visitEscalera(){}
 
 }

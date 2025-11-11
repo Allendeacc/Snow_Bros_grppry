@@ -160,7 +160,6 @@ public class Juego implements ControladorJuego{
     }
 
     public void reiniciarJugador(){
-        System.out.println("llegue");
         jugadorActual.reiniciar();
     }
 }
