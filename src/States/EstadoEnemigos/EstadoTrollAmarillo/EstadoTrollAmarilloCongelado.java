@@ -18,7 +18,7 @@ public class EstadoTrollAmarilloCongelado extends EstadoTrollAmarillo {
         super(trollAmarillo);
         contadorRebotes = 0;
         direccionPrevia = trollAmarillo.getDireccion();
-        trollAmarillo.getNivel().agregarPuntaje(150);
+        trollAmarillo.getNivel().agregarPuntaje(300);
         trollAmarillo.setVelocidad(0, 0);
     }
     
