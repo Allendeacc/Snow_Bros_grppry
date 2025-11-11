@@ -23,7 +23,7 @@ public abstract class EstadoRanaDeFuego extends EstadoEnemigo{
 
     @Override
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){
-        if (ranaDeFuego.getPuedeGolpear() && ranaDeFuego.getNivelDeCongelamiento()!=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && !bolaDeNieve.isEstadoInterrumpido()){
+        if (ranaDeFuego.isPuedeGolpear() && ranaDeFuego.getNivelDeCongelamiento()!=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && !bolaDeNieve.isEstadoInterrumpido()){
             bolaDeNieve.setEstado(new EstadoBolaDeNieveMuriendo(bolaDeNieve));
             if (ranaDeFuego.getNivelDeCongelamiento()<=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX) {      
                 if(ranaDeFuego.getNivelDeCongelamiento()==0){
@@ -49,7 +49,7 @@ public abstract class EstadoRanaDeFuego extends EstadoEnemigo{
     public void visitBro(Bro bro){
         int yBro = bro.getPosition().getSecond();
         // Si el enemigo visita al bro, es porque esta congelado
-        if(ranaDeFuego.getNivelDeCongelamiento()>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && ranaDeFuego.getPuedeGolpear() && yBro >= ranaDeFuego.getPosition().getSecond() && ranaDeFuego.getVelocidad().getFirst()==0){
+        if(ranaDeFuego.getNivelDeCongelamiento()>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && ranaDeFuego.isPuedeGolpear() && yBro >= ranaDeFuego.getPosition().getSecond() && ranaDeFuego.getVelocidad().getFirst()==0){
             ranaDeFuego.setDireccion(bro.getDireccion());
             if(bro.isListoParaPatear()){
                 ranaDeFuego.setVelocidad(ConstantesJuego.VELOCIDAD_BOLA_NIEVE_X, 0);
@@ -61,10 +61,10 @@ public abstract class EstadoRanaDeFuego extends EstadoEnemigo{
                 bro.setColisionandoEnemigo(true);
             }
         }
-        else if(ranaDeFuego.getNivelDeCongelamiento()<=0 && ranaDeFuego.getPuedeGolpear()){
+        else if(ranaDeFuego.getNivelDeCongelamiento()<=0 && ranaDeFuego.isPuedeGolpear()){
             bro.restarVida();
         }
-        else if(ranaDeFuego.getNivelDeCongelamiento()>0 && ranaDeFuego.getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && ranaDeFuego.getPuedeGolpear() && yBro >= ranaDeFuego.getPosition().getSecond() && ranaDeFuego.getVelocidad().getFirst()==0){
+        else if(ranaDeFuego.getNivelDeCongelamiento()>0 && ranaDeFuego.getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && ranaDeFuego.isPuedeGolpear() && yBro >= ranaDeFuego.getPosition().getSecond() && ranaDeFuego.getVelocidad().getFirst()==0){
             bro.setColisionandoEnemigo(false);
         }
     }

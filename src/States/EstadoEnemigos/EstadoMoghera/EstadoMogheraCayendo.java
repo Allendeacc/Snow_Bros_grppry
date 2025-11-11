@@ -11,9 +11,9 @@ public class EstadoMogheraCayendo extends EstadoMoghera{
 
     public void accionar() {
         moghera.getSkin().setTexturas("jumping_"+(moghera.getDireccion() == 'r' ? "right" : "left")+".png");
-        if (contadorAcciones<15 && moghera.getBajando()){
+        if (contadorAcciones<15 && moghera.isBajando()){
             contadorAcciones++;
-        } else if (moghera.getBajando()){
+        } else if (moghera.isBajando()){
             moghera.setBajando(false);
         }
         

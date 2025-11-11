@@ -2,14 +2,8 @@ package Entidades.Enemigos;
 
 import Entidades.BolaDeNieve.BolaDeNieve;
 import Entidades.Bro.Bro;
-import Entidades.Obstaculos.Escalera;
-import Entidades.Obstaculos.Pared;
-import Entidades.Obstaculos.ParedDestructible;
-import Entidades.Obstaculos.SueloResbaladizo;
-import Entidades.Obstaculos.Trampa;
-import Entidades.Plataformas.PlataformaEstatica;
-import Entidades.Plataformas.PlataformaMovil;
-import Entidades.Plataformas.PlataformaQuebradiza;
+import Entidades.Obstaculos.*;
+import Entidades.Plataformas.*;
 import Entidades.PowerUps.PowerUp;
 import Entidades.Proyectiles.Proyectil;
 import Entidades.Skin;
@@ -27,8 +21,10 @@ public class Kamakichi extends Jefe {
 
     public Kamakichi(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
+
         velocidadActual = new Pair<>(0, 2);
         hitbox = new int[] {ConstantesVista.TAMANIO_TILES*6, ConstantesVista.TAMANIO_TILES*3};
+        
         tocandoPiso = true;
         estadoActual = new EstadoKamakichiApareciendo(this);
     }
@@ -122,15 +118,15 @@ public class Kamakichi extends Jefe {
         // Si kamachiki esta por debajo de la mitad de la pantalla que tienda a subir
         if (posicionEnY <= ConstantesVista.PANEL_ALTO/2) {
             switch(numeroAleatorio) {
-                case 0,2,3: {aplicoMovimientoEnY = 'u'; break;}
-                case 1: {aplicoMovimientoEnY = 'd'; break;}
+                case 0,2,3 ->  {aplicoMovimientoEnY = 'u'; }
+                case 1 ->  {aplicoMovimientoEnY = 'd'; }
             }
         }
         // Caso contrario que baje
         else {
             switch(numeroAleatorio) {
-                case 0,2,3: {aplicoMovimientoEnY = 'd'; break;}
-                case 1: {aplicoMovimientoEnY = 'u'; break;}
+                case 0,2,3 ->  {aplicoMovimientoEnY = 'd'; }
+                case 1 ->  {aplicoMovimientoEnY = 'u'; }
             }
         }
     }
@@ -144,7 +140,7 @@ public class Kamakichi extends Jefe {
     }
 
     public void descongelarse() {
-        //todo
+        //TODO?
     }
 
     public void aplicarGravedad() {}
@@ -152,17 +148,8 @@ public class Kamakichi extends Jefe {
     public void setEstado(EstadoKamakichi estadoActual){
         this.estadoActual = estadoActual;
     }
-    
-    public void eliminarse(){
-        nivel.eliminarEnemigo(this);
-        nivel.eliminarEnemigoMatable(this);
-        nivel.eliminarMovibleColisionante(this);
-        nivel.eliminarEntidad(this);
-        observer.eliminarse();
-        nivel.agregarPuntaje(5000);
-    }
 
-    public boolean getPuedeGolpear() {
+    public boolean isPuedeGolpear() {
         return puedeGolpear;
     }
 

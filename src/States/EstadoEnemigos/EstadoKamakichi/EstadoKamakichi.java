@@ -32,7 +32,7 @@ public abstract class EstadoKamakichi extends EstadoEnemigo{
 
     @Override
     public void visitBro(Bro bro){
-        if(kamakichi.getPuedeGolpear()){
+        if(kamakichi.isPuedeGolpear()){
             bro.restarVida();
         }
     }

@@ -10,7 +10,7 @@ public class EstadoRanaDeFuegoEscalando extends EstadoRanaDeFuego {
     }
 
     public void accionar(){
-        if(ranaDeFuego.getTocandoEscalera() && !ranaDeFuego.getEstadoInterrumpido()){
+        if(ranaDeFuego.isTocandoEscalera() && !ranaDeFuego.getEstadoInterrumpido()){
             subirEscalera();
         }
         else {
