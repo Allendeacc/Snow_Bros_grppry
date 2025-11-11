@@ -5,6 +5,8 @@ import Entidades.Enemigos.RanaDeFuego;
 import Entidades.Obstaculos.Escalera;
 import Entidades.Obstaculos.Pared;
 import Entidades.Obstaculos.ParedDestructible;
+import Entidades.Plataformas.PlataformaEstatica;
+import Entidades.Plataformas.PlataformaMovil;
 import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
 import States.EstadoBro.EstadoBroEmpujando;
@@ -13,13 +15,11 @@ public class EstadoRanaDeFuegoCongelado extends EstadoRanaDeFuego{
 
     private static final int INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS*3;
     private int contadorRebotes;
-    private char direccionPrevia;
     private Bro broski;
 
     public EstadoRanaDeFuegoCongelado(RanaDeFuego ranaDeFuego){
         super(ranaDeFuego);
         contadorRebotes = 0;
-        direccionPrevia = ranaDeFuego.getDireccion();
         ranaDeFuego.getNivel().agregarPuntaje(150);
         ranaDeFuego.setVelocidad(0, 0);
     }
@@ -28,8 +28,6 @@ public class EstadoRanaDeFuegoCongelado extends EstadoRanaDeFuego{
     public void accionar() {
         if(contadorRebotes>ConstantesJuego.REBOTES_MAXIMOS_BOLA_ENEMIGO){
             ranaDeFuego.setEstado(new EstadoRanaDeFuegoMuriendo(ranaDeFuego));
-        } else if(direccionPrevia != ranaDeFuego.getDireccion()){
-            contadorRebotes++;
         }
 
         if (ranaDeFuego.getVelocidad().getFirst()==0) ranaDeFuego.getSkin().setTexturas("congelado3.png");
@@ -48,8 +46,6 @@ public class EstadoRanaDeFuegoCongelado extends EstadoRanaDeFuego{
                 case 'r' -> {ranaDeFuego.getPosition().setFirst(ranaDeFuego.getPosition().getFirst() + ranaDeFuego.getVelocidad().getFirst());}
             }
         }
-
-        direccionPrevia = ranaDeFuego.getDireccion();
     }
 
     public void visitPared(Pared pared){
@@ -107,6 +103,7 @@ public class EstadoRanaDeFuegoCongelado extends EstadoRanaDeFuego{
                     ranaDeFuego.getPosition().setFirst(xPared + anchoParedMitad + anchoranaDeFuegoMitad + broski.getHitBox()[0]);
                     broski.setDireccion('r');
                 }
+                contadorRebotes++;
 
                 ranaDeFuego.setTocandoPiso(true);
                 ranaDeFuego.getObserver().actualizar();
@@ -181,6 +178,7 @@ public class EstadoRanaDeFuegoCongelado extends EstadoRanaDeFuego{
                     ranaDeFuego.getPosition().setFirst(xPared + anchoParedMitad + anchoranaDeFuegoMitad + broski.getHitBox()[0]);
                     broski.setDireccion('r');
                 }
+                contadorRebotes++;
 
                 ranaDeFuego.setTocandoPiso(true);
                 ranaDeFuego.getObserver().actualizar();
@@ -220,4 +218,54 @@ public class EstadoRanaDeFuegoCongelado extends EstadoRanaDeFuego{
 
     @Override
     public void visitEscalera(Escalera escalera) {}
+
+    public void visitPlataformaMovil(PlataformaMovil plataformaMovil){
+        int xPlataform = plataformaMovil.getPosition().getFirst();
+        int yPlataforma = plataformaMovil.getPosition().getSecond();
+
+        // Si viene cayendo y su base cruza la plataforma
+        if (ranaDeFuego.getVelocidad().getSecond() < 0 && ranaDeFuego.getPosition().getSecond() > yPlataforma || ((ranaDeFuego.getPosition().getFirst() > xPlataform - plataformaMovil.getHitBox()[0]/2) 
+            && (ranaDeFuego.getPosition().getFirst() < xPlataform + plataformaMovil.getHitBox()[0]/2) && (ranaDeFuego.getPosition().getSecond()+ranaDeFuego.getHitBox()[1]/2> yPlataforma+plataformaMovil.getHitBox()[1]*3/4))){
+
+            ranaDeFuego.getPosition().setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2 + ranaDeFuego.getHitBox()[1]/2);
+            ranaDeFuego.getPosition().setSecond(ranaDeFuego.getPosition().getSecond() + plataformaMovil.getVelocidad().getSecond());
+            ranaDeFuego.getVelocidad().setSecond(0);
+            ranaDeFuego.setTocandoPiso(true);
+        
+            ranaDeFuego.getPosition().setFirst(ranaDeFuego.getPosition().getFirst() + plataformaMovil.getVelocidad().getFirst());
+
+            // Si esta por debajo y la plataforma lo aplasta
+            if (ranaDeFuego.getPosition().getSecond() <= (yPlataforma)){
+                ranaDeFuego.getPosition().setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2 + ranaDeFuego.getHitBox()[1]/2);
+            }
+        }
+        else if (ranaDeFuego.getVelocidad().getSecond() < 0 && ranaDeFuego.getPosition().getSecond() <= yPlataforma+plataformaMovil.getHitBox()[1]*2/3 && ranaDeFuego.getPosition().getSecond() >yPlataforma+plataformaMovil.getHitBox()[1]*1/6){
+            switch (ranaDeFuego.getDireccion()) {
+                case 'l' -> {ranaDeFuego.setDireccion('r');}
+                case 'r' -> {ranaDeFuego.setDireccion('l');}
+            }
+            ranaDeFuego.getNivel().cargarSonido("enemigochocando", "src/Assets/audio/audioEfectos/enemigochocando.wav");
+            ranaDeFuego.getNivel().reproducirSonido("enemigochocando", false);
+        }
+    }
+
+    public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica){
+        int yPlataforma = plataformaEstatica.getPosition().getSecond();
+        int yranaDeFuego = ranaDeFuego.getPosition().getSecond();
+        
+        // Si viene cayendo y su base cruza la plataforma
+        if (ranaDeFuego.getVelocidad().getSecond() < 0 && ranaDeFuego.getPosition().getSecond() > yPlataforma+plataformaEstatica.getHitBox()[1]*2/3) {
+            ranaDeFuego.getPosition().setSecond(yPlataforma + plataformaEstatica.getHitBox()[1]/2 + ranaDeFuego.getHitBox()[1]/2);
+            ranaDeFuego.getVelocidad().setSecond(0);
+            ranaDeFuego.setTocandoPiso(true);
+        }
+        else if (ranaDeFuego.getVelocidad().getSecond() < 0 && yranaDeFuego + ranaDeFuego.getHitBox()[1] <= yPlataforma + plataformaEstatica.getHitBox()[1]*2/3 && yranaDeFuego + ranaDeFuego.getHitBox()[1] > plataformaEstatica.getHitBox()[1]*1/4){
+            switch (ranaDeFuego.getDireccion()) {
+                case 'l' -> {ranaDeFuego.setDireccion('r');}
+                case 'r' -> {ranaDeFuego.setDireccion('l');}
+            }
+            ranaDeFuego.getNivel().cargarSonido("enemigochocando", "src/Assets/audio/audioEfectos/enemigochocando.wav");
+            ranaDeFuego.getNivel().reproducirSonido("enemigochocando", false);
+        }
+    }
 }

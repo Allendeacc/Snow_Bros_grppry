@@ -101,12 +101,6 @@ public abstract class EstadoDemonio implements EstadoEntidad, EstadoMovibleColis
             demonio.getVelocidad().setSecond(0);
             demonio.setTocandoPiso(true);
         }
-        else if (demonio.getVelocidad().getSecond() < 0 && demonio.getPosition().getSecond() <= yPlataforma+plataformaEstatica.getHitBox()[1]*2/3 && demonio.getPosition().getSecond() >yPlataforma+plataformaEstatica.getHitBox()[1]*1/6){
-            switch (demonio.getDireccion()) {
-                case 'l' -> {demonio.setDireccion('r');}
-                case 'r' -> {demonio.setDireccion('l');}
-            }
-        }
     }
 
     @Override
@@ -129,13 +123,6 @@ public abstract class EstadoDemonio implements EstadoEntidad, EstadoMovibleColis
         if (demonio.getPosition().getSecond() <= (yPlataforma)){
             demonio.getPosition().setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2 + demonio.getHitBox()[1]/2);
         }
-        
-        // if (demonio.getVelocidad().getSecond() < 0 && demonio.getPosition().getSecond() <= yPlataforma+plataformaMovil.getHitBox()[1]*2/3 && demonio.getPosition().getSecond() >yPlataforma+plataformaMovil.getHitBox()[1]*1/6){
-        //     switch (demonio.getDireccion()) {
-        //         case 'l' -> {demonio.setDireccion('r');}
-        //         case 'r' -> {demonio.setDireccion('l');}
-        //     }
-        // }
     }
 
     @Override
