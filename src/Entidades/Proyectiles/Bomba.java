@@ -1,7 +1,5 @@
 package Entidades.Proyectiles;
 
-import java.util.random.RandomGenerator;
-
 import Entidades.Skin;
 import Entidades.BolaDeNieve.BolaDeNieve;
 import Entidades.Bro.Bro;
@@ -26,7 +24,7 @@ public class Bomba extends Proyectil{
 
         alturaMaxima = y + ConstantesVista.TAMANIO_TILES*2;
         subiendo = true;
-        estadoActual = new EstadoBombaDesplazandose(this);
+        estadoActual = new EstadoBombaApareciendo(this);
     }
 
     public void accionar(){
