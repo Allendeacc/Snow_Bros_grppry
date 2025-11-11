@@ -24,6 +24,7 @@ public class ModoClasico extends ModoDeJuego{
     }
 
     public void noQuedanEnemigosVivos() {
+
         new Hilo() {
             private int framesTranscurridos = 0;
             public void run(){
@@ -44,10 +45,11 @@ public class ModoClasico extends ModoDeJuego{
                 nivelActual.siguientePiso();
             }
         }.start();
+
     }
     
     public void actualizarModoDeJuego(char tipoNotificacion){
-        if(tipoNotificacion!='v' && tipoNotificacion!='z') return;
+        if(tipoNotificacion != 'v' && tipoNotificacion != 'z') return;
         
         if(juego.getJugadorActual().getVidas()<=0){
             sePerdio();

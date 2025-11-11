@@ -32,6 +32,7 @@ public abstract class ModoDeJuego{
         nivelActual.setModoDeJuego(this);
         nivelActual.setJugadorActual(juego.getJugadorActual());
         juego.getJugadorActual().setObserverVida();
+        
         return nivelActual;
     }
 

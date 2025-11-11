@@ -26,6 +26,7 @@ public class ModoContrarreloj extends ModoDeJuego{
     }
 
     public void noQuedanEnemigosVivos() {
+
         new Hilo() {
             private int framesTranscurridos = 0;
             public void run(){
@@ -46,10 +47,11 @@ public class ModoContrarreloj extends ModoDeJuego{
                 nivelActual.siguientePiso();
             }
         }.start();
+
     }
 
     public void actualizarModoDeJuego(char tipoNotificacion){
-        if(tipoNotificacion!='v' && tipoNotificacion!='t') return;
+        if(tipoNotificacion != 'v' && tipoNotificacion != 't') return;
 
         if(nivelActual.getTiempoTranscurrido()>ConstantesJuego.TIEMPO_CONTRARRELOJ || juego.getJugadorActual().getVidas()<=0){
             sePerdio();

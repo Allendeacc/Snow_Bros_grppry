@@ -18,6 +18,7 @@ public class ModoSupervivencia extends ModoDeJuego{
     public void noQuedanEnemigosVivos() {
         int numeroRandom = RandomGenerator.getDefault().nextInt(4); 
 
+        // Logica de spawneo de oleadas
         switch (numeroRandom) {
             case 0 -> {
                 nivelActual.getCreadorDeEntidad().createEntity('d', ConstantesVista.TAMANIO_TILES * 4, ConstantesVista.TAMANIO_TILES * 10, 'l');
@@ -50,9 +51,9 @@ public class ModoSupervivencia extends ModoDeJuego{
     
     @Override
     public void actualizarModoDeJuego(char tipoNotificacion){
-        if(tipoNotificacion!='v' && tipoNotificacion!='p') return;
+        if(tipoNotificacion != 'v' && tipoNotificacion != 'p') return;
         
-        if(juego.getJugadorActual().getVidas()<=0){
+        if(juego.getJugadorActual().getVidas() <= 0){
             sePerdio();
         } else if(!nivelActual.quedanPisos() || juego.getJugadorActual().getPuntaje()>=ConstantesJuego.PUNTAJE_A_CONSEGUIR_SUPERVIVENCIA){
             seGano();
