@@ -16,7 +16,12 @@ public class EfectoVelocidad extends Efecto{
     
     @Override
     public void eliminarEfecto() {
-        sujetoAfectado.resetarVelocidad();
+        int velocidadIAntigua = sujetoAfectado.getVelocidadAntigua().getFirst();
+
+        sujetoAfectado.getVelocidadAntigua().setFirst(velocidadIAntigua - 4);
+        if(!sujetoAfectado.seResbala()){
+            sujetoAfectado.setVelocidad(sujetoAfectado.getVelocidadAntigua().getFirst(), 0);
+        }
     }
     
     @Override

@@ -115,10 +115,22 @@ public class Kamakichi extends Jefe {
     public void resetarVelocidad() {}
 
     public void elegirDireccion(){
-        int numeroAleatorio = RandomGenerator.getDefault().nextInt(3); 
-        switch(numeroAleatorio) {
-            case 0,3: {aplicoMovimientoEnY = 'u'; break;}
-            case 1: {aplicoMovimientoEnY = 'd'; break;}
+        int posicionEnY = getPosition().getSecond();
+        int numeroAleatorio = RandomGenerator.getDefault().nextInt(4); 
+
+        // Si kamachiki esta por debajo de la mitad de la pantalla que tienda a subir
+        if (posicionEnY <= ConstantesVista.PANEL_ALTO/2) {
+            switch(numeroAleatorio) {
+                case 0,2,3: {aplicoMovimientoEnY = 'u'; break;}
+                case 1: {aplicoMovimientoEnY = 'd'; break;}
+            }
+        }
+        // Caso contrario que baje
+        else {
+            switch(numeroAleatorio) {
+                case 0,2,3: {aplicoMovimientoEnY = 'd'; break;}
+                case 1: {aplicoMovimientoEnY = 'u'; break;}
+            }
         }
     }
 

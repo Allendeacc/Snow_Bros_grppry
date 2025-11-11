@@ -54,9 +54,10 @@ public abstract class EstadoBro implements EstadoEntidad, EstadoMovibleColisiona
     @Override
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica){
         int yPlataforma = plataformaEstatica.getPosition().getSecond();
+        int velocidadActualY = bro.getVelocidad().getSecond();
         
         // Si viene cayendo y su base cruza la plataforma
-        if (bro.getVelocidad().getSecond() < 0 && bro.getPosition().getSecond() > yPlataforma+plataformaEstatica.getHitBox()[1]/2) {
+        if (velocidadActualY < 0 && bro.getPosition().getSecond() > yPlataforma + plataformaEstatica.getHitBox()[1]/2) {
             bro.getPosition().setSecond(yPlataforma + plataformaEstatica.getHitBox()[1]/2 + bro.getHitBox()[1]/2);
             bro.getVelocidad().setSecond(0);
             bro.setTocandoPiso(true);
@@ -99,10 +100,6 @@ public abstract class EstadoBro implements EstadoEntidad, EstadoMovibleColisiona
             bro.getPosition().setSecond(yPlataforma + sueloResbaladizo.getHitBox()[1]/2 + bro.getHitBox()[1]/2);
             bro.getVelocidad().setSecond(0);
             bro.setTocandoPiso(true);
-
-            if(bro.getVelocidad().getFirst() >= 2){
-                bro.getVelocidad().setFirst(1);
-            }
         }
     }
 

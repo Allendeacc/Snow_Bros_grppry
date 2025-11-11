@@ -32,9 +32,11 @@ public class Bro extends Entidad implements MovibleColisionante {
     private boolean tocandoEscalera;
     private boolean colisionandoEnemigo;
     private boolean listoParaPatear;
+    private boolean porResbalarse;
     private int framesDeInvunerabilidadRestantes;
     protected int danio;
     protected Pair<Integer,Integer> velocidadActual;
+    protected Pair<Integer,Integer> velocidadAntigua;
     protected Pair<Integer,Integer> checkpoint;
 
     private EstadoBro estadoActual;
@@ -46,6 +48,7 @@ public class Bro extends Entidad implements MovibleColisionante {
         super(x,y,skin,nivel);
         danio = DANIO_BASE;
         velocidadActual = new Pair<>(VELOCIDAD_BASE_X, VELOCIDAD_BASE_Y);
+        velocidadAntigua = new Pair<>(0,0);
         hitbox = new int[]{ConstantesVista.TAMANIO_TILES*2/3, ConstantesVista.TAMANIO_TILES-2};
         teclasPresionadas = new HashSet<>();
         teclasUnicas = new HashSet<>();
@@ -54,6 +57,7 @@ public class Bro extends Entidad implements MovibleColisionante {
         tocandoEscalera = false;
         colisionandoEnemigo = false;
         listoParaPatear = false;
+        porResbalarse = false;
     }
 
     public void accionar(){ 
@@ -70,10 +74,15 @@ public class Bro extends Entidad implements MovibleColisionante {
         observer.actualizar();
         teclasUnicas.clear();
         
-        if(velocidadActual.getFirst() == 1){
-            resetarVelocidad();
-        }
-        
+    }
+
+    public void setVelocidadAntigua(Pair<Integer,Integer> velocidadActual){
+        velocidadAntigua.setFirst(velocidadActual.getFirst());
+        velocidadAntigua.setSecond(velocidadActual.getSecond());
+    }
+
+    public Pair<Integer,Integer> getVelocidadAntigua(){
+        return velocidadAntigua;
     }
     
     public void setJugadorActual(Jugador jugadorActual){
@@ -304,5 +313,13 @@ public class Bro extends Entidad implements MovibleColisionante {
 
     public void setTocandoEscalera(boolean tocandoEscalera){
         this.tocandoEscalera = tocandoEscalera;
+    }
+
+    public boolean seResbala(){
+        return porResbalarse;
+    }
+
+    public void setSeResbala(boolean porResbalarse){
+        this.porResbalarse = porResbalarse;
     }
 }
