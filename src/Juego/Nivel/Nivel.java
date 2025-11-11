@@ -352,10 +352,9 @@ public class Nivel {
     public void restarCuentaRegresivaEvento(){
         cuentaRegresivaEvento--;
         if(cuentaRegresivaEvento<=0 && !eventoPresente){
-            modoDeJuego.ejecutarEvento();
             eventoPresente = true;
+            modoDeJuego.ejecutarEvento();
         }
-        System.out.println(cuentaRegresivaEvento);
     }
 
     public void purgarEfectos(){ hiloEfectosYPowerUps.purgarEfectos(); }
