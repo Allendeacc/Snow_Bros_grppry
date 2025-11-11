@@ -43,7 +43,7 @@ public class Juego implements ControladorJuego{
     }
 
     public void reiniciar() {
-        jugadorActual.reiniciar();
+        reiniciarJugador();
         modoDeJuegoActual.reiniciarNivel();
     }
 
@@ -157,5 +157,10 @@ public class Juego implements ControladorJuego{
 
     public ObserverEfectos getObserverEfectoVerde(){
         return controladorGrafica.getObserverEfectoVerde();
+    }
+
+    public void reiniciarJugador(){
+        System.out.println("llegue");
+        jugadorActual.reiniciar();
     }
 }

@@ -88,6 +88,7 @@ public class Bro extends Entidad implements MovibleColisionante {
     public void restarVida(){
         if (framesDeInvunerabilidadRestantes==0){
             setEstado(new EstadoBroMuriendo(this));
+            estadoActual.accionar();
             observer.actualizar();
         }
         
