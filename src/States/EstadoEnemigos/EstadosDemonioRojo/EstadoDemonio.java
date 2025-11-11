@@ -51,7 +51,7 @@ public abstract class EstadoDemonio extends EstadoEnemigo{
         // Si el enemigo visita al bro, es porque esta congelado
         if(demonio.getNivelDeCongelamiento()>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && demonio.getPuedeGolpear() && yBro >= demonio.getPosition().getSecond() && demonio.getVelocidad().getFirst()==0){
             demonio.setDireccion(bro.getDireccion());
-            if(bro.estaListoParaPatear()){
+            if(bro.isListoParaPatear()){
                 demonio.setVelocidad(ConstantesJuego.VELOCIDAD_BOLA_NIEVE_X, 0);
             }
             else {

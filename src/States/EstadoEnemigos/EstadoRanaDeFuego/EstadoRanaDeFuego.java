@@ -51,7 +51,7 @@ public abstract class EstadoRanaDeFuego extends EstadoEnemigo{
         // Si el enemigo visita al bro, es porque esta congelado
         if(ranaDeFuego.getNivelDeCongelamiento()>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && ranaDeFuego.getPuedeGolpear() && yBro >= ranaDeFuego.getPosition().getSecond() && ranaDeFuego.getVelocidad().getFirst()==0){
             ranaDeFuego.setDireccion(bro.getDireccion());
-            if(bro.estaListoParaPatear()){
+            if(bro.isListoParaPatear()){
                 ranaDeFuego.setVelocidad(ConstantesJuego.VELOCIDAD_BOLA_NIEVE_X, 0);
             }
             else {

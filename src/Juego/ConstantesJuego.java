@@ -3,6 +3,11 @@ package Juego;
 import Grafica.ConstantesVista;
 
 public class ConstantesJuego {
+    // Constantes del Bro
+    public static final int DANIO_BASE_BRO = 1;
+    public static final int VELOCIDAD_BASE_X_BRO = 5;
+    public static final int VELOCIDAD_BASE_Y_BRO = 0;
+
     // Constantes para los modos de juego
     public static final int TIEMPO_CONTRARRELOJ = 350;
     public static final int PUNTAJE_A_CONSEGUIR_SUPERVIVENCIA = 100000;

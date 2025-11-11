@@ -32,7 +32,6 @@ public class EstadoBroMuriendo extends EstadoBro{
         bro.getNivel().purgarNoMatables();
         bro.getNivel().purgarEfectos();
         bro.resetearFramesDeInvulnerabilidad();
-        bro.getJugadorActual().restarVida();
     }
 
 

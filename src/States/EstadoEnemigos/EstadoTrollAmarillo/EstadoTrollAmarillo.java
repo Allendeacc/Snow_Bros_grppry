@@ -51,7 +51,7 @@ public abstract class EstadoTrollAmarillo extends EstadoEnemigo{
         // Si el enemigo visita al bro, es porque esta congelado
         if(trollAmarillo.getNivelDeCongelamiento()>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && trollAmarillo.getPuedeGolpear() && yBro >= trollAmarillo.getPosition().getSecond() && trollAmarillo.getVelocidad().getFirst()==0){
             trollAmarillo.setDireccion(bro.getDireccion());
-            if(bro.estaListoParaPatear()){
+            if(bro.isListoParaPatear()){
                 trollAmarillo.setVelocidad(ConstantesJuego.VELOCIDAD_BOLA_NIEVE_X, 0);
             }
             else {
