@@ -213,7 +213,7 @@ public class EstadoDemonioCongelado extends EstadoDemonio{
         }
     }
     
-    public void visitEscalera(){}
+    public void visitEscalera(Escalera escalera){}
 
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil){
         int xPlataform = plataformaMovil.getPosition().getFirst();

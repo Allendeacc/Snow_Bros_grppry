@@ -1,5 +1,6 @@
 package States.EstadoEnemigos.EstadoRanaDeFuego;
 
+import Entidades.Bro.Bro;
 import Entidades.Enemigos.RanaDeFuego;
 import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
@@ -29,10 +30,7 @@ public class EstadoRanaDeFuegoSemiCongelada extends EstadoRanaDeFuego{
             ranaDeFuego.resetarVelocidad();
         }
     }  
+    public void visitEscalera(Escalera escalera){}
 
-    public void visitEscalera(){}
-
-    public void visitEnemigoCongelable(){}
-
-    public void visitBro(){}
+    public void visitBro(Bro bro){}
 }
