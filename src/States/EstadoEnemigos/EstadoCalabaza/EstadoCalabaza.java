@@ -30,7 +30,7 @@ public abstract class EstadoCalabaza extends EstadoEnemigo{
 
     @Override
     public void visitBro(Bro bro){
-        if(calabaza.getPuedeGolpear()){
+        if(calabaza.isPuedeGolpear()){
             bro.restarVida();
         }
     }

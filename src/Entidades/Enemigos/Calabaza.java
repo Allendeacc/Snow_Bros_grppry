@@ -30,7 +30,6 @@ public class Calabaza extends EnemigoNoCongelable{
         nivel.chequearColisiones(this);
     }
 
-
     @Override
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){
         estadoActual.visitBolaDeNieve(bolaDeNieve);
@@ -114,13 +113,11 @@ public class Calabaza extends EnemigoNoCongelable{
         estadoActual = estadoCalabaza;
     }
 
-    public void descongelarse() {}
-
     public void setEstadoInterrumpido(boolean interrumpido){
         estadoInterrumpido = interrumpido;
     }
 
-    public boolean getPuedeGolpear(){
+    public boolean isPuedeGolpear(){
         return puedeGolpear;
     }
 
