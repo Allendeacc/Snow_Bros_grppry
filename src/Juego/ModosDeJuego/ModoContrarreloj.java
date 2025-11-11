@@ -15,6 +15,16 @@ public class ModoContrarreloj extends ModoDeJuego{
         super(juego, 2);
     }
     
+    public Nivel cargarNivel(int nroDeNivel){
+        nivelActual = cargNivel.cargarNivel(nroDeNivel, rutaNiveles);
+        nivelActual.setModoDeJuego(this);
+        nivelActual.setJugadorActual(juego.getJugadorActual());
+        juego.getJugadorActual().setObserverVida();
+        juego.getJugadorActual().setObserverPuntaje(null);
+        
+        return nivelActual;
+    }
+
     public void noQuedanEnemigosVivos() {
         new Hilo() {
             private int framesTranscurridos = 0;

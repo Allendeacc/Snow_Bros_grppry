@@ -24,29 +24,18 @@ public class EstadoMogheraEstatico extends EstadoMoghera{
     public void actualizarEstado(){
         if(!moghera.getEstadoInterrumpido()){
             int r = RandomGenerator.getDefault().nextInt(5);
-            if (moghera.getNivel().puedeSaltar(moghera) && moghera.getNivel().puedeBajar(moghera)){
+            if (moghera.getNivel().puedeBajar(moghera)){
                 switch (r){
                     case 0 -> {moghera.setEstado(new EstadoMogheraCaminando(moghera));}
                     case 1,2 -> {moghera.setEstado(new EstadoMogheraAtacando(moghera));}
                     case 3 -> {moghera.setEstado(new EstadoMogheraSaltando(moghera));}
                     case 4 -> {moghera.setEstado(new EstadoMogheraCayendo(moghera)); moghera.setBajando(true);}
                 }
-            } else if (moghera.getNivel().puedeSaltar(moghera)){
-                switch (r%4){
+            } else {
+                    switch (r%4){
                     case 0 -> {moghera.setEstado(new EstadoMogheraCaminando(moghera));}
                     case 1,2 -> {moghera.setEstado(new EstadoMogheraAtacando(moghera));}
                     case 3 -> {moghera.setEstado(new EstadoMogheraSaltando(moghera));}
-                }
-            } else if (moghera.getNivel().puedeBajar(moghera)){
-                switch (r%4){
-                    case 0 -> {moghera.setEstado(new EstadoMogheraCaminando(moghera));}
-                    case 1,2 -> {moghera.setEstado(new EstadoMogheraAtacando(moghera));}
-                    case 3 -> {moghera.setEstado(new EstadoMogheraCayendo(moghera)); moghera.setBajando(true);}
-                }
-            } else {
-                switch (r%3){
-                    case 0 -> {moghera.setEstado(new EstadoMogheraCaminando(moghera));}
-                    case 1,2 -> {moghera.setEstado(new EstadoMogheraAtacando(moghera));}
                 }
             }
         } else moghera.setEstado(new EstadoMogheraMuriendo(moghera));

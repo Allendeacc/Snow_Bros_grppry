@@ -3,6 +3,7 @@ package Juego.ModosDeJuego;
 import Grafica.ConstantesVista;
 import Hilos.Hilo;
 import Juego.Juego;
+import Juego.Nivel.Nivel;
 
 public class ModoClasico extends ModoDeJuego{
 
@@ -10,6 +11,16 @@ public class ModoClasico extends ModoDeJuego{
 
     public ModoClasico(Juego juego) {
         super(juego, 0);
+    }
+
+    public Nivel cargarNivel(int nroDeNivel){
+        nivelActual = cargNivel.cargarNivel(nroDeNivel, rutaNiveles);
+        nivelActual.setModoDeJuego(this);
+        nivelActual.setJugadorActual(juego.getJugadorActual());
+        juego.getJugadorActual().setObserverVida();
+        juego.getJugadorActual().setObserverPuntaje(null);
+
+        return nivelActual;
     }
 
     public void noQuedanEnemigosVivos() {
