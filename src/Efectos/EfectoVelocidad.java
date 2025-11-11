@@ -24,7 +24,10 @@ public class EfectoVelocidad extends Efecto{
     @Override
     public void eliminarEfecto() {
         int velocidadIAntigua = sujetoAfectado.getVelocidadAntigua().getFirst();
-        if (velocidadIAntigua != sujetoAfectado.getVelocidadBaseX()) sujetoAfectado.getVelocidadAntigua().setFirst(velocidadIAntigua - 4);
+        if (velocidadIAntigua != sujetoAfectado.getVelocidadBaseX()){
+            sujetoAfectado.getVelocidadAntigua().setFirst(velocidadIAntigua - 4);
+        }
+        
         if(!sujetoAfectado.seResbala()){
             sujetoAfectado.setVelocidad(sujetoAfectado.getVelocidadAntigua().getFirst(), 0);
         }
