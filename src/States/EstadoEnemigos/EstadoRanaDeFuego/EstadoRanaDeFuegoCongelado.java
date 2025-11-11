@@ -226,6 +226,7 @@ public class EstadoRanaDeFuegoCongelado extends EstadoRanaDeFuego{
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil){
         int xPlataform = plataformaMovil.getPosition().getFirst();
         int yPlataforma = plataformaMovil.getPosition().getSecond();
+        int yranaDeFuego = ranaDeFuego.getPosition().getSecond();
 
         // Si viene cayendo y su base cruza la plataforma
         if (ranaDeFuego.getVelocidad().getSecond() < 0 && ranaDeFuego.getPosition().getSecond() > yPlataforma || ((ranaDeFuego.getPosition().getFirst() > xPlataform - plataformaMovil.getHitBox()[0]/2) 
@@ -243,7 +244,7 @@ public class EstadoRanaDeFuegoCongelado extends EstadoRanaDeFuego{
                 ranaDeFuego.getPosition().setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2 + ranaDeFuego.getHitBox()[1]/2);
             }
         }
-        else if (ranaDeFuego.getVelocidad().getSecond() < 0 && ranaDeFuego.getPosition().getSecond() <= yPlataforma+plataformaMovil.getHitBox()[1]*2/3 && ranaDeFuego.getPosition().getSecond() >yPlataforma+plataformaMovil.getHitBox()[1]*1/6){
+        else if (ranaDeFuego.getVelocidad().getSecond() < 0 && yranaDeFuego + ranaDeFuego.getHitBox()[1]/2 <= yPlataforma+plataformaMovil.getHitBox()[1]*2/3 && yranaDeFuego > yPlataforma+plataformaMovil.getHitBox()[1]*1/6){
             switch (ranaDeFuego.getDireccion()) {
                 case 'l' -> {ranaDeFuego.setDireccion('r');}
                 case 'r' -> {ranaDeFuego.setDireccion('l');}
@@ -264,7 +265,7 @@ public class EstadoRanaDeFuegoCongelado extends EstadoRanaDeFuego{
             ranaDeFuego.getVelocidad().setSecond(0);
             ranaDeFuego.setTocandoPiso(true);
         }
-        else if (ranaDeFuego.getVelocidad().getSecond() < 0 && yranaDeFuego + ranaDeFuego.getHitBox()[1] <= yPlataforma + plataformaEstatica.getHitBox()[1]*2/3 && yranaDeFuego + ranaDeFuego.getHitBox()[1] > plataformaEstatica.getHitBox()[1]*1/4){
+        else if (ranaDeFuego.getVelocidad().getSecond() < 0 && yranaDeFuego + ranaDeFuego.getHitBox()[1]/2 <= yPlataforma + plataformaEstatica.getHitBox()[1]*2/3 && yranaDeFuego + ranaDeFuego.getHitBox()[1]/2 > plataformaEstatica.getHitBox()[1]*1/4){
             switch (ranaDeFuego.getDireccion()) {
                 case 'l' -> {ranaDeFuego.setDireccion('r');}
                 case 'r' -> {ranaDeFuego.setDireccion('l');}
