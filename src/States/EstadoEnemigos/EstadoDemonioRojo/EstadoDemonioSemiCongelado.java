@@ -1,4 +1,4 @@
-package States.EstadoEnemigos.EstadosDemonioRojo;
+package States.EstadoEnemigos.EstadoDemonioRojo;
 
 import Entidades.Bro.Bro;
 import Entidades.Enemigos.DemonioRojo;
@@ -6,7 +6,7 @@ import Entidades.Obstaculos.Escalera;
 import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
 
-public class EstadoDemonioSemiCongelado extends EstadoDemonio{
+public class EstadoDemonioSemiCongelado extends EstadoDemonioRojo{
 
     private static final double INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS*1.5;
     
@@ -27,7 +27,7 @@ public class EstadoDemonioSemiCongelado extends EstadoDemonio{
             demonio.descongelarse();
         }
         else{
-            demonio.setEstado(new EstadoDemonioEstatico(demonio));
+            demonio.setEstado(new EstadoDemonioRojoEstatico(demonio));
             demonio.resetarVelocidad();
         }
     }

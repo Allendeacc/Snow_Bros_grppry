@@ -1,11 +1,11 @@
-package States.EstadoEnemigos.EstadosDemonioRojo;
+package States.EstadoEnemigos.EstadoDemonioRojo;
 
 import Entidades.Bro.Bro;
 import Entidades.Enemigos.DemonioRojo;
 import Entidades.Obstaculos.Escalera;
 
-public class EstadoDemonioQuieto extends EstadoDemonio{
-    public EstadoDemonioQuieto(DemonioRojo demonio){
+public class EstadoDemonioRojoQuieto extends EstadoDemonioRojo{
+    public EstadoDemonioRojoQuieto(DemonioRojo demonio){
         super(demonio);
         demonio.getSkin().setTexturas("static_"+(demonio.getDireccion() == 'r'? "right" : "left")+".png");
     }
@@ -15,7 +15,7 @@ public class EstadoDemonioQuieto extends EstadoDemonio{
 
     @Override
     public void actualizarEstado() {
-        demonio.setEstado(new EstadoDemonioEstatico(demonio));
+        demonio.setEstado(new EstadoDemonioRojoEstatico(demonio));
     }
 
     @Override

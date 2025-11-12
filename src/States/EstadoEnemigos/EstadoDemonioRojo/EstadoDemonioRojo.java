@@ -1,4 +1,4 @@
-package States.EstadoEnemigos.EstadosDemonioRojo;
+package States.EstadoEnemigos.EstadoDemonioRojo;
 
 import Entidades.BolaDeNieve.BolaDeNieve;
 import Entidades.Bro.Bro;
@@ -12,11 +12,11 @@ import States.EstadoBolaDeNieve.EstadoBolaDeNieveMuriendo;
 import States.EstadoBro.EstadoBroEmpujando;
 import States.EstadoEnemigos.EstadoEnemigo;
 
-public abstract class EstadoDemonio extends EstadoEnemigo{
+public abstract class EstadoDemonioRojo extends EstadoEnemigo{
     protected DemonioRojo demonio;
     protected int contadorAcciones;
 
-    public EstadoDemonio(DemonioRojo demonio){
+    public EstadoDemonioRojo(DemonioRojo demonio){
         contadorAcciones = 0;
         this.demonio = demonio;
     }
@@ -37,7 +37,7 @@ public abstract class EstadoDemonio extends EstadoEnemigo{
                         : ConstantesJuego.NIVEL_CONGELAMIENTO_MAX
                 );
                 if (demonio.getNivelDeCongelamiento() == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
-                    demonio.setEstado(new EstadoDemonioCongelado(demonio));
+                    demonio.setEstado(new EstadoDemonioRojoCongelado(demonio));
                     demonio.setEstadoInterrumpido(true);
                 }
             }
@@ -72,7 +72,7 @@ public abstract class EstadoDemonio extends EstadoEnemigo{
     @Override
     public void visitEnemigoCongelable(EnemigoCongelable enemigo){
         if(enemigo.getNivelDeCongelamiento()>= ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && enemigo.getVelocidad().getFirst() != 0){
-            demonio.setEstado(new EstadoDemonioMuriendo(demonio));
+            demonio.setEstado(new EstadoDemonioRojoMuriendo(demonio));
         }
     }
 
@@ -207,7 +207,7 @@ public abstract class EstadoDemonio extends EstadoEnemigo{
     @Override
     public void visitTrampa(Trampa trampa){
         if(demonio.getNivelDeCongelamiento() < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && demonio.getPosition().getSecond() >= trampa.getPosition().getSecond() + trampa.getHitBox()[1]/2){
-            demonio.setEstado(new EstadoDemonioMuriendo(demonio));
+            demonio.setEstado(new EstadoDemonioRojoMuriendo(demonio));
         }
         else if(demonio.getPosition().getSecond() < trampa.getPosition().getSecond() + trampa.getHitBox()[1]/2){
             if(demonio.getDireccion() == 'r'){
@@ -218,7 +218,7 @@ public abstract class EstadoDemonio extends EstadoEnemigo{
             }
         }
         else if(demonio.getNivelDeCongelamiento() >= ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
-            demonio.setEstado(new EstadoDemonioMuriendo(demonio));
+            demonio.setEstado(new EstadoDemonioRojoMuriendo(demonio));
         }
     }
 
@@ -227,7 +227,7 @@ public abstract class EstadoDemonio extends EstadoEnemigo{
         int numeroAleatorio = (int) (Math.random() * 2) + 1;
         if(numeroAleatorio == 1 && (demonio.getPosition().getFirst()+ demonio.getHitBox()[0]/2 <= escalera.getPosition().getFirst()-escalera.getHitBox()[0]/2 || demonio.getPosition().getFirst()- demonio.getHitBox()[0]/2 >= escalera.getPosition().getFirst()+escalera.getHitBox()[0]/2)){
             demonio.setTocandoEscalera(true);
-            demonio.setEstado(new EstadoDemonioEscalando(demonio));
+            demonio.setEstado(new EstadoDemonioRojoEscalando(demonio));
         }
     }
 

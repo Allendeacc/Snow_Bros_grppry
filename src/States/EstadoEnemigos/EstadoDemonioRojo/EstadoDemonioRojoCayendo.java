@@ -1,11 +1,11 @@
-package States.EstadoEnemigos.EstadosDemonioRojo;
+package States.EstadoEnemigos.EstadoDemonioRojo;
 
 import Entidades.Enemigos.DemonioRojo;
 import Entidades.Obstaculos.Escalera;
 
-public class EstadoDemonioCayendo extends EstadoDemonio {
+public class EstadoDemonioRojoCayendo extends EstadoDemonioRojo {
 
-    public EstadoDemonioCayendo(DemonioRojo demonio){
+    public EstadoDemonioRojoCayendo(DemonioRojo demonio){
         super(demonio);
     }
 
@@ -19,7 +19,7 @@ public class EstadoDemonioCayendo extends EstadoDemonio {
     public void actualizarEstado(){
         demonio.getSkin().setTexturas("static_"+(demonio.getDireccion() == 'r'? "right" : "left")+".png");
         if(!demonio.getEstadoInterrumpido()){
-            demonio.setEstado(new EstadoDemonioEstatico(demonio));
+            demonio.setEstado(new EstadoDemonioRojoEstatico(demonio));
         }
         else {
             demonio.setEstado(new EstadoDemonioSemiCongelado(demonio));

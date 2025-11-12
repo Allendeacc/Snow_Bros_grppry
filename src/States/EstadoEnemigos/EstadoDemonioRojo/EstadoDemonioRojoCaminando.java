@@ -1,13 +1,13 @@
-package States.EstadoEnemigos.EstadosDemonioRojo;
+package States.EstadoEnemigos.EstadoDemonioRojo;
 
 import Entidades.Enemigos.DemonioRojo;
 import Grafica.ConstantesVista;
 
-public class EstadoDemonioCaminando extends EstadoDemonio {
+public class EstadoDemonioRojoCaminando extends EstadoDemonioRojo {
 
     private static final int INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS*3;
 
-    public EstadoDemonioCaminando(DemonioRojo demonio){
+    public EstadoDemonioRojoCaminando(DemonioRojo demonio){
         super(demonio);
     }
 
@@ -33,13 +33,13 @@ public class EstadoDemonioCaminando extends EstadoDemonio {
 
     public void actualizarEstado(){
         if(!demonio.getEstadoInterrumpido() && demonio.isTocandoPiso()){
-            demonio.setEstado(new EstadoDemonioEstatico(demonio));
+            demonio.setEstado(new EstadoDemonioRojoEstatico(demonio));
         }
         else if(demonio.getEstadoInterrumpido()){
             demonio.setEstado(new EstadoDemonioSemiCongelado(demonio));
         }
         else if(!demonio.isTocandoPiso()){
-            demonio.setEstado(new EstadoDemonioCayendo(demonio));
+            demonio.setEstado(new EstadoDemonioRojoCayendo(demonio));
         }
     }
 }

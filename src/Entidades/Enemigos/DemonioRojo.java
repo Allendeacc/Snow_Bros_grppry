@@ -10,18 +10,18 @@ import Entidades.Skin;
 import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
 import Juego.Nivel.Nivel;
-import States.EstadoEnemigos.EstadosDemonioRojo.*;
+import States.EstadoEnemigos.EstadoDemonioRojo.*;
 import Visitor.MovibleColisionante;
 import java.util.random.RandomGenerator;
 
 public class DemonioRojo extends EnemigoCongelable {
 
     private boolean tocandoEscalera;
-    private EstadoDemonio estadoActual;
+    private EstadoDemonioRojo estadoActual;
     
     public DemonioRojo(int x, int y, Skin skin, Nivel nivel) {
         super(x, y, skin, nivel);
-        estadoActual = new EstadoDemonioApareciendo(this);
+        estadoActual = new EstadoDemonioRojoApareciendo(this);
         tocandoEscalera = false;
         hitbox = new int[]{6*ConstantesVista.TAMANIO_TILES/8,ConstantesVista.TAMANIO_TILES-2};
     }
@@ -134,7 +134,7 @@ public class DemonioRojo extends EnemigoCongelable {
 
         if(nivelDeCongelamiento == 0){
             estadoInterrumpido = false;
-            setEstado(new EstadoDemonioEstatico(this));
+            setEstado(new EstadoDemonioRojoEstatico(this));
             resetarVelocidad();
 
         } else{
@@ -142,7 +142,7 @@ public class DemonioRojo extends EnemigoCongelable {
         }
     }
 
-    public void setEstado(EstadoDemonio estadoActual){
+    public void setEstado(EstadoDemonioRojo estadoActual){
         this.estadoActual = estadoActual;
     }
 
@@ -164,7 +164,7 @@ public class DemonioRojo extends EnemigoCongelable {
 
     @Override
     public void dormirse(){
-        estadoActual = new EstadoDemonioQuieto(this);
+        estadoActual = new EstadoDemonioRojoQuieto(this);
     }
     
     @Override

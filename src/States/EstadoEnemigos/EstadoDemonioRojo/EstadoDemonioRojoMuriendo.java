@@ -1,4 +1,4 @@
-package States.EstadoEnemigos.EstadosDemonioRojo;
+package States.EstadoEnemigos.EstadoDemonioRojo;
 
 import Entidades.BolaDeNieve.BolaDeNieve;
 import Entidades.Bro.Bro;
@@ -6,9 +6,9 @@ import Entidades.Enemigos.DemonioRojo;
 import Entidades.Enemigos.EnemigoCongelable;
 import Entidades.Obstaculos.Escalera;
 import Grafica.ConstantesVista;
-public class EstadoDemonioMuriendo extends EstadoDemonio{
+public class EstadoDemonioRojoMuriendo extends EstadoDemonioRojo{
 
-  public EstadoDemonioMuriendo(DemonioRojo demonio){
+  public EstadoDemonioRojoMuriendo(DemonioRojo demonio){
         super(demonio);
         demonio.setPuedeGolpear(false);
         demonio.setNivelDeCongelamiento(0);

@@ -1,11 +1,11 @@
-package States.EstadoEnemigos.EstadosDemonioRojo;
+package States.EstadoEnemigos.EstadoDemonioRojo;
 
 import Entidades.Enemigos.DemonioRojo;
 import Entidades.Obstaculos.Escalera;
 
-public class EstadoDemonioEscalando extends EstadoDemonio{
+public class EstadoDemonioRojoEscalando extends EstadoDemonioRojo{
 
-    public EstadoDemonioEscalando(DemonioRojo demonio){
+    public EstadoDemonioRojoEscalando(DemonioRojo demonio){
         super(demonio);
     }
 
@@ -28,7 +28,7 @@ public class EstadoDemonioEscalando extends EstadoDemonio{
     public void actualizarEstado(){
         if(demonio.isTocandoPiso()){
             demonio.setTocandoEscalera(false);
-            demonio.setEstado(new EstadoDemonioEstatico(demonio));
+            demonio.setEstado(new EstadoDemonioRojoEstatico(demonio));
         }
     }
 

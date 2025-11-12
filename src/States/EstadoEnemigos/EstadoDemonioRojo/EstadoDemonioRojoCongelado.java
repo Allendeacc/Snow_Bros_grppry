@@ -1,4 +1,4 @@
-package States.EstadoEnemigos.EstadosDemonioRojo;
+package States.EstadoEnemigos.EstadoDemonioRojo;
 
 import Entidades.Bro.Bro;
 import Entidades.Enemigos.DemonioRojo;
@@ -12,13 +12,13 @@ import Grafica.ConstantesVista;
 import Juego.ConstantesJuego;
 import States.EstadoBro.EstadoBroEmpujando;
 
-public class EstadoDemonioCongelado extends EstadoDemonio{ 
+public class EstadoDemonioRojoCongelado extends EstadoDemonioRojo{ 
     
     private static final int INTERVALO_CAMBIO_ESTADO = ConstantesVista.FPS*3;
     private int contadorRebotes;
     private Bro broski;
 
-    public EstadoDemonioCongelado(DemonioRojo demonio){
+    public EstadoDemonioRojoCongelado(DemonioRojo demonio){
         super(demonio);
         contadorRebotes = 0;
         demonio.getNivel().agregarPuntaje(150);
@@ -28,7 +28,7 @@ public class EstadoDemonioCongelado extends EstadoDemonio{
     @Override
     public void accionar() {
         if(contadorRebotes>ConstantesJuego.REBOTES_MAXIMOS_BOLA_ENEMIGO){
-            demonio.setEstado(new EstadoDemonioMuriendo(demonio));
+            demonio.setEstado(new EstadoDemonioRojoMuriendo(demonio));
         }
 
         if (demonio.getVelocidad().getFirst()==0) demonio.getSkin().setTexturas("congelado3.png");
@@ -81,11 +81,11 @@ public class EstadoDemonioCongelado extends EstadoDemonio{
                 demonio.setTocandoPiso(true);
             }
             if(demonio.getNivelDeCongelamiento() == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && (demonio.getPosition().getSecond()<=ConstantesVista.TAMANIO_TILES*3)){
-                demonio.setEstado(new EstadoDemonioMuriendo(demonio));
+                demonio.setEstado(new EstadoDemonioRojoMuriendo(demonio));
             }
 
             if(demonio.getPosition().getSecond()<=ConstantesVista.TAMANIO_TILES*3){
-                demonio.setEstado(new EstadoDemonioMuriendo(demonio));
+                demonio.setEstado(new EstadoDemonioRojoMuriendo(demonio));
                 demonio.getNivel().cargarSonido("enemigochocandomuerte", "src/Assets/audio/audioEfectos/enemigochocandomuerte.wav");
                 demonio.getNivel().reproducirSonido("enemigochocandomuerte", false);
             } else{
@@ -113,7 +113,7 @@ public class EstadoDemonioCongelado extends EstadoDemonio{
 
                 demonio.setEstadoInterrumpido(false);
 
-                demonio.setEstado(new EstadoDemonioCongelado(demonio));
+                demonio.setEstado(new EstadoDemonioRojoCongelado(demonio));
             }
         }
     }
@@ -158,11 +158,11 @@ public class EstadoDemonioCongelado extends EstadoDemonio{
                 demonio.setTocandoPiso(true);
             }
             if(demonio.getNivelDeCongelamiento() == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && (demonio.getPosition().getSecond()<=ConstantesVista.TAMANIO_TILES*3)){
-                demonio.setEstado(new EstadoDemonioMuriendo(demonio));
+                demonio.setEstado(new EstadoDemonioRojoMuriendo(demonio));
             }
 
             if(demonio.getPosition().getSecond()<=ConstantesVista.TAMANIO_TILES*3){
-                demonio.setEstado(new EstadoDemonioMuriendo(demonio));
+                demonio.setEstado(new EstadoDemonioRojoMuriendo(demonio));
                 demonio.getNivel().cargarSonido("enemigochocandomuerte", "src/Assets/audio/audioEfectos/enemigochocandomuerte.wav");
                 demonio.getNivel().reproducirSonido("enemigochocandomuerte", false);
             } else{
@@ -190,7 +190,7 @@ public class EstadoDemonioCongelado extends EstadoDemonio{
 
                 demonio.setEstadoInterrumpido(false);
 
-                demonio.setEstado(new EstadoDemonioCongelado(demonio));
+                demonio.setEstado(new EstadoDemonioRojoCongelado(demonio));
             }
         }
 
@@ -275,6 +275,6 @@ public class EstadoDemonioCongelado extends EstadoDemonio{
     }
 
     public void visitTrampa(Trampa trampa){
-        demonio.setEstado(new EstadoDemonioMuriendo(demonio));
+        demonio.setEstado(new EstadoDemonioRojoMuriendo(demonio));
     }
 }
