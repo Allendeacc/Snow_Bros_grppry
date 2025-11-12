@@ -13,7 +13,6 @@ public class Launcher{
                 ControladorGrafica controladorGrafica = new Grafica();
                 Juego juego = new Juego(controladorGrafica);
                 controladorGrafica.registrarControladorJuego(juego);
-                juego.configurar();
             } catch (Exception e) {
                 e.printStackTrace();
             }

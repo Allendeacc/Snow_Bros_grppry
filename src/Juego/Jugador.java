@@ -8,24 +8,21 @@ import Observers.ObserverVida;
 public class Jugador{
 
     private Bro bro;
-    private int vidas;
-    private int puntaje;
+    private int vidas, puntaje;
     private String nombre;
     
-    private Juego juego;
+    private final Juego juego;
 
     private ObserverJugador observerJugador;
     private ObserverVida observerVida;
     private ObserverPuntaje observerPuntaje;
 
     public Jugador(Juego juego) {
-        vidas = 3;
-        puntaje = 0;
         this.juego = juego;
+        vidas = ConstantesJuego.VIDAS_INICIALES;
+        puntaje = 0;
         observerVida = null;
     }
-    /*cuando se crea el jugador, el bro se lo tengo que pedir a nivel
-    el nivel sabe donde ubicarlo*/
 
     public Bro getBro(){
         return bro;
@@ -67,7 +64,6 @@ public class Jugador{
             observerJugador.eliminarse();
         }
         observerJugador.actualizar();
-        
     }
 
     public void cambiarDireccion(char direccion){
@@ -96,9 +92,8 @@ public class Jugador{
     }
 
     public void reiniciar(){
-        vidas = 3;
+        vidas = ConstantesJuego.VIDAS_INICIALES;
         puntaje = 0;
-        //observerVida.actualizar();
         observerJugador.actualizar();
     }
 }

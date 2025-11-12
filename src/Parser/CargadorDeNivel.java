@@ -16,15 +16,15 @@ public class CargadorDeNivel {
 
     private SkinFactory skinFactory;
 
-    public CargadorDeNivel(){
-
-    }
+    public CargadorDeNivel() {}
 
     public Nivel cargarNivel(int nroDeNivel, String rutaNiveles){
         CreadorEntidades creadorEntidades = new CreadorEntidades(skinFactory);
+
         LinkedList<Piso> pisos = new LinkedList<>();
         LinkedList<char[]> mapaConLista = new LinkedList<>();
         List<String> lineas;
+
         Nivel nivelCargado = null;
 
         try {
@@ -34,19 +34,18 @@ public class CargadorDeNivel {
             for (String linea : lineas) {
 
                 if (linea.contains("Piso")) {
-
-                    pisos.addLast(new Piso()); // si contiene Piso, crea un nuevo piso
+                    pisos.addLast(new Piso()); 
                     mapaConLista = new LinkedList<>();
 
                 }else if (!linea.startsWith("-")){   // si no contiene piso ni empieza en -
 
-                    String lineaSinIndentado = linea.stripIndent(); // desindenta la linea
+                    String lineaSinIndentado = linea.stripIndent();
                     String[] charsEntreComillas = lineaSinIndentado.substring(1, lineaSinIndentado.length()-2).split(","); // rescata todos los caracteres entre comillas por separado
-                    char[] charsEnLaLinea = new char[charsEntreComillas.length]; // inicializo el arreglo en la cantidad correcta
+                    char[] charsEnLaLinea = new char[charsEntreComillas.length];
                     int index = 0;
 
                     for (String charEntreComillas : charsEntreComillas) {
-                        charsEnLaLinea[index] = charEntreComillas.charAt(1); //por cada charEntreComillas rescato el char y lo almaceno
+                        charsEnLaLinea[index] = charEntreComillas.charAt(1);
                         index++;
                     }
 
@@ -78,8 +77,6 @@ public class CargadorDeNivel {
     public void setSkinFactory(SkinFactory sf){
         skinFactory = sf;
     }
-
-
 
     private Piso[] pasarLinkedListAArray(LinkedList<Piso> pisos){
         Piso[] pisosRes = new Piso[pisos.size()]; 

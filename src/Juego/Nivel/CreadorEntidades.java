@@ -15,7 +15,7 @@ import Utilities.Pair;
 
 public class CreadorEntidades {
 
-    private Nivel nivel; //si no conoce el nivel, no le puede decir al constructor de la entidad que nivel conoce
+    private Nivel nivel;
     private final SkinFactory skinFactory;
     private int siguienteID = 0;
 

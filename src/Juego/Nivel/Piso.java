@@ -14,6 +14,4 @@ public class Piso {
     public char[][] getMapa(){
         return mapa;
     }
-
-
 }

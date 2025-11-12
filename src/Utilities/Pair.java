@@ -19,5 +19,6 @@ public class Pair<T1, T2> {
 
     public Pair<T1,T2> clonePair(){return new Pair<>(primerElemento, segundoElemento);}
 
+    @Override
     public String toString(){return "<"+primerElemento+","+segundoElemento+">";}
 }

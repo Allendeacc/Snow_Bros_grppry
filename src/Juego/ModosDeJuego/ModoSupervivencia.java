@@ -68,6 +68,7 @@ public class ModoSupervivencia extends ModoDeJuego{
     @Override
     public void ejecutarEvento(){
         int numeroRandom = RandomGenerator.getDefault().nextInt(2); 
+        
         if(numeroRandom == 0){ 
             nivelActual.getCreadorDeEntidad().createEntity('m', ConstantesVista.PANEL_ANCHO/2-ConstantesVista.TAMANIO_TILES, ConstantesVista.PANEL_ALTO/2, 'l');
         }
