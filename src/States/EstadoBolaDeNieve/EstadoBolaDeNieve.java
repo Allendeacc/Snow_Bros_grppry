@@ -32,17 +32,22 @@ public abstract class EstadoBolaDeNieve implements EstadoEntidad, EstadoMovibleC
 
     @Override
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){}
+
     @Override
     public void visitBro(Bro bro){}
 
     @Override
     public void visitEnemigoCongelable(EnemigoCongelable enemigo){
-        if(!bolaDeNieve.isEstadoInterrumpido()) enemigo.visitBolaDeNieve(bolaDeNieve);
+        if(!bolaDeNieve.isEstadoInterrumpido()) {
+            enemigo.visitBolaDeNieve(bolaDeNieve);
+        }
     }
 
     @Override
     public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo){
-        if(!bolaDeNieve.isEstadoInterrumpido()) enemigo.visitBolaDeNieve(bolaDeNieve);
+        if(!bolaDeNieve.isEstadoInterrumpido()) {
+            enemigo.visitBolaDeNieve(bolaDeNieve);
+        }
     }
     
     @Override

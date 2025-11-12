@@ -19,7 +19,7 @@ public class EstadoBroEmpujando extends EstadoBro{
 
     public void onEnter() {
         if (bro.getInvulnerable()){
-            bro.getSkin().setTexturas("pushing_"+(bro.getDireccion()=='r'? "right" : "left")+"_invulnerable.gif");//FALTA
+            bro.getSkin().setTexturas("pushing_"+(bro.getDireccion()=='r'? "right" : "left")+"_invulnerable.gif");
         } 
         else{
             bro.getSkin().setTexturas("pushing_"+(bro.getDireccion()=='r'? "right" : "left")+".gif");

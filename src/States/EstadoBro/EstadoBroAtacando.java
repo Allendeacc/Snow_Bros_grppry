@@ -39,10 +39,11 @@ public class EstadoBroAtacando extends EstadoBro {
         else {
             bro.getSkin().setTexturas("attacking_"+(bro.getDireccion()=='r'? "right" : "left")+".gif");
         }
+        
         bro.getNivel().cargarSonido("atacando", "src/Assets/audio/audioEstadosBro/broAtacando.wav");
         bro.getNivel().reproducirSonido("atacando", false);
+        
         invocar();
-
     }
 
     public void actualizarEstado() {

@@ -32,6 +32,7 @@ public class EstadoBroCayendo extends EstadoBro{
         else if(bro.getTeclasPresionadas().contains(ConstantesTeclado.IZQUIERDA)){
             moverAIzquierda();
         }
+        
         bro.getPosition().setSecond(bro.getPosition().getSecond()+bro.getVelocidad().getSecond());
     }
 

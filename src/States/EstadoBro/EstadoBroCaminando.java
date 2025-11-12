@@ -37,7 +37,7 @@ public class EstadoBroCaminando extends EstadoBro{
             bro.setEstado(new EstadoBroApareciendo(bro));
         }
 
-        if(bro.isColisionandoEnemigo()){//extranio todo
+        if(bro.isColisionandoEnemigo()){
             bro.setEstado(new EstadoBroEmpujando(bro));
         }
         
@@ -57,8 +57,10 @@ public class EstadoBroCaminando extends EstadoBro{
     @Override
     public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo){
         int yPlataforma = sueloResbaladizo.getPosition().getSecond();
-        // Si viene cayendo y su base cruza la plataforma
-        if (bro.getVelocidad().getSecond() < 0 && bro.getPosition().getSecond() > yPlataforma+sueloResbaladizo.getHitBox()[1]/2) {
+
+        boolean vieneCayendoYCruzaPlataforma = bro.getVelocidad().getSecond() < 0 && bro.getPosition().getSecond() > yPlataforma+sueloResbaladizo.getHitBox()[1]/2;
+
+        if (vieneCayendoYCruzaPlataforma) {
             bro.getPosition().setSecond(yPlataforma + sueloResbaladizo.getHitBox()[1]/2 + bro.getHitBox()[1]/2);
             bro.getVelocidad().setSecond(0);
             bro.setTocandoPiso(true);
@@ -82,13 +84,14 @@ public class EstadoBroCaminando extends EstadoBro{
         int velocidadAntiguaX = bro.getVelocidadAntigua().getFirst();
         int velocidadActualY = bro.getVelocidad().getSecond();
         
-        // Si viene cayendo y su base cruza la plataforma
-        if (velocidadActualY < 0 && bro.getPosition().getSecond() > yPlataforma + plataformaEstatica.getHitBox()[1]/2) {
+        boolean vieneCayendoYCruzaPlataforma = velocidadActualY < 0 && bro.getPosition().getSecond() > yPlataforma + plataformaEstatica.getHitBox()[1]/2;
+
+        if (vieneCayendoYCruzaPlataforma) {
             bro.getPosition().setSecond(yPlataforma + plataformaEstatica.getHitBox()[1]/2 + bro.getHitBox()[1]/2);
             bro.getVelocidad().setSecond(0);
             bro.setTocandoPiso(true);
         }
-        // Si el bro estaba visitando un sueloResbaladizo le restauro su velocidad con poti :D
+
         if(bro.seResbala()){
             bro.setSeResbala(false);
             bro.setVelocidad(velocidadAntiguaX,0);

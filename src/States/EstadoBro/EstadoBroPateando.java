@@ -23,19 +23,19 @@ public class EstadoBroPateando extends EstadoBro{
     }
 
     public void onEnter() {
-        if (bro.getInvulnerable()){
-            bro.getSkin().setTexturas("kicking_"+(bro.getDireccion()=='r'? "right" : "left")+"_invulnerable.gif");//FALTA
+        if (bro.getInvulnerable()){ 
+            bro.getSkin().setTexturas("kicking_" + (bro.getDireccion()=='r'? "right" : "left") + "_invulnerable.gif");
         }
         else {
-            bro.getSkin().setTexturas("kicking_"+(bro.getDireccion()=='r'? "right" : "left")+".png");
+            bro.getSkin().setTexturas("kicking_" + (bro.getDireccion()=='r'? "right" : "left") + ".png");
         }
         bro.getNivel().cargarSonido("broPateando", "src/Assets/audio/audioEstadosBro/broPateando.wav");
         bro.getNivel().reproducirSonido("broPateando", false);
     }
 
     public void actualizarEstado() {
-        if (contadorAcciones>=DURACION_ANIMACION_EN_SEGUNDOS){
-            if (bro.getTeclasPresionadas().isEmpty()&&bro.isTocandoPiso() && !bro.isListoParaPatear()){ 
+        if (contadorAcciones >= DURACION_ANIMACION_EN_SEGUNDOS){
+            if (bro.getTeclasPresionadas().isEmpty() && bro.isTocandoPiso() && !bro.isListoParaPatear()){ 
                 bro.setEstado(new EstadoBroEstatico(bro));
             }
             if (bro.getTeclasPresionadas().contains(ConstantesTeclado.DERECHA) || bro.getTeclasPresionadas().contains(ConstantesTeclado.IZQUIERDA) && !bro.isListoParaPatear()){ 
@@ -43,7 +43,7 @@ public class EstadoBroPateando extends EstadoBro{
             }
         }
         
-        if (bro.getFramesDeInvulnerabilidadRestantes()==ConstantesJuego.SEGUNDOS_DE_INVULNERABILIDAD_BRO){
+        if (bro.getFramesDeInvulnerabilidadRestantes() == ConstantesJuego.SEGUNDOS_DE_INVULNERABILIDAD_BRO){
             bro.setEstado(new EstadoBroApareciendo(bro));
         }
     }

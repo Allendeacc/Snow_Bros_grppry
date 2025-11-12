@@ -19,19 +19,18 @@ public class EstadoBroSaltando extends EstadoBro{
 
 
     public void onEnter() {
-        // Sonido
         bro.getNivel().cargarSonido("saltando", "src/Assets/audio/audioEstadosBro/broSaltando.wav");
         bro.getNivel().reproducirSonido("saltando", false);
-        // Accion del estado
+
         saltar();
     }
 
     private void refrescarImagen(){
          if (bro.getInvulnerable()){
-            bro.getSkin().setTexturas("jumping_"+(bro.getDireccion()=='r'? "right" : "left")+"_invulnerable.gif");
+            bro.getSkin().setTexturas("jumping_" + (bro.getDireccion()=='r'? "right" : "left") + "_invulnerable.gif");
         } 
         else{ 
-            bro.getSkin().setTexturas("jumping_"+(bro.getDireccion()=='r'? "right" : "left")+".gif");
+            bro.getSkin().setTexturas("jumping_" + (bro.getDireccion()=='r'? "right" : "left") + ".gif");
         }
     }
     

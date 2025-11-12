@@ -12,10 +12,9 @@ public class EstadoBroEscalando extends EstadoBro{
     }
 
     public void accionar() {
-        //bro.setVelocidad(bro.getVelocidad().getFirst(), 0);
 
         moverseALosLados();
-        //movimiento en y
+
         bro.getPosition().setSecond(bro.getPosition().getSecond()+bro.getVelocidad().getSecond());
 
         if(bro.getTeclasPresionadas().contains(ConstantesTeclado.ARRIBA)){ 
@@ -49,7 +48,7 @@ public class EstadoBroEscalando extends EstadoBro{
         if(!bro.getTocandoEscalera()){
             bro.getVelocidad().setSecond(0);
             bro.setEstado(new EstadoBroCayendo(bro));
-        }//todo esto esta bien?
+        }
 
         if (bro.getFramesDeInvulnerabilidadRestantes()==ConstantesJuego.SEGUNDOS_DE_INVULNERABILIDAD_BRO){
             bro.setEstado(new EstadoBroApareciendo(bro));

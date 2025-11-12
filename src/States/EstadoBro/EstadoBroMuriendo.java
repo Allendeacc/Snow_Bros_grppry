@@ -23,12 +23,11 @@ public class EstadoBroMuriendo extends EstadoBro{
     }
 
     public void onEnter() {
-        // Imagen
         bro.getSkin().setTexturas("dying.gif");
-        // Sonido
+
         bro.getNivel().cargarSonido("muriendo", "src/Assets/audio/audioEstadosBro/broMuriendo.wav");
         bro.getNivel().reproducirSonido("muriendo", false);
-        // Acciones del estado
+
         bro.getNivel().purgarNoMatables();
         bro.getNivel().purgarEfectos();
         bro.resetearFramesDeInvulnerabilidad();

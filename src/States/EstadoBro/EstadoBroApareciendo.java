@@ -25,12 +25,11 @@ public class EstadoBroApareciendo extends EstadoBro{
     }
 
     public void onEnter() {
-        // Texturaas
         bro.getSkin().setTexturas("spawning_"+(bro.getDireccion()=='r'? "right" : "left")+".gif");
-        // Sonido
+
         bro.getNivel().cargarSonido("apareciendo", "src/Assets/audio/audioEstadosBro/broApareciendo.wav");
         bro.getNivel().reproducirSonido("apareciendo", false);
-        // Accion del estado
+
         bro.resetearFramesDeInvulnerabilidad();
         bro.volverAlCheckpoint();
     }
