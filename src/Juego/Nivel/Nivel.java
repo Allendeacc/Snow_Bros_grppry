@@ -1,8 +1,6 @@
 package Juego.Nivel;
 
-import Efectos.EfectoDetenerEnemigos;
-import Efectos.EfectoMasDanio;
-import Efectos.EfectoVelocidad;
+import Efectos.*;
 import Entidades.Bro.Bro;
 import Entidades.Enemigos.Enemigo;
 import Entidades.Entidad;
@@ -28,21 +26,19 @@ public class Nivel {
     private Bro bro;
     private Piso[] pisos;
     private SistemaDeColisiones sisColisiones;
-    private final Map<Integer, Entidad> entidadesActivas;
-    private final Map<Integer, MovibleColisionante> moviblesColisionantes;
-    private final Map<Integer, Enemigo> enemigos;
-    private final Map<Integer, Enemigo> enemigosMatables;
-    private final Map<Integer, Entidad> entidadesPisables;
-    private final CreadorEntidades creadorEntidades;
+    private Map<Integer, Entidad> entidadesActivas;
+    private Map<Integer, MovibleColisionante> moviblesColisionantes;
+    private Map<Integer, Enemigo> enemigos;
+    private Map<Integer, Enemigo> enemigosMatables;
+    private Map<Integer, Entidad> entidadesPisables;
+    private CreadorEntidades creadorEntidades;
     private HiloMoviblesColisionantes hiloMoviblesColisionantes;
     private HiloEfectosPowerUps hiloEfectosYPowerUps;
     private Jugador jugadorActual;
-    private int pisoActual;
+    private int pisoActual, nroDeNivel, cuentaRegresivaEvento;
     private ModoDeJuego modoDeJuego;
-    private int nroDeNivel;
 
     private HiloTiempo hiloTiempo;
-    private int cuentaRegresivaEvento;
     private boolean eventoPresente;
 
     private final Object lock = new Object();
@@ -50,9 +46,15 @@ public class Nivel {
     public Nivel(Piso[] pisos, CreadorEntidades creadorEntidades, int numeroDeNivel) {
         nroDeNivel = numeroDeNivel;
         pisoActual = 0;
+
         this.pisos = pisos;
         this.creadorEntidades = creadorEntidades;
+
         creadorEntidades.setNivel(this);
+        inicializarVariablesNivel();
+    }
+
+    private void inicializarVariablesNivel(){
         entidadesActivas = new ConcurrentHashMap<>();
         moviblesColisionantes = new ConcurrentHashMap<>();
         enemigos = new ConcurrentHashMap<>();
@@ -79,7 +81,6 @@ public class Nivel {
     }
 
     public void eliminarEnemigo(Enemigo enemigo){
-        // Si tenemos multiples hilos que se ejecutan (movibles y enemigos) para eliminar un enemigo (sin importar que sea el ultimo que lo comunique)
         synchronized(moviblesColisionantes){
             enemigos.remove(enemigo.getID());
         }
@@ -89,14 +90,35 @@ public class Nivel {
     public void eliminarEnemigoMatable(Enemigo enemigo){
         synchronized(moviblesColisionantes){
             enemigosMatables.remove(enemigo.getID());
-            Pair<Integer,Integer> posicion = enemigo.getPosition().clonePair();
-            posicion.setFirst(posicion.getFirst()-enemigo.getHitBox()[0]/2);
-            posicion.setSecond(posicion.getSecond()-enemigo.getHitBox()[1]/2+ConstantesVista.TAMANIO_TILES);
-            spawnearPowerUp(posicion);
+
+            spawnearPowerUp(enemigo);
+
             if(enemigosMatables.isEmpty()){
                 SwingUtilities.invokeLater(() -> modoDeJuego.noQuedanEnemigosVivos());
             }
+        }
+    }
 
+    private void spawnearPowerUp(Enemigo enemigo){
+
+        char powerUp = '0';
+        if (Math.random() <= ConstantesJuego.PROBABILIDAD_SPAWN_POWERUP){
+            switch ((int)(Math.random() * 5)) {
+                case 0 -> powerUp = ConstantesEntidades.fruta;
+                case 1 -> powerUp = ConstantesEntidades.vidaExtra;
+                case 2 -> powerUp = ConstantesEntidades.pocionAzul;
+                case 3 -> powerUp = ConstantesEntidades.pocionRoja;
+                case 4 -> powerUp = ConstantesEntidades.pocionVerde;
+            }
+        }
+
+        // ajusto la posicion para el creador de entidades
+        Pair<Integer,Integer> posicion = enemigo.getPosition().clonePair();
+        int posicionX = posicion.getFirst() - enemigo.getHitBox()[0]/2;
+        int posicionY = posicion.getSecond() - enemigo.getHitBox()[1]/2 + ConstantesVista.TAMANIO_TILES;
+
+        if (powerUp != '0'){
+            creadorEntidades.createEntity(powerUp, posicionX, posicionY, 'l');
         }
     }
 
@@ -111,7 +133,6 @@ public class Nivel {
             entidadesActivas.put(id, entidad);
             entidad.setObserver(modoDeJuego.registrarEntidad(entidad));
         }
-         // chequear si hace falta el setObserver (creo que lo llama grafica ya)
     }
 
     public void agregarReloj(){
@@ -212,22 +233,6 @@ public class Nivel {
 
     public CreadorEntidades getCreadorDeEntidad(){
         return creadorEntidades;
-    }
-
-    public void spawnearPowerUp(Pair<Integer,Integer> posicion){
-        char powerUp = '0';
-        if (Math.random()<=ConstantesJuego.PROBABILIDAD_SPAWN_POWERUP){
-            switch ((int)(Math.random()*5)) {
-                case 0 -> powerUp = ConstantesEntidades.fruta;
-                case 1 -> powerUp = ConstantesEntidades.vidaExtra;
-                case 2 -> powerUp = ConstantesEntidades.pocionAzul;
-                case 3 -> powerUp = ConstantesEntidades.pocionRoja;
-                case 4 -> powerUp = ConstantesEntidades.pocionVerde;
-            }
-        }
-        if (powerUp!='0'){
-            creadorEntidades.createEntity(powerUp, posicion.getFirst(), posicion.getSecond(), 'l');
-        }
     }
 
     public void chequearColisiones(Entidad colisionante){
@@ -357,13 +362,21 @@ public class Nivel {
         }
     }
 
-    public void purgarEfectos(){ hiloEfectosYPowerUps.purgarEfectos(); }
+    public void purgarEfectos(){ 
+        hiloEfectosYPowerUps.purgarEfectos(); 
+    }
 
-    public int getTiempoTranscurrido(){ return (int) hiloTiempo.getSegundos(); }
+    public int getTiempoTranscurrido(){ 
+        return (int) hiloTiempo.getSegundos(); 
+    }
 
-    public boolean quedanPisos(){ return pisoActual < pisos.length; }
+    public boolean quedanPisos(){ 
+        return pisoActual < pisos.length; 
+    }
 
-    public ModoDeJuego getModoDeJuego(){ return modoDeJuego; } //porque se me canta y porque lo necesito para el observer
+    public ModoDeJuego getModoDeJuego(){ 
+        return modoDeJuego; 
+    }
 
     public void reproducirSonido(String nombreSonido, boolean enBucle){
         modoDeJuego.reproducirSonido(nombreSonido, enBucle);
