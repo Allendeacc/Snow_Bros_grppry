@@ -170,7 +170,7 @@ public class Nivel {
             cargarPiso(pisoActual);
 
         } else {
-            modoDeJuego.actualizarModoDeJuego('z');
+            modoDeJuego.actualizarModoDeJuegoPorPisos();
         }
     }
 

@@ -27,31 +27,35 @@ public class ObserverEntidad extends ObserverGrafico{
         this.panelNivel = panelNivel;
     }
 
+    private String obtenerTexturaActual(){
+        return entidadObservada.getSkin().getTexturaActual();
+    }
+    
+    private void acomodarPosicionYTamanio(){
+        int posicionEnX = AdaptadorPosicionPixel.transformarX(entidadObservada.getPosition().getFirst(), escalado.getFirst()/2);
+		int posicionEnY = AdaptadorPosicionPixel.transformarY(entidadObservada.getPosition().getSecond(), escalado.getSecond()/2);
+		int ancho = getIcon().getIconWidth();
+		int alto = getIcon().getIconHeight();
+		setBounds(posicionEnX, posicionEnY, ancho, alto);
+    }
+
     public void actualizar() {
         if (eliminado) return;
-        // Actualiza la imagen
-        String texturaActual = entidadObservada.getSkin().getTexturaActual();
 
-        if (!texturaActual.equals(texturaPrevia)){
-            ImageIcon icono = new ImageIcon(texturaActual);
+        if (!obtenerTexturaActual().equals(texturaPrevia)){
+            ImageIcon icono = new ImageIcon(obtenerTexturaActual());
             Image imagenEscalada = icono.getImage().getScaledInstance(escalado.getFirst(), escalado.getSecond(), Image.SCALE_DEFAULT);
             Icon iconoImagenEscalada = new ImageIcon(imagenEscalada);
             setIcon(iconoImagenEscalada);
-            texturaPrevia = texturaActual;
+            texturaPrevia = obtenerTexturaActual();
         }
-
-        // Actualiza la posicion y el tamaño
-        int x = AdaptadorPosicionPixel.transformarX(entidadObservada.getPosition().getFirst(), escalado.getFirst()/2);
-		int y = AdaptadorPosicionPixel.transformarY(entidadObservada.getPosition().getSecond(), escalado.getSecond()/2);
-		int ancho = this.getIcon().getIconWidth();
-		int alto = this.getIcon().getIconHeight();
-		setBounds(x, y, ancho, alto); // acomodar posiciones
+        acomodarPosicionYTamanio();
 	}
 
     public void eliminarse(){
         setIcon(new ImageIcon());
         panelNivel.remove(this);
-        eliminado= true;
+        eliminado = true;
     }
 
     public void setEscalado(Pair<Integer,Integer> escalado){

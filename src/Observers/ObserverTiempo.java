@@ -17,7 +17,7 @@ public class ObserverTiempo extends ObserverGrafico{
 	
     @Override
 	public void actualizar() {
-        nivelObservado.getModoDeJuego().actualizarModoDeJuego('t');
+        nivelObservado.getModoDeJuego().actualizarModoDeJuegoPorTiempo();
         String resultado = String.format("%03d", nivelObservado.getTiempoTranscurrido());
 		setText(resultado);
 	}

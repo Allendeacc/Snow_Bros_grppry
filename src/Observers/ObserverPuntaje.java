@@ -11,6 +11,6 @@ public class ObserverPuntaje implements Observer{
     }
 
     public void actualizar(){
-        modoDeJuego.actualizarModoDeJuego('p');
+        modoDeJuego.actualizarModoDeJuegoPuntaje();
     }
 }

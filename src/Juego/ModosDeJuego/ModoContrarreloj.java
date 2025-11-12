@@ -50,18 +50,27 @@ public class ModoContrarreloj extends ModoDeJuego{
 
     }
 
-    public void actualizarModoDeJuego(char tipoNotificacion){
-        if(tipoNotificacion != 'v' && tipoNotificacion != 't') return;
-
-        if(nivelActual.getTiempoTranscurrido()>ConstantesJuego.TIEMPO_CONTRARRELOJ || juego.getJugadorActual().getVidas()<=0){
-            sePerdio();
-        } else if(!nivelActual.quedanPisos()){
-            seGano();
-        }
-    }
-
     public ObserverTiempo registrarReloj(Nivel nivel){
         return juego.registrarRelojInvertido(nivel);
     }
 
+    public void actualizarModoDeJuegoPuntaje() {}
+
+    public void actualizarModoDeJuegoVida(){
+        if(juego.getJugadorActual().getVidas() <= 0){
+            sePerdio();
+        }
+    }
+
+    public void actualizarModoDeJuegoPorPisos() {
+        if(!nivelActual.quedanPisos()){
+            seGano();
+        }
+    }
+
+    public void actualizarModoDeJuegoPorTiempo() {
+        if(nivelActual.getTiempoTranscurrido() > ConstantesJuego.TIEMPO_CONTRARRELOJ || juego.getJugadorActual().getVidas()<=0){
+            sePerdio();
+        }
+    }
 }

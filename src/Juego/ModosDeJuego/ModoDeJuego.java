@@ -56,7 +56,13 @@ public abstract class ModoDeJuego{
         return nroModo;
     }
 
-    public abstract void actualizarModoDeJuego(char tipoNotificacion);
+    public abstract void actualizarModoDeJuegoPuntaje();
+
+    public abstract void actualizarModoDeJuegoVida();
+
+    public abstract void actualizarModoDeJuegoPorPisos();
+
+    public abstract void actualizarModoDeJuegoPorTiempo();
 
     public void seGano(){
         nivelActual.destruirHilos();

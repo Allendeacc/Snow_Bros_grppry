@@ -9,23 +9,15 @@ public class Alternative1SkinFactory implements SkinFactory{
         raiz = "src/Assets/img/dominioAlternativo/";
     }
 
-    // Bro
-
     public Skin crearSkinBro() {
         Skin res = new Skin(raiz,"bro_magoDeHielo/");
         return res;
     }
 
-
-    // BolaDeNieve
-
     public Skin crearSkinBolaDeNieve() {
         Skin res = new Skin(raiz, "bolaDeNieve/");
         return res;
     }   
-
-
-    // Enemigos
 
     public Skin crearSkinDemonioRojo() {
         Skin res = new Skin(raiz, "demonioRojo_caballero/");
@@ -52,9 +44,6 @@ public class Alternative1SkinFactory implements SkinFactory{
         return res;
     }
 
-
-    // Jefes
-
     public Skin crearSkinMoghera() {
         Skin res = new Skin(raiz, "moghera_giganteNoble/");
         return res;
@@ -64,9 +53,6 @@ public class Alternative1SkinFactory implements SkinFactory{
         Skin res = new Skin(raiz, "kamakichi_horno/");
         return res;
     }
-
-
-    // Proyectiles
 
     public Skin crearSkinBolaDeFuego() {
         Skin res = new Skin(raiz, "bolaDeFuego/");
@@ -82,9 +68,6 @@ public class Alternative1SkinFactory implements SkinFactory{
         Skin res = new Skin(raiz, "bomba_espirituDeFuego/");
         return res;
     }
-
-
-    // PowerUps
 
     public Skin crearSkinPocionAzul() {
         Skin res = new Skin(raiz, "pocionAzul_furia/");
@@ -111,9 +94,6 @@ public class Alternative1SkinFactory implements SkinFactory{
         return res;
     }
 
-
-    // Plataformas
-
     public Skin crearSkinPlataformaEstatica() {
         Skin res = new Skin(raiz, "plataformaEstatica/");
         return res;
@@ -128,9 +108,6 @@ public class Alternative1SkinFactory implements SkinFactory{
         Skin res = new Skin(raiz, "plataformaQuebradiza/");
         return res;
     }
-
-
-    // Obstaculos
     
     public Skin crearSkinPared() {
         Skin res = new Skin(raiz, "pared/");

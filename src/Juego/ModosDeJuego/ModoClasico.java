@@ -47,13 +47,19 @@ public class ModoClasico extends ModoDeJuego{
         }.start();
 
     }
-    
-    public void actualizarModoDeJuego(char tipoNotificacion){
-        if(tipoNotificacion != 'v' && tipoNotificacion != 'z') return;
-        
+
+    public void actualizarModoDeJuegoPuntaje(){}
+
+    public void actualizarModoDeJuegoPorTiempo(){}
+
+    public void actualizarModoDeJuegoVida(){
         if(juego.getJugadorActual().getVidas()<=0){
             sePerdio();
-        } else if(!nivelActual.quedanPisos()){
+        }
+    }
+
+    public void actualizarModoDeJuegoPorPisos(){
+        if(!nivelActual.quedanPisos()){
             seGano();
         }
     }

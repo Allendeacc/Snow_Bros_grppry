@@ -48,17 +48,22 @@ public class ModoSupervivencia extends ModoDeJuego{
             }
         }
     }
-    
-    @Override
-    public void actualizarModoDeJuego(char tipoNotificacion){
-        if(tipoNotificacion != 'v' && tipoNotificacion != 'p') return;
-        
-        if(juego.getJugadorActual().getVidas() <= 0){
-            sePerdio();
-        } else if(!nivelActual.quedanPisos() || juego.getJugadorActual().getPuntaje()>=ConstantesJuego.PUNTAJE_A_CONSEGUIR_SUPERVIVENCIA){
+
+    public void actualizarModoDeJuegoPuntaje(){
+        if(!nivelActual.quedanPisos() || juego.getJugadorActual().getPuntaje() >= ConstantesJuego.PUNTAJE_A_CONSEGUIR_SUPERVIVENCIA){
             seGano();
         }
     }
+
+    public void actualizarModoDeJuegoVida(){
+        if(juego.getJugadorActual().getVidas() <= 0){
+            sePerdio();
+        }
+    }
+
+    public void actualizarModoDeJuegoPorPisos(){}
+
+    public void actualizarModoDeJuegoPorTiempo(){}
     
     @Override
     public void ejecutarEvento(){

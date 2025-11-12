@@ -10,7 +10,7 @@ public class ObserverTiempoInvertido extends ObserverTiempo{
 
     @Override
 	public void actualizar() {
-        nivelObservado.getModoDeJuego().actualizarModoDeJuego('t');
+        nivelObservado.getModoDeJuego().actualizarModoDeJuegoPorTiempo();
         String resultado = String.format("%03d", ConstantesJuego.TIEMPO_CONTRARRELOJ - nivelObservado.getTiempoTranscurrido());
 		setText(resultado);
 	}

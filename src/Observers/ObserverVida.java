@@ -13,6 +13,6 @@ public class ObserverVida implements Observer{ // Observer Logico
     }
 
     public void actualizar(){
-        modoDeJuegoActual.actualizarModoDeJuego('v');;
+        modoDeJuegoActual.actualizarModoDeJuegoVida();
     }
 }
