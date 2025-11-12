@@ -4,8 +4,7 @@ public interface ControladorJuego {
 
     public void iniciar();
     public void reiniciar();
-    public void cambiarModoDeJuego(int modo); //int????
-    public void cambiarPosicionBro(char d); //tiene que estar acá sí o sí esto??
+    public void cambiarModoDeJuego(int modo);
     public void cambiarDominio(String dominio);
     public void seleccionarNivel(int nivel);
     public void addTecla(char tecla);
@@ -15,7 +14,7 @@ public interface ControladorJuego {
     public Jugador getJugadorActual();
     public void reiniciarJugador();
 
-    // TODO : quizas sacar
+    // Metodos debug -> pueden o no funcionar
     public void reiniciarDebug();
     public void siguientePisoDebug();
 }

@@ -38,10 +38,6 @@ public class Juego implements ControladorJuego{
         controladorGrafica.registrarJugador(jugadorActual);
     }
 
-    public void configurar(){
-        //TODO: creo que no hace falta este metodo ya pero por si
-    }
-
     public void reiniciar() {
         reiniciarJugador();
         modoDeJuegoActual.reiniciarNivel();
@@ -54,10 +50,6 @@ public class Juego implements ControladorJuego{
             case 2 ->  {modoDeJuegoActual = new ModoContrarreloj(this); }
         }
     }
-
-    public void cambiarPosicionBro(char d) {
-        jugadorActual.getBro().setDireccion(d);
-    }
     
     public void cambiarDominio(String dominio) {
         switch (dominio) {
@@ -67,7 +59,7 @@ public class Juego implements ControladorJuego{
     }
 
     public void seleccionarNivel(int nivel) {
-        modoDeJuegoActual.getCargadorDeNivel().setSkinFactory(dominioTexturas); // por si cambie el dominio en algun momento
+        modoDeJuegoActual.getCargadorDeNivel().setSkinFactory(dominioTexturas);
         modoDeJuegoActual.cargarNivel(nivel);
     }
 
@@ -111,8 +103,6 @@ public class Juego implements ControladorJuego{
         // limpia la pantalla del nivel antes de mostrar el game over
         // para evitar que queden entidades visibles en el fondo si
         // se vuelve al menu principal y se inicia un nivel
-
-        // no funciona bien :/ (chequear Grafica.java)
         controladorGrafica.limpiarPantallaNivel();
     }
 
