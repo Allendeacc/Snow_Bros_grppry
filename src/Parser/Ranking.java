@@ -20,9 +20,12 @@ public class Ranking {
             List<String> lineas = Files.readAllLines(Paths.get(archivo));
             int indiceActual = 0;
             for (String linea : lineas) {
+
                 String nombre = linea.split(" - ")[0].split(": ")[1]; // rescata el nombre
                 int puntaje = Integer.parseInt(linea.split(" - ")[1].split(": ")[1]); //rescata el puntaje y lo parsea a int
+
                 topHighScore[indiceActual] = new Pair<>(nombre, puntaje);
+                
                 indiceActual++;
             }
         }catch(IOException e){
@@ -38,10 +41,13 @@ public class Ranking {
         if (puntaje>topHighScore[4].getSecond()){
             try{
 
-                Pair<String, Integer> nuevoHighScore = new Pair<String,Integer>(nombre, puntaje);
-                int posicionNuevoHighScore;
-
-                for (posicionNuevoHighScore = 0; 0<topHighScore.length && puntaje<topHighScore[posicionNuevoHighScore].getSecond(); posicionNuevoHighScore++);
+                Pair<String, Integer> nuevoHighScore = new Pair<>(nombre, puntaje);
+                int posicionNuevoHighScore = 0;
+    
+                while (posicionNuevoHighScore < topHighScore.length &&
+                    puntaje < topHighScore[posicionNuevoHighScore].getSecond()) {
+                    posicionNuevoHighScore++;
+                }
 
                 for (int index = topHighScore.length - 1; index>posicionNuevoHighScore; index--){
                     topHighScore[index] = topHighScore[index-1];
