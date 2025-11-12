@@ -26,7 +26,6 @@ public final class Grafica implements ControladorVistas, ControladorGrafica{
     private PanelPantallaGameOver panelPantallaGameOver;
     private PanelPantallaElegirNivelYModoJuego panelElegirNivelYModoJuego;
     private PanelVista panelActual;
-    private int nivelActual;
     private ReproductorDeSonido reproductorDeSonido;
 
     private ControladorJuego juego;
@@ -169,7 +168,6 @@ public final class Grafica implements ControladorVistas, ControladorGrafica{
     }
 
     public void seleccionarNivel(int nivel){
-        nivelActual = nivel;
         juego.seleccionarNivel(nivel);
     }
 

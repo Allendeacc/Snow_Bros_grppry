@@ -10,11 +10,9 @@ import Juego.Nivel.Nivel;
 import Observers.ObserverEfectos;
 import Observers.ObserverEntidad;
 import Observers.ObserverTiempo;
-import Sonido.ReproductorDeSonido;
 
 public class Juego implements ControladorJuego{
     private ControladorGrafica controladorGrafica;
-    private ReproductorDeSonido reproductorDeSonido;
     private ModoDeJuego modoDeJuegoActual;
     private Jugador jugadorActual;
     private SkinFactory dominioTexturas;
@@ -27,8 +25,6 @@ public class Juego implements ControladorJuego{
         modoDeJuegoActual.getCargadorDeNivel().setSkinFactory(dominioTexturas);
 
         jugadorActual = new Jugador(this);
-
-        reproductorDeSonido = new ReproductorDeSonido();
     }
 
     public void iniciar() {

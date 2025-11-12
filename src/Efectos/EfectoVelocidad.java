@@ -13,15 +13,14 @@ public class EfectoVelocidad extends Efecto{
         tiempoDeDuracionEnIntervalosDeActualizacion = ConstantesVista.FPS * ConstantesJuego.TIEMPO_ESTANDAR_POCION;
     }
 
-    @Override
     public void decrementarTiempo(){
+        if (!activo) return;
         tiempoDeDuracionEnIntervalosDeActualizacion--;
         if (tiempoDeDuracionEnIntervalosDeActualizacion <= 0){
-            hiloEfectosPowerUps.eliminarEfectoVelocidad();
+            activo = false;
         }
     }
     
-    @Override
     public void eliminarEfecto() {
         int velocidadIAntigua = sujetoAfectado.getVelocidadAntigua().getFirst();
         if (velocidadIAntigua != sujetoAfectado.getVelocidadBaseX()){
@@ -33,12 +32,7 @@ public class EfectoVelocidad extends Efecto{
         }
     }
     
-    @Override
     public void aplicarEfecto() {
         sujetoAfectado.alterarVelocidad(4,0);
-    }
-
-    public EfectoVelocidad getEfectoVelocidad(){
-        return this;
     }
 }

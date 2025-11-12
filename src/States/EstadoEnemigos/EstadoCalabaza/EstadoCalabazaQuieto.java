@@ -2,7 +2,6 @@ package States.EstadoEnemigos.EstadoCalabaza;
 
 import Entidades.Bro.Bro;
 import Entidades.Enemigos.Calabaza;
-import Entidades.Obstaculos.Escalera;
 
 public class EstadoCalabazaQuieto extends EstadoCalabaza{
     public EstadoCalabazaQuieto(Calabaza calabaza){

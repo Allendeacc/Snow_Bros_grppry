@@ -1,5 +1,5 @@
 Nombre: oe pe que tu mira - Puntaje: 16650
 Nombre:   - Puntaje: 12000
+Nombre: mister - Puntaje: 9500
 Nombre:   - Puntaje: 7800
 Nombre: a - Puntaje: 1800
-Nombre: Enter a nickname - Puntaje: 1800
