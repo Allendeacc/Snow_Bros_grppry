@@ -4,6 +4,7 @@ import Grafica.ConstantesVista;
 
 public class ConstantesJuego {
     // Constantes del Bro
+    public static final int VIDAS_INICIALES = 3;
     public static final int DANIO_BASE_BRO = 1;
     public static final int VELOCIDAD_BASE_X_BRO = 5;
     public static final int VELOCIDAD_BASE_Y_BRO = 0;
