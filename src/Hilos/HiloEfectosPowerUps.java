@@ -37,7 +37,6 @@ public class HiloEfectosPowerUps extends Hilo{
         
         while (!destruir) {
             double proximoIntervaloAccion = System.nanoTime() + intervaloAccion;
-
             boolean hayEfectos = (efectoDetenerEnemigos != null || efectoMasDanio != null || efectoVelocidad != null);
             boolean hayPowerUps = !powerUps.isEmpty();
 
@@ -63,7 +62,9 @@ public class HiloEfectosPowerUps extends Hilo{
 
 
     public synchronized void agregarEfectoDetenerEnemigos(EfectoDetenerEnemigos efectoDetenerEnemigos){
-        if (this.efectoDetenerEnemigos != null) eliminarEfectoDetenerEnemigos();
+        if (this.efectoDetenerEnemigos != null) {
+            eliminarEfectoDetenerEnemigos();
+        }
         this.efectoDetenerEnemigos = efectoDetenerEnemigos;
         actualizarObserverVerde();
 
@@ -72,7 +73,9 @@ public class HiloEfectosPowerUps extends Hilo{
     }
 
     public synchronized void agregarEfectoVelocidad(EfectoVelocidad efectoVelocidad){
-        if (this.efectoVelocidad != null) eliminarEfectoVelocidad();
+        if (this.efectoVelocidad != null) {
+            eliminarEfectoVelocidad();
+        }
         this.efectoVelocidad = efectoVelocidad;
         actualizarObserverAzul();
 
@@ -81,7 +84,9 @@ public class HiloEfectosPowerUps extends Hilo{
     }
 
     public synchronized void agregarEfectoMasDanio(EfectoMasDanio efectoMasDanio){
-        if (this.efectoMasDanio != null) eliminarEfectoMasDanio();
+        if (this.efectoMasDanio != null) {
+            eliminarEfectoMasDanio();
+        }
         this.efectoMasDanio = efectoMasDanio;
         actualizarObserverRojo();
 
@@ -99,7 +104,9 @@ public class HiloEfectosPowerUps extends Hilo{
             efectoMasDanio.eliminarEfecto();
             efectoMasDanio = null;
         }
-        if (observerEfectoRojo != null) observerEfectoRojo.actualizar();
+        if (observerEfectoRojo != null) {
+            observerEfectoRojo.actualizar();
+        }
     }
 
     private synchronized void eliminarEfectoVelocidad(){
@@ -107,7 +114,9 @@ public class HiloEfectosPowerUps extends Hilo{
             efectoVelocidad.eliminarEfecto();
             efectoVelocidad = null;
         }
-        if (observerEfectoAzul != null) observerEfectoAzul.actualizar();
+        if (observerEfectoAzul != null) {
+            observerEfectoAzul.actualizar();
+        }
     }
 
     private synchronized void eliminarEfectoDetenerEnemigos(){
@@ -115,7 +124,9 @@ public class HiloEfectosPowerUps extends Hilo{
             efectoDetenerEnemigos.eliminarEfecto();
             efectoDetenerEnemigos = null;
         }
-        if (observerEfectoVerde != null) observerEfectoVerde.actualizar();
+        if (observerEfectoVerde != null) {
+            observerEfectoVerde.actualizar();
+        }
     }
 
     public void eliminarPowerUp(PowerUp powerUp){
@@ -124,9 +135,15 @@ public class HiloEfectosPowerUps extends Hilo{
     }
 
     public void purgarEfectos(){
-        if (efectoDetenerEnemigos != null) eliminarEfectoDetenerEnemigos();
-        if (efectoMasDanio != null) eliminarEfectoMasDanio();
-        if (efectoVelocidad != null) eliminarEfectoVelocidad();
+        if (efectoDetenerEnemigos != null) {
+            eliminarEfectoDetenerEnemigos();
+        }
+        if (efectoMasDanio != null) {
+            eliminarEfectoMasDanio();
+        }
+        if (efectoVelocidad != null) {
+            eliminarEfectoVelocidad();
+        }
     }
 
     public void actualizarObserverAzul(){

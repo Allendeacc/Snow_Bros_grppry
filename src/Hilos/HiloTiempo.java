@@ -5,8 +5,8 @@ import Juego.Nivel.Nivel;
 import Observers.ObserverTiempo;
 
 public class HiloTiempo extends Hilo{
-    private long inicio;     // tiempo en nanosegundos al arrancar
-    private double segundos; // tiempo transcurrido en segundos
+    private long inicio;     
+    private double segundos; 
     private Nivel nivel;
     private ObserverTiempo observerTiempo;
 
