@@ -11,6 +11,7 @@ public class EstadoMogheraCayendo extends EstadoMoghera{
 
     public void accionar() {
         moghera.getSkin().setTexturas("jumping_"+(moghera.getDireccion() == 'r' ? "right" : "left")+".png");
+
         if (contadorAcciones<15 && moghera.isBajando()){
             contadorAcciones++;
         } else if (moghera.isBajando()){
@@ -25,6 +26,8 @@ public class EstadoMogheraCayendo extends EstadoMoghera{
     public void actualizarEstado() {
         if (!moghera.getEstadoInterrumpido()){
             moghera.setEstado(new EstadoMogheraEstatico(moghera));
-        } else moghera.setEstado(new EstadoMogheraMuriendo(moghera));
+        } else{
+            moghera.setEstado(new EstadoMogheraMuriendo(moghera));
+        } 
     }
 }

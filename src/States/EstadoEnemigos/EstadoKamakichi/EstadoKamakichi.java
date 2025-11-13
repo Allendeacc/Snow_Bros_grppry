@@ -25,7 +25,9 @@ public abstract class EstadoKamakichi extends EstadoEnemigo{
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){
         if(!bolaDeNieve.isEstadoInterrumpido()){
             kamakichi.setNivelDeCongelamiento(kamakichi.getNivelDeCongelamiento()+bolaDeNieve.getDanio());
-            if (kamakichi.getNivelDeCongelamiento()>30) kamakichi.setEstadoInterrumpido(true);
+            if (kamakichi.getNivelDeCongelamiento()>30) {
+                kamakichi.setEstadoInterrumpido(true);
+            }
             bolaDeNieve.setEstado(new EstadoBolaDeNieveMuriendo(bolaDeNieve));
         }
     }

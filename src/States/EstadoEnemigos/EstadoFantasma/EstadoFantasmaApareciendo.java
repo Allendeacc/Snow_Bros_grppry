@@ -16,6 +16,7 @@ public class EstadoFantasmaApareciendo extends EstadoFantasma{
         fantasma.getSkin().setTexturas("spawning_"+(fantasma.getDireccion() == 'r' ? "right" : "left")+".png");
         
         contadorAcciones++;
+        
         if(contadorAcciones >= INTERVALO_CAMBIO_ESTADO){
             actualizarEstado();
         }

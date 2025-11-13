@@ -25,7 +25,9 @@ public abstract class EstadoMoghera extends EstadoEnemigo{
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){
         if(!bolaDeNieve.isEstadoInterrumpido()){
             moghera.setNivelDeCongelamiento(moghera.getNivelDeCongelamiento()+bolaDeNieve.getDanio());
-            if (moghera.getNivelDeCongelamiento()>30) moghera.setEstadoInterrumpido(true);
+            if (moghera.getNivelDeCongelamiento()>30){
+                moghera.setEstadoInterrumpido(true);
+            }
             bolaDeNieve.setEstado(new EstadoBolaDeNieveMuriendo(bolaDeNieve));
         }
     }
@@ -56,8 +58,9 @@ public abstract class EstadoMoghera extends EstadoEnemigo{
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica){
         int yPlataforma = plataformaEstatica.getPosition().getSecond();
         
-        // Si viene cayendo y su base cruza la plataforma
-        if (!moghera.isBajando() && moghera.getVelocidad().getSecond() < 0 && moghera.getPosition().getSecond() > yPlataforma+plataformaEstatica.getHitBox()[1]*2/3) {
+        boolean vieneCayendoYCruzaConPlataforma = !moghera.isBajando() && moghera.getVelocidad().getSecond() < 0 && moghera.getPosition().getSecond() > yPlataforma+plataformaEstatica.getHitBox()[1]*2/3;
+        
+        if (vieneCayendoYCruzaConPlataforma) {
             moghera.getPosition().setSecond(yPlataforma + plataformaEstatica.getHitBox()[1]/2 + moghera.getHitBox()[1]/2);
             moghera.getVelocidad().setSecond(0);
             moghera.setTocandoPiso(true);
@@ -66,7 +69,6 @@ public abstract class EstadoMoghera extends EstadoEnemigo{
 
     @Override
     public void visitPlataformaMovil(PlataformaMovil plataformaMovil){
-        // TODO
         plataformaMovil.visitEnemigoCongelable(moghera);
         moghera.setTocandoPiso(true);
     }
@@ -75,8 +77,9 @@ public abstract class EstadoMoghera extends EstadoEnemigo{
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza){
         int yPlataforma = plataformaQuebradiza.getPosition().getSecond();
         
-        // Si viene cayendo y su base cruza la plataforma
-        if (!moghera.isBajando() && moghera.getVelocidad().getSecond() < 0 && moghera.getPosition().getSecond() > yPlataforma+plataformaQuebradiza.getHitBox()[1]*2/3) {
+        boolean vieneCayendoYCruzaConPlataforma = !moghera.isBajando() && moghera.getVelocidad().getSecond() < 0 && moghera.getPosition().getSecond() > yPlataforma+plataformaQuebradiza.getHitBox()[1]*2/3;
+        
+        if (vieneCayendoYCruzaConPlataforma) {
             moghera.getPosition().setSecond(yPlataforma + plataformaQuebradiza.getHitBox()[1]/2 + moghera.getHitBox()[1]/2);
             moghera.getVelocidad().setSecond(0);
             moghera.setTocandoPiso(true);
@@ -87,8 +90,9 @@ public abstract class EstadoMoghera extends EstadoEnemigo{
     public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo){
         int yPlataforma = sueloResbaladizo.getPosition().getSecond();
         
-        // Si viene cayendo y su base cruza la plataforma
-        if (!moghera.isBajando() && moghera.getVelocidad().getSecond() < 0 && moghera.getPosition().getSecond() > yPlataforma+sueloResbaladizo.getHitBox()[1]*2/3) {
+        boolean vieneCayendoYCruzaConPlataforma = !moghera.isBajando() && moghera.getVelocidad().getSecond() < 0 && moghera.getPosition().getSecond() > yPlataforma+sueloResbaladizo.getHitBox()[1]*2/3;
+        
+        if (vieneCayendoYCruzaConPlataforma) {
             moghera.getPosition().setSecond(yPlataforma + sueloResbaladizo.getHitBox()[1]/2 + moghera.getHitBox()[1]/2);
             moghera.getVelocidad().setSecond(0);
             moghera.setTocandoPiso(true);

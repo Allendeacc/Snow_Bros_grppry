@@ -16,11 +16,13 @@ public class EstadoMogheraApareciendo extends EstadoMoghera{
         moghera.getSkin().setTexturas("spawning_"+(moghera.getDireccion() == 'r' ? "right" : "left")+".png");
         
         contadorAcciones++;
+        
         if(contadorAcciones==1){
             moghera.getNivel().cargarSonido("mogheraApareciendo", "src/Assets/audio/audioEstadosMoghera/mogheraMuriendo.wav");
             moghera.getNivel().reproducirSonido("mogheraApareciendo", false);
         
         }
+
         if(contadorAcciones >= INTERVALO_CAMBIO_ESTADO){
             actualizarEstado();
         }

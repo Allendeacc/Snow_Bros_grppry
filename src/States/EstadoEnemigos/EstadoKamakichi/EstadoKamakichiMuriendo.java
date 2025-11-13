@@ -15,12 +15,14 @@ public class EstadoKamakichiMuriendo extends EstadoKamakichi{
 
     public void accionar() {
         kamakichi.getSkin().setTexturas("attacking.png");
+
         contadorAcciones++;
+
         if(contadorAcciones==1){
             kamakichi.getNivel().cargarSonido("kamakichiMuriendo", "src/Assets/audio/audioEstadosKamakichi/kamakichiMuriendo.wav");
             kamakichi.getNivel().reproducirSonido("kamakichiMuriendo", false);
-        
         }
+        
         if (contadorAcciones>=INTERVALO_CAMBIO_ESTADO){
             kamakichi.eliminarse();
         }

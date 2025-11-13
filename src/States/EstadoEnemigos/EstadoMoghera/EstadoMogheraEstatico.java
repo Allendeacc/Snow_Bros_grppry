@@ -15,7 +15,9 @@ public class EstadoMogheraEstatico extends EstadoMoghera{
 
     public void accionar() {
         moghera.getSkin().setTexturas("static_"+(moghera.getDireccion() == 'r' ? "right" : "left")+".png");
+
         contadorAcciones++;
+
         if (contadorAcciones>=INTERVALO_CAMBIO_ESTADO || moghera.getEstadoInterrumpido()){
             actualizarEstado();
         }
@@ -29,15 +31,20 @@ public class EstadoMogheraEstatico extends EstadoMoghera{
                     case 0 -> {moghera.setEstado(new EstadoMogheraCaminando(moghera));}
                     case 1,2 -> {moghera.setEstado(new EstadoMogheraAtacando(moghera));}
                     case 3 -> {moghera.setEstado(new EstadoMogheraSaltando(moghera));}
-                    case 4 -> {moghera.setEstado(new EstadoMogheraCayendo(moghera)); moghera.setBajando(true);}
+                    case 4 -> {
+                        moghera.setEstado(new EstadoMogheraCayendo(moghera)); 
+                        moghera.setBajando(true);
+                    }
                 }
             } else {
-                    switch (r%4){
+                switch (r%4){
                     case 0 -> {moghera.setEstado(new EstadoMogheraCaminando(moghera));}
                     case 1,2 -> {moghera.setEstado(new EstadoMogheraAtacando(moghera));}
                     case 3 -> {moghera.setEstado(new EstadoMogheraSaltando(moghera));}
                 }
             }
-        } else moghera.setEstado(new EstadoMogheraMuriendo(moghera));
+        } else {
+            moghera.setEstado(new EstadoMogheraMuriendo(moghera));
+        }
     }
 }

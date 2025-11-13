@@ -13,7 +13,9 @@ public class EstadoKamakichiAtacando extends EstadoKamakichi{
 
     public void accionar(){
         kamakichi.getSkin().setTexturas("attacking.png");
+
         contadorAcciones++;
+
         if (contadorAcciones == 1) {
             kamakichi.getNivel().cargarSonido("kamakichiAtacando", "src/Assets/audio/audioEstadosKamakichi/kamakichiAtacando.wav");
             kamakichi.getNivel().reproducirSonido("kamakichiAtacando", false);
@@ -34,6 +36,8 @@ public class EstadoKamakichiAtacando extends EstadoKamakichi{
     public void actualizarEstado(){
         if (!kamakichi.getEstadoInterrumpido()){
             kamakichi.setEstado(new EstadoKamakichiEstatico(kamakichi));
-        } else kamakichi.setEstado(new EstadoKamakichiMuriendo(kamakichi));
+        } else {
+            kamakichi.setEstado(new EstadoKamakichiMuriendo(kamakichi));
+        }
     }
 }

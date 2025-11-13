@@ -13,10 +13,13 @@ public class EstadoMogheraCaminando extends EstadoMoghera{
 
     public void accionar() {
         moghera.getSkin().setTexturas("walking_"+(moghera.getDireccion() == 'r' ? "right" : "left")+".gif");
+
         contadorAcciones++;
+
         if(contadorAcciones==1){
             moghera.elegirDireccion();
         }
+
         if (contadorAcciones <= INTERVALO_CAMBIO_ESTADO && moghera.isTocandoPiso() && !moghera.getEstadoInterrumpido()){
             switch(moghera.getDireccion()){
                 case 'l' -> {moghera.getPosition().setFirst(moghera.getPosition().getFirst() - moghera.getVelocidad().getFirst());}

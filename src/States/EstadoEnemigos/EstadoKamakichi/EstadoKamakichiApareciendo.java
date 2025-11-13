@@ -16,10 +16,12 @@ public class EstadoKamakichiApareciendo extends EstadoKamakichi{
         kamakichi.getSkin().setTexturas("spawning.gif");
         
         contadorAcciones++;
+
         if(contadorAcciones==1){
             kamakichi.getNivel().cargarSonido("kamakichiApareciendo", "src/Assets/audio/audioEstadosKamakichi/kamakichiApareciendo.wav");
             kamakichi.getNivel().reproducirSonido("kamakichiApareciendo", false);
         }
+        
         if(contadorAcciones >= INTERVALO_CAMBIO_ESTADO){
             actualizarEstado();
         }

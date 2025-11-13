@@ -13,15 +13,18 @@ public class EstadoKamakichiCaminando extends EstadoKamakichi{
     
     public void accionar() {
         kamakichi.getSkin().setTexturas("static.gif");
+
         contadorAcciones++;
+
         if(contadorAcciones==1){
             kamakichi.elegirDireccion();
         }
+        
         if (contadorAcciones <= INTERVALO_CAMBIO_ESTADO && !kamakichi.getEstadoInterrumpido()){
             switch (kamakichi.getIntencionVertical()) {
                 case 'u' -> {moverArriba();}
                 case 'd' -> {moverAbajo();}
-                }
+            }
         }
         else {
             actualizarEstado();
