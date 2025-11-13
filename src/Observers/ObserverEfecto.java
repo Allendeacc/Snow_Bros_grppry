@@ -1,8 +1,8 @@
 package Observers;
 
-public class ObserverEfectos extends ObserverGrafico{
+public class ObserverEfecto extends ObserverGrafico{
 
-    public ObserverEfectos(){
+    public ObserverEfecto(){
         super();
     }
 

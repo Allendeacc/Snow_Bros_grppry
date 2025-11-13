@@ -2,7 +2,7 @@ package Grafica;
 
 import Entidades.Entidad;
 import Juego.Jugador;
-import Observers.ObserverEfectos;
+import Observers.ObserverEfecto;
 import Observers.ObserverEntidad;
 import Observers.ObserverJugador;
 import Observers.ObserverTiempo;
@@ -31,9 +31,9 @@ public class PanelPantallaNivel extends PanelVista {
 	private JLabel labelReloj;
 	private JLabel fondoPanelInformacion;
 
-	private ObserverEfectos efectoA;
-	private ObserverEfectos efectoV;
-	private ObserverEfectos efectoR;
+	private ObserverEfecto efectoA;
+	private ObserverEfecto efectoV;
+	private ObserverEfecto efectoR;
 
 
 	public PanelPantallaNivel(ControladorVistas controladorVista) {
@@ -84,9 +84,9 @@ public class PanelPantallaNivel extends PanelVista {
 
 	public void agregarPocionesActivas(){
 		int escalado = ConstantesVista.TAMANIO_TILES/2;
-		efectoR = new ObserverEfectos();
-		efectoV = new ObserverEfectos();
-		efectoA = new ObserverEfectos();
+		efectoR = new ObserverEfecto();
+		efectoV = new ObserverEfecto();
+		efectoA = new ObserverEfecto();
 		ImageIcon iconoRojo = new ImageIcon("src/Assets/img/dominioclasico/pocionRoja/pocion_roja.png");
 		ImageIcon iconoVerde = new ImageIcon("src/Assets/img/dominioclasico/pocionVerde/pocion_verde.png");
 		ImageIcon iconoAzul = new ImageIcon("src/Assets/img/dominioclasico/pocionAzul/pocion_azul.png");
@@ -112,15 +112,15 @@ public class PanelPantallaNivel extends PanelVista {
 		efectoA.setVisible(false);
 	}
 
-	public ObserverEfectos getObserverEfectoVerde(){
+	public ObserverEfecto getObserverEfectoVerde(){
 		return efectoV;
 	}
 
-	public ObserverEfectos getObserverEfectoRojo(){
+	public ObserverEfecto getObserverEfectoRojo(){
 		return efectoR;
 	}
 
-	public ObserverEfectos getObserverEfectoAzul(){
+	public ObserverEfecto getObserverEfectoAzul(){
 		return efectoA;
 	}
 	

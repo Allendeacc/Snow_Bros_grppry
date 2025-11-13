@@ -5,7 +5,7 @@ import Juego.ControladorJuego;
 import Juego.Jugador;
 import Juego.Nivel.Nivel;
 import Observers.Observer;
-import Observers.ObserverEfectos;
+import Observers.ObserverEfecto;
 import Observers.ObserverEntidad;
 import Observers.ObserverTiempo;
 
@@ -31,11 +31,11 @@ public interface ControladorGrafica {
 
     public void siguientePiso();
 
-    public ObserverEfectos getObserverEfectoAzul();
+    public ObserverEfecto getObserverEfectoAzul();
 
-    public ObserverEfectos getObserverEfectoVerde();
+    public ObserverEfecto getObserverEfectoVerde();
 
-    public ObserverEfectos getObserverEfectoRojo();
+    public ObserverEfecto getObserverEfectoRojo();
 
     public ObserverEntidad registrarEntidad(Entidad entidad);
 

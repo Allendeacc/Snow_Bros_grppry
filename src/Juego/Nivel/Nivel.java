@@ -13,7 +13,7 @@ import Juego.ConstantesJuego;
 import Juego.Jugador;
 import Juego.ModosDeJuego.ModoDeJuego;
 import Juego.SistemaDeColisiones;
-import Observers.ObserverEfectos;
+import Observers.ObserverEfecto;
 import Utilities.Pair;
 import Visitor.MovibleColisionante;
 import java.util.ArrayList;
@@ -402,15 +402,15 @@ public class Nivel {
         return sisColisiones.puedeBajar(entidad);
     }
     
-    public ObserverEfectos getObserverEfectoAzul(){
+    public ObserverEfecto getObserverEfectoAzul(){
         return modoDeJuego.getObserverEfectoAzul();
     }
     
-    public ObserverEfectos getObserverEfectoVerde(){
+    public ObserverEfecto getObserverEfectoVerde(){
         return modoDeJuego.getObserverEfectoVerde();
     }
 
-    public ObserverEfectos getObserverEfectoRojo(){
+    public ObserverEfecto getObserverEfectoRojo(){
         return modoDeJuego.getObserverEfectoRojo();
     }
 

@@ -6,7 +6,7 @@ import Efectos.EfectoVelocidad;
 import Entidades.PowerUps.PowerUp;
 import Grafica.ConstantesVista;
 import Juego.Nivel.Nivel;
-import Observers.ObserverEfectos;
+import Observers.ObserverEfecto;
 import java.util.Collection;
 import java.util.concurrent.CopyOnWriteArrayList;
 
@@ -16,7 +16,7 @@ public class HiloEfectosPowerUps extends Hilo{
     private EfectoDetenerEnemigos efectoDetenerEnemigos;
     private EfectoMasDanio efectoMasDanio;
     private EfectoVelocidad efectoVelocidad;
-    private ObserverEfectos observerEfectoVerde, observerEfectoAzul, observerEfectoRojo;
+    private ObserverEfecto observerEfectoVerde, observerEfectoAzul, observerEfectoRojo;
 
     public HiloEfectosPowerUps(Nivel nivel){
         super();

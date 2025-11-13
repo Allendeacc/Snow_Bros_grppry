@@ -300,15 +300,15 @@ public final class Grafica implements ControladorVistas, ControladorGrafica{
         panelNivel.siguientePiso();
     }
 
-    public ObserverEfectos getObserverEfectoAzul(){
+    public ObserverEfecto getObserverEfectoAzul(){
         return panelNivel.getObserverEfectoAzul();
     }
 
-    public ObserverEfectos getObserverEfectoVerde(){
+    public ObserverEfecto getObserverEfectoVerde(){
         return panelNivel.getObserverEfectoVerde();
     }
 
-    public ObserverEfectos getObserverEfectoRojo(){
+    public ObserverEfecto getObserverEfectoRojo(){
         return panelNivel.getObserverEfectoRojo();
     }
 

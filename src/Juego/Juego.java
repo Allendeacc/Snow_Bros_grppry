@@ -7,7 +7,7 @@ import Factories.SkinFactory;
 import Grafica.ControladorGrafica;
 import Juego.ModosDeJuego.*;
 import Juego.Nivel.Nivel;
-import Observers.ObserverEfectos;
+import Observers.ObserverEfecto;
 import Observers.ObserverEntidad;
 import Observers.ObserverTiempo;
 
@@ -133,15 +133,15 @@ public class Juego implements ControladorJuego{
         modoDeJuegoActual.noQuedanEnemigosVivos();
     }
 
-    public ObserverEfectos getObserverEfectoAzul(){
+    public ObserverEfecto getObserverEfectoAzul(){
         return controladorGrafica.getObserverEfectoAzul();
     }
 
-    public ObserverEfectos getObserverEfectoRojo(){
+    public ObserverEfecto getObserverEfectoRojo(){
         return controladorGrafica.getObserverEfectoRojo();
     }
 
-    public ObserverEfectos getObserverEfectoVerde(){
+    public ObserverEfecto getObserverEfectoVerde(){
         return controladorGrafica.getObserverEfectoVerde();
     }
 

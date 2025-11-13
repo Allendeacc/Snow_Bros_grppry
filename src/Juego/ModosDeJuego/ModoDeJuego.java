@@ -4,7 +4,7 @@ import Entidades.Entidad;
 import Grafica.ConstantesVista;
 import Juego.*;
 import Juego.Nivel.Nivel;
-import Observers.ObserverEfectos;
+import Observers.ObserverEfecto;
 import Observers.ObserverEntidad;
 import Observers.ObserverTiempo;
 import Parser.CargadorDeNivel;
@@ -102,15 +102,15 @@ public abstract class ModoDeJuego{
         return ConstantesJuego.TIEMPO_HASTA_CALABAZA;
     }
 
-    public ObserverEfectos getObserverEfectoAzul(){
+    public ObserverEfecto getObserverEfectoAzul(){
         return juego.getObserverEfectoAzul();
     }
 
-    public ObserverEfectos getObserverEfectoVerde(){
+    public ObserverEfecto getObserverEfectoVerde(){
         return juego.getObserverEfectoVerde();
     }
 
-    public ObserverEfectos getObserverEfectoRojo(){
+    public ObserverEfecto getObserverEfectoRojo(){
         return juego.getObserverEfectoRojo();
     }
 }
