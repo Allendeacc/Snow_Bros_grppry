@@ -19,15 +19,7 @@ public class EstadoTrollAmarilloSaltando extends EstadoTrollAmarillo {
         }
         else{
             saltar();
-            cambiarEstado();
-        }
-    }
-
-    private void cambiarEstado() {
-        if(trollAmarillo.getVelocidad().getSecond()<0){ 
-            trollAmarillo.setEstado(new EstadoTrollAmarilloCayendo(trollAmarillo));
-        } else if (trollAmarillo.isTocandoPiso()) {
-            trollAmarillo.setEstado(new EstadoTrollAmarilloEstatico(trollAmarillo));
+            actualizarEstado();
         }
     }
 
@@ -39,6 +31,11 @@ public class EstadoTrollAmarilloSaltando extends EstadoTrollAmarillo {
         trollAmarillo.getPosition().setSecond(trollAmarillo.getPosition().getSecond()+trollAmarillo.getVelocidad().getSecond());
     }
 
-    @Override
-    public void actualizarEstado(){}
+    public void actualizarEstado(){
+        if(trollAmarillo.getVelocidad().getSecond()<0){ 
+            trollAmarillo.setEstado(new EstadoTrollAmarilloCayendo(trollAmarillo));
+        } else if (trollAmarillo.isTocandoPiso()) {
+            trollAmarillo.setEstado(new EstadoTrollAmarilloEstatico(trollAmarillo));
+        }
+    }
 }
