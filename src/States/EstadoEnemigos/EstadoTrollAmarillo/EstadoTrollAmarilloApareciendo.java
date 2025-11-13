@@ -16,6 +16,7 @@ public class EstadoTrollAmarilloApareciendo extends EstadoTrollAmarillo{
         trollAmarillo.getSkin().setTexturas("spawning_"+(trollAmarillo.getDireccion() == 'r' ? "right" : "left")+".png");
         
         contadorAcciones++;
+        
         if(contadorAcciones >= INTERVALO_CAMBIO_ESTADO){
             actualizarEstado();
         }

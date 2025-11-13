@@ -15,14 +15,9 @@ public class EstadoRanaDeFuegoAtacando extends EstadoRanaDeFuego{
         ranaDeFuego.getSkin().setTexturas("attacking_"+(ranaDeFuego.getDireccion() == 'r' ? "right" : "left")+".gif");
         contadorAcciones++;
         if (contadorAcciones == 1) {
-        
             switch (ranaDeFuego.getDireccion()){
-                case 'r' -> {
-                    ranaDeFuego.getNivel().getCreadorDeEntidad().createEntity('g', ranaDeFuego.getPosition().getFirst()+ConstantesVista.TAMANIO_TILES/2,ranaDeFuego.getPosition().getSecond()+ConstantesVista.TAMANIO_TILES/2,ranaDeFuego.getDireccion());
-                }
-                case 'l' -> {
-                    ranaDeFuego.getNivel().getCreadorDeEntidad().createEntity('g', ranaDeFuego.getPosition().getFirst()-ConstantesVista.TAMANIO_TILES/2,ranaDeFuego.getPosition().getSecond()+ConstantesVista.TAMANIO_TILES/2,ranaDeFuego.getDireccion());
-                }
+                case 'r' -> {ranaDeFuego.getNivel().getCreadorDeEntidad().createEntity('g', ranaDeFuego.getPosition().getFirst()+ConstantesVista.TAMANIO_TILES/2,ranaDeFuego.getPosition().getSecond()+ConstantesVista.TAMANIO_TILES/2,ranaDeFuego.getDireccion());}
+                case 'l' -> {ranaDeFuego.getNivel().getCreadorDeEntidad().createEntity('g', ranaDeFuego.getPosition().getFirst()-ConstantesVista.TAMANIO_TILES/2,ranaDeFuego.getPosition().getSecond()+ConstantesVista.TAMANIO_TILES/2,ranaDeFuego.getDireccion());}
             }
         }
         else{

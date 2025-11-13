@@ -15,6 +15,7 @@ public class EstadoRanaDeFuegoEstatico extends EstadoRanaDeFuego{
 
     public void accionar() {
         contadorAcciones++;
+        
         if (contadorAcciones >= INTERVALO_CAMBIO_ESTADO) {
             actualizarEstado();
         }

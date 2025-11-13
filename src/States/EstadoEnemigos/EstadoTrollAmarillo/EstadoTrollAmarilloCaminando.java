@@ -13,10 +13,13 @@ public class EstadoTrollAmarilloCaminando extends EstadoTrollAmarillo {
 
     public void accionar(){
         trollAmarillo.getSkin().setTexturas("walking_"+(trollAmarillo.getDireccion() == 'r' ? "right" : "left")+".gif");
+
         contadorAcciones++;
+
         if(contadorAcciones==1){
             trollAmarillo.elegirDireccion();
         }
+        
         if (contadorAcciones <= INTERVALO_CAMBIO_ESTADO && trollAmarillo.isTocandoPiso() && !trollAmarillo.getEstadoInterrumpido()){
             switch(trollAmarillo.getDireccion()){
                 case 'l' -> {trollAmarillo.getPosition().setFirst(trollAmarillo.getPosition().getFirst() - trollAmarillo.getVelocidad().getFirst());}
@@ -26,6 +29,7 @@ public class EstadoTrollAmarilloCaminando extends EstadoTrollAmarillo {
         else {
             actualizarEstado();
         }
+
         if(trollAmarillo.getVelocidad().getFirst() == 1){
             trollAmarillo.resetarVelocidad();
         }

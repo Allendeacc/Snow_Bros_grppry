@@ -17,6 +17,7 @@ public class EstadoBombaApareciendo extends EstadoBomba{
         bomba.getSkin().setTexturas("spawning_"+(bomba.getDireccion() == 'r' ? "right" : "left")+".png");
         
         contadorAcciones++;
+
         if(contadorAcciones >= INTERVALO_CAMBIO_ESTADO){
             actualizarEstado();
         }
@@ -30,12 +31,8 @@ public class EstadoBombaApareciendo extends EstadoBomba{
     public void visitBro(Bro bro) {}
 
     @Override
-    public void onEnter() {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
+    public void onEnter() {}
 
     @Override
-    public void onExit() {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
+    public void onExit() {}
 }

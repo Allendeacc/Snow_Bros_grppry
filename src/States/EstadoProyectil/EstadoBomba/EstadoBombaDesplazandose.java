@@ -16,6 +16,7 @@ public class EstadoBombaDesplazandose extends EstadoBomba{
     @Override
     public void accionar() {
         contadorAcciones++;
+        
         if(contadorAcciones<= INTERVALO_CAMBIO_ESTADO){
             bomba.moverse();
         }

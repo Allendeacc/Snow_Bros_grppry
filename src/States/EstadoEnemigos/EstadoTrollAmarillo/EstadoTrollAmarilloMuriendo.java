@@ -16,9 +16,10 @@ public class EstadoTrollAmarilloMuriendo extends EstadoTrollAmarillo {
     }
 
     public void accionar() {
+        trollAmarillo.getSkin().setTexturas("dying.gif");
+
         contadorAcciones++;
 
-        trollAmarillo.getSkin().setTexturas("dying.gif");
         if (contadorAcciones>=ConstantesVista.FPS){
             trollAmarillo.eliminarse();
             trollAmarillo.getNivel().agregarPuntaje(500);

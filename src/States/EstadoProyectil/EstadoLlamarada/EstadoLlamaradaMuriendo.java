@@ -21,9 +21,10 @@ public class EstadoLlamaradaMuriendo extends EstadoLlamarada{
 
     @Override
     public void accionar() {
+        llamarada.getSkin().setTexturas("dying.png");
+
         contadorAcciones++;
 
-        llamarada.getSkin().setTexturas("dying.png");
         if (contadorAcciones>=ConstantesVista.FPS/4){
             llamarada.eliminarse();
         }

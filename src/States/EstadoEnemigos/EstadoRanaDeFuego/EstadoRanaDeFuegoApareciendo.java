@@ -16,6 +16,7 @@ public class EstadoRanaDeFuegoApareciendo extends EstadoRanaDeFuego{
         ranaDeFuego.getSkin().setTexturas("spawning_"+(ranaDeFuego.getDireccion() == 'r' ? "right" : "left")+".png");
         
         contadorAcciones++;
+        
         if(contadorAcciones >= INTERVALO_CAMBIO_ESTADO || ranaDeFuego.getEstadoInterrumpido()){
             actualizarEstado();
         }

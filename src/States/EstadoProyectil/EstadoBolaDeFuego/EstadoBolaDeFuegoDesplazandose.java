@@ -16,6 +16,7 @@ public class EstadoBolaDeFuegoDesplazandose extends EstadoBolaDeFuego{
     @Override
     public void accionar() {
         contadorAcciones++;
+        
         if(contadorAcciones< INTERVALO_CAMBIO_ESTADO){
             bolaDeFuego.moverse();
         }

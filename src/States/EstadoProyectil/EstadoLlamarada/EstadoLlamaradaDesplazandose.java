@@ -16,6 +16,7 @@ public class EstadoLlamaradaDesplazandose extends EstadoLlamarada{
     @Override
     public void accionar() {
         contadorAcciones++;
+        
         if(contadorAcciones<= INTERVALO_CAMBIO_ESTADO){
             llamarada.moverse();
         }

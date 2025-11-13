@@ -1,5 +1,3 @@
 package States;
 
-public interface EstadoEntidad {
-    
-}
+public interface EstadoEntidad {}

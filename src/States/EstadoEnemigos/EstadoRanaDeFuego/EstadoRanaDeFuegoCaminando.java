@@ -13,10 +13,13 @@ public class EstadoRanaDeFuegoCaminando extends EstadoRanaDeFuego{
     
     public void accionar(){
         ranaDeFuego.getSkin().setTexturas("walking_"+(ranaDeFuego.getDireccion() == 'r' ? "right" : "left")+".gif");
+
         contadorAcciones++;
+
         if(contadorAcciones==1){
             ranaDeFuego.elegirDireccion();
         }
+
         if (contadorAcciones <= INTERVALO_CAMBIO_ESTADO && ranaDeFuego.isTocandoPiso() && !ranaDeFuego.getEstadoInterrumpido()){
             switch(ranaDeFuego.getDireccion()){
                 case 'l' -> {ranaDeFuego.getPosition().setFirst(ranaDeFuego.getPosition().getFirst() - ranaDeFuego.getVelocidad().getFirst());}
@@ -26,6 +29,7 @@ public class EstadoRanaDeFuegoCaminando extends EstadoRanaDeFuego{
         else {
             actualizarEstado();
         }
+        
         if(ranaDeFuego.getVelocidad().getFirst() == 1){
             ranaDeFuego.resetarVelocidad();
         }

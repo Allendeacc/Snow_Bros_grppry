@@ -16,9 +16,10 @@ public class EstadoRanaDeFuegoMuriendo extends EstadoRanaDeFuego{
     }
 
     public void accionar() {
+        ranaDeFuego.getSkin().setTexturas("dying.gif");
+
         contadorAcciones++;
 
-        ranaDeFuego.getSkin().setTexturas("dying.gif");
         if (contadorAcciones>=ConstantesVista.FPS){
             ranaDeFuego.eliminarse();
             ranaDeFuego.getNivel().agregarPuntaje(300);

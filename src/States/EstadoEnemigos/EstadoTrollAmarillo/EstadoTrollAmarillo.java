@@ -24,23 +24,24 @@ public abstract class EstadoTrollAmarillo extends EstadoEnemigo{
     @Override
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){
         if (trollAmarillo.isPuedeGolpear() && trollAmarillo.getNivelDeCongelamiento()!=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && !bolaDeNieve.isEstadoInterrumpido()){
+
             bolaDeNieve.setEstado(new EstadoBolaDeNieveMuriendo(bolaDeNieve));
+
             if (trollAmarillo.getNivelDeCongelamiento()<=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX) {      
                 if(trollAmarillo.getNivelDeCongelamiento()==0){
                     trollAmarillo.setEstado(new EstadoTrollAmarilloSemiCongelado(trollAmarillo));
                     trollAmarillo.setEstadoInterrumpido(true);
                 }
+
                 int nuevoNivel = trollAmarillo.getNivelDeCongelamiento() + bolaDeNieve.getDanio();
-                trollAmarillo.setNivelDeCongelamiento(
-                    nuevoNivel < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX 
-                        ? nuevoNivel 
-                        : ConstantesJuego.NIVEL_CONGELAMIENTO_MAX
-                );
+                trollAmarillo.setNivelDeCongelamiento(nuevoNivel < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX ? nuevoNivel : ConstantesJuego.NIVEL_CONGELAMIENTO_MAX);
+
                 if (trollAmarillo.getNivelDeCongelamiento() == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
                     trollAmarillo.setEstado(new EstadoTrollAmarilloCongelado(trollAmarillo));
                     trollAmarillo.setEstadoInterrumpido(true);
                 }
             }
+
             trollAmarillo.getObserver().actualizar();
         }
     }
@@ -48,15 +49,19 @@ public abstract class EstadoTrollAmarillo extends EstadoEnemigo{
     @Override
     public void visitBro(Bro bro){
         int yBro = bro.getPosition().getSecond();
-        // Si el enemigo visita al bro, es porque esta congelado
+        
         if(trollAmarillo.getNivelDeCongelamiento()>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && trollAmarillo.isPuedeGolpear() && yBro >= trollAmarillo.getPosition().getSecond() && trollAmarillo.getVelocidad().getFirst()==0){
             trollAmarillo.setDireccion(bro.getDireccion());
             if(bro.isListoParaPatear()){
                 trollAmarillo.setVelocidad(ConstantesJuego.VELOCIDAD_BOLA_NIEVE_X, 0);
             }
             else {
-                if(bro.getDireccion() == 'l'){trollAmarillo.getPosition().setFirst(bro.getPosition().getFirst() - bro.getHitBox()[0]);}
-                else{trollAmarillo.getPosition().setFirst(bro.getPosition().getFirst() + bro.getHitBox()[0]);}
+                if(bro.getDireccion() == 'l'){
+                    trollAmarillo.getPosition().setFirst(bro.getPosition().getFirst() - bro.getHitBox()[0]);
+                }
+                else{
+                    trollAmarillo.getPosition().setFirst(bro.getPosition().getFirst() + bro.getHitBox()[0]);
+                }
                 bro.setEstado(new EstadoBroEmpujando(bro));
                 bro.setColisionandoEnemigo(true);
             }
@@ -83,8 +88,8 @@ public abstract class EstadoTrollAmarillo extends EstadoEnemigo{
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica){
         int yPlataforma = plataformaEstatica.getPosition().getSecond();
         
-        // Si viene cayendo y su base cruza la plataforma
-        if (!trollAmarillo.isBajando() && trollAmarillo.getVelocidad().getSecond() < 0 && trollAmarillo.getPosition().getSecond() > yPlataforma+plataformaEstatica.getHitBox()[1]*2/3) {
+        boolean vieneCayendoYCruzaPlataforma = !trollAmarillo.isBajando() && trollAmarillo.getVelocidad().getSecond() < 0 && trollAmarillo.getPosition().getSecond() > yPlataforma+plataformaEstatica.getHitBox()[1]*2/3;
+        if (vieneCayendoYCruzaPlataforma) {
             trollAmarillo.getPosition().setSecond(yPlataforma + plataformaEstatica.getHitBox()[1]/2 + trollAmarillo.getHitBox()[1]/2);
             trollAmarillo.getVelocidad().setSecond(0);
             trollAmarillo.setTocandoPiso(true);
@@ -96,19 +101,20 @@ public abstract class EstadoTrollAmarillo extends EstadoEnemigo{
         int xPlataform = plataformaMovil.getPosition().getFirst();
         int yPlataforma = plataformaMovil.getPosition().getSecond();
 
-        // Si viene cayendo y su base cruza la plataforma
-        if (!trollAmarillo.isBajando() && (trollAmarillo.getVelocidad().getSecond() < 0 && trollAmarillo.getPosition().getSecond() > yPlataforma || ((trollAmarillo.getPosition().getFirst() > xPlataform - plataformaMovil.getHitBox()[0]/2) 
-            && (trollAmarillo.getPosition().getFirst() < xPlataform + plataformaMovil.getHitBox()[0]/2) && (trollAmarillo.getPosition().getSecond()+trollAmarillo.getHitBox()[1]/2> yPlataforma+plataformaMovil.getHitBox()[1]*3/4)))){
-
+        boolean vieneCayendoYCruzaPlataforma = !trollAmarillo.isBajando() && (trollAmarillo.getVelocidad().getSecond() < 0 && trollAmarillo.getPosition().getSecond() > yPlataforma || ((trollAmarillo.getPosition().getFirst() > xPlataform - plataformaMovil.getHitBox()[0]/2) 
+            && (trollAmarillo.getPosition().getFirst() < xPlataform + plataformaMovil.getHitBox()[0]/2) && (trollAmarillo.getPosition().getSecond()+trollAmarillo.getHitBox()[1]/2> yPlataforma+plataformaMovil.getHitBox()[1]*3/4)));
+        
+        if (vieneCayendoYCruzaPlataforma){
             trollAmarillo.getPosition().setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2 + trollAmarillo.getHitBox()[1]/2);
             trollAmarillo.getPosition().setSecond(trollAmarillo.getPosition().getSecond() + plataformaMovil.getVelocidad().getSecond());
             trollAmarillo.getVelocidad().setSecond(0);
             trollAmarillo.setTocandoPiso(true);
         }
+
         trollAmarillo.getPosition().setFirst(trollAmarillo.getPosition().getFirst() + plataformaMovil.getVelocidad().getFirst());
 
-        // Si el troll amarillo esta por debajo y la plataforma lo aplasta
-        if (trollAmarillo.getPosition().getSecond() <= (yPlataforma + plataformaMovil.getHitBox()[1]/2) && !trollAmarillo.getNivel().puedeBajar(trollAmarillo)){
+        boolean estaAbajoYEsAplastado = trollAmarillo.getPosition().getSecond() <= (yPlataforma + plataformaMovil.getHitBox()[1]/2) && !trollAmarillo.getNivel().puedeBajar(trollAmarillo);
+        if (estaAbajoYEsAplastado){
             trollAmarillo.getPosition().setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2);
         }
     }
@@ -117,8 +123,8 @@ public abstract class EstadoTrollAmarillo extends EstadoEnemigo{
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza){
         int yPlataforma = plataformaQuebradiza.getPosition().getSecond();
         
-        // Si viene cayendo y su base cruza la plataforma
-        if (!trollAmarillo.isBajando() && trollAmarillo.getVelocidad().getSecond() < 0 && trollAmarillo.getPosition().getSecond() > yPlataforma+plataformaQuebradiza.getHitBox()[1]*2/3) {
+        boolean vieneCayendoYCruzaPlataforma = !trollAmarillo.isBajando() && trollAmarillo.getVelocidad().getSecond() < 0 && trollAmarillo.getPosition().getSecond() > yPlataforma+plataformaQuebradiza.getHitBox()[1]*2/3;
+        if (vieneCayendoYCruzaPlataforma) {
             trollAmarillo.getPosition().setSecond(yPlataforma + plataformaQuebradiza.getHitBox()[1]/2 + trollAmarillo.getHitBox()[1]/2);
             trollAmarillo.getVelocidad().setSecond(0);
             trollAmarillo.setTocandoPiso(true);
@@ -129,8 +135,8 @@ public abstract class EstadoTrollAmarillo extends EstadoEnemigo{
     public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo){
         int yPlataforma = sueloResbaladizo.getPosition().getSecond();
         
-        // Si viene cayendo y su base cruza la plataforma
-        if (!trollAmarillo.isBajando() && trollAmarillo.getVelocidad().getSecond() < 0 && trollAmarillo.getPosition().getSecond() > yPlataforma+sueloResbaladizo.getHitBox()[1]*2/3) {
+        boolean vieneCayendoYCruzaPlataforma = !trollAmarillo.isBajando() && trollAmarillo.getVelocidad().getSecond() < 0 && trollAmarillo.getPosition().getSecond() > yPlataforma+sueloResbaladizo.getHitBox()[1]*2/3;
+        if (vieneCayendoYCruzaPlataforma) {
             trollAmarillo.getPosition().setSecond(yPlataforma + sueloResbaladizo.getHitBox()[1]/2 + trollAmarillo.getHitBox()[1]/2);
             trollAmarillo.getVelocidad().setSecond(0);
             trollAmarillo.setTocandoPiso(true);
@@ -143,13 +149,11 @@ public abstract class EstadoTrollAmarillo extends EstadoEnemigo{
 
     @Override
     public void visitParedDestructible(ParedDestructible paredDestructible){
-        // Posiciones centrales
         int xtrollAmarillo = trollAmarillo.getPosition().getFirst();
         int ytrollAmarillo = trollAmarillo.getPosition().getSecond();
         int xPared = paredDestructible.getPosition().getFirst();
         int yPared = paredDestructible.getPosition().getSecond();
         
-        // Dimensiones (mitades para cálculos desde el centro)
         int anchotrollAmarilloMitad = trollAmarillo.getHitBox()[0] / 2;
         int altotrollAmarilloMitad = trollAmarillo.getHitBox()[1] / 2;
         int anchoParedMitad = paredDestructible.getHitBox()[0] / 2;
@@ -173,13 +177,11 @@ public abstract class EstadoTrollAmarillo extends EstadoEnemigo{
 
     @Override
     public void visitPared(Pared pared){
-        // Posiciones centrales
         int xtrollAmarillo = trollAmarillo.getPosition().getFirst();
         int ytrollAmarillo = trollAmarillo.getPosition().getSecond();
         int xPared = pared.getPosition().getFirst();
         int yPared = pared.getPosition().getSecond();
         
-        // Dimensiones (mitades para cálculos desde el centro)
         int anchotrollAmarilloMitad = trollAmarillo.getHitBox()[0] / 2;
         int altotrollAmarilloMitad = trollAmarillo.getHitBox()[1] / 2;
         int anchoParedMitad = pared.getHitBox()[0] / 2;

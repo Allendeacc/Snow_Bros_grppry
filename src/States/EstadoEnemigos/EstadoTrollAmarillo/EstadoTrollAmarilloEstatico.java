@@ -16,7 +16,9 @@ public class EstadoTrollAmarilloEstatico extends EstadoTrollAmarillo{
     @Override
     public void accionar() {
         trollAmarillo.getSkin().setTexturas("static_"+(trollAmarillo.getDireccion() == 'r' ? "right" : "left")+".png");
+
         contadorAcciones++;
+        
         if (contadorAcciones >= INTERVALO_CAMBIO_ESTADO) {
             actualizarEstado();
         }

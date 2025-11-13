@@ -30,12 +30,10 @@ public abstract class EstadoRanaDeFuego extends EstadoEnemigo{
                     ranaDeFuego.setEstado(new EstadoRanaDeFuegoSemiCongelada(ranaDeFuego));
                     ranaDeFuego.setEstadoInterrumpido(true);
                 }
+
                 int nuevoNivel = ranaDeFuego.getNivelDeCongelamiento() + bolaDeNieve.getDanio();
-                ranaDeFuego.setNivelDeCongelamiento(
-                    nuevoNivel < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX 
-                        ? nuevoNivel 
-                        : ConstantesJuego.NIVEL_CONGELAMIENTO_MAX
-                );
+                ranaDeFuego.setNivelDeCongelamiento(nuevoNivel < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX ? nuevoNivel : ConstantesJuego.NIVEL_CONGELAMIENTO_MAX);
+
                 if (ranaDeFuego.getNivelDeCongelamiento() == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
                     ranaDeFuego.setEstado(new EstadoRanaDeFuegoCongelado(ranaDeFuego));
                     ranaDeFuego.setEstadoInterrumpido(true);
@@ -48,7 +46,7 @@ public abstract class EstadoRanaDeFuego extends EstadoEnemigo{
     @Override
     public void visitBro(Bro bro){
         int yBro = bro.getPosition().getSecond();
-        // Si el enemigo visita al bro, es porque esta congelado
+        
         if(ranaDeFuego.getNivelDeCongelamiento()>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && ranaDeFuego.isPuedeGolpear() && yBro >= ranaDeFuego.getPosition().getSecond() && ranaDeFuego.getVelocidad().getFirst()==0){
             ranaDeFuego.setDireccion(bro.getDireccion());
             if(bro.isListoParaPatear()){
@@ -83,8 +81,9 @@ public abstract class EstadoRanaDeFuego extends EstadoEnemigo{
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica){
         int yPlataforma = plataformaEstatica.getPosition().getSecond();
         
-        // Si viene cayendo y su base cruza la plataforma
-        if (ranaDeFuego.getVelocidad().getSecond() < 0 && ranaDeFuego.getPosition().getSecond() > yPlataforma+plataformaEstatica.getHitBox()[1]*2/3) {
+        boolean vieneCayendoYCruzaConPlataforma = ranaDeFuego.getVelocidad().getSecond() < 0 && ranaDeFuego.getPosition().getSecond() > yPlataforma+plataformaEstatica.getHitBox()[1]*2/3;
+        
+        if (vieneCayendoYCruzaConPlataforma) {
             ranaDeFuego.getPosition().setSecond(yPlataforma + plataformaEstatica.getHitBox()[1]/2 + ranaDeFuego.getHitBox()[1]/2);
             ranaDeFuego.getVelocidad().setSecond(0);
             ranaDeFuego.setTocandoPiso(true);
@@ -96,19 +95,20 @@ public abstract class EstadoRanaDeFuego extends EstadoEnemigo{
         int xPlataform = plataformaMovil.getPosition().getFirst();
         int yPlataforma = plataformaMovil.getPosition().getSecond();
 
-        // Si viene cayendo y su base cruza la plataforma
-        if (ranaDeFuego.getVelocidad().getSecond() < 0 && ranaDeFuego.getPosition().getSecond() > yPlataforma || ((ranaDeFuego.getPosition().getFirst() > xPlataform - plataformaMovil.getHitBox()[0]/2) 
-            && (ranaDeFuego.getPosition().getFirst() < xPlataform + plataformaMovil.getHitBox()[0]/2) && (ranaDeFuego.getPosition().getSecond()+ranaDeFuego.getHitBox()[1]/2> yPlataforma+plataformaMovil.getHitBox()[1]*3/4))){
-
+        boolean vieneCayendoYCruzaConPlataforma = ranaDeFuego.getVelocidad().getSecond() < 0 && ranaDeFuego.getPosition().getSecond() > yPlataforma || ((ranaDeFuego.getPosition().getFirst() > xPlataform - plataformaMovil.getHitBox()[0]/2) 
+            && (ranaDeFuego.getPosition().getFirst() < xPlataform + plataformaMovil.getHitBox()[0]/2) && (ranaDeFuego.getPosition().getSecond()+ranaDeFuego.getHitBox()[1]/2> yPlataforma+plataformaMovil.getHitBox()[1]*3/4));
+        
+        if (vieneCayendoYCruzaConPlataforma){
             ranaDeFuego.getPosition().setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2 + ranaDeFuego.getHitBox()[1]/2);
             ranaDeFuego.getPosition().setSecond(ranaDeFuego.getPosition().getSecond() + plataformaMovil.getVelocidad().getSecond());
             ranaDeFuego.getVelocidad().setSecond(0);
             ranaDeFuego.setTocandoPiso(true);
         }
+
         ranaDeFuego.getPosition().setFirst(ranaDeFuego.getPosition().getFirst() + plataformaMovil.getVelocidad().getFirst());
 
-        // Si esta por debajo y la plataforma lo aplasta
-        if (ranaDeFuego.getPosition().getSecond() <= (yPlataforma + plataformaMovil.getHitBox()[1]/2)){
+        boolean estaAbajoYEsAplastado = ranaDeFuego.getPosition().getSecond() <= (yPlataforma + plataformaMovil.getHitBox()[1]/2);
+        if (estaAbajoYEsAplastado){
             ranaDeFuego.getPosition().setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2 + ranaDeFuego.getHitBox()[1]/2);
         }
     }
@@ -117,8 +117,9 @@ public abstract class EstadoRanaDeFuego extends EstadoEnemigo{
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza){
         int yPlataforma = plataformaQuebradiza.getPosition().getSecond();
         
-        // Si viene cayendo y su base cruza la plataforma
-        if (ranaDeFuego.getVelocidad().getSecond() < 0 && ranaDeFuego.getPosition().getSecond() > yPlataforma+plataformaQuebradiza.getHitBox()[1]*2/3) {
+        boolean vieneCayendoYCruzaConPlataforma = ranaDeFuego.getVelocidad().getSecond() < 0 && ranaDeFuego.getPosition().getSecond() > yPlataforma+plataformaQuebradiza.getHitBox()[1]*2/3;
+        
+        if (vieneCayendoYCruzaConPlataforma) {
             ranaDeFuego.getPosition().setSecond(yPlataforma + plataformaQuebradiza.getHitBox()[1]/2 + ranaDeFuego.getHitBox()[1]/2);
             ranaDeFuego.getVelocidad().setSecond(0);
             ranaDeFuego.setTocandoPiso(true);
@@ -129,8 +130,9 @@ public abstract class EstadoRanaDeFuego extends EstadoEnemigo{
     public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo){
         int yPlataforma = sueloResbaladizo.getPosition().getSecond();
         
-        // Si viene cayendo y su base cruza la plataforma
-        if (ranaDeFuego.getVelocidad().getSecond() < 0 && ranaDeFuego.getPosition().getSecond() > yPlataforma+sueloResbaladizo.getHitBox()[1]*2/3) {
+        boolean vieneCayendoYCruzaConPlataforma = ranaDeFuego.getVelocidad().getSecond() < 0 && ranaDeFuego.getPosition().getSecond() > yPlataforma+sueloResbaladizo.getHitBox()[1]*2/3;
+        
+        if (vieneCayendoYCruzaConPlataforma) {
             ranaDeFuego.getPosition().setSecond(yPlataforma + sueloResbaladizo.getHitBox()[1]/2 + ranaDeFuego.getHitBox()[1]/2);
             ranaDeFuego.getVelocidad().setSecond(0);
             ranaDeFuego.setTocandoPiso(true);
@@ -143,13 +145,11 @@ public abstract class EstadoRanaDeFuego extends EstadoEnemigo{
 
     @Override
     public void visitParedDestructible(ParedDestructible paredDestructible){
-        // Posiciones centrales
         int xranaDeFuego = ranaDeFuego.getPosition().getFirst();
         int yranaDeFuego = ranaDeFuego.getPosition().getSecond();
         int xPared = paredDestructible.getPosition().getFirst();
         int yPared = paredDestructible.getPosition().getSecond();
         
-        // Dimensiones (mitades para cálculos desde el centro)
         int anchoranaDeFuegoMitad = ranaDeFuego.getHitBox()[0] / 2;
         int altoranaDeFuegoMitad = ranaDeFuego.getHitBox()[1] / 2;
         int anchoParedMitad = paredDestructible.getHitBox()[0] / 2;
@@ -173,13 +173,11 @@ public abstract class EstadoRanaDeFuego extends EstadoEnemigo{
 
     @Override
     public void visitPared(Pared pared){
-        // Posiciones centrales
         int xranaDeFuego = ranaDeFuego.getPosition().getFirst();
         int yranaDeFuego = ranaDeFuego.getPosition().getSecond();
         int xPared = pared.getPosition().getFirst();
         int yPared = pared.getPosition().getSecond();
         
-        // Dimensiones (mitades para cálculos desde el centro)
         int anchoranaDeFuegoMitad = ranaDeFuego.getHitBox()[0] / 2;
         int altoranaDeFuegoMitad = ranaDeFuego.getHitBox()[1] / 2;
         int anchoParedMitad = pared.getHitBox()[0] / 2;
@@ -224,7 +222,7 @@ public abstract class EstadoRanaDeFuego extends EstadoEnemigo{
 
     @Override
     public void visitEscalera(Escalera escalera){
-        int numeroAleatorio = 1;//(int) (Math.random() * 2) + 1;
+        int numeroAleatorio = 1;
         if(numeroAleatorio == 1 && (ranaDeFuego.getPosition().getFirst()+ ranaDeFuego.getHitBox()[0]/2 <= escalera.getPosition().getFirst()-escalera.getHitBox()[0]/2 || ranaDeFuego.getPosition().getFirst()- ranaDeFuego.getHitBox()[0]/2 >= escalera.getPosition().getFirst()+escalera.getHitBox()[0]/2)){
             ranaDeFuego.setTocandoEscalera(true);
             ranaDeFuego.setEstado(new EstadoRanaDeFuegoEscalando(ranaDeFuego));
