@@ -74,7 +74,7 @@ public class PanelPantallaGameOver extends PanelVista {
         campoNombre.setFont(fuenteTexto);
         campoNombre.setText("Enter a nickname");
         configurarCampoNombre();
-        registrarOyentesCampoNombre();
+        registrarOyenteCampoNombre();
     }    
 
     protected void configurarCampoNombre(){
@@ -133,7 +133,7 @@ public class PanelPantallaGameOver extends PanelVista {
         botonInicio.setRolloverIcon(iconoImagenEscaladaInicioSeleccionado);
     }
 
-    protected void registrarOyentesCampoNombre(){
+    protected void registrarOyenteCampoNombre(){
         campoNombre.addMouseListener(new MouseAdapter() {
             private boolean primeraVez = true;
             public void mouseClicked(MouseEvent e) {
