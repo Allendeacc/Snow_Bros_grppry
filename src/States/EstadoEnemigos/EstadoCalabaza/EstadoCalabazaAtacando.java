@@ -14,6 +14,7 @@ public class EstadoCalabazaAtacando extends EstadoCalabaza{
         calabaza.getSkin().setTexturas("attacking_"+(calabaza.getDireccion() == 'r' ? "right" : "left")+".png");
 
         contadorAcciones++;
+
         if (contadorAcciones == 1) {
             calabaza.getNivel().cargarSonido("calaabzaAtacando", "src/Assets/audio/audioEstadosCalabaza/calabazaApareciendo.wav");
             calabaza.getNivel().reproducirSonido("calabazaAtacando", false);
@@ -21,13 +22,10 @@ public class EstadoCalabazaAtacando extends EstadoCalabaza{
         else{
             if(contadorAcciones>= INTERVALO_CAMBIO_ESTADO){ 
                 switch (calabaza.getDireccion()){
-                case 'r' -> {
-                    calabaza.getNivel().getCreadorDeEntidad().createEntity('f', calabaza.getPosition().getFirst()+ConstantesVista.TAMANIO_TILES/2,calabaza.getPosition().getSecond()+ConstantesVista.TAMANIO_TILES/2,calabaza.getDireccion());
+                    case 'r' -> {calabaza.getNivel().getCreadorDeEntidad().createEntity('f', calabaza.getPosition().getFirst()+ConstantesVista.TAMANIO_TILES/2,calabaza.getPosition().getSecond()+ConstantesVista.TAMANIO_TILES/2,calabaza.getDireccion());}
+                    case 'l' -> {calabaza.getNivel().getCreadorDeEntidad().createEntity('f', calabaza.getPosition().getFirst()-ConstantesVista.TAMANIO_TILES/2,calabaza.getPosition().getSecond()+ConstantesVista.TAMANIO_TILES/2,calabaza.getDireccion());}
                 }
-                case 'l' -> {
-                    calabaza.getNivel().getCreadorDeEntidad().createEntity('f', calabaza.getPosition().getFirst()-ConstantesVista.TAMANIO_TILES/2,calabaza.getPosition().getSecond()+ConstantesVista.TAMANIO_TILES/2,calabaza.getDireccion());
-                }
-            }
+
                 actualizarEstado();
             }
         }

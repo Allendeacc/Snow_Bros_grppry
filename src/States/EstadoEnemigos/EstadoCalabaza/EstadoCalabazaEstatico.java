@@ -21,6 +21,7 @@ public class EstadoCalabazaEstatico extends EstadoCalabaza{
 
     public void actualizarEstado(){
         calabaza.getSkin().setTexturas("static_"+(calabaza.getDireccion() == 'r' ? "right" : "left")+".png");
+        
         if(!calabaza.getEstadoInterrumpido()){
             int r = RandomGenerator.getDefault().nextInt(4);
             switch (r){

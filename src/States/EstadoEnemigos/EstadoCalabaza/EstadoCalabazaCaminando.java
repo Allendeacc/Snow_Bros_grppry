@@ -12,10 +12,13 @@ public class EstadoCalabazaCaminando extends EstadoCalabaza{
     
     public void accionar(){
         calabaza.getSkin().setTexturas("walking_"+(calabaza.getDireccion() == 'r' ? "right" : "left")+".gif");
+
         contadorAcciones++;
+
         if(contadorAcciones==1){
             calabaza.elegirDireccion();
         }
+
         if (contadorAcciones <= INTERVALO_CAMBIO_ESTADO && calabaza.isTocandoPiso() && !calabaza.getEstadoInterrumpido()){
             switch(calabaza.getDireccion()){
                 case 'l' -> {calabaza.getPosition().setFirst(calabaza.getPosition().getFirst() - calabaza.getVelocidad().getFirst());}

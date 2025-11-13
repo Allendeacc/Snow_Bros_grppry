@@ -21,7 +21,6 @@ public class EstadoDemonioRojoEscalando extends EstadoDemonioRojo{
     private void subirEscalera(){
         demonio.getVelocidad().setSecond(2);
         demonio.getPosition().setSecond(demonio.getPosition().getSecond()+ demonio.getVelocidad().getSecond());
-
     }
 
 
@@ -35,7 +34,6 @@ public class EstadoDemonioRojoEscalando extends EstadoDemonioRojo{
     @Override
     public void visitEscalera(Escalera escalera) {
         demonio.setTocandoEscalera(true);
-
     }
 
 }

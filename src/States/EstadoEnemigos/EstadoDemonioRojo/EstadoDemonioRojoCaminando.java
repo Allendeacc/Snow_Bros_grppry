@@ -13,10 +13,13 @@ public class EstadoDemonioRojoCaminando extends EstadoDemonioRojo {
 
     public void accionar(){
         demonio.getSkin().setTexturas("walking_"+(demonio.getDireccion() == 'r'? "right" : "left")+".gif");
+
         contadorAcciones++;
+
         if(contadorAcciones==1){
             demonio.elegirDireccion();
         }
+
         if (contadorAcciones <= INTERVALO_CAMBIO_ESTADO && demonio.isTocandoPiso() && !demonio.getEstadoInterrumpido()){
             switch(demonio.getDireccion()){
                 case 'l' -> {demonio.getPosition().setFirst(demonio.getPosition().getFirst() - demonio.getVelocidad().getFirst());}
@@ -26,6 +29,7 @@ public class EstadoDemonioRojoCaminando extends EstadoDemonioRojo {
         else {
             actualizarEstado();
         }
+        
         if(demonio.getVelocidad().getFirst() == 1){
             demonio.resetarVelocidad();
         }

@@ -11,10 +11,10 @@ public class EstadoCalabazaAturdido extends EstadoCalabaza{
     }
     
     public void accionar() {
-        //TODO: hacer texturas para los stunned
-        
         calabaza.getSkin().setTexturas("static_"+(calabaza.getDireccion() == 'r' ? "right" : "left")+".png");
+        
         contadorAcciones++;
+
         if(contadorAcciones >= INTERVALO_CAMBIO_ESTADO){
             actualizarEstado();
         }

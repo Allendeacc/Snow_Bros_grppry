@@ -45,8 +45,9 @@ public abstract class EstadoCalabaza extends EstadoEnemigo{
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica){
         int yPlataforma = plataformaEstatica.getPosition().getSecond();
         
-        // Si viene cayendo y su base cruza la plataforma
-        if (calabaza.getVelocidad().getSecond() < 0 && calabaza.getPosition().getSecond() > yPlataforma+plataformaEstatica.getHitBox()[1]*2/3) {
+        boolean vieneCayendoYCruzaPlataforma = calabaza.getVelocidad().getSecond() < 0 && calabaza.getPosition().getSecond() > yPlataforma+plataformaEstatica.getHitBox()[1]*2/3;
+
+        if (vieneCayendoYCruzaPlataforma) {
             calabaza.getPosition().setSecond(yPlataforma + plataformaEstatica.getHitBox()[1]/2 + calabaza.getHitBox()[1]/2);
             calabaza.getVelocidad().setSecond(0);
             calabaza.setTocandoPiso(true);
@@ -64,36 +65,32 @@ public abstract class EstadoCalabaza extends EstadoEnemigo{
         int xPlataform = plataformaMovil.getPosition().getFirst();
         int yPlataforma = plataformaMovil.getPosition().getSecond();
 
-        // Si viene cayendo y su base cruza la plataforma
-        if (calabaza.getVelocidad().getSecond() < 0 && calabaza.getPosition().getSecond() > yPlataforma || ((calabaza.getPosition().getFirst() > xPlataform - plataformaMovil.getHitBox()[0]/2) 
-            && (calabaza.getPosition().getFirst() < xPlataform + plataformaMovil.getHitBox()[0]/2) && (calabaza.getPosition().getSecond()+calabaza.getHitBox()[1]/2> yPlataforma+plataformaMovil.getHitBox()[1]*3/4))){
+        boolean vieneCayendoYCruzaPlataforma = calabaza.getVelocidad().getSecond() < 0 && calabaza.getPosition().getSecond() > yPlataforma || ((calabaza.getPosition().getFirst() > xPlataform - plataformaMovil.getHitBox()[0]/2) 
+            && (calabaza.getPosition().getFirst() < xPlataform + plataformaMovil.getHitBox()[0]/2) && (calabaza.getPosition().getSecond()+calabaza.getHitBox()[1]/2> yPlataforma+plataformaMovil.getHitBox()[1]*3/4));
 
+        if (vieneCayendoYCruzaPlataforma){
             calabaza.getPosition().setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2 + calabaza.getHitBox()[1]/2);
             calabaza.getPosition().setSecond(calabaza.getPosition().getSecond() + plataformaMovil.getVelocidad().getSecond());
             calabaza.getVelocidad().setSecond(0);
             calabaza.setTocandoPiso(true);
         }
+
         calabaza.getPosition().setFirst(calabaza.getPosition().getFirst() + plataformaMovil.getVelocidad().getFirst());
 
-        // Si esta por debajo y la plataforma lo aplasta
-        if (calabaza.getPosition().getSecond() <= (yPlataforma + plataformaMovil.getHitBox()[1]/2)){
+        boolean estaAbajoYEsAplastado = calabaza.getPosition().getSecond() <= (yPlataforma + plataformaMovil.getHitBox()[1]/2);
+
+        if (estaAbajoYEsAplastado){
             calabaza.getPosition().setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2 + calabaza.getHitBox()[1]/2);
         }
-        
-        // if (calabaza.getVelocidad().getSecond() < 0 && calabaza.getPosition().getSecond() <= yPlataforma+plataformaMovil.getHitBox()[1]*2/3 && calabaza.getPosition().getSecond() >yPlataforma+plataformaMovil.getHitBox()[1]*1/6){
-        //     switch (calabaza.getDireccion()) {
-        //         case 'l' -> {calabaza.setDireccion('r');}
-        //         case 'r' -> {calabaza.setDireccion('l');}
-        //     }
-        // }
     }
 
     @Override
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza){
         int yPlataforma = plataformaQuebradiza.getPosition().getSecond();
         
-        // Si viene cayendo y su base cruza la plataforma
-        if (calabaza.getVelocidad().getSecond() < 0 && calabaza.getPosition().getSecond() > yPlataforma+plataformaQuebradiza.getHitBox()[1]*2/3) {
+        boolean vieneCayendoYCruzaPlataforma = calabaza.getVelocidad().getSecond() < 0 && calabaza.getPosition().getSecond() > yPlataforma+plataformaQuebradiza.getHitBox()[1]*2/3;
+        
+        if (vieneCayendoYCruzaPlataforma) {
             calabaza.getPosition().setSecond(yPlataforma + plataformaQuebradiza.getHitBox()[1]/2 + calabaza.getHitBox()[1]/2);
             calabaza.getVelocidad().setSecond(0);
             calabaza.setTocandoPiso(true);
@@ -104,8 +101,9 @@ public abstract class EstadoCalabaza extends EstadoEnemigo{
     public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo){
         int yPlataforma = sueloResbaladizo.getPosition().getSecond();
         
-        // Si viene cayendo y su base cruza la plataforma
-        if (calabaza.getVelocidad().getSecond() < 0 && calabaza.getPosition().getSecond() > yPlataforma+sueloResbaladizo.getHitBox()[1]*2/3) {
+        boolean vieneCayendoYCruzaPlataforma = calabaza.getVelocidad().getSecond() < 0 && calabaza.getPosition().getSecond() > yPlataforma+sueloResbaladizo.getHitBox()[1]*2/3;
+
+        if (vieneCayendoYCruzaPlataforma) {
             calabaza.getPosition().setSecond(yPlataforma + sueloResbaladizo.getHitBox()[1]/2 + calabaza.getHitBox()[1]/2);
             calabaza.getVelocidad().setSecond(0);
             calabaza.setTocandoPiso(true);
@@ -114,13 +112,11 @@ public abstract class EstadoCalabaza extends EstadoEnemigo{
 
     @Override
     public void visitParedDestructible(ParedDestructible paredDestructible){
-         // Posiciones centrales
         int xcalabaza = calabaza.getPosition().getFirst();
         int ycalabaza = calabaza.getPosition().getSecond();
         int xPared = paredDestructible.getPosition().getFirst();
         int yPared = paredDestructible.getPosition().getSecond();
         
-        // Dimensiones (mitades para cálculos desde el centro)
         int anchocalabazaMitad = calabaza.getHitBox()[0] / 2;
         int altocalabazaMitad = calabaza.getHitBox()[1] / 2;
         int anchoParedMitad = paredDestructible.getHitBox()[0] / 2;
@@ -144,13 +140,11 @@ public abstract class EstadoCalabaza extends EstadoEnemigo{
 
     @Override
     public void visitPared(Pared pared){
-         // Posiciones centrales
         int xcalabaza = calabaza.getPosition().getFirst();
         int ycalabaza = calabaza.getPosition().getSecond();
         int xPared = pared.getPosition().getFirst();
         int yPared = pared.getPosition().getSecond();
         
-        // Dimensiones (mitades para cálculos desde el centro)
         int anchocalabazaMitad = calabaza.getHitBox()[0] / 2;
         int altocalabazaMitad = calabaza.getHitBox()[1] / 2;
         int anchoParedMitad = pared.getHitBox()[0] / 2;
@@ -179,8 +173,9 @@ public abstract class EstadoCalabaza extends EstadoEnemigo{
     public void visitTrampa(Trampa trampa){
         int yTrampa = trampa.getPosition().getSecond();
         
-        // Si viene cayendo y su base cruza la plataforma
-        if (calabaza.getVelocidad().getSecond() < 0 && calabaza.getPosition().getSecond() > yTrampa+trampa.getHitBox()[1]*2/3) {
+        boolean vieneCayendoYCruzaPlataforma = calabaza.getVelocidad().getSecond() < 0 && calabaza.getPosition().getSecond() > yTrampa+trampa.getHitBox()[1]*2/3;
+
+        if (vieneCayendoYCruzaPlataforma) {
             calabaza.getPosition().setSecond(yTrampa + trampa.getHitBox()[1]/2 + calabaza.getHitBox()[1]/2);
             calabaza.getVelocidad().setSecond(0);
             calabaza.setTocandoPiso(true);

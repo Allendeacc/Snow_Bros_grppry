@@ -16,10 +16,12 @@ public class EstadoCalabazaApareciendo extends EstadoCalabaza{
         calabaza.getSkin().setTexturas("spawning_"+(calabaza.getDireccion() == 'r' ? "right" : "left")+".png");
         
         contadorAcciones++;
+        
         if(contadorAcciones==1){
             calabaza.getNivel().cargarSonido("calabazaApareciendo", "src/Assets/audio/audioEstadosCalabaza/calabazaApareciendo.wav");
             calabaza.getNivel().reproducirSonido("calabazaApareciendo", false);
         }
+
         if(contadorAcciones >= INTERVALO_CAMBIO_ESTADO){
             actualizarEstado();
         }

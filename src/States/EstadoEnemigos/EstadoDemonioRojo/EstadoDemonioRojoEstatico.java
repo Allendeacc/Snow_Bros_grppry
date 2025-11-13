@@ -13,7 +13,9 @@ public class EstadoDemonioRojoEstatico extends EstadoDemonioRojo {
 
     public void accionar() {
         demonio.getSkin().setTexturas("static_"+(demonio.getDireccion() == 'r'? "right" : "left")+".png");
+
         contadorAcciones++;
+        
         if (contadorAcciones >= INTERVALO_CAMBIO_ESTADO) {
             actualizarEstado();
         }

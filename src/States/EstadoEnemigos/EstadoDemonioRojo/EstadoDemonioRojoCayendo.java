@@ -11,6 +11,7 @@ public class EstadoDemonioRojoCayendo extends EstadoDemonioRojo {
 
     public void accionar() {
         demonio.getSkin().setTexturas("falling_"+(demonio.getDireccion() == 'r'? "right" : "left")+".png");
+
         if (demonio.isTocandoPiso()){
             actualizarEstado();
         }
@@ -18,6 +19,7 @@ public class EstadoDemonioRojoCayendo extends EstadoDemonioRojo {
 
     public void actualizarEstado(){
         demonio.getSkin().setTexturas("static_"+(demonio.getDireccion() == 'r'? "right" : "left")+".png");
+        
         if(!demonio.getEstadoInterrumpido()){
             demonio.setEstado(new EstadoDemonioRojoEstatico(demonio));
         }

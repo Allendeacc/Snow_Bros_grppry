@@ -23,12 +23,8 @@ public class EstadoBroAtacando extends EstadoBro {
 
     public void invocar(){
         switch (bro.getDireccion()){
-            case 'r' -> {
-                bro.getNivel().getCreadorDeEntidad().createEntity('s', bro.getPosition().getFirst()-bro.getHitBox()[0]/2,bro.getPosition().getSecond()+ConstantesVista.TAMANIO_TILES/2,bro.getDireccion());
-            }
-            case 'l' -> {
-                bro.getNivel().getCreadorDeEntidad().createEntity('s', bro.getPosition().getFirst()-bro.getHitBox()[0]/2,bro.getPosition().getSecond()+ConstantesVista.TAMANIO_TILES/2,bro.getDireccion());
-            }
+            case 'r' -> {bro.getNivel().getCreadorDeEntidad().createEntity('s', bro.getPosition().getFirst()-bro.getHitBox()[0]/2,bro.getPosition().getSecond()+ConstantesVista.TAMANIO_TILES/2,bro.getDireccion());}
+            case 'l' -> {bro.getNivel().getCreadorDeEntidad().createEntity('s', bro.getPosition().getFirst()-bro.getHitBox()[0]/2,bro.getPosition().getSecond()+ConstantesVista.TAMANIO_TILES/2,bro.getDireccion());}
         }
     }
 

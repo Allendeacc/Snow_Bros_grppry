@@ -25,17 +25,17 @@ public abstract class EstadoDemonioRojo extends EstadoEnemigo{
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){
         if (demonio.isPuedeGolpear() && demonio.getNivelDeCongelamiento()!=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && !bolaDeNieve.isEstadoInterrumpido()){
             bolaDeNieve.setEstado(new EstadoBolaDeNieveMuriendo(bolaDeNieve));
-            if (demonio.getNivelDeCongelamiento()<=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX) {      
+            if (demonio.getNivelDeCongelamiento()<=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX) {     
+
                 if(demonio.getNivelDeCongelamiento()==0){
                     demonio.setEstado(new EstadoDemonioSemiCongelado(demonio));
                     demonio.setEstadoInterrumpido(true);
                 }
+
                 int nuevoNivel = demonio.getNivelDeCongelamiento() + bolaDeNieve.getDanio();
-                demonio.setNivelDeCongelamiento(
-                    nuevoNivel < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX 
-                        ? nuevoNivel 
-                        : ConstantesJuego.NIVEL_CONGELAMIENTO_MAX
-                );
+
+                demonio.setNivelDeCongelamiento(nuevoNivel < ConstantesJuego.NIVEL_CONGELAMIENTO_MAX  ? nuevoNivel : ConstantesJuego.NIVEL_CONGELAMIENTO_MAX);
+
                 if (demonio.getNivelDeCongelamiento() == ConstantesJuego.NIVEL_CONGELAMIENTO_MAX){
                     demonio.setEstado(new EstadoDemonioRojoCongelado(demonio));
                     demonio.setEstadoInterrumpido(true);
@@ -48,15 +48,22 @@ public abstract class EstadoDemonioRojo extends EstadoEnemigo{
     @Override
     public void visitBro(Bro bro){
         int yBro = bro.getPosition().getSecond();
-        // Si el enemigo visita al bro, es porque esta congelado
-        if(demonio.getNivelDeCongelamiento()>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && demonio.isPuedeGolpear() && yBro >= demonio.getPosition().getSecond() && demonio.getVelocidad().getFirst()==0){
+
+        boolean estaCongelado = demonio.getNivelDeCongelamiento()>=ConstantesJuego.NIVEL_CONGELAMIENTO_MAX && demonio.isPuedeGolpear() && yBro >= demonio.getPosition().getSecond() && demonio.getVelocidad().getFirst()==0;
+        
+        if(estaCongelado){
             demonio.setDireccion(bro.getDireccion());
             if(bro.isListoParaPatear()){
                 demonio.setVelocidad(ConstantesJuego.VELOCIDAD_BOLA_NIEVE_X, 0);
             }
             else {
-                if(bro.getDireccion() == 'l'){demonio.getPosition().setFirst(bro.getPosition().getFirst() - bro.getHitBox()[0]);}
-                else{demonio.getPosition().setFirst(bro.getPosition().getFirst() + bro.getHitBox()[0]);}
+                if(bro.getDireccion() == 'l'){
+                    demonio.getPosition().setFirst(bro.getPosition().getFirst() - bro.getHitBox()[0]);
+                }
+                else{
+                    demonio.getPosition().setFirst(bro.getPosition().getFirst() + bro.getHitBox()[0]);
+                }
+
                 bro.setEstado(new EstadoBroEmpujando(bro));
                 bro.setColisionandoEnemigo(true);
             }
@@ -83,8 +90,9 @@ public abstract class EstadoDemonioRojo extends EstadoEnemigo{
     public void visitPlataformaEstatica(PlataformaEstatica plataformaEstatica){
         int yPlataforma = plataformaEstatica.getPosition().getSecond();
         
-        // Si viene cayendo y su base cruza la plataforma
-        if (demonio.getVelocidad().getSecond() < 0 && demonio.getPosition().getSecond() > yPlataforma+plataformaEstatica.getHitBox()[1]*2/3) {
+        boolean vieneCayendoYCruzaPlataforma = demonio.getVelocidad().getSecond() < 0 && demonio.getPosition().getSecond() > yPlataforma+plataformaEstatica.getHitBox()[1]*2/3;
+        
+        if (vieneCayendoYCruzaPlataforma) {
             demonio.getPosition().setSecond(yPlataforma + plataformaEstatica.getHitBox()[1]/2 + demonio.getHitBox()[1]/2);
             demonio.getVelocidad().setSecond(0);
             demonio.setTocandoPiso(true);
@@ -96,19 +104,21 @@ public abstract class EstadoDemonioRojo extends EstadoEnemigo{
         int xPlataform = plataformaMovil.getPosition().getFirst();
         int yPlataforma = plataformaMovil.getPosition().getSecond();
 
-        // Si viene cayendo y su base cruza la plataforma
-        if (demonio.getVelocidad().getSecond() < 0 && demonio.getPosition().getSecond() > yPlataforma || ((demonio.getPosition().getFirst() > xPlataform - plataformaMovil.getHitBox()[0]/2) 
-            && (demonio.getPosition().getFirst() < xPlataform + plataformaMovil.getHitBox()[0]/2) && (demonio.getPosition().getSecond()+demonio.getHitBox()[1]/2> yPlataforma+plataformaMovil.getHitBox()[1]*3/4))){
+        boolean vieneCayendoYCruzaPlataforma =demonio.getVelocidad().getSecond() < 0 && demonio.getPosition().getSecond() > yPlataforma || ((demonio.getPosition().getFirst() > xPlataform - plataformaMovil.getHitBox()[0]/2) 
+            && (demonio.getPosition().getFirst() < xPlataform + plataformaMovil.getHitBox()[0]/2) && (demonio.getPosition().getSecond()+demonio.getHitBox()[1]/2> yPlataforma+plataformaMovil.getHitBox()[1]*3/4));
 
+        if (vieneCayendoYCruzaPlataforma){
             demonio.getPosition().setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2 + demonio.getHitBox()[1]/2);
             demonio.getPosition().setSecond(demonio.getPosition().getSecond() + plataformaMovil.getVelocidad().getSecond());
             demonio.getVelocidad().setSecond(0);
             demonio.setTocandoPiso(true);
         }
+        
         demonio.getPosition().setFirst(demonio.getPosition().getFirst() + plataformaMovil.getVelocidad().getFirst());
 
-        // Si esta por debajo y la plataforma lo aplasta
-        if (demonio.getPosition().getSecond() <= (yPlataforma)){
+        boolean estaAbajoYEsAplastado = demonio.getPosition().getSecond() <= (yPlataforma);
+        
+        if (estaAbajoYEsAplastado){
             demonio.getPosition().setSecond(yPlataforma + plataformaMovil.getHitBox()[1]/2 + demonio.getHitBox()[1]/2);
         }
     }
@@ -117,8 +127,9 @@ public abstract class EstadoDemonioRojo extends EstadoEnemigo{
     public void visitPlataformaQuebradiza(PlataformaQuebradiza plataformaQuebradiza){
         int yPlataforma = plataformaQuebradiza.getPosition().getSecond();
         
-        // Si viene cayendo y su base cruza la plataforma
-        if (demonio.getVelocidad().getSecond() < 0 && demonio.getPosition().getSecond() > yPlataforma+plataformaQuebradiza.getHitBox()[1]*2/3) {
+        boolean vieneCayendoYCruzaPlataforma = demonio.getVelocidad().getSecond() < 0 && demonio.getPosition().getSecond() > yPlataforma+plataformaQuebradiza.getHitBox()[1]*2/3;
+        
+        if (vieneCayendoYCruzaPlataforma) {
             demonio.getPosition().setSecond(yPlataforma + plataformaQuebradiza.getHitBox()[1]/2 + demonio.getHitBox()[1]/2);
             demonio.getVelocidad().setSecond(0);
             demonio.setTocandoPiso(true);
@@ -129,8 +140,9 @@ public abstract class EstadoDemonioRojo extends EstadoEnemigo{
     public void visitSueloResbaladizo(SueloResbaladizo sueloResbaladizo){
         int yPlataforma = sueloResbaladizo.getPosition().getSecond();
         
-        // Si viene cayendo y su base cruza la plataforma
-        if (demonio.getVelocidad().getSecond() < 0 && demonio.getPosition().getSecond() > yPlataforma+sueloResbaladizo.getHitBox()[1]*2/3) {
+        boolean vieneCayendoYCruzaPlataforma = demonio.getVelocidad().getSecond() < 0 && demonio.getPosition().getSecond() > yPlataforma+sueloResbaladizo.getHitBox()[1]*2/3;
+        
+        if (vieneCayendoYCruzaPlataforma) {
             demonio.getPosition().setSecond(yPlataforma + sueloResbaladizo.getHitBox()[1]/2 + demonio.getHitBox()[1]/2);
             demonio.getVelocidad().setSecond(0);
             demonio.setTocandoPiso(true);
@@ -143,13 +155,11 @@ public abstract class EstadoDemonioRojo extends EstadoEnemigo{
 
     @Override
     public void visitParedDestructible(ParedDestructible paredDestructible){
-        // Posiciones centrales
         int xdemonio = demonio.getPosition().getFirst();
         int ydemonio = demonio.getPosition().getSecond();
         int xPared = paredDestructible.getPosition().getFirst();
         int yPared = paredDestructible.getPosition().getSecond();
         
-        // Dimensiones (mitades para cálculos desde el centro)
         int anchodemonioMitad = demonio.getHitBox()[0] / 2;
         int altodemonioMitad = demonio.getHitBox()[1] / 2;
         int anchoParedMitad = paredDestructible.getHitBox()[0] / 2;
@@ -173,13 +183,11 @@ public abstract class EstadoDemonioRojo extends EstadoEnemigo{
 
     @Override
     public void visitPared(Pared pared){
-        // Posiciones centrales
         int xdemonio = demonio.getPosition().getFirst();
         int ydemonio = demonio.getPosition().getSecond();
         int xPared = pared.getPosition().getFirst();
         int yPared = pared.getPosition().getSecond();
         
-        // Dimensiones (mitades para cálculos desde el centro)
         int anchodemonioMitad = demonio.getHitBox()[0] / 2;
         int altodemonioMitad = demonio.getHitBox()[1] / 2;
         int anchoParedMitad = pared.getHitBox()[0] / 2;
