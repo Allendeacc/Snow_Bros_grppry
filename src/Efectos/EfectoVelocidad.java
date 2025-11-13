@@ -9,10 +9,12 @@ public class EfectoVelocidad extends Efecto{
     private final Bro sujetoAfectado;
 
     public EfectoVelocidad(Bro bro){
+        super();
         sujetoAfectado = bro;
         tiempoDeDuracionEnIntervalosDeActualizacion = ConstantesVista.FPS * ConstantesJuego.TIEMPO_ESTANDAR_POCION;
     }
-
+    
+    @Override
     public void decrementarTiempo(){
         if (!activo) return;
         tiempoDeDuracionEnIntervalosDeActualizacion--;
@@ -21,6 +23,7 @@ public class EfectoVelocidad extends Efecto{
         }
     }
     
+    @Override
     public void eliminarEfecto() {
         int velocidadIAntigua = sujetoAfectado.getVelocidadAntigua().getFirst();
         if (velocidadIAntigua != sujetoAfectado.getVelocidadBaseX()){
@@ -32,6 +35,7 @@ public class EfectoVelocidad extends Efecto{
         }
     }
     
+    @Override
     public void aplicarEfecto() {
         sujetoAfectado.alterarVelocidad(4,0);
     }

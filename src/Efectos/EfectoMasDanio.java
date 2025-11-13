@@ -9,10 +9,12 @@ public class EfectoMasDanio extends Efecto {
     private final Bro sujetoAfectado;
 
     public EfectoMasDanio(Bro bro){
+        super();
         sujetoAfectado = bro;
         tiempoDeDuracionEnIntervalosDeActualizacion = ConstantesVista.FPS * ConstantesJuego.TIEMPO_ESTANDAR_POCION;
     }
-
+    
+    @Override
     public void decrementarTiempo(){
         if (!activo) return;
 
@@ -22,10 +24,12 @@ public class EfectoMasDanio extends Efecto {
         }
     }
     
+    @Override
     public void eliminarEfecto() {
         sujetoAfectado.resetearDanio();
     }
     
+    @Override
     public void aplicarEfecto() {
         sujetoAfectado.alterarDanio(3);
     }

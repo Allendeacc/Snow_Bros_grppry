@@ -8,7 +8,11 @@ public abstract class Efecto {
     protected HiloEfectosPowerUps hiloEfectosPowerUps;
     protected long tiempoDeDuracionEnIntervalosDeActualizacion;
     protected ObserverEfecto observerEfecto;
-    protected boolean activo = true;
+    protected boolean activo;
+
+    public Efecto(){
+        activo = true;
+    }
 
     public abstract void decrementarTiempo();
 
