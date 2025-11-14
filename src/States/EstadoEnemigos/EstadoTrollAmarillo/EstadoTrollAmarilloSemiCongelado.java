@@ -37,4 +37,6 @@ public class EstadoTrollAmarilloSemiCongelado extends EstadoTrollAmarillo {
     public void visitEscalera(Escalera escalera){}
 
     public void visitBro(Bro bro){}
+
+    public void dormirse(){}
 }

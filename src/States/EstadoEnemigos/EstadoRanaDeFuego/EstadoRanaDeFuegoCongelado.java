@@ -283,4 +283,6 @@ public class EstadoRanaDeFuegoCongelado extends EstadoRanaDeFuego{
     public void visitTrampa(Trampa trampa){
         ranaDeFuego.setEstado(new EstadoRanaDeFuegoMuriendo(ranaDeFuego));
     }
+
+    public void dormirse(){}
 }

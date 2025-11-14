@@ -134,4 +134,8 @@ public abstract class EstadoMoghera extends EstadoEnemigo{
 
     @Override
     public void visitProyectil(Proyectil proyectil){}
+
+    public void dormirse(){
+        moghera.setEstado(new EstadoMogheraQuieto(moghera));
+    }
 }

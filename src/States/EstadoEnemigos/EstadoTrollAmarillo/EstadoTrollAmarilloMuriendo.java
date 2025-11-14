@@ -36,4 +36,6 @@ public class EstadoTrollAmarilloMuriendo extends EstadoTrollAmarillo {
 
     @Override
     public void actualizarEstado() {}
+
+    public void dormirse(){}
 }

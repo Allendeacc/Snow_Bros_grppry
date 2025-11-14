@@ -229,4 +229,8 @@ public abstract class EstadoTrollAmarillo extends EstadoEnemigo{
 
     @Override
     public void visitProyectil(Proyectil proyectil){}
+
+    public void dormirse(){
+        trollAmarillo.setEstado(new EstadoTrollAmarilloQuieto(trollAmarillo));
+    }
 }

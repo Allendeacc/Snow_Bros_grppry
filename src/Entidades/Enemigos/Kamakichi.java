@@ -158,7 +158,7 @@ public class Kamakichi extends Jefe {
 
     @Override
     public void dormirse(){
-        estadoActual = new EstadoKamakichiQuieto(this);
+        estadoActual.dormirse();
     }
 
     @Override

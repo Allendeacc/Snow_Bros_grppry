@@ -231,4 +231,8 @@ public abstract class EstadoRanaDeFuego extends EstadoEnemigo{
 
     @Override
     public void visitProyectil(Proyectil proyectil){}
+
+    public void dormirse(){
+        ranaDeFuego.setEstado(new EstadoRanaDeFuegoQuieto(ranaDeFuego));
+    }
 }

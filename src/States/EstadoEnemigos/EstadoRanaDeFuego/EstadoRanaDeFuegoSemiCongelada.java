@@ -36,4 +36,6 @@ public class EstadoRanaDeFuegoSemiCongelada extends EstadoRanaDeFuego{
     public void visitEscalera(Escalera escalera){}
 
     public void visitBro(Bro bro){}
+
+    public void dormirse(){}
 }

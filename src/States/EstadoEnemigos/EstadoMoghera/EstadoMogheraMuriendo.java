@@ -41,4 +41,6 @@ public class EstadoMogheraMuriendo extends EstadoMoghera{
     public void visitEnemigoCongelable(EnemigoCongelable enemigo){}
 
     public void visitEnemigoNoCongelable(EnemigoNoCongelable enemigo){}
+
+    public void dormirse(){}
 }

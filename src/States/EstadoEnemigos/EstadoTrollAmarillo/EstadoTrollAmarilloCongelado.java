@@ -277,4 +277,6 @@ public class EstadoTrollAmarilloCongelado extends EstadoTrollAmarillo {
     public void visitTrampa(Trampa trampa){
         trollAmarillo.setEstado(new EstadoTrollAmarilloMuriendo(trollAmarillo));
     }
+
+    public void dormirse(){}
 }

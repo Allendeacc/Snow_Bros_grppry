@@ -36,4 +36,5 @@ public class EstadoDemonioSemiCongelado extends EstadoDemonioRojo{
 
     public void visitBro(Bro bro){}
 
+    public void dormirse(){}
 }

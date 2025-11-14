@@ -282,4 +282,6 @@ public class EstadoDemonioRojoCongelado extends EstadoDemonioRojo{
     public void visitTrampa(Trampa trampa){
         demonio.setEstado(new EstadoDemonioRojoMuriendo(demonio));
     }
+
+    public void dormirse(){}
 }

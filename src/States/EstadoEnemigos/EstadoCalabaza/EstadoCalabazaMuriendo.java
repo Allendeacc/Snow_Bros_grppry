@@ -15,4 +15,6 @@ public class EstadoCalabazaMuriendo extends EstadoCalabaza{
     public void actualizarEstado() {
         calabaza.getSkin().setTexturas("dying_"+(calabaza.getDireccion() == 'r' ? "right" : "left")+".gif");
     }
+
+    public void dormirse(){}
 }

@@ -163,7 +163,8 @@ public class TrollAmarillo extends EnemigoCongelable{
 
     @Override
     public void dormirse(){
-        estadoActual = new EstadoTrollAmarilloQuieto(this);
+        estadoActual.dormirse();
+        bajando = false;
     }
 
     @Override

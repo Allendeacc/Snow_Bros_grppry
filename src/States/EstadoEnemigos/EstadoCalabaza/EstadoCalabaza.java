@@ -187,4 +187,8 @@ public abstract class EstadoCalabaza extends EstadoEnemigo{
 
     @Override
     public void visitProyectil(Proyectil proyectil){}
+
+    public void dormirse(){
+        calabaza.setEstado(new EstadoCalabazaQuieto(calabaza));
+    }
 }

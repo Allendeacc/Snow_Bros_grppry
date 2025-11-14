@@ -164,7 +164,7 @@ public class DemonioRojo extends EnemigoCongelable {
 
     @Override
     public void dormirse(){
-        estadoActual = new EstadoDemonioRojoQuieto(this);
+        estadoActual.dormirse();
     }
     
     @Override

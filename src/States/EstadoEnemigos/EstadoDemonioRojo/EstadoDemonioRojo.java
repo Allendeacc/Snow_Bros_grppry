@@ -241,4 +241,8 @@ public abstract class EstadoDemonioRojo extends EstadoEnemigo{
 
     @Override
     public void visitProyectil(Proyectil proyectil){}
+
+    public void dormirse(){
+        demonio.setEstado(new EstadoDemonioRojoQuieto(demonio));
+    }
 }

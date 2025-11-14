@@ -34,4 +34,6 @@ public class EstadoDemonioRojoMuriendo extends EstadoDemonioRojo{
     public void visitBro(Bro bro){}
 
     public void visitBolaDeNieve(BolaDeNieve bolaDeNieve){}
+
+    public void dormirse(){}
 }
